@@ -206,9 +206,8 @@ class ModelRequest(BaseModel):
     max_tokens: int | None = None
     top_p: float | None = None
 
-    # Advisory: how long the caller is willing to wait. A provider client
-    # decides how to honor it (e.g. asyncio.wait_for) — this phase has no
-    # network provider, so nothing enforces it yet.
+    # How long the caller is willing to wait, streaming included. None uses
+    # the provider client's configured default (MODEL_REQUEST_TIMEOUT).
     timeout_seconds: float | None = None
 
     response_format: ModelResponseFormat = ModelResponseFormat.TEXT
@@ -260,3 +259,37 @@ class ModelResponse(BaseModel):
     request_id: str | None = None
 
     raw_metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class ModelStreamChunk(BaseModel):
+    """One piece of a streamed generation.
+
+    Every chunk but the last carries only `content_delta`. The last chunk
+    has `is_final=True` and carries the totals; receiving it is the only
+    proof that the generation completed. A stream that breaks raises a
+    ModelError instead of ending early.
+    """
+
+    content_delta: str = ""
+    is_final: bool = False
+
+    provider: str
+    model: str
+
+    # Set on the final chunk only.
+    finish_reason: str | None = None
+    usage: TokenUsage | None = None
+    ttft_ms: float | None = None
+    latency_ms: float | None = None
+    request_id: str | None = None
+
+
+class ModelHealth(BaseModel):
+    """Result of ModelClient.check_health(). `detail` is safe to log: it
+    never contains credentials."""
+
+    healthy: bool
+    provider: str
+    model: str
+    latency_ms: float | None = None
+    detail: str | None = None

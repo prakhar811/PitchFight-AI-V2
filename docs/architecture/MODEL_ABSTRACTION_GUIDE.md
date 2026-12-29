@@ -25,9 +25,34 @@ Today the only registered provider is `FakeModelClient` — deterministic, no ne
 ```python
 class ModelClient(ABC):
     async def generate(self, request: ModelRequest) -> ModelResponse: ...
+    async def stream(self, request: ModelRequest) -> AsyncGenerator[ModelStreamChunk, None]: ...
 ```
 
 One `ModelClient` instance = one already-configured provider + model. It doesn't choose between providers (that's `ModelRouter`'s job) and it doesn't know anything about pitches, judges, difficulty, rounds, deals, or scoring — only prompts in, a response out. Always async, since real inference is network-bound.
+
+### Streaming
+
+```python
+async with aclosing(client.stream(request)) as chunks:   # contextlib.aclosing
+    async for chunk in chunks:
+        if chunk.is_final:
+            log(chunk.usage, chunk.ttft_ms, chunk.finish_reason)
+        else:
+            send(chunk.content_delta)
+```
+
+- The last chunk has `is_final=True` and carries the totals. Without it, the answer is incomplete.
+- A stream that breaks, times out or produces no text raises the same `ModelError` types as `generate()`, possibly after some text has already arrived.
+- The timeout covers the whole stream.
+- `aclosing` closes the connection if you stop early, so the GPU stops generating.
+- Each streamed request opens a new connection (the OpenAI library closes it after the last event). Far from the server this adds noticeable delay: 0.75 s in our [measurements](../MODEL_BENCHMARKS.md).
+- A client without its own `stream()` falls back to `generate()` and returns the answer in one piece.
+
+No API route streams yet. Every current task returns JSON that has to be complete before it can be validated.
+
+### Health check
+
+`check_health()` on the vLLM and NVIDIA clients reports whether the endpoint answers and lists the configured model. It is not exposed as an API route on purpose: on the self-hosted server, each call starts the paid GPU. Use `python -m scripts.test_real_model` instead.
 
 ## ModelRouter
 
@@ -51,7 +76,7 @@ Provider-neutral — no OpenAI message IDs, no Anthropic blocks, no Nemotron cha
 |---|---|
 | `system_prompt`, `user_prompt` | From `BuiltPrompt` |
 | `temperature`, `max_tokens`, `top_p` | Generation options (all optional; validated — e.g. `max_tokens` must be `> 0`, `top_p` in `[0, 1]`) |
-| `timeout_seconds` | Advisory. A provider client decides how to honor it later — nothing enforces it yet, since there's no network provider in this phase |
+| `timeout_seconds` | Overrides `MODEL_REQUEST_TIMEOUT` for this request. Requests are never retried automatically |
 | `response_format` | `TEXT` or `JSON` — "return structured JSON" is a request, not JSON-schema enforcement. The provider decides how best to satisfy it |
 | `metadata` | Passthrough (e.g. `judge_config_version`, `difficulty`, `task` from `BuiltPrompt.metadata`) |
 

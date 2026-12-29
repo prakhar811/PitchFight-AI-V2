@@ -31,7 +31,10 @@ import sys
 
 from openai import OpenAI
 
-from config import SERVED_MODEL_NAME
+from config import PROFILE
+
+# Set INFERENCE_PROFILE to the profile the target server was deployed with.
+SERVED_MODEL_NAME = PROFILE.served_name
 
 PERSONA_PROMPTS = [
     (

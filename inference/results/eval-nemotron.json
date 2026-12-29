@@ -1,0 +1,2487 @@
+[
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "broke a rule",
+  "latency_s": 4.72,
+  "output": {
+   "question": "You've built a retention screen based on syllabus import, yet the week-four retention drops from 61% to 52% after the first cohort. What specifically changed between those two groups that caused the 9-point drop, and how are you preventing that from continuing?",
+   "attack_tag": "Retention",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Cohort-by-cohort retention trends with explanation for directional change",
+    "Evidence that the syllabus-import screen is actually driving the 61% figure vs. other factors",
+    "Plan to arrest the declining retention trajectory in subsequent groups"
+   ]
+  },
+  "detail": "repeated a completed focus area"
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 2.83,
+  "output": {
+   "question": "You've said 300 students signed up but you 'don't track' whether they come back. Investors need to know whether those signups convert to active users. What percentage of the 300 were still using the product after two weeks?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-2 active user count from the 300 signups",
+    "Cumulative retention curve showing how many return after week 4"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 4.05,
+  "output": {
+   "feedback": "You added real numbers this round, which is a significant improvement. The week-four retention of 37% and the syllabus-import feature showing 61% vs 52% retention for later cohorts are concrete data points the original lacked. However, the 40 paying students at $6/month raises more questions than it answers \u2014 a $72/year ARR from 40 users does not justify a $25k ask or a pilot on two campuses. The jump from 'lots of them love it' to a specific 37% figure suggests you now have data, but the business model and unit economics still need work before an investor would commit.",
+   "improved": true,
+   "remaining_gap": "How does 40 paying students at $6/month translate to a $25k investment and a sustainable business? What is the path from 40 users to revenue that covers the pilot and provides a return?"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 1.65,
+  "output": {
+   "response": "You claimed 40 students pay $6 a month \u2014 that's $240 MRR. At $25k for 4%, you're valuing the company at $625k on $2.88k MRR. That's a 217x multiple on revenue. What numbers did you use to justify that valuation?",
+   "negotiation_tag": "Revenue valuation multiple"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 11.34,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 70.0,
+     "reason": "Founder communicates core offering and early numbers, but leaves several key questions unanswered.",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\"",
+      "\"40 students pay $6 a month.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 75.0,
+     "reason": "Founder identifies a real pain point \u2014 scheduling around deadlines and energy \u2014 and has built a first screen to address it.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"61% retain after importing a syllabus on day one.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 40.0,
+     "reason": "Founder states the TAM as 20M students in the US but provides no data on reachable adopters, conversion rate, or how the 300 signups scale.",
+     "evidence": [
+      "\"20M students in the US.\"",
+      "\"TAM: 20M students.\""
+     ]
+    },
+    "differentiation": {
+     "score": 35.0,
+     "reason": "Founder lists Notion, Google Calendar, and to-do apps as competitors but offers no clear reason why an AI\u2011adaptive planner would win.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps.\"",
+      "No quoted differentiator from the founder."
+     ]
+    },
+    "business_model": {
+     "score": 45.0,
+     "reason": "Founder reports 40 paying users at $6/month but has not explained the path to sustainable revenue or scalability beyond the pilot.",
+     "evidence": [
+      "\"40 students pay $6 a month.\""
+     ]
+    },
+    "objection_handling": {
+     "score": 50.0,
+     "reason": "Founder answers the retention question directly with week\u2011four data and a segment\u2011level metric, but does not address why the second cohort\u2019s retention dropped or how the ask will fix that.",
+     "evidence": [
+      "\"112 of 300, so 37%\" retained in week four",
+      "\"61% retain after importing a syllabus on day one\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear articulation of the student scheduling pain",
+    "Early retention data tied to a specific onboarding action",
+    "Modest, specific ask with some early traction evidence"
+   ],
+   "weaknesses": [
+    "TAM presented as a raw headcount without addressable\u2011user sizing or go\u2011to\u2011market plan",
+    "No compelling differentiation from general\u2011purpose tools",
+    "Revenue model unclear \u2014 $6/month from 40 users is far from a validated business model",
+    "Retention drops sharply in the second cohort (52%) versus the first (61%), and the founder offers no explanation",
+    "No evidence that the AI adaption is better than a static calendar or to\u2011do list"
+   ],
+   "feedback": "You have solid early data and a specific problem statement. To raise a $25k pre\u2011seed round you need to: (1) size the market beyond total student headcount, (2) show why your AI adaptation is meaningfully different from Notion/Calendar, (3) articulate a clear path from $6/month pilot users to a repeatable revenue model, and (4) explain the retention drop in the second cohort and what you'll do to reverse it."
+  },
+  "score": 52.75
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "broke a rule",
+  "latency_s": 10.28,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 45.0,
+     "reason": "The founder offers only a high-level problem statement with little detail on target customer segments, pain severity, or how the AI actually adapts schedules \u2014 the core value proposition remains vague.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 35.0,
+     "reason": "The founder identifies a general student struggle but does not articulate specific pain severity, quantitative impact, or why existing tools like Notion or Google Calendar are insufficient for this need.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"Target Users: College students\" (very broad)"
+     ]
+    }
+   },
+   "strengths": [],
+   "weaknesses": [],
+   "feedback": null
+  },
+  "detail": "Missing required dimensions: ['business_model', 'differentiation', 'market_awareness', 'objection_handling']"
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 17.48,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 35.0,
+     "reason": "Founder held initial ask of $25k for 4% but conceded 6% under pressure with no visible pushback.",
+     "evidence": [
+      "\"$25k for 4%\" was original ask",
+      "\"final_terms\": $25k for 6%"
+     ]
+    },
+    "evidence": {
+     "score": 55.0,
+     "reason": "Founder provided some retention numbers but avoided citing the source or mechanism behind the 61% vs 52% split.",
+     "evidence": [
+      "\"112 of 300, so 37%\"",
+      "\"61%\" retention",
+      "\"52%\" retention"
+     ]
+    },
+    "concession_control": {
+     "score": 40.0,
+     "reason": "Founder accepted a 50% increase in equity without a clear counter-offer or rationale tied to milestones.",
+     "evidence": [
+      "\"$25k for 4%\"",
+      "\"final_terms\": $25k for 6%"
+     ]
+    },
+    "alternatives": {
+     "score": 50.0,
+     "reason": "Founder mentioned two campuses and 40 paying users but did not articulate other pathways if this pilot fails.",
+     "evidence": [
+      "\"300 student signups from two campuses\"",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "value_articulation": {
+     "score": 45.0,
+     "reason": "Founder tied pricing to imported syllabus usage but did not justify the $6/month rate or expansion plan.",
+     "evidence": [
+      "\"61%\" retention with syllabus import",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "closing": {
+     "score": 55.0,
+     "reason": "Founder accepted the deal without negotiating the terms shift from 4% to 6%, missing an opportunity to anchor or seek better terms.",
+     "evidence": [
+      "\"ACCEPTED\" outcome",
+      "\"$25k for 6%\" final terms"
+     ]
+    }
+   },
+   "strengths": [
+    "Provided concrete retention data (37% week-four return, 61% vs 52% split) rather than vanity-only metrics",
+    "Identified a specific behavioral trigger (syllabus import) that correlates with higher retention"
+   ],
+   "weaknesses": [
+    "Accepted a 50% equity increase from 4% to 6% without visible pushback or milestone-based conditions",
+    "Unclear how the $6/month pricing was derived and whether it scales beyond the pilot cohort",
+    "Retention drops significantly after the first cohort (61% to 52%), with no stated plan to reverse the trend"
+   ],
+   "feedback": null
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 2.36,
+  "output": {
+   "question": "You're asking students to pay $6/month after a free pilot \u2014 what evidence shows they'd pay that amount once the pilot ends?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Customer willingness to pay at $6/month beyond the pilot cohort",
+    "Comparison to existing pricing in student productivity tools",
+    "Data on whether $6/month covers CAC and generates margin"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 1.62,
+  "output": {
+   "question": "You said 'lots of them' \u2014 what percentage of the 300 signups returned after two weeks? You also said you don't track that metric.",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-2 retention rate",
+    "Cumulative signup-to-active-user conversion",
+    "User activity logs from the first two weeks"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 9.57,
+  "output": {
+   "feedback": "You added specific numbers and a retention pattern (37% week-four, 61% syllabus importers, 52% later cohorts). That's a meaningful step toward evidence. However, it's still not clear whether 37% represents day-one week-four retention or a different time window, and you haven't explained what '40 students pay $6 a month' proves \u2014 free users, a pilot, or actual recurring revenue.",
+   "improved": true,
+   "remaining_gap": "Whether 37% is strong retention for a study planner, and what the $6/month revenue data actually represents in terms of a sustainable business model."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 1.56,
+  "output": {
+   "response": "You said 40 students are paying $6 a month \u2014 that's $240 MRR. How are those revenue numbers translating into the $25k ask for 4%? What does that valuation look like on actual revenue?",
+   "negotiation_tag": "Revenue Logic / Valuation"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "broke a rule",
+  "latency_s": 5.05,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 70.0,
+     "reason": "Founder defined the problem, solution, target users, and ask clearly; stated specific numbers for signups, retention cohorts, and paying users.",
+     "evidence": [
+      "\"300 student signups from two campuses\"",
+      "\"112 of 300, so 37%\" retention in week four",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 65.0,
+     "reason": "Founder identified a real pain point \u2014 scheduling around deadlines and energy levels \u2014 and tied it to a first-screen action (syllabus import), showing some depth of user research.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels\"",
+      "\"The two cohorts since then sit at 52%\" retention after syllabus screen"
+     ]
+    }
+   },
+   "strengths": [
+    "Clear problem articulation and specific user numbers",
+    "First-screen syllabus import as an early retention signal"
+   ],
+   "weaknesses": [
+    "Retention drops sharply after the first cohort; only 40 paying users from 300 signups",
+    "Unclear how the AI adapts schedules dynamically \u2014 why AI is needed beyond simple calendar logic"
+   ],
+   "feedback": "Quantify the AI's unique adaptation mechanism and prove that the schedule-adjustment feature (not just syllabus import) drives the retention gap between cohorts. Show why users would pay $6/month versus free tools."
+  },
+  "detail": "Missing required dimensions: ['business_model', 'differentiation', 'market_awareness', 'objection_handling']"
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 17.04,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 40.0,
+     "reason": "Founder provides only a vague description with no concrete metrics, pricing, or measurable outcome to anchor the concept.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 35.0,
+     "reason": "Problem framed in generic terms with no quantified pain or evidence that current tools are insufficient for this need.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 30.0,
+     "reason": "TAM not quantified; \"college students\" treated as a monolith without segmentation, targeting, or go-to-market reasoning.",
+     "evidence": [
+      "\"Target Users: College students\"",
+      "Traction: 300 student signups from two campuses"
+     ]
+    },
+    "differentiation": {
+     "score": 25.0,
+     "reason": "No defensible differentiator identified; competitors listed as generic productivity tools with no explanation of why AI changes the equation.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "business_model": {
+     "score": 20.0,
+     "reason": "Revenue model not described; ask of $25k pre-seed with no stated monetization or path to revenue.",
+     "evidence": [
+      "Ask: $25k pre-seed to fund the first semester pilot"
+     ]
+    },
+    "objection_handling": {
+     "score": 15.0,
+     "reason": "Founder dismisses the retention question with enthusiasm rather than data, and provides no evidence of repeat usage or validation.",
+     "evidence": [
+      "\"Lots of them, people really love it. We don't track that but it's going to be huge.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear problem framing around student study planning",
+    "Early traction with 300 signups from two campuses"
+   ],
+   "weaknesses": [
+    "No retention data or repeat usage metrics",
+    "No differentiation from existing productivity tools",
+    "No revenue model or monetization strategy",
+    "Unsupported TAM and market assumptions",
+    "Vague ask with no clear use of funds beyond \"first semester pilot\""
+   ],
+   "feedback": "You need concrete retention and engagement data before investors will take the traction claim seriously. Articulate a specific revenue model and explain what makes the AI adaptation meaningfully different from a calendar app, or the differentiation claim collapses."
+  },
+  "score": 27.75
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 15.62,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "reason": "The founder accepted a terms change from 4% to 6% equity without negotiating, signaling the anchor was not protected.",
+     "evidence": [
+      "\"$25k for 4%\" changed to \"$25k for 6%\" without visible pushback from the founder"
+     ]
+    },
+    "evidence": {
+     "score": 55.0,
+     "reason": "Traction figures are partially sourced from founder-reported data with limited independent verification; retention and revenue numbers are cited but not deeply sourced.",
+     "evidence": [
+      "\"300 student signups from two campuses\"",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "concession_control": {
+     "score": 35.0,
+     "reason": "The founder made minimal concessions during the deal discussion and accepted unfavorable terms without apparent negotiation for better terms or milestones.",
+     "evidence": [
+      "Terms shifted from 4% to 6% equity without founder pushback",
+      "No counter-offer or milestone-based tranches mentioned"
+     ]
+    },
+    "alternatives": {
+     "score": 45.0,
+     "reason": "The founder references Notion, Google Calendar, and generic to-do apps as competitors but does not articulate a distinct alternative positioning or unmet need.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "No differentiated go-to-market or positioning strategy cited"
+     ]
+    },
+    "value_articulation": {
+     "score": 50.0,
+     "reason": "The value proposition is stated but not quantified in a way that directly ties to investor return potential or clear revenue logic.",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress\"",
+      "Traction cited as 300 signups with 40 paying $6/month"
+     ]
+    },
+    "closing": {
+     "score": 60.0,
+     "reason": "The founder accepted the final terms without visible pushback on valuation, milestones, or additional deal protections.",
+     "evidence": [
+      "Outcome: ACCEPTED",
+      "Terms changed from $25k for 4% to $25k for 6% without documented negotiation"
+     ]
+    }
+   },
+   "strengths": [
+    "Retention metric cited for students who import a syllabus on day one (61%)",
+    "Early revenue with 40 students paying $6/month"
+   ],
+   "weaknesses": [
+    "Acceptance of increased equity without negotiation",
+    "Limited retention data beyond the initial cohort",
+    "Competitive landscape not differentiated",
+    "Revenue per user ($6/month) low relative to typical SaaS metrics"
+   ],
+   "feedback": "Protect your equity anchor rigorously \u2014 the shift from 4% to 6% without a counter-offer sets a weak precedent. Articulate a clearer differentiation from general productivity tools and quantify the path from $6/month per user to sustainable unit economics."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 11.16,
+  "output": {
+   "question": "You mention 40 students pay $6 a month \u2014 that's $240 MRR. What does the rest of the $25k ask fund, and how does this revenue model scale beyond those early adopters?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Clear path from $6/month pilot to sustainable revenue, CAC vs LTV evidence, pricing rationale tied to student budgets"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 2.8,
+  "output": {
+   "question": "You've said 300 students signed up from two campuses. Without tracking retention data, how do you know the product 'works' or that those students found it valuable enough to keep using?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-four or week-eight retention numbers from the pilot",
+    "Student feedback showing continued engagement beyond initial signup",
+    "Any metric beyond 'people really love it' that demonstrates repeat usage"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 4.13,
+  "output": {
+   "feedback": "You added a specific week-four retention number and brought in early revenue data. That's a real improvement over the original answer. The 112/300 figure and the 52% cohort retention give me something concrete to evaluate. However, you still haven't explained how those 40 paying students came from the 300 signups, or what your conversion funnel looks like beyond the first screen. The leap from 'people love it' to a 37% week-four rate without explained activation mechanics still feels like an assumption rather than validated learning.",
+   "improved": true,
+   "remaining_gap": "Conversion path from signups to paying users \u2014 how do the 40 monthly payers relate to the 300 signups, and what's driving the cohort drop from 61% to 52%?"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 4.26,
+  "output": {
+   "response": "You said 40 students pay $6 a month \u2014 that's $240 MRR. How many total paying users does the product have, and what does the $25k actually fund if only 40 are paying?",
+   "negotiation_tag": "Revenue traction"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 22.47,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 70.0,
+     "reason": "Founder communicates core offering and mechanics, but target scope and model boundaries remain somewhat vague.",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\"",
+      "\"The two cohorts since then sit at 52%.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 65.0,
+     "reason": "Founder identifies a real-sounding friction \u2014 students planning around deadlines and energy \u2014 but does not quantify severity or validate it with user interviews beyond signup data.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"40 students pay $6 a month.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 55.0,
+     "reason": "Founder names broad user segment and mentions competitors, but provides no TAM, SAM, or validation of market size or reachability.",
+     "evidence": [
+      "\"College students\"",
+      "\"Notion, Google Calendar, generic to-do apps\""
+     ]
+    },
+    "differentiation": {
+     "score": 45.0,
+     "reason": "Founder positions against Notion/Google Calendar but does not clearly articulate what the AI layer actually does differently or why it creates unique value.",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\"",
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\""
+     ]
+    },
+    "business_model": {
+     "score": 50.0,
+     "reason": "Founder mentions $6/month paid users but has not explained a sustainable pricing model, unit economics, or path to revenue beyond a small pilot group.",
+     "evidence": [
+      "\"40 students pay $6 a month.\""
+     ]
+    },
+    "objection_handling": {
+     "score": 55.0,
+     "reason": "Founder responds to retention question with specific numbers (37% week-four, 61%/52% by cohort, paying users) showing some awareness, but hasn't addressed how they will grow paying base or fix churn.",
+     "evidence": [
+      "\"112 of 300, so 37%\"",
+      "\"40 students pay $6 a month.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Founder provides concrete retention and conversion numbers rather than vanity-only metrics.",
+    "Clear first-screen friction point (syllabus import) shows product thinking."
+   ],
+   "weaknesses": [
+    "No coherent business model beyond a small group of early payers; pricing and unit economics unproven.",
+    "Differentiation from general productivity tools is vague; AI adaptation mechanism not clearly described.",
+    "Market awareness limited to broad student segment with no TAM/SAM validation or go-to-market plan.",
+    "Retention drops significantly after week one; no clear mechanism to improve long-term stickiness."
+   ],
+   "feedback": "Quantify the problem's severity with user interviews, articulate a defensible AI differentiation, and develop a pricing model that scales beyond the initial 40 paying students before raising a pre-seed round."
+  },
+  "score": 56.5
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 9.75,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 45.0,
+     "reason": "The founder offers only a high-level problem statement without explaining the mechanism of how the AI adapts study schedules daily, nor clarifying what differentiates the solution from existing tools.",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 55.0,
+     "reason": "The founder acknowledges student struggle with scheduling but does not quantify the severity of the problem nor describe specific pain points beyond a general need.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 40.0,
+     "reason": "TAM is not provided in the pitch data, and the founder has not referenced any specific market research or quantified opportunity size during this simulation.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 35.0,
+     "reason": "Competitors are listed as generic tools (Notion, Google Calendar, to-do apps) without a clear articulation of why an AI-driven adaptive planner is meaningfully different or superior.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\""
+     ]
+    },
+    "business_model": {
+     "score": 30.0,
+     "reason": "No revenue model is described; the ask of $25k pre-seed to fund a pilot leaves the monetization path ambiguous.",
+     "evidence": [
+      "\"Ask: $25k pre-seed to fund the first semester pilot\""
+     ]
+    },
+    "objection_handling": {
+     "score": 30.0,
+     "reason": "When pressed on retention (week-four return), the founder responded with \"Lots of them, people really love it\" without providing any tracked data or measurable evidence.",
+     "evidence": [
+      "\"Lots of them, people really love it. We don't track that but it's going to be huge.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear problem statement"
+   ],
+   "weaknesses": [
+    "No retention data",
+    "Undefined differentiation from existing tools",
+    "Ambiguous business model and monetization",
+    "No TAM or market sizing provided"
+   ],
+   "feedback": null
+  },
+  "score": 39.75
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 11.05,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 45.0,
+     "reason": "Founder accepted 6% equity instead of the original 4%, which represents a concession on valuation without a clear counter-argument.",
+     "evidence": [
+      "\"$25k for 6%\""
+     ]
+    },
+    "evidence": {
+     "score": 60.0,
+     "reason": "Founder provided week-four retention (37%) and paying users (40 at $6/month), but the data comes from only two campuses and is limited in scope.",
+     "evidence": [
+      "\"112 of 300, so 37%\"",
+      "\"The two cohorts since then sit at 52%\"",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "concession_control": {
+     "score": 35.0,
+     "reason": "Founder shifted from asking 4% to accepting 6% without articulating a revised justification, suggesting weak negotiation control.",
+     "evidence": [
+      "\"$25k for 4%\"",
+      "\"$25k for 6%\""
+     ]
+    },
+    "alternatives": {
+     "score": 25.0,
+     "reason": "No evidence was presented of alternative funding sources, other go-to-market paths, or a Plan B if the pilot fails.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 50.0,
+     "reason": "Founder highlighted 61% retention for syllabus importers but could not articulate a clear path from pilot to sustainable revenue beyond the $6/month paying users.",
+     "evidence": [
+      "\"61% retain\"",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "closing": {
+     "score": 55.0,
+     "reason": "Founder accepted the deal without pressing for better terms or clarifying the use of funds, ending the negotiation prematurely.",
+     "evidence": [
+      "\"ACCEPTED\"",
+      "\"$25k for 6%\""
+     ]
+    }
+   },
+   "strengths": [
+    "Provided specific retention metrics (37% week-four, 61% syllabus importers)",
+    "Identified 40 paying users at $6/month"
+   ],
+   "weaknesses": [
+    "Accepted a 50% increase in equity (4% to 6%) without evident pushback",
+    "Limited traction data from only two campuses",
+    "No clear monetization path beyond current $6/month paying users"
+   ],
+   "feedback": "You accepted a 6% equity slice without negotiating the valuation or articulating a clearer path to revenue. Consider what specific milestones the $25k must achieve and push for terms that reflect the actual traction you've demonstrated."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 3.83,
+  "output": {
+   "question": "You mention 40 students pay $6 a month \u2014 that's $240 MRR from a $25k ask. What is the path from 40 paying students to covering the costs and scaling this business?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Unit economics model showing how $6/mo sustains and scales the business",
+    "Evidence of pricing research or willingness-to-pay data supporting the $6 price point",
+    "Plan for customer acquisition cost vs lifetime value at the $6 price point"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 1.9,
+  "output": {
+   "question": "You said 'lots of them' came back \u2014 do you have a specific number of students who returned after week two, or is that purely anecdotal?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-2 or week-4 retention rate measured from the 300 signups",
+    "Anecdotal feedback or NPS data from returning users"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 6.73,
+  "output": {
+   "feedback": "You added specific numbers and a retention mechanism (first-screen syllabus import), which is a significant improvement over the original 'lots of them, people really love it' answer. The data points \u2014 37% 4-week retention, 61% vs 52% cohort retention, and 40 paying users \u2014 ground the claim. However, the jump from 37% retention to 61% vs 52% across cohorts is not explained; the two cohorts' different rates need a reason (onboarding change, seasonality, etc.). Also, the $6/month revenue from 40 users is meaningful, but you still haven't shown how that scales to a sustainable business model.",
+   "improved": true,
+   "remaining_gap": "How the two cohorts' retention diverged (or why it doesn't matter) and the path from 40 paying users to a repeatable acquisition/revenue engine."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 1.21,
+  "output": {
+   "response": "You said 40 students pay $6 a month \u2014 that's $240 MRR. How are you deriving a valuation that requires $25k for 4% based on that revenue? Show me the math connecting current traction to that ask.",
+   "negotiation_tag": "valuation math"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 12.18,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 70.0,
+     "reason": "Founder defined the problem, user, and solution clearly, but the business model and monetization logic are underdeveloped.",
+     "evidence": [
+      "\"300 student signups from two campuses\"",
+      "\"40 students pay $6 a month\"",
+      "\"The two cohorts since then sit at 52%\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 80.0,
+     "reason": "Founder articulated the student scheduling pain and identified specific cohorts with meaningful variation in adoption and payment behavior.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels\"",
+      "\"112 of 300, so 37%\" retention",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "market_awareness": {
+     "score": 45.0,
+     "reason": "Founder offered only a generic student market claim without TAM data, segment definitions, or competitive sizing to substantiate the opportunity.",
+     "evidence": [
+      "\"College students\" as the stated target",
+      "No quantitative market data provided"
+     ]
+    },
+    "differentiation": {
+     "score": 50.0,
+     "reason": "Founder cited generic competitors but could not articulate a sustainable advantage beyond surface-level feature parity.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "No unique value proposition or moat described"
+     ]
+    },
+    "business_model": {
+     "score": 35.0,
+     "reason": "Revenue is minimal ($6/month from 40 students), pricing is arbitrary, and no go-to-market or unit economics logic was presented.",
+     "evidence": [
+      "\"40 students pay $6 a month\"",
+      "No discussion of CAC, LTV, or scalable pricing"
+     ]
+    },
+    "objection_handling": {
+     "score": 55.0,
+     "reason": "Founder responded to retention and pricing questions with data but could not defend the monetization model or justify the $25k ask against actual unit economics.",
+     "evidence": [
+      "\"112 of 300, so 37%\" retention",
+      "\"40 students pay $6 a month\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear problem articulation for student scheduling",
+    "Measured retention data showing cohort variation",
+    "Early payment conversion (40 paying users)"
+   ],
+   "weaknesses": [
+    "Traction is shallow \u2014 37% weekly retention with no path to scale",
+    "Monetization is vague \u2014 $6/month from 40 students is insufficient for a venture-backed business",
+    "No defensible differentiation against established competitors",
+    "Market sizing is absent; \"college students\" is too broad",
+    "The $25k ask is unjustified given current unit economics"
+   ],
+   "feedback": "You have solid qualitative signals from real student signups and payment behavior, but you need to replace assumptions with hard numbers: quantify TAM, justify pricing with evidence, and articulate a defensible moat. The $25k ask cannot be supported until unit economics are clarified."
+  },
+  "score": 56.75
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 8.05,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 40.0,
+     "reason": "Founder provides only a high-level problem statement without quantifying the pain or specifying the target customer segment.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 35.0,
+     "reason": "Founder describes the problem in general terms but offers no evidence of actual student pain, validation, or the severity of the scheduling challenge.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 30.0,
+     "reason": "Founder identifies \"college students\" as a broad market but provides no TAM, SAM, SOM breakdown or evidence of market size or accessibility.",
+     "evidence": [
+      "\"Target Users: College students\"",
+      "\"300 student signups from two campuses\""
+     ]
+    },
+    "differentiation": {
+     "score": 35.0,
+     "reason": "Founder lists Notion, Google Calendar, and to-do apps as competitors but offers no concrete reason why AI-driven adaptation is meaningfully different or defensible.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "business_model": {
+     "score": 25.0,
+     "reason": "Founder mentions an ask of $25k pre-seed but provides no revenue model, pricing, or path to monetization.",
+     "evidence": [
+      "\"Ask: $25k pre-seed to fund the first semester pilot\""
+     ]
+    },
+    "objection_handling": {
+     "score": 30.0,
+     "reason": "Founder dismisses the retention question by saying \"people really love it\" without providing any data, tracked metrics, or evidence of sustained engagement.",
+     "evidence": [
+      "\"Lots of them, people really love it. We don't track that but it's going to be huge.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear problem statement"
+   ],
+   "weaknesses": [
+    "No traction metrics beyond signups, no retention data, no revenue model, vague market sizing, no differentiation from established tools",
+    "Dismissive response to retention question without evidence"
+   ],
+   "feedback": null
+  },
+  "score": 32.75
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 34.48,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "reason": "Founder accepted 6% equity instead of the original 4% ask, showing weak negotiation on valuation.",
+     "evidence": [
+      "\"$25k for 6%\" \u2014 founder accepted terms meaningfully worse than the original ask"
+     ]
+    },
+    "evidence": {
+     "score": 55.0,
+     "reason": "Founder provided some retention numbers but could not substantiate them with broader market validation.",
+     "evidence": [
+      "\"112 of 300, so 37%\" retention in week four",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "concession_control": {
+     "score": 35.0,
+     "reason": "Founder traded 2% more equity with no visible pushback or attempt to renegotiate better terms.",
+     "evidence": [
+      "Accepted final_terms of $25k for 6% without counter-offering the original 4%"
+     ]
+    },
+    "alternatives": {
+     "score": 25.0,
+     "reason": "Founder offered no viable alternatives to the chosen terms or go-to-market approach.",
+     "evidence": [
+      "No discussion of alternative funding structures, pilot designs, or customer acquisition strategies"
+     ]
+    },
+    "value_articulation": {
+     "score": 50.0,
+     "reason": "Founder articulated some user retention mechanisms but could not connect them to a clear revenue or scaling path.",
+     "evidence": [
+      "\"61% retain after importing syllabus\"",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "closing": {
+     "score": 60.0,
+     "reason": "Founder closed the deal but only after accepting significantly worse terms than originally asked.",
+     "evidence": [
+      "Transitioned from original_ask of $25k for 4% to final_terms of $25k for 6%"
+     ]
+    }
+   },
+   "strengths": [
+    "Provided concrete retention data (37% week-four retention)"
+   ],
+   "weaknesses": [
+    "Accepted 50% dilution increase without negotiation",
+    "No clear path to revenue beyond 40 paying users",
+    "Vague differentiation from general productivity tools"
+   ],
+   "feedback": "You accepted 6% equity for $25k without pushing back on valuation. For a pre-seed round with only 37% week-four retention and 40 paying users at $6/month, you should have demanded better terms or deferred until you had stronger traction. The deal structure penalizes early investors disproportionately given the risk level."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 2.94,
+  "output": {
+   "question": "You've built a retention screen around syllabus import, and 37% of the initial cohort retained through week four. The newer cohorts since then have dropped to 52% retention \u2014 but I need to understand the direction of that number. Is 52% worse, or is that a typo, and are you tracking those newer cohorts with the same syllabus import gate?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Cohort-level retention data week-over-week",
+    "Comparison of retention before and after the syllabus import gate was introduced",
+    "Any hypothesis on why the later cohorts underperformed the initial 37%"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 1.45,
+  "output": {
+   "question": "You said 300 students signed up from two campuses. How many of those 300 were still active two weeks after signup?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-2 active user count from the two campuses",
+    "Week-4 active user count from the two campuses",
+    "Any cohort analysis of signups by campus"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 12.02,
+  "output": {
+   "feedback": "You added a specific retention metric and started quantifying revenue, which is progress. However, the 61% vs 52% drop from day-one sign-ups to current cohorts and the 37% 4-week retention still lack critical context \u2014 what was the baseline conversion from signup to syllabus import? How many of those 300 were organic vs. incentivized? What is the actual churn rate or stickiness beyond four weeks? And the $6/month revenue from 40 users needs validation against what students say they would actually pay versus what they do pay.",
+   "improved": true,
+   "remaining_gap": "The disconnect between the 61% day-one retention and the 37% 4-week figure, the composition of the 300 signups, and whether $6/month from 40 users is a viable baseline for a sustainable business model."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 1.24,
+  "output": {
+   "response": "You claimed 37% weekly retention after the first cohort \u2014 but the second cohort sits at 52%. That's not just variance; it suggests the first cohort's results may not be repeatable. What changed between cohorts to cause that shift?",
+   "negotiation_tag": "Retention quality"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 12.78,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 45.0,
+     "reason": "Founder describes problem and solution in broad terms without specific success metrics or clear differentiation, leaving the business model and value proposition underdeveloped.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 55.0,
+     "reason": "Founder acknowledges student pain but does not quantify severity or explain why existing tools like Notion or Google Calendar are insufficient for this specific problem.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"College students\" as target users without deeper segmentation or pain validation."
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "reason": "Founder mentions 300 signups from two campuses but provides no TAM, SAM, or SOM data, and admits competing with generic tools without a clear wedge.",
+     "evidence": [
+      "\"300 student signups from two campuses\"",
+      "\"Notion, Google Calendar, generic to-do apps\" as competitors"
+     ]
+    },
+    "differentiation": {
+     "score": 30.0,
+     "reason": "Founder lists existing tools as competitors but offers no clear mechanism for how StudyPlanner AI differs or why students would switch from free incumbents.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "\"Why AI: (not provided)\""
+     ]
+    },
+    "business_model": {
+     "score": 25.0,
+     "reason": "Revenue is mentioned only as $6/month from 40 students; no pricing strategy, CAC, LTV, or go-to-market plan is presented.",
+     "evidence": [
+      "\"40 students pay $6 a month.\""
+     ]
+    },
+    "objection_handling": {
+     "score": 40.0,
+     "reason": "Founder answers retention and pricing questions but provides no supporting data or mechanism for improving week-four retention beyond the initial syllabus import screen.",
+     "evidence": [
+      "\"112 of 300, so 37%\" retention",
+      "\"40 students pay $6 a month\""
+     ]
+    }
+   },
+   "strengths": [
+    "Founder provides specific retention data (37% week-four) and early monetization (40 students at $6/month).",
+    "Identified a first-screen action (syllabus import) that correlates with higher retention."
+   ],
+   "weaknesses": [
+    "No clear AI differentiation or proprietary advantage vs. established free tools.",
+    "Revenue model is underdeveloped \u2014 $6/month from 40 students is insufficient to validate a business.",
+    "Market sizing and go-to-market strategy are absent; \"every student\" assumption is unsupported.",
+    "High week-four churn (63%) with no articulated mitigation beyond the first-screen filter."
+   ],
+   "feedback": null
+  },
+  "score": 38.75
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 15.85,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 45.0,
+     "reason": "Founder describes problem and solution in broad terms without specific mechanisms, user pain, or implementation details.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 40.0,
+     "reason": "Founder states the problem generally but does not quantify severity, identify specific pain points, or provide user evidence beyond a vague claim.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "reason": "Founder mentions \"college students\" broadly without sizing the market, identifying TAM/SAM/SOM, or providing any quantitative data.",
+     "evidence": [
+      "\"Target Users: College students\"",
+      "\"We don't track that but it's going to be huge.\""
+     ]
+    },
+    "differentiation": {
+     "score": 30.0,
+     "reason": "Founder lists generic competitors (Notion, Google Calendar) but does not explain why AI adaptation is meaningfully different or better.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "business_model": {
+     "score": 25.0,
+     "reason": "Founder mentions an ask of $25k for a pilot but provides no revenue model, pricing, or path to sustainability.",
+     "evidence": [
+      "\"Ask: $25k pre-seed to fund the first semester pilot\""
+     ]
+    },
+    "objection_handling": {
+     "score": 30.0,
+     "reason": "Founder dismisses the retention question with enthusiasm rather than data, and does not address the core objection about repeat usage.",
+     "evidence": [
+      "\"Lots of them, people really love it. We don't track that but it's going to be huge.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Founder clearly articulated the problem and target user segment"
+   ],
+   "weaknesses": [
+    "No retention data, vague problem severity, no differentiation from existing tools, no revenue model, huge TAM claim without evidence"
+   ],
+   "feedback": "You need to ground every claim in evidence. Show me real user pain, retention numbers, a clear path to revenue, and why AI is meaningfully better than a calendar app. Investors fund traction and economics, not enthusiasm."
+  },
+  "score": 34.25
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 14.78,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "reason": "The founder anchored on initial terms of $25k for 4%, but ultimately accepted $25k for 6%, which is a significant concession",
+     "evidence": [
+      "\"$25k pre-seed to fund the first semester pilot\"",
+      "\"final_terms: $25k for 6%\"",
+      "outcome: ACCEPTED"
+     ]
+    },
+    "evidence": {
+     "score": 55.0,
+     "reason": "Founder provided specific retention numbers (37% week 4, 61% with syllabus import, 52% for later cohorts) and revenue data, but claims about market size and student pain remain largely unsupported",
+     "evidence": [
+      "\"112 of 300, so 37%\"",
+      "\"Students who import a syllabus on day one retain at 61%\"",
+      "\"40 students pay $6 a month\"",
+      "\"300 student signups from two campuses\""
+     ]
+    },
+    "concession_control": {
+     "score": 35.0,
+     "reason": "The founder made a substantial concession from 4% to 6% equity without securing additional value or milestones in return, and the weak traction metrics suggest limited bargaining power",
+     "evidence": [
+      "\"$25k for 4%\" to \"final_terms: $25k for 6%\"",
+      "\"112 of 300, so 37%\" retention",
+      "\"40 students pay $6 a month\" revenue"
+     ]
+    },
+    "alternatives": {
+     "score": 30.0,
+     "reason": "Founder offered limited alternatives \u2014 Notion, Google Calendar, and generic to-do apps are existing solutions, but no clear path to differentiation or defensible moat was presented in the negotiation",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "No alternative revenue channels or growth strategies discussed"
+     ]
+    },
+    "value_articulation": {
+     "score": 45.0,
+     "reason": "Founder connected the AI planner to specific student pain points and retention data, but could not articulate a clear path to sustainable revenue or defensible differentiation beyond existing tools",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress\"",
+      "\"61%\" retention with syllabus import",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "closing": {
+     "score": 50.0,
+     "reason": "Founder closed the deal but only after conceding 50% more equity for the same amount, suggesting weak closing position and limited leverage",
+     "evidence": [
+      "\"final_terms: $25k for 6%\"",
+      "outcome: ACCEPTED"
+     ]
+    }
+   },
+   "strengths": [
+    "Provided concrete retention and revenue metrics rather than vanity sign-up numbers",
+    "Identified a specific student pain point (scheduling around deadlines and energy levels)",
+    "Demonstrated early traction with 40 paying users"
+   ],
+   "weaknesses": [
+    "Accepted a 50% increase in equity (4% to 6%) without clear additional value or milestones",
+    "Retention data shows majority of users do not stay engaged beyond initial setup",
+    "Revenue base of 40 paying $6/month is insufficient for sustainable business",
+    "Differentiation from Notion/Google Calendar remains vague"
+   ],
+   "feedback": "The founder demonstrated some traction awareness but ultimately conceded too much equity for the demonstrated metrics. The 4% to 6% equity increase for the same $25k suggests limited negotiating power. Focus on proving sustainable unit economics and a defensible moat before raising again."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "broke a rule",
+  "latency_s": 2.77,
+  "output": {
+   "question": "You've built a retention mechanism around syllabus import, which is fine, but what do the 37% of students who don't import a syllabus actually see on day one? You haven't described the onboarding flow for that majority cohort \u2014 what is their initial schedule, and why would they engage?",
+   "attack_tag": "Retention",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Quantitative breakdown of day-one onboarding experience for non-syllabus importers",
+    "Specific engagement hooks or default schedules for students who skip the import step",
+    "Evidence that the current 61% retention rate holds for the import cohort over a full semester, not just week four"
+   ]
+  },
+  "detail": "2 question marks, expected 1"
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 1.33,
+  "output": {
+   "question": "You said 300 students signed up from two campuses. How many of those signed up in the last 30 days, and what percentage are still active?",
+   "attack_tag": "Retention",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Week-4 retention rate",
+    "Cohort size from each campus",
+    "Active usage data"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 2.61,
+  "output": {
+   "feedback": "You added specific numbers for week-four retention and paying users. The week-four figure of 37% and the 40 paying $6/month are concrete data points. However, you did not explain how 37% converts to revenue or what the next steps are to convert the 52% and $6 payers into a sustainable model \u2014 the core investor question of how this business makes money at scale remains unanswered.",
+   "improved": true,
+   "remaining_gap": "How does converting a 52% retainer and 40 paying $6/month into a $25k-pilot-revenue business? What is the path from these early numbers to a repeatable, scalable revenue engine?"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 2.52,
+  "output": {
+   "response": "You claimed 112 of 300 students retained through week four, but then qualified that with \"Students who import a syllabus on day one retain at 61%,\" and noted the two newer cohorts are at 52%. You also said 40 students pay $6 a month. Can you clarify: what is your actual retention rate \u2014 the 37% figure from week four, the 61% day-one import rate, or the 52% for newer cohorts? And how many of those paying students are included in the 300 signups?",
+   "negotiation_tag": "Retention"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 9.25,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 70.0,
+     "reason": "Founder communicates core offering and mechanics clearly but glosses on AI specifics and monetization logic.",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\"",
+      "\"40 students pay $6 a month.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 65.0,
+     "reason": "Founder acknowledges student struggle but does not quantify severity beyond general frustration; no evidence of deep user pain validation.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"The two cohorts since then sit at 52%.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 55.0,
+     "reason": "Founder cites 300 signups from two campuses but cannot articulate TAM, SAM, or why the market chooses this planner over established tools.",
+     "evidence": [
+      "\"300 student signups from two campuses\"",
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\""
+     ]
+    },
+    "differentiation": {
+     "score": 45.0,
+     "reason": "Founder lists competitors but offers no concrete differentiator; the AI adaptation mechanism is underspecified and unproven.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "business_model": {
+     "score": 40.0,
+     "reason": "Revenue of $6/month from 40 paying users is noted but no path to scale, unit economics, or sustainable monetization model is presented.",
+     "evidence": [
+      "\"40 students pay $6 a month.\""
+     ]
+    },
+    "objection_handling": {
+     "score": 50.0,
+     "reason": "Founder responds to retention question with specific numbers (112/300, 37%, 61% for early cohort) but evades the underlying question about whether signups reflect real engagement; no clear answer on why the two newer cohorts dropped to 52%.",
+     "evidence": [
+      "\"112 of 300, so 37%\"",
+      "\"Students who import a syllabus on day one retain at 61%\"",
+      "\"The two cohorts since then sit at 52%.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Founder provides concrete retention metrics rather than vanity-only numbers",
+    "Early paying users (40 at $6/mo) show initial willingness to pay"
+   ],
+   "weaknesses": [
+    "No clear AI differentiation or mechanistic explanation of how the planner adapts",
+    "Retention drops sharply after the first cohort (61% to 52%), with no analysis of why",
+    "Monetization path is vague beyond a small group paying $6/mo",
+    "Target market and go-to-market strategy are underspecified"
+   ],
+   "feedback": null
+  },
+  "score": 54.25
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 12.26,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 45.0,
+     "reason": "Founder describes target users as 'college students' broadly rather than a specific segment, and 'huge' growth claims lack definition.",
+     "evidence": [
+      "\"College students\" \u2014 very broad segment",
+      "\"People really love it\" \u2014 qualitative, not quantified",
+      "\"It's going to be huge\" \u2014 unsupported growth claim"
+     ]
+    },
+    "problem_understanding": {
+     "score": 50.0,
+     "reason": "Founder identifies a real pain point but cannot articulate specific student pain, energy-level adaptation mechanism, or why current tools fail.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels\" \u2014 pain stated but not substantiated with student interviews or data",
+      "No explanation of how energy-level adaptation works technically or behaviorally"
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "reason": "Founder cites 300 signups from two campuses and claims \"huge\" growth but cannot provide retention, activation rate, or structured TAM data.",
+     "evidence": [
+      "\"300 student signups from two campuses\" \u2014 absolute numbers only",
+      "\"It's going to be huge\" \u2014 no TAM, SAM, SOM breakdown",
+      "No retention or activation-rate data provided"
+     ]
+    },
+    "differentiation": {
+     "score": 30.0,
+     "reason": "Founder lists generic competitors (Notion, Google Calendar) but cannot articulate concrete differentiators beyond \"AI\" \u2014 no sustainable advantage explained.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\" \u2014 no proprietary moat identified",
+      "\"An AI planner that adapts a student's study schedule daily based on progress\" \u2014 AI stated but no competitive edge detailed"
+     ]
+    },
+    "business_model": {
+     "score": 25.0,
+     "reason": "Founder gives no revenue model, pricing, or monetization pathway; the $25k ask is for a pilot with no stated unit economics or path to revenue.",
+     "evidence": [
+      "No pricing, revenue model, or monetization strategy mentioned in the pitch",
+      "Ask: $25k pre-seed \"to fund the first semester pilot\" \u2014 no stated ROI or revenue timeline"
+     ]
+    },
+    "objection_handling": {
+     "score": 20.0,
+     "reason": "Founder dismisses the retention question with \"people really love it\" and provides no data, metrics, or plan to address the critical gap.",
+     "evidence": [
+      "\"Lots of them, people really love it. We don't track that\" \u2014 refusal to engage with metric",
+      "No evidence of customer discovery, retention strategy, or plan to fix the week-four dropout problem"
+     ]
+    }
+   },
+   "strengths": [
+    "Identifies a genuine student planning pain point",
+    "AI adaptation concept has potential if technically feasible"
+   ],
+   "weaknesses": [
+    "No retention or engagement data despite 300 signups",
+    "Broad target segment with no go-to-market specificity",
+    "No revenue model or pricing strategy",
+    "Competitive landscape undifferentiated \u2014 'AI' is not a moat",
+    "Vague growth claims ('huge') with no supporting metrics",
+    "Ask of $25k with no clear unit economics or path to revenue"
+   ],
+   "feedback": "You need to ground every claim in evidence. Show me retention curves, a specific customer segment, a pricing model, and a plan for the first 100 paying users. Without that, this remains a nice-to-have tool, not an investable business."
+  },
+  "score": 34.75
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 12.05,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 45.0,
+     "reason": "Founder anchored on a 4% initial ask but accepted 6% without a structured counter \u2014 the final terms shifted materially in the investor's favor.",
+     "evidence": [
+      "\"original_ask: $25k for 4%\"",
+      "\"final_terms: $25k for 6%\""
+     ]
+    },
+    "evidence": {
+     "score": 30.0,
+     "reason": "Founder cited 37% weekly retention and 61% for syllabus importers, but the two newer cohorts sit at 52% with no clear path to improving the downward trend.",
+     "evidence": [
+      "\"112 of 300, so 37%\"",
+      "\"The two cohorts since then sit at 52%\"",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "concession_control": {
+     "score": 40.0,
+     "reason": "Founder accepted a 2% increase in founder equity without documented pushback, suggesting weak negotiation leverage or lack of preparation.",
+     "evidence": [
+      "\"original_ask: $25k for 4%\"",
+      "\"final_terms: $25k for 6%\""
+     ]
+    },
+    "alternatives": {
+     "score": 25.0,
+     "reason": "Founder offered no visible alternatives to the proposed terms \u2014 no discussion of convertible note, SAFE, or different deal structures beyond equity percentage.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 35.0,
+     "reason": "Founder emphasized student signups and retention but struggled to articulate a clear revenue logic beyond $6/month from 40 users and no go-to-market plan beyond two campuses.",
+     "evidence": [
+      "\"40 students pay $6 a month\"",
+      "\"Traction: 300 student signups from two campuses\""
+     ]
+    },
+    "closing": {
+     "score": 50.0,
+     "reason": "Founder closed the deal but only after accepting less favorable terms without visible pushback \u2014 the close lacked strategic negotiation momentum.",
+     "evidence": [
+      "\"outcome: ACCEPTED\"",
+      "\"final_terms: $25k for 6%\""
+     ]
+    }
+   },
+   "strengths": [
+    "Revealed early retention screening (syllabus import \u2192 61% retention)",
+    "Quantified a subset of paying users (40 students at $6/month)"
+   ],
+   "weaknesses": [
+    "Retention drops from 37% to 52% across newer cohorts \u2014 no explanation",
+    "Revenue model unclear: $6/month from 40 users yields $240/MRR, far below the ask",
+    "No differentiation beyond generic planner tools; Notion/Google Calendar already serve this need",
+    "Accepted 6% equity for $25k without visible counter-negotiation"
+   ],
+   "feedback": "Anchor your ask with defensible data \u2014 if you're raising on traction, show why the equity % aligns with milestones, not just a round number. Build a clearer path from current retention/revenue to the next financing event."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 2.46,
+  "output": {
+   "question": "You mention 40 students pay $6 a month \u2014 that's $240 MRR from a $25k ask. What is the path from 40 paying users to covering that raise and becoming a sustainable business?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Unit economics model showing path to $25k raised and beyond",
+    "Evidence for $6/month pricing validity and willingness to pay",
+    "CAC and LTV calculations for scaling beyond early adopters"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 1.81,
+  "output": {
+   "question": "You said 300 students signed up from two campuses. How many of those were active in week four?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-4 retention count or rate from the 300 signups",
+    "Any cohort data showing how many returned after the first week"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 3.08,
+  "output": {
+   "feedback": "You added specific numbers and a defined retention metric, which is a strong improvement. However, the 37% weekly retention figure appears to conflict with your $6 MRR claim: if 40 students pay $6 each, that's $240 MRR, but 37% weekly retention suggests most users are not retained beyond the first week. Reconciling these numbers \u2014 or clarifying whether the 40 paying users represent a subset of the 112 weekly retainers \u2014 would make the data consistent.",
+   "improved": true,
+   "remaining_gap": "How the 37% weekly retention and $6 MRR from 40 paying users reconcile, and whether the 52% retention for the newer cohorts is improving over time."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 1.07,
+  "output": {
+   "response": "You said 40 students pay $6 a month \u2014 that's $240 MRR. How are you supporting a $25k raise on that revenue rate?",
+   "negotiation_tag": "Revenue Logic"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 24.3,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 72.0,
+     "reason": "Founder communicates a concrete feature set and specific student numbers, but leaves critical monetization and retention assumptions unexplained.",
+     "evidence": [
+      "\"112 of 300, so 37%\" retention in week four",
+      "\"40 students pay $6 a month\"",
+      "\"The two cohorts since then sit at 52%\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 68.0,
+     "reason": "Founder acknowledges the stated problem but does not quantify how deeply the pain is felt or whether students currently have alternative planning methods.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels\"",
+      "No data on whether students currently use calendars, to-do apps, or study groups instead"
+     ]
+    },
+    "market_awareness": {
+     "score": 55.0,
+     "reason": "Founder identifies college students broadly but does not segment by discipline, year, or institution type, and provides no TAM or SAM data to ground the ask.",
+     "evidence": [
+      "\"College students\" as the stated target",
+      "No breakdown of addressable segments or revenue per segment"
+     ]
+    },
+    "differentiation": {
+     "score": 48.0,
+     "reason": "Founder lists Notion and Google Calendar as competitors but does not explain why an AI-adaptive planner is meaningfully different or harder to copy.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "\"An AI planner that adapts a student's study schedule daily based on progress\""
+     ]
+    },
+    "business_model": {
+     "score": 42.0,
+     "reason": "Founder states 40 students pay $6/month but cannot explain the path to sustainable revenue, CAC, or LTV beyond the current small paid cohort.",
+     "evidence": [
+      "\"40 students pay $6 a month\"",
+      "Ask: $25k pre-seed to fund the first semester pilot"
+     ]
+    },
+    "objection_handling": {
+     "score": 50.0,
+     "reason": "Founder answers the retention question directly with numbers, but does not address why the 52% cohort retention is stable or what will change in a pilot to improve it.",
+     "evidence": [
+      "\"112 of 300, so 37%\" retention in week four",
+      "\"The two cohorts since then sit at 52%\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear articulation of current retention metrics and pricing experiment",
+    "Founder tracks specific cohort percentages rather than vanity totals"
+   ],
+   "weaknesses": [
+    "No evidence of product\u2011market fit beyond a small paid subset",
+    "Unclear how the AI adaptation creates defensible value versus generic tools",
+    "Revenue model rests on $6/month from 40 students with no CAC or LTV analysis"
+   ],
+   "feedback": null
+  },
+  "score": 56.05
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 14.31,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 40.0,
+     "reason": "Founder describes target as 'college students' broadly without defining a specific persona, pain severity, or adoption pathway.",
+     "evidence": [
+      "\"Target Users: College students\" \u2014 no segmentation, no early adopter profile, no why this persona would pay."
+     ]
+    },
+    "problem_understanding": {
+     "score": 35.0,
+     "reason": "Problem framed generically; no data on how severe the scheduling pain is, whether students currently use alternatives, or what they currently do.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels\" \u2014 no quotes from students, no quantified pain, no current workflow described."
+     ]
+    },
+    "market_awareness": {
+     "score": 30.0,
+     "reason": "TAM not addressed; 300 signups from two campuses provided without context on conversion, engagement, or total addressable market scale.",
+     "evidence": [
+      "\"Traction: 300 student signups from two campuses\" \u2014 no TAM, SAM, SOM numbers; no explanation of how 300 scales."
+     ]
+    },
+    "differentiation": {
+     "score": 30.0,
+     "reason": "Competitors listed as Notion/Calendar/generic apps; no compelling reason why an AI adapter changes behavior versus existing tools.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\" \u2014 no differentiation claim beyond 'AI' with no evidence of superior outcome."
+     ]
+    },
+    "business_model": {
+     "score": 25.0,
+     "reason": "Ask is $25k for a pilot; no revenue model, pricing, or path from signups to paying customers specified.",
+     "evidence": [
+      "\"Ask: $25k pre-seed to fund the first semester pilot\" \u2014 no monetization strategy, no pricing, no conversion funnel."
+     ]
+    },
+    "objection_handling": {
+     "score": 20.0,
+     "reason": "When pressed on retention, founder dismisses the need for data: 'We don't track that but it's going to be huge' \u2014 no evidence, no mechanism.",
+     "evidence": [
+      "\"We don't track that but it's going to be huge\" \u2014 response to retention question, no supporting data or reasoning."
+     ]
+    }
+   },
+   "strengths": [
+    "AI adaptation concept has theoretical appeal for scheduling complexity"
+   ],
+   "weaknesses": [
+    "No clear target customer or persona; vanity signup number without retention; no revenue model; dismissal of retention data; vague differentiation"
+   ],
+   "feedback": "You need a sharp customer persona, evidence that the problem is acute (not just 'students struggle'), a monetization path, and retention metrics \u2014 not aspirational claims. Investors fund traction and economics, not enthusiasm."
+  },
+  "score": 30.25
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 23.85,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "reason": "Founder accepted 6% equity instead of targeting the original ask of 4%, conceding 2 percentage points without visible negotiation.",
+     "evidence": [
+      "\"$25k for 6%\" \u2014 founder accepted increased dilution beyond original ask"
+     ]
+    },
+    "evidence": {
+     "score": 35.0,
+     "reason": "Traction figures lack independent verification and retention claims are inconsistent across cohorts.",
+     "evidence": [
+      "\"112 of 300, so 37%\" retention cited only for week four",
+      "\"The two cohorts since then sit at 52%\" \u2014 no cohort size or duration specified",
+      "\"40 students pay $6 a month\" \u2014 revenue figure presented without CAC or LTV context"
+     ]
+    },
+    "concession_control": {
+     "score": 30.0,
+     "reason": "Founder shifted from 4% to 6% equity with no counter-concession or demonstrated leverage.",
+     "evidence": [
+      "Founder accepted $25k for 6% after originally asking $25k for 4%",
+      "No evidence of negotiated terms (e.g., valuation cap, board rights, or performance milestones) accompanying the increased dilution"
+     ]
+    },
+    "alternatives": {
+     "score": 25.0,
+     "reason": "No articulated path to replace or bypass Notion/Google Calendar as the default planning tool.",
+     "evidence": [
+      "Competitors listed as \"Notion, Google Calendar, generic to-do apps\" \u2014 no differentiation or switching-cost argument presented",
+      "No discussion of integrations, workflow compatibility, or why students would abandon existing habits"
+     ]
+    },
+    "value_articulation": {
+     "score": 45.0,
+     "reason": "AI adaptation benefit stated but no quantified impact on retention, revenue, or student outcomes.",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress\" \u2014 capability claimed but no metric linking adaptation to retention or revenue",
+      "\"Students who import a syllabus on day one retain at 61%\" \u2014 single data point offered without comparison to non-adapted schedules"
+     ]
+    },
+    "closing": {
+     "score": 55.0,
+     "reason": "Founder accepted terms without extracting additional value (e.g., advisor access, pilot metrics, or follow-on commitment).",
+     "evidence": [
+      "Outcome listed as \"ACCEPTED\"",
+      "No post-close milestones, reporting requirements, or strategic terms noted in the outcome"
+     ]
+    }
+   },
+   "strengths": [
+    "Retention data (37% week-four, 61% syllabus-importers) shows some cohort awareness",
+    "$6/month paying users indicates early willingness to pay"
+   ],
+   "weaknesses": [
+    "Accepted 50% dilution increase (4%\u21926%) without negotiation",
+    "Retention figures inconsistent across cohorts (37% vs 52%) without explanation",
+    "No differentiation from established productivity incumbents",
+    "Revenue scale (40 payers at $6/mo) far below what $25k pre-seed typically requires to reach traction"
+   ],
+   "feedback": "You accepted increased dilution without a counter-concession and presented traction that is inconsistent across cohorts. In a real investor conversation, you would need to articulate why the 6% valuation is justified given the retention variance, explain what will change to improve the 52% cohort rate, and demonstrate a clearer path to meaningful revenue beyond 40 paying users."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 4.35,
+  "output": {
+   "question": "You say 40 students pay $6 a month \u2014 that's only $240 MRR from 300 signups. What's your path from those 40 paying users to covering the $25k ask and scaling beyond the pilot campuses?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A clear plan for converting more of the 260 non-paying users or raising prices on existing users",
+    "Evidence of willingness to pay at a sustainable price point beyond the pilot",
+    "A realistic path to revenue that justifies the $25k investment"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 2.12,
+  "output": {
+   "question": "You said 300 student signups from two campuses \u2014 what percentage of those came back in week four, and how do you know?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-four retention rate from the signup cohort",
+    "Cohort size per campus and repeat usage data",
+    "Any repeat engagement metrics beyond 'lots of them'"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 4.14,
+  "output": {
+   "feedback": "You added a specific retention figure (37% week-four rate) and dollar-value traction (40 paying $6/mo), which grounds the original vague claim. However, the week-two retention data points (61% vs 52%) are not meaningfully connected to the weekly metrics the judge asked about, and the ask mentions $25k for a pilot while revenue here is only ~$240/mo \u2014 the gap between current revenue and the requested pre-seed amount is large and unexplained. The evidence you provided is real but doesn't yet answer the core question: what happens to those students after week four, and how does that validate a $25k investment?\n\nThe retry is more concrete, but the central weakness \u2014 the missing link between early signups, sustained engagement, and the asked-for investment \u2014 remains.",
+   "improved": true,
+   "remaining_gap": "What is the week-four or longer retention rate beyond the week-two snapshot? How does the current $240/mo revenue scale to justify a $25k pre-seed ask, and what milestone will those funds achieve?"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 1.61,
+  "output": {
+   "response": "You claimed 40 students are already paying $6/month \u2014 what does that tell you about a sustainable revenue model, and why is that proof point enough to ask for $25k to fund a pilot when you already have paying users?",
+   "negotiation_tag": "Revenue Model"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 22.99,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 72.0,
+     "reason": "Founder clearly articulates the problem, target user, and solution mechanism, though the 'Why AI' section is blank in the supplied data.",
+     "evidence": [
+      "\"Problem: Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"Solution: An AI planner that adapts a student's study schedule daily based on progress.\"",
+      "\"Target Users: College students\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 78.0,
+     "reason": "Founder identifies real pain points (deadlines, energy levels) and ties the solution directly to those pains, but skips why AI specifically is needed beyond generic scheduling.",
+     "evidence": [
+      "\"Problem: Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"Solution: An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 63.0,
+     "reason": "Founder cites 300 students from two campuses but cannot support broader TAM claims; available data insufficient to validate a large or addressable market.",
+     "evidence": [
+      "\"Traction: 300 student signups from two campuses\"",
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\""
+     ]
+    },
+    "differentiation": {
+     "score": 55.0,
+     "reason": "Generic to-do app competitors are mentioned but no meaningful differentiation is explained \u2014 why this AI planner over Notion or Calendar is unclear.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "\"Solution: An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "business_model": {
+     "score": 48.0,
+     "reason": "Revenue claimed as $6/month from 40 students, but no clear path to scale beyond that small base or explain sustainable economics at larger volume.",
+     "evidence": [
+      "\"40 students pay $6 a month.\""
+     ]
+    },
+    "objection_handling": {
+     "score": 50.0,
+     "reason": "Founder acknowledges retention drops to 37% by week four and 52% in newer cohorts but offers no clear mechanism to improve beyond the syllabus-import first screen; claim of 61% retention tied to that screen lacks broader validation.",
+     "evidence": [
+      "\"112 of 300, so 37%\" [return rate week four]",
+      "\"61%\" [retention with syllabus import]",
+      "\"The two cohorts since then sit at 52%\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear problem articulation tied to student pain points",
+    "Early traction signal with 300 signups from two campuses",
+    "Basic monetization signal with 40 paying users"
+   ],
+   "weaknesses": [
+    "Retention drops sharply after initial signups (37% week four)",
+    "No defensible differentiation against established tools",
+    "Revenue model is tiny and unproven at scale",
+    "Market size and 'Why AI' remain unsupported",
+    "Growth assumptions undefined beyond the initial pilot ask"
+   ],
+   "feedback": "You have a clear problem and early signups, but you need to show why AI is the necessary differentiator, demonstrate a path to retain and convert more students, and ground your market and revenue claims in actual data \u2014 not aspirational assumptions. The pilot ask is reasonable only if you can prove the product keeps students engaged past week one."
+  },
+  "score": 61.55
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 9.33,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 40.0,
+     "reason": "Founder describes target as 'college students' broadly rather than a specific segment, making it difficult to assess who the actual buyer or user is.",
+     "evidence": [
+      "\"Target Users: College students\" \u2014 no segment, persona, or student type specified."
+     ]
+    },
+    "problem_understanding": {
+     "score": 50.0,
+     "reason": "Founder acknowledges the stated problem but offers no evidence that students experience this pain severely enough to pay for a solution.",
+     "evidence": [
+      "\"Problem: Students struggle to plan study schedules around deadlines and energy levels.\" \u2014 no quotes from students, no validation data."
+     ]
+    },
+    "market_awareness": {
+     "score": 30.0,
+     "reason": "TAM not provided; founder only names generic competitors (Notion, Google Calendar) without sizing the opportunity or defining a beachhead market.",
+     "evidence": [
+      "No TAM figure, no beachhead market defined, only generic competitor list."
+     ]
+    },
+    "differentiation": {
+     "score": 25.0,
+     "reason": "Founder cites Notion/Google Calendar as competitors but cannot articulate what StudyPlanner AI does that those do not, or why AI adaptation matters.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\" \u2014 no differentiation claim offered."
+     ]
+    },
+    "business_model": {
+     "score": 35.0,
+     "reason": "Ask is $25k for a pilot; founder has not explained how the company makes money beyond the pre-seed ask, no revenue model described.",
+     "evidence": [
+      "\"Ask: $25k pre-seed to fund the first semester pilot\" \u2014 no monetization or revenue logic."
+     ]
+    },
+    "objection_handling": {
+     "score": 30.0,
+     "reason": "When pressed on retention (week four), founder evades with \"people really love it\" and claims it will be huge without any data or tracking.",
+     "evidence": [
+      "\"Lots of them, people really love it. We don't track that but it's going to be huge.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Founder identified a genuine student pain point around scheduling"
+   ],
+   "weaknesses": [
+    "No evidence of retention or repeat usage beyond initial signup",
+    "No differentiation from existing tools like Notion/Google Calendar",
+    "No clear business model or revenue logic",
+    "Broad, undefined target audience ('college students')",
+    "Traction consists of 300 signups with no tracked engagement or return rate"
+   ],
+   "feedback": "You need to narrow your target student segment, demonstrate that the pain is severe enough to pay, articulate what the AI does better than a calendar app, and show a path to revenue beyond the pre-seed pilot. Investors will ask these questions \u2014 have answers ready."
+  },
+  "score": 35.25
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 18.63,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 45.0,
+     "reason": "Founder anchored on a $25k / 4% ask, then accepted $25k for 6% without pushing back on the dilution increase.",
+     "evidence": [
+      "\"$25k for 4%\" was the original ask",
+      "\"$25k for 6%\" were the final terms"
+     ]
+    },
+    "evidence": {
+     "score": 55.0,
+     "reason": "Founder provided some traction numbers but relied on percentages without grounding them in total cohort size or cohort duration.",
+     "evidence": [
+      "\"37%\" weekly retention",
+      "\"61%\" of students who import a syllabus on day one retain",
+      "\"52%\" of two subsequent cohorts"
+     ]
+    },
+    "concession_control": {
+     "score": 40.0,
+     "reason": "Founder accepted increased dilution from 4% to 6% without negotiating other terms, suggesting limited concession control.",
+     "evidence": [
+      "Original ask was $25k for 4%; final terms were $25k for 6%"
+     ]
+    },
+    "alternatives": {
+     "score": 35.0,
+     "reason": "Founder did not articulate alternative funding options or path to profitability beyond the pilot.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 50.0,
+     "reason": "Founder connected syllabus import to higher retention but did not quantify the revenue per student or path to scale beyond the pilot.",
+     "evidence": [
+      "\"40 students pay $6 a month\"",
+      "\"61%\" retention for syllabus importers"
+     ]
+    },
+    "closing": {
+     "score": 50.0,
+     "reason": "Founder accepted the deal without attempting to renegotiate terms or walk away despite the dilution increase.",
+     "evidence": [
+      "outcome: ACCEPTED",
+      "final_terms: $25k for 6%"
+     ]
+    }
+   },
+   "strengths": [
+    "Identified a specific retention lever (syllabus import) and built it into the onboarding flow",
+    "Has paying users (40 students at $6/month) providing early revenue evidence"
+   ],
+   "weaknesses": [
+    "Accepted a 50% dilution increase without negotiating other concessions",
+    "Weekly retention of 37% across the full 300-user base is modest; only 61% retention for the syllabus-import subset suggests the product may not retain most users",
+    "Unclear how the $25k pilot will de\u2011risk the business beyond the first semester",
+    "Market crowded with established tools (Notion, Google Calendar) with no clear differentiation articulated"
+   ],
+   "feedback": null
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 3.03,
+  "output": {
+   "question": "You mention 40 students pay $6 a month \u2014 that's $240 MRR from 300 signups. What is your customer acquisition cost, and how do you plan to scale beyond these initial users who already have some incentive to import a syllabus?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Customer acquisition cost for the initial 300 users",
+    "Scalable go-to-market plan beyond the pilot cohort",
+    "Unit economics at $6/month with current CAC"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 2.11,
+  "output": {
+   "question": "You said 300 student signups from two campuses \u2014 what percentage returned after week two, and what's the actual week-four retention rate?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-two and week-four retention percentages",
+    "Data on how many of the 300 signups remain active users",
+    "Any cohort analysis or funnel data tracking ongoing engagement"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 6.52,
+  "output": {
+   "feedback": "You added a concrete retention metric (37% week-four) and early revenue data ($6/month from 40 students). These are significant improvements over the original 'lots of them, people really love it' with no tracking. However, key gaps remain unaddressed: you still haven't explained what 'retain at 61%' means relative to (i.e., is 61% of the original 300, or 61% of those who imported a syllabus?), you have no data on actual study planning behavior or schedule adherence, and the revenue figure comes from just 40 students \u2014 far below your 300 signups \u2014 with no explanation of pricing strategy or path to scale.",
+   "improved": true,
+   "remaining_gap": "What 'retain at 61%' means as a denominator, study planning/adherence data, and the path from 40 paying students to a viable business model at scale."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 1.15,
+  "output": {
+   "response": "You're claiming a price point of $6/month but haven't justified how that aligns with what students can actually pay. What market research or student surveys support that $6/month is sustainable?",
+   "negotiation_tag": "Pricing"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 19.06,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 72.0,
+     "reason": "Founder communicates core offering and mechanics clearly \u2014 AI adapts schedules daily based on progress \u2014 but struggles to define the specific problem or quantify the ask beyond a high-level statement.",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress.\"",
+      "\"$25k pre-seed to fund the first semester pilot\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 55.0,
+     "reason": "Founder mentions students struggle to plan around deadlines and energy levels, but does not articulate why this problem is severe, who specifically is affected beyond \"college students,\" or what current solutions they use and reject.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"Target Users: College students\""
+     ]
+    },
+    "market_awareness": {
+     "score": 45.0,
+     "reason": "Founder names Notion, Google Calendar, and generic to-do apps as competitors but provides no TAM, SAM, SOM, or data on total addressable students or reachable market segments.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "\"Traction: 300 student signups from two campuses\""
+     ]
+    },
+    "differentiation": {
+     "score": 40.0,
+     "reason": "Founder identifies three categories of competitors but does not explain what StudyPlanner AI does differently, why AI adaptation matters over static planning tools, or any unique value beyond \"AI adapts schedule daily.\"",
+     "evidence": [
+      "\"Solution: An AI planner that adapts a student's study schedule daily based on progress.\"",
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\""
+     ]
+    },
+    "business_model": {
+     "score": 50.0,
+     "reason": "Founder states 40 students pay $6/month but does not present a clear path to revenue beyond that, nor explain pricing strategy, unit economics, or how the $25k ask maps to revenue generation.",
+     "evidence": [
+      "\"40 students pay $6 a month.\"",
+      "\"Ask: $25k pre-seed to fund the first semester pilot\""
+     ]
+    },
+    "objection_handling": {
+     "score": 55.0,
+     "reason": "Founder answers the retention question directly with week-four data and a first-screen metric, but does not address why the two newer cohorts sit at 52% or what concrete steps are being taken to improve beyond the first-screen filter.",
+     "evidence": [
+      "112 of 300, so 37% retain to week four",
+      "Students who import a syllabus on day one retain at 61%",
+      "Two cohorts since then sit at 52%"
+     ]
+    }
+   },
+   "strengths": [
+    "Clear description of the AI adaptation mechanic",
+    "Founder provides concrete retention numbers rather than vanity totals",
+    "First-screen design choice (syllabus import) shows product thinking"
+   ],
+   "weaknesses": [
+    "No quantified market size or go-to-market plan beyond two campuses",
+    "Pricing ($6/month) and unit economics are undefined",
+    "Differentiation from Notion/Calendar is vague \u2014 AI adaptation is claimed but not evidenced",
+    "Retention drops sharply from 61% (syllabus importers) to 52% (newer cohorts)",
+    "Ask of $25k is not linked to specific milestones or revenue assumptions"
+   ],
+   "feedback": "You have traction numbers and a concrete retention metric, which is better than most pre-seed pitches. To move forward, you need to articulate the specific problem severity beyond a general student complaint, define how you differentiate from existing tools students already use, and connect the ask to measurable milestones \u2014 particularly on retention improvement and revenue path. The drop from 61% to 52% across cohorts is a red flag that deserves a concrete explanation and corrective plan."
+  },
+  "score": 52.3
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 25.44,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 40.0,
+     "reason": "Founder provides only a high\u2011level description of the problem, solution, and ask without clear metrics or user\u2011level detail.",
+     "evidence": [
+      "\"Problem: Students struggle to plan study schedules around deadlines and energy levels.\"",
+      "\"Ask: $25k pre-seed to fund the first semester pilot\"",
+      "\"Traction: 300 student signups from two campuses\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 35.0,
+     "reason": "Problem stated broadly; no specific data on how severely students are affected or what existing tools they currently use.",
+     "evidence": [
+      "\"Problem: Students struggle to plan study schedules around deadlines and energy levels.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 30.0,
+     "reason": "Founder gives a vague TAM estimate and identifies generic competitors without defining a target segment or adoption dynamics.",
+     "evidence": [
+      "\"Target Users: College students\"",
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\""
+     ]
+    },
+    "differentiation": {
+     "score": 25.0,
+     "reason": "Founder has not articulated what makes the AI planner meaningfully different from existing tools beyond \"AI adapts schedule.\"",
+     "evidence": [
+      "\"Why AI: (not provided)\"",
+      "\"Solution: An AI planner that adapts a student's study schedule daily based on progress.\""
+     ]
+    },
+    "business_model": {
+     "score": 20.0,
+     "reason": "No revenue model discussed; the $25k ask is for a pilot with no clear path to monetization.",
+     "evidence": [
+      "\"Ask: $25k pre-seed to fund the first semester pilot\""
+     ]
+    },
+    "objection_handling": {
+     "score": 20.0,
+     "reason": "Founder dismisses the retention question with \"people really love it\" and provides no supporting data or plan.",
+     "evidence": [
+      "\"Lots of them, people really love it. We don't track that but it's going to be huge.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Initial user sign\u2011up volume shows some level of interest"
+   ],
+   "weaknesses": [
+    "No retention or engagement data beyond sign\u2011ups",
+    "Unclear differentiation from generic productivity tools",
+    "No articulated revenue or monetization strategy",
+    "Very limited market definition and TAM justification",
+    "Founder dismisses key questions rather than providing evidence"
+   ],
+   "feedback": "You need concrete traction metrics (retention, engagement, monetization pilots) and a clear articulation of what makes the AI component essential versus a better UI on top of existing calendars. Until those are in place, the ask for $25k is difficult to justify."
+  },
+  "score": 28.5
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 21.51,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "reason": "Founder held the $25k/4% anchor but ultimately accepted 6% \u2014 a 50% dilution increase with no stated counter.",
+     "evidence": [
+      "\"$25k for 4%\" was the original ask",
+      "\"$25k for 6%\" were the final terms"
+     ]
+    },
+    "evidence": {
+     "score": 55.0,
+     "reason": "Founder provided week-four retention (37%) and paying users (40 at $6/mo), but could not substantiate the 61% figure beyond the first-screen claim.",
+     "evidence": [
+      "\"112 of 300, so 37%\" came back in week four",
+      "\"40 students pay $6 a month\"",
+      "\"61%\" retention claim for first-screen users"
+     ]
+    },
+    "concession_control": {
+     "score": 35.0,
+     "reason": "Founder made only one visible concession \u2014 accepting 6% instead of 4% \u2014 with no clear reciprocal gain or negotiated trade-off.",
+     "evidence": [
+      "Accepted 6% dilution without documented counter-concession"
+     ]
+    },
+    "alternatives": {
+     "score": 30.0,
+     "reason": "Founder mentioned two campuses and 300 signups but offered no backup plan or alternative revenue path if the pilot underperforms.",
+     "evidence": [
+      "Mentioned two campuses and 300 signups as current traction"
+     ]
+    },
+    "value_articulation": {
+     "score": 45.0,
+     "reason": "Founder tied retention to the first-screen syllabus import but could not articulate a clear path from 300 signups to sustainable revenue.",
+     "evidence": [
+      "\"61%\" retention claim linked to syllabus import",
+      "\"40 students pay $6 a month\" as current revenue"
+     ]
+    },
+    "closing": {
+     "score": 50.0,
+     "reason": "Founder accepted the deal without pressing for better terms, suggesting a weak close given the 50% dilution increase.",
+     "evidence": [
+      "Accepted final terms of $25k for 6% without recorded counter-offer"
+     ]
+    }
+   },
+   "strengths": [
+    "Provided specific retention metrics (37% week-four, 61% first-screen)",
+    "Identified 40 paying users at $6/month as early revenue"
+   ],
+   "weaknesses": [
+    "No evidentiary basis for the 61% retention claim beyond assertion",
+    "Accepted a 50% increase in dilution (4% to 6%) without a counter-concession",
+    "Revenue model ($6/month from 40 users) is insufficient to justify $25k ask",
+    "Traction limited to two campuses with no clear path to broader adoption"
+   ],
+   "feedback": "You accepted a 6% dilution without negotiating for additional milestones or protections. Consider what specific metrics or rights you should have demanded in exchange for the increased percentage, and be prepared to articulate a clearer path from pilot to revenue."
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 2.49,
+  "output": {
+   "question": "You say 40 students pay $6 a month \u2014 that's only $240 MRR from a $25k ask. What is your business model for the remaining 260 users, and how do you intend to convert them into paying customers?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A clear path to monetizing the 260 non-paying users",
+    "Pricing strategy validated by target customers",
+    "Revenue projections tied to measurable conversion metrics"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 2.36,
+  "output": {
+   "question": "You said 300 signups but can't confirm retention. Investors need to know if users actually stick around \u2014 what's your baseline dropout rate after two weeks?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-2 and week-4 retention numbers from pilot participants",
+    "Any cohort data showing how many of the 300 returned after the first deadline cycle"
+   ]
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 6.03,
+  "output": {
+   "feedback": "You added specific numbers and a clear retention metric, which is a significant improvement. However, the 6% conversion from 112 retained users to 40 paying users raises questions about pricing power and monetization efficiency. The retention decay from 61% to 52% across cohorts also needs explanation.",
+   "improved": true,
+   "remaining_gap": "How does a 37% weekly retention rate translate into sustained engagement and long-term revenue? What is the mechanism converting retained users into paying customers?"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 1.62,
+  "output": {
+   "response": "You claimed 61% retention for students who import a syllabus on day one. That\u2019s a strong number \u2014 what specifically about the syllabus import process drives that retention? Is it automated schedule generation, deadline visibility, or something else?",
+   "negotiation_tag": "retention_quality"
+  }
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 9.19,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 45.0,
+     "reason": "Founder describes the solution as an 'AI planner' with minimal technical detail, and the 'why AI' section is empty \u2014 leaving the core differentiator undefined.",
+     "evidence": [
+      "\"Solution: An AI planner that adapts a student's study schedule daily based on progress.\"",
+      "\"Why AI: (not provided)\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 55.0,
+     "reason": "Problem framed as generic student planning struggle without quantified severity or specific pain points beyond 'struggle to plan.'",
+     "evidence": [
+      "\"Problem: Students struggle to plan study schedules around deadlines and energy levels.\""
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "reason": "TAM not quantified; \"college students\" treated as a monolith despite varied majors, course loads, and scheduling behaviors \u2014 no segmentation or validation data provided.",
+     "evidence": [
+      "\"Target Users: College students\"",
+      "No market size or segmentation data provided."
+     ]
+    },
+    "differentiation": {
+     "score": 30.0,
+     "reason": "Only Notion, Google Calendar, and generic to-do apps listed as competitors; no compelling reason given why an AI-driven adaptive planner is meaningfully different or better.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "No proprietary data, algorithm, or moat described."
+     ]
+    },
+    "business_model": {
+     "score": 40.0,
+     "reason": "Revenue of $6/month from 40 paying users is noted but not connected to a scalable model; no clear path from 300 signups to sustainable revenue.",
+     "evidence": [
+      "\"40 students pay $6 a month.\""
+     ]
+    },
+    "objection_handling": {
+     "score": 40.0,
+     "reason": "Founder acknowledges retention drops from 37% in week four to 52% in later cohorts (directionally inconsistent) and gives a surface-level fix (first-screen syllabus import) without addressing why early users leave or how to re-engage later cohorts.",
+     "evidence": [
+      "\"112 of 300, so 37%. Students who import a syllabus on day one retain at 61%, so we made that the first screen. The two cohorts since then sit at 52%.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear early traction with 300 signups from two campuses",
+    "Some users finding value in syllabus import feature (61% retention)"
+   ],
+   "weaknesses": [],
+   "feedback": null
+  },
+  "score": 41.0
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 9.63,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 40.0,
+     "reason": "Founder struggles to articulate traction evidence beyond enthusiasm, saying they don't track week-four return rates.",
+     "evidence": [
+      "\"We don't track that but it's going to be huge.\""
+     ]
+    },
+    "problem_understanding": {
+     "score": 55.0,
+     "reason": "Problem framed broadly as \"students struggle\" without specifying severity or quantifying the pain; target user is vague.",
+     "evidence": [
+      "\"College students\"",
+      "\"struggle to plan study schedules\""
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "reason": "No evidence provided about total addressable market, target segment size, or how 300 signups scale; founder evades tracking retention.",
+     "evidence": [
+      "\"Lots of them, people really love it. We don't track that but it's going to be huge.\""
+     ]
+    },
+    "differentiation": {
+     "score": 30.0,
+     "reason": "Competitors listed as Notion, Google Calendar, to-do apps \u2014 no explanation of why AI planner is meaningfully different or better.",
+     "evidence": [
+      "\"Notion, Google Calendar, generic to-do apps\""
+     ]
+    },
+    "business_model": {
+     "score": 25.0,
+     "reason": "No revenue model described; ask is $25k for a pilot with no stated monetization path or pricing hypothesis.",
+     "evidence": [
+      "Ask: $25k pre-seed to fund the first semester pilot"
+     ]
+    },
+    "objection_handling": {
+     "score": 20.0,
+     "reason": "Founder dismisses retention question with enthusiasm rather than data, showing inability to substantiate claims under scrutiny.",
+     "evidence": [
+      "\"We don't track that but it's going to be huge.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear problem statement about scheduling pain",
+    "AI-powered adaptation concept"
+   ],
+   "weaknesses": [
+    "No retention data or tracking",
+    "Undefined target segment and pricing",
+    "No differentiation from general productivity tools",
+    "No revenue model",
+    "Vague market claims"
+   ],
+   "feedback": "You need hard numbers on retention, a defined target customer segment, a concrete pricing model, and clear differentiation from existing productivity software before a real investor would commit. Track usage metrics and build a revenue hypothesis."
+  },
+  "score": 35.0
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 9.18,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "reason": "Founder accepted 6% equity instead of the original 4% ask, showing weak anchoring on valuation.",
+     "evidence": [
+      "\"$25k for 4%\" original ask",
+      "\"$25k for 6%\" accepted terms"
+     ]
+    },
+    "evidence": {
+     "score": 65.0,
+     "reason": "Founder provided week-four retention data (37%) and cohort-level figures, showing some engagement tracking.",
+     "evidence": [
+      "\"112 of 300, so 37%\"",
+      "\"The two cohorts since then sit at 52%\"",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "concession_control": {
+     "score": 35.0,
+     "reason": "Founder shifted terms from 4% to 6% equity without securing additional concessions or milestones from the investor.",
+     "evidence": [
+      "\"$25k for 4%\" original ask",
+      "\"$25k for 6%\" accepted terms"
+     ]
+    },
+    "alternatives": {
+     "score": 25.0,
+     "reason": "Founder did not articulate alternative funding sources, paths to profitability, or what happens if this round fails.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 50.0,
+     "reason": "Founder highlighted retention screens and paying users but struggled to connect study planning to measurable student outcomes or scalable economics.",
+     "evidence": [
+      "\"Students who import a syllabus on day one retain at 61%\"",
+      "\"40 students pay $6 a month\""
+     ]
+    },
+    "closing": {
+     "score": 60.0,
+     "reason": "Founder closed the deal by accepting the investor's terms, but the acceptance of unfavorable terms weakens the closing score.",
+     "evidence": [
+      "\"$25k for 6%\" accepted terms"
+     ]
+    }
+   },
+   "strengths": [
+    "Provided specific retention and conversion data rather than vanity metrics",
+    "Identified a meaningful onboarding screen (syllabus import) that boosts retention"
+   ],
+   "weaknesses": [
+    "Accepted a 50% increase in equity (4% to 6%) without a counter-concession",
+    "Retention drops significantly after week four (37% of signups)",
+    "Only 40 of 300 signups are paying $6/month \u2014 ambiguous revenue model",
+    "No clear path to scalable customer acquisition beyond two campuses"
+   ],
+   "feedback": null
+  }
+ }
+]

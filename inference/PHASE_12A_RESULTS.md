@@ -1,5 +1,7 @@
 # Phase 12A Results — Standalone Model Serving
 
+> Log of the first deployment (2026-09-20), kept as written. Since then the backend has been connected and the model revision pinned. Current instructions: [README](./README.md). Newer measurements: [MODEL_BENCHMARKS](../docs/MODEL_BENCHMARKS.md).
+
 Status: **deployment validated successfully.**
 
 ## Architecture

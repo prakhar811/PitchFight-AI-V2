@@ -17,8 +17,15 @@ calls are network-bound.
 """
 
 from abc import ABC, abstractmethod
+from collections.abc import AsyncGenerator
 
-from app.ai.schemas import BuiltPrompt, ModelRequest, ModelResponse, ModelResponseFormat
+from app.ai.schemas import (
+    BuiltPrompt,
+    ModelRequest,
+    ModelResponse,
+    ModelResponseFormat,
+    ModelStreamChunk,
+)
 
 
 class ModelClient(ABC):
@@ -27,6 +34,31 @@ class ModelClient(ABC):
     @abstractmethod
     async def generate(self, request: ModelRequest) -> ModelResponse:
         """Run one generation call and return a normalized ModelResponse."""
+
+    async def stream(self, request: ModelRequest) -> AsyncGenerator[ModelStreamChunk, None]:
+        """Yield the generation progressively, ending with one is_final chunk.
+
+        This default runs generate() and yields its whole answer at once, so
+        every client supports the call. Providers that can stream override it.
+
+        A caller that stops early should close the generator
+        (`contextlib.aclosing`) so the provider connection is released
+        immediately and the server stops generating.
+        """
+        response = await self.generate(request)
+        yield ModelStreamChunk(
+            content_delta=response.content, provider=response.provider, model=response.model
+        )
+        yield ModelStreamChunk(
+            is_final=True,
+            provider=response.provider,
+            model=response.model,
+            finish_reason=response.finish_reason,
+            usage=response.usage,
+            ttft_ms=response.latency_ms,
+            latency_ms=response.latency_ms,
+            request_id=response.request_id,
+        )
 
 
 def build_model_request(

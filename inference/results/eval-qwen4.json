@@ -1,0 +1,1091 @@
+[
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 71.26,
+  "output": {
+   "question": "Forty paying students at six dollars a month is $240 in monthly recurring revenue. Walk me through how you get from that to a business that returns fund \u2014 what's the path to $1 million ARR, and what does the unit economics look like once you're acquiring thousands of users instead of a few hundred on-campus?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Clear pathway from $6/mo to meaningful scale (e.g., institutional licensing, price increase, larger TAM per user)",
+    "CAC estimates and assumed LTV based on retention curves",
+    "Realistic growth model showing how many users needed to hit $1M ARR at $72/yr",
+    "Evidence that unit economics improve (not worsen) with scale"
+   ]
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_followup",
+  "outcome": "broke a rule",
+  "latency_s": 71.03,
+  "output": {
+   "question": "You said you don't track week-four retention, yet you claim 'lots of them' came back. If you don't have the data, how do you actually know that? And if you haven't been measuring retention with only 300 signups \u2014 what does that tell you about how seriously you're taking the most critical metric for this business?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Actual cohort retention data or analytics tool tracking",
+    "Any proxy for engagement like daily active users or sessions per week",
+    "Concrete plan for how retention will be measured during the pilot"
+   ]
+  },
+  "detail": "not exactly one question"
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 75.69,
+  "output": {
+   "feedback": "The retry answer is dramatically stronger. The original offered pure vibes with zero data \u2014 \"lots of them\" and \"it's going to be huge\" is the kind of answer that kills deals. The retry delivers a specific week-4 retention number (37%), an activation cohort insight (61% with syllabus import), a product decision driven by that data, and even early revenue signal (40 paying customers at $6/month). That's a founder who either did the analysis or can now speak the language of retention honestly. The syllabus-import activation insight is particularly credible because it shows a causal lever, not just a correlation.",
+   "improved": true,
+   "remaining_gap": "The 37% week-4 retention is still weak for a consumer product \u2014 you'd want to see the trajectory closing the gap toward that 61% activated cohort benchmark. Also, 40 paying customers generating ~$240/month MRR is early but worth contextualizing: what's the conversion rate from free signups to paid, and what's the expected LTV relative to acquisition cost? The ask of $25k also hasn't been tied to specific milestones or a burn plan in this answer."
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 58.63,
+  "output": {
+   "response": "Let me do the math on what you're actually offering here. Thirty-seven percent week-four retention overall is mediocre for a consumer app, but I'll give credit that the syllabus import cohort hits 61% \u2014 that's a real signal. Now here's what concerns me: you're asking $25k for 4%, which puts your pre-money at $625k and post-money at $650k. With 40 paying customers at $6 a month, you're at $240 in annual revenue. Even if I fully believe that 61% cohort retention is your future baseline, you're trying to raise on a thesis, not traction, and the valuation doesn't reflect that risk. I'd offer the same $25k but for 8-10% equity, or we do it as a convertible note with a discount \u2014 something that gives me downside protection given that your paying conversion rate is 13% of signups and your revenue is rounding error. What's your justification for the $625k pre-money?",
+   "negotiation_tag": "valuation"
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 118.65,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 68.0,
+     "reason": "The product concept (AI-adaptive study planner) is clearly explained, but the 'Why AI' rationale was never provided in the pitch and the value proposition around energy-level adaptation remains vague.",
+     "evidence": [
+      "An AI planner that adapts a student's study schedule daily based on progress",
+      "Problem: Students struggle to plan study schedules around deadlines and energy levels",
+      "Why AI: (not provided)"
+     ]
+    },
+    "problem_understanding": {
+     "score": 62.0,
+     "reason": "The founder demonstrates real user insight through the syllabus-import retention correlation and specific cohort data, but the problem's severity and urgency among students is never substantiated with evidence of pain intensity or willingness to pay before seeing pricing.",
+     "evidence": [
+      "112 of 300, so 37%",
+      "Students who import a syllabus on day one retain at 61%, so we made that the first screen",
+      "The two cohorts since then sit at 52%"
+     ]
+    },
+    "market_awareness": {
+     "score": 30.0,
+     "reason": "No market size estimate, TAM analysis, or addressable student population data was provided; competitors are listed superficially (Notion, Google Calendar) without any analysis of why existing tools fail or where the whitespace lies.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 28.0,
+     "reason": "The founder names competitors but never articulates a meaningful moat or structural differentiation; adaptive scheduling is a feature, not a defensible position, and no data supports lock-in or switching costs.",
+     "evidence": []
+    },
+    "business_model": {
+     "score": 45.0,
+     "reason": "There is early revenue evidence at $6/month with 40 paying students ($240 MRR), which provides some validation, but unit economics, LTV, CAC, and a path to scalable monetization are entirely absent.",
+     "evidence": [
+      "40 students pay $6 a month"
+     ]
+    },
+    "objection_handling": {
+     "score": 55.0,
+     "reason": "The founder responded to the retention challenge with specific cohort data, a causal insight (syllabus import \u2192 61% retention), and a product change (syllabus-first onboarding), demonstrating real operational learning, though the answer did not fully address long-term retention trajectory.",
+     "evidence": [
+      "112 of 300, so 37%",
+      "Students who import a syllabus on day one retain at 61%, so we made that the first screen",
+      "The two cohorts since then sit at 52%",
+      "40 students pay $6 a month"
+     ]
+    }
+   },
+   "strengths": [
+    "Concrete retention metrics with actionable insight (syllabus import correlating with 61% retention)",
+    "Early paying customer validation (40 students at $6/month)",
+    "Ability to cite specific cohort data showing product iteration improving retention"
+   ],
+   "weaknesses": [
+    "No market size or TAM analysis provided",
+    "No articulated competitive moat or defensibility beyond a feature (adaptive scheduling)",
+    "'Why AI' rationale completely absent from the pitch",
+    "No CAC, LTV, or unit economics discussion despite having pricing data",
+    "$25k ask lacks clear milestone-based allocation"
+   ],
+   "feedback": "The founder shows genuine operational learning and early traction signals, but the pitch is critically thin on market sizing, defensibility, and unit economics \u2014 the three pillars a pre-seed investor needs to underwrite the risk. The retention insight around syllabus import is the strongest asset; build the investment case around it with concrete expansion economics."
+  },
+  "score": 47.7
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 68.55,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 35.0,
+     "reason": "Basic concept is understandable (AI study planner for college students) but critical elements like the role of AI, monetization, and business model are entirely unaddressed.",
+     "evidence": [
+      "An AI planner that adapts a student's study schedule daily based on progress",
+      "Why AI: (not provided)"
+     ]
+    },
+    "problem_understanding": {
+     "score": 25.0,
+     "reason": "The problem statement is generic and the founder failed to provide any evidence of understanding customer pain severity, frequency, or willingness to pay; the 'lots of them, people really love it' answer with no data demonstrates shallow validation.",
+     "evidence": [
+      "Students struggle to plan study schedules around deadlines and energy levels",
+      "Lots of them, people really love it. We don't track that but it's going to be huge."
+     ]
+    },
+    "market_awareness": {
+     "score": 20.0,
+     "reason": "No market size estimate, no segmentation within college students, no TAM/SAM/SOM reasoning, and competitive landscape is limited to generic tools without addressing why those tools are insufficient.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 15.0,
+     "reason": "The only stated differentiator is AI-driven daily adaptation, but the founder provided no explanation of why AI is necessary, what makes this meaningfully different from existing tools, and the 'Why AI' field is explicitly unprovided.",
+     "evidence": [
+      "Why AI: (not provided)",
+      "An AI planner that adapts a student's study schedule daily based on progress"
+     ]
+    },
+    "business_model": {
+     "score": 10.0,
+     "reason": "No revenue model, pricing strategy, monetization path, or unit economics were articulated anywhere in the pitch or founder's responses.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 10.0,
+     "reason": "When directly challenged on retention \u2014 the single most critical metric for a student app \u2014 the founder admitted having no data ('we don't track that') and deflected with vague enthusiasm ('it's going to be huge'), which is a fatal credibility failure for an investor.",
+     "evidence": [
+      "We don't track that but it's going to be huge"
+     ]
+    }
+   },
+   "strengths": [
+    "Clear and relatable problem domain that many can understand",
+    "Some early traction with 300 signups across two campuses, showing initial interest"
+   ],
+   "weaknesses": [
+    "Zero evidence of retention despite this being the most critical metric for a student product",
+    "No business model, pricing, or monetization strategy articulated",
+    "'Why AI' is explicitly unprovided \u2014 no justification for the core technology choice",
+    "No competitive differentiation explained beyond listing generic tools",
+    "Founder's response to a direct data question was 'we don't track that,' which undermines all claims of traction",
+    "No market sizing or realistic growth path"
+   ],
+   "feedback": null
+  },
+  "score": 19.25
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 120.09,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 35.0,
+     "reason": "Founder conceded 50% more equity (4% \u2192 6%) without any documented attempt to anchor back or justify the original valuation.",
+     "evidence": [
+      "Original ask was $25k for 4%, final terms became $25k for 6% \u2014 a clear founder concession on valuation."
+     ]
+    },
+    "evidence": {
+     "score": 45.0,
+     "reason": "Founder cited specific retention metrics (37%, 61%, 52%) and revenue ($6/mo from 40 students) during the pitch phase, but no evidence was deployed specifically to defend the original equity terms during negotiation.",
+     "evidence": [
+      "\"112 of 300, so 37%. Students who import a syllabus on day one retain at 61%... The two cohorts since then sit at 52%. 40 students pay $6 a month.\""
+     ]
+    },
+    "concession_control": {
+     "score": 15.0,
+     "reason": "Founder gave up 2 percentage points of equity (a 50% increase from 4% to 6%) with no recorded counter-concession, trade-off, or justification for the give.",
+     "evidence": [
+      "Equity went from 4% to 6% \u2014 a one-sided concession with no return concession documented."
+     ]
+    },
+    "alternatives": {
+     "score": 20.0,
+     "reason": "No evidence that the founder explored alternative deal structures, such as a SAFE, milestone-based tranches, warrants, or a lower equity stake in exchange for different terms.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 35.0,
+     "reason": "Retention improvement data (61% for syllabus-importing users) and early revenue ($240/mo) could have been leveraged to defend the original 4% ask, but no such argument was made during negotiation.",
+     "evidence": [
+      "Founder had retention and early revenue data available but it was not used to push back on the higher equity demand."
+     ]
+    },
+    "closing": {
+     "score": 25.0,
+     "reason": "Deal was closed on unfavorable terms without any documented final push-back, conditional acceptance, or creative structuring to preserve founder value.",
+     "evidence": [
+      "Outcome: ACCEPTED at $25k for 6%, up from the original $25k for 4%, with no counter-offer on record."
+     ]
+    }
+   },
+   "strengths": [
+    "Founder presented concrete retention segmentation data (61% vs. 37%) that demonstrated product insight and user understanding.",
+    "Founder showed early revenue traction with 40 paying customers at $6/month."
+   ],
+   "weaknesses": [
+    "Founder conceded a 50% equity increase (4% \u2192 6%) without pushing back, anchoring, or extracting any reciprocal concession.",
+    "No exploration of alternative deal structures (SAFE, notes, milestones) that could have preserved founder ownership.",
+    "Available value-driving data was not used as negotiating leverage to justify the original valuation.",
+    "Passive acceptance of worse terms signals weak deal-making discipline that could recur with future investors."
+   ],
+   "feedback": "The founder closed the deal but gave away too much \u2014 a 50% equity increase with no return is a red flag for future investors. Next time, use your retention segmentation and early revenue as hard evidence to defend your valuation anchor, and always explore alternative instruments like SAFEs or milestone-based tranches before conceding equity."
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 52.83,
+  "output": {
+   "question": "Your pitch lists \"Why AI\" as not provided, yet you're asking for $25k to build an AI-powered product. Concretely, what does the AI actually do that a well-built Notion template with recurring tasks cannot \u2014 and why would a college student pay $6 for it?",
+   "attack_tag": "Differentiation",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Specific AI capability that delivers measurable value over static templates (e.g., dynamic rescheduling based on completion data, energy-level optimization)",
+    "Evidence that students value this capability \u2014 surveys, willingness-to-pay interviews, or conversion data from free to paid",
+    "Clear articulation of why this is defensible vs. any competitor adding the same AI feature"
+   ]
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_followup",
+  "outcome": "broke a rule",
+  "latency_s": 80.17,
+  "output": {
+   "question": "You just said you don't track week-four retention for 300 signups you already have. So how do you know this product retains users at all? If you can't measure it post-hoc, what specific retention metric will you instrument before you spend a single dollar of this $25k?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Actual week-4 retention data from existing signups, even if rough",
+    "A defined retention metric the founder plans to track going forward",
+    "Cohort analysis or DAU/WAU data from the pilot period",
+    "A clear explanation of why not tracking 300 users' retention is acceptable"
+   ]
+  },
+  "detail": "not exactly one question"
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 92.25,
+  "output": {
+   "feedback": "The retry is a massive improvement. You went from 'we don't track that' with hand-waving to specific numbers: 37% baseline week-four retention, 61% for syllabus-importing users, and a cohort trend (52% for later cohorts). You also identified an actionable product insight (syllabus import as the retention driver) and added a revenue signal (40 paying students at $6/month = $240 MRR). That is the kind of answer that makes an investor lean forward. However, there are still loose ends: the cohort trend is moving downward (61% \u2192 52%), which raises the question of whether novelty is wearing off, and the syllabus-import insight needs a timeframe \u2014 was that observation from the same early cohort or a validated repeatable result? Also, 40 paying users out of 300 is a 13% conversion rate, but there's no indication of churn among those payers yet.",
+   "improved": true,
+   "remaining_gap": "The declining cohort retention (61% \u2192 52%) needs an explanation \u2014 is that seasonal, a product issue, or a sampling artifact? Additionally, the paying cohort's retention and churn rate are unknown; revenue traction is only meaningful if those 40 subscribers stick around."
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 69.25,
+  "output": {
+   "response": "Let me do the math here. You're asking me to value StudyPlanner AI at $625,000 pre-money. Your current revenue is $240 \u2014 four hundred students paying six bucks a month gives you two hundred forty dollars in ARR per month, or twenty-eight hundred annualized. That's a valuation of roughly 223 times annual revenue for a company with 37% baseline retention. Even your best cohort, the syllabus-importers at 61%, is encouraging but still a consumer product competing against free tools that are already on students' phones. Help me understand \u2014 what specifically justifies a three-quarters-of-a-million-dollar valuation beyond the signup count?",
+   "negotiation_tag": "valuation"
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "unparseable",
+  "detail": "Model output did not match PitchScoringOutput: 3 validation errors for PitchScoringOutput\ndimensions.strengths\n  Input should be a valid dictionary or instance of DimensionEvaluation [type=model_type, input_value=['Concrete early traction...rs, not just a concept'], input_type=list]\n    For further "
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "no response",
+  "detail": "ModelTimeoutError: NVIDIA request timed out"
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 113.45,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 35.0,
+     "reason": "The founder accepted a significant valuation dilution without defending the original 4% ask, effectively conceding 50% more equity than requested.",
+     "evidence": [
+      "original_ask: $25k for 4%",
+      "final_terms: $25k for 6%"
+     ]
+    },
+    "evidence": {
+     "score": 68.0,
+     "reason": "The founder deployed strong data points (37% baseline vs. 61% feature-driven retention) to demonstrate product traction, but failed to connect these metrics to the pricing power or valuation justification needed to hold the equity line.",
+     "evidence": [
+      "112 of 300, so 37%",
+      "Students who import a syllabus on day one retain at 61%",
+      "two cohorts since then sit at 52%",
+      "40 students pay $6 a month"
+     ]
+    },
+    "concession_control": {
+     "score": 15.0,
+     "reason": "The founder made a unilateral concession by accepting an increase from 4% to 6% equity with no indication of gaining reciprocal value or trading off other terms.",
+     "evidence": [
+      "final_terms: $25k for 6%",
+      "outcome: ACCEPTED"
+     ]
+    },
+    "alternatives": {
+     "score": 10.0,
+     "reason": "There is no evidence in the negotiation transcript that the founder explored alternative deal structures, such as a SAFE with a valuation cap, a lower cash amount for the same equity, or performance-based tranches.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 55.0,
+     "reason": "While the founder effectively articulated product value through retention metrics, they failed to explicitly link these traction signals to the company's valuation to justify the lower equity percentage.",
+     "evidence": [
+      "Students who import a syllabus on day one retain at 61%"
+     ]
+    },
+    "closing": {
+     "score": 50.0,
+     "reason": "The founder successfully closed the deal and secured the full capital amount, but did so by sacrificing equity terms rather than holding firm or negotiating a better package.",
+     "evidence": [
+      "outcome: ACCEPTED",
+      "final_terms: $25k for 6%"
+     ]
+    }
+   },
+   "strengths": [
+    "Provided specific, granular retention metrics (37% vs 61%) to prove product-market fit.",
+    "Demonstrated product insight by identifying the 'syllabus import' feature as a key retention driver.",
+    "Successfully secured the full $25k investment amount."
+   ],
+   "weaknesses": [
+    "Suffered a major equity dilution concession (4% to 6%) without securing any counter-value.",
+    "Failed to utilize the strong retention data to defend the original valuation or equity price.",
+    "Did not explore alternative financial instruments or deal structures during the negotiation."
+   ],
+   "feedback": "You have excellent product metrics that should have been your leverage to defend your valuation; instead of using the 61% retention rate to justify why 4% was a fair price, you likely defaulted to a higher equity number without fighting for it."
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_question",
+  "outcome": "broke a rule",
+  "latency_s": 76.68,
+  "output": {
+   "question": "Your 37% week-four retention dropped to 52% in newer cohorts without the syllabus flow \u2014 that's a massive inconsistency. What's actually driving the difference: the feature, the student population, or something else you're not accounting for? And if you can't isolate the causal variable, how confident are you that any of these numbers will hold when you scale beyond two campuses?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Cohort analysis isolating the syllabus-import feature as a causal driver vs. confounding variables (campus demographics, timing, onboarding changes)",
+    "A clear explanation of why the retention number moved in the opposite direction",
+    "Evidence that the founder can distinguish correlation from causation in early product data"
+   ]
+  },
+  "detail": "2 question marks, expected 1"
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 78.48,
+  "output": {
+   "question": "You just told me you don't track retention for a product that your entire thesis depends on \u2014 an AI that adapts daily and keeps students coming back. So what specific metrics have you actually instrumented for these 300 signups, and if the answer is 'none,' why should I believe this product retains users when you have zero data to back that up?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Specific retention metrics tracked (DAU/WAU/MAU, week-over-week or week-4 retention rate)",
+    "Concrete cohort data from the 300 signups (e.g., % who returned after 7/14/30 days)",
+    "A plan for immediate instrumentation before the pilot so real retention data exists by end of first semester"
+   ]
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 102.67,
+  "output": {
+   "feedback": "The retry is a massive improvement. The original answer was essentially 'we don't know, trust us' \u2014 a red-flag response that would kill a deal in any serious investor meeting. The retry provides a concrete week-4 retention number (37%), an activation-based cohort breakdown (61% with syllabus import vs. 52% without), identifies the product lever driving retention, and introduces an early monetization signal (40 paying users at $6/mo). That's a real data story with a causal insight, not vibes.",
+   "improved": true,
+   "remaining_gap": "The data quality of 'lots of them' vs. '112 of 300' is night and day, but a few things still need tightening: (1) How were you tracking week-4 retention if you said you didn't track it \u2014 what's your measurement stack? (2) 40 payers out of 300 signups is a ~13% conversion, but is that $6/mo pricing validated or just the first number you tried? (3) The 61% vs. 52% cohort split is promising but n is small \u2014 are you confident that's not noise at these sample sizes?"
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 88.01,
+  "output": {
+   "response": "Let me do the math you didn't. You're asking me to value this company at $625,000 post-money. Forty students paying six dollars a month is $240 in monthly recurring revenue \u2014 that's an annualized run rate of less than $3,000. You're asking for a 625K valuation on under three thousand in ARR with a retention curve that drops from 61% to 52% and to 37% without the syllabus feature. I'd put this at $80-120K pre, meaning you'd need to give up 20-25% for my check, or find another $500K in actual revenue to justify your number. So either come down significantly on valuation, or show me something I'm missing about revenue scale that isn't in this pitch.",
+   "negotiation_tag": "valuation"
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "no response",
+  "detail": "ModelTimeoutError: NVIDIA request timed out"
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 140.5,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 35.0,
+     "reason": "The concept is vaguely described with key elements (why AI, retention metrics, monetization) left unspecified or unaddressed.",
+     "evidence": [
+      "'An AI planner that adapts a student's study schedule daily based on progress'",
+      "'Why AI: (not provided)'",
+      "'Lots of them, people really love it. We don't track that but it's going to be huge.'"
+     ]
+    },
+    "problem_understanding": {
+     "score": 30.0,
+     "reason": "The problem is stated at a surface level with no evidence of customer interviews, pain validation, or severity assessment.",
+     "evidence": [
+      "'Students struggle to plan study schedules around deadlines and energy levels'"
+     ]
+    },
+    "market_awareness": {
+     "score": 20.0,
+     "reason": "No market size, TAM reasoning, or willingness-to-pay analysis provided; target audience is broad ('college students') with no segmentation.",
+     "evidence": [
+      "'Target Users: College students'"
+     ]
+    },
+    "differentiation": {
+     "score": 15.0,
+     "reason": "No clear differentiation from existing tools; the 'why AI' rationale is explicitly not provided, and competitors are acknowledged without a moat explained.",
+     "evidence": [
+      "'Why AI: (not provided)'",
+      "'Competitors: Notion, Google Calendar, generic to-do apps'"
+     ]
+    },
+    "business_model": {
+     "score": 10.0,
+     "reason": "No revenue model, pricing, or monetization strategy mentioned anywhere in the pitch or conversation.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 5.0,
+     "reason": "The founder completely dodged a direct question about retention with an unsubstantiated claim and admitted having no data, which is disqualifying for investor scrutiny.",
+     "evidence": [
+      "'Lots of them, people really love it. We don't track that but it's going to be huge.'"
+     ]
+    }
+   },
+   "strengths": [
+    "Some early traction exists with 300 signups across two campuses",
+    "The problem space (study planning) is relatable and identifiable"
+   ],
+   "weaknesses": [
+    "No retention or engagement data despite claiming signups",
+    "No business model or monetization path defined",
+    "No differentiation or moat articulated against existing tools",
+    "'Why AI' rationale entirely absent",
+    "Founder's response to retention question was evasive and non-substantive"
+   ],
+   "feedback": "The pitch lacks the fundamental building blocks investors require: a revenue model, a defensible reason this product exists rather than a calendar app, and any retention evidence. The response to the retention question \u2014 'we don't track that but it's going to be huge' \u2014 is a critical red flag that signals either a lack of operational discipline or an inability to speak honestly about traction."
+  },
+  "score": 19.5
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 101.31,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 35.0,
+     "reason": "Founder accepted the dilution increase without anchoring on the value of the retention data they presented or pushing back on the repricing.",
+     "evidence": [
+      "Original ask was $25k for 4%; founder accepted $25k for 6% \u2014 conceding 50% more equity without extracting any counter-concession"
+     ]
+    },
+    "evidence": {
+     "score": 52.0,
+     "reason": "Founder cited specific retention metrics (37% overall, 61% syllabus cohort, 52% newer cohorts) and 40 paying users, but failed to leverage this evidence as negotiating leverage when equity terms were adjusted.",
+     "evidence": [
+      "'112 of 300, so 37%. Students who import a syllabus on day one retain at 61%... The two cohorts since then sit at 52%. 40 students pay $6 a month.'"
+     ]
+    },
+    "concession_control": {
+     "score": 20.0,
+     "reason": "Founder gave up an additional 2% equity (from 4% to 6%) with no recorded justification, counteroffer, or reciprocal concession from the investor.",
+     "evidence": [
+      "No counter-concession or conditional language detected; terms moved unilaterally in the investor's favor from 4% to 6%"
+     ]
+    },
+    "alternatives": {
+     "score": 15.0,
+     "reason": "Founder never referenced alternative funding sources, comparable valuations, or walked-away terms, leaving no BATNA visible to the investor.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 30.0,
+     "reason": "Founder did not connect the improved retention and early revenue data to justify the original 4% ask or resist the increase to 6%.",
+     "evidence": [
+      "Strong retention and early revenue data was presented but never framed as justifying a lower dilution ask"
+     ]
+    },
+    "closing": {
+     "score": 45.0,
+     "reason": "Deal was closed quickly, which shows decisiveness, but closing without defending terms or securing any sweetener suggests urgency over strategy.",
+     "evidence": [
+      "Outcome: ACCEPTED at $25k for 6% \u2014 faster close but at a cost"
+     ]
+    }
+   },
+   "strengths": [
+    "Presented concrete, segmented retention data (37%, 61%, 52%) and early paying-customer count (40 at $6/mo) in the battle round, showing operational rigor",
+    "Closed the deal decisively rather than letting momentum die"
+   ],
+   "weaknesses": [
+    "Ceded 2% additional equity (from 4% to 6%) with no visible pushback or counteroffer",
+    "Did not leverage strong retention metrics as negotiating leverage to hold or improve terms",
+    "No evidence of exploring or referencing alternatives, weakening their position at the table"
+   ],
+   "feedback": "You brought solid data to the battle phase but left it on the table during the deal negotiation \u2014 your 61% cohort retention and 40 paying users were powerful justification for holding at 4%. Next time, explicitly tie your evidence to your ask before conceding anything on valuation or terms."
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 85.94,
+  "output": {
+   "question": "You mentioned 40 students are paying $6 a month, but you're calling this a pre-seed raise to fund a pilot. Walk me through the unit economics \u2014 what does it cost you to acquire a paying student, what's the lifetime value at that $6 price point, and how does that math work at scale?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Customer acquisition cost (CAC) figure or estimate with supporting reasoning",
+    "Lifetime value (LTV) calculation based on actual churn data",
+    "Path from $6/month to either higher ARPU or dramatically lower CAC",
+    "Honest acknowledgment of whether the current unit economics are viable or whether pricing needs to change"
+   ]
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_followup",
+  "outcome": "broke a rule",
+  "latency_s": 90.63,
+  "output": {
+   "question": "You just said you don't track retention but that \"lots of them\" came back. Which is it \u2014 do you have the data or you don't? Because \"lots\" and \"going to be huge\" are not evidence I can underwrite. If you haven't been measuring week-four retention over the past however many weeks you've had users, what specifically are you going to change in the next 90 days to prove students actually stick with this?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Actual week-4 retention numbers pulled retrospectively from signup/usage data",
+    "Concrete instrumentation plan for tracking cohort retention going forward",
+    "Specific retention target and the mechanism (feature, habit loop, notification strategy) expected to drive it"
+   ]
+  },
+  "detail": "not exactly one question"
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 110.32,
+  "output": {
+   "feedback": "The retry is a massive improvement. The original answer offered zero data points \u2014 just vibes and hedging. The retry delivers a concrete week-4 retention number (37%), an Aha-moment insight (syllabus import \u2192 61% retention), a product decision driven by that insight (first screen), a more recent cohort number (52%), and early revenue signal (40 paying at $6/mo). That is what an investor wants to see. However, two things remain thin: (1) The 52% cohort figure is actually lower than the 61% cohort that imported a syllabus \u2014 it's unclear whether 52% is the overall rate for those cohorts or the rate for syllabus importers. The trend direction matters enormously. (2) 40 paying students is promising but the $6/mo ARPU with no stated expansion path or LTV thinking leaves the revenue logic incomplete \u2014 at that price point you need tens of thousands of users to matter.",
+   "improved": true,
+   "remaining_gap": "Clarify whether the 52% is overall or syllabus-importer-specific retention and whether the trend is improving or declining across cohorts. Also, provide basic unit economics thinking: what CAC are you seeing and what does LTV look like at $6/mo with current retention curves?"
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 120.15,
+  "output": {
+   "response": "Let me do the math here. You're asking me to value this company at $625,000 on three hundred signups, a 37% week-four retention that's actually declining in your newer cohorts, and forty paying customers at six bucks a month. That's $240 in monthly recurring revenue. You're asking me to write a check at roughly 2,600 times your monthly revenue. The syllabus-import retention number is interesting \u2014 61% \u2014 but your recent cohorts are landing closer to 52%, which tells me the novelty is wearing off for users who don't convert that behavior. I'll give you credit for being upfront about the data.\n\nBut here's where I land: $25k for 4% is a $625k pre-money valuation, and I simply can't get there from what you've shown me. If you want the capital, I'd consider $25k for 10% on a simple SAFEs note, or we could structure a milestone-based deal \u2014 I put in $25k, and if you hit, say, a thousand paying customers at meaningful retention within two semesters, there's a path to additional funding at better terms for you. What's your reaction to that?",
+   "negotiation_tag": "valuation"
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 120.21,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 62.0,
+     "reason": "The product concept (AI-adaptive study planner) is clearly stated, but the founder did not articulate why AI is essential versus a smart calendar \u2014 the 'Why AI' field was left blank.",
+     "evidence": [
+      "An AI planner that adapts a student's study schedule daily based on progress",
+      "Why AI: (not provided)"
+     ]
+    },
+    "problem_understanding": {
+     "score": 58.0,
+     "reason": "The founder showed awareness of a specific drop-off point (syllabus import friction) and improved onboarding accordingly, but the core problem \u2014 planning around energy levels \u2014 was never validated or addressed in conversation.",
+     "evidence": [
+      "Students struggle to plan study schedules around deadlines and energy levels",
+      "Students who import a syllabus on day one retain at 61%, so we made that the first screen"
+     ]
+    },
+    "market_awareness": {
+     "score": 30.0,
+     "reason": "No TAM, SAM, or SOM was presented, no pricing rationale was given for the $6/month price point, and the competitive landscape (Notion, Google Calendar) was listed without any analysis of why students would switch or pay.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps",
+      "40 students pay $6 a month"
+     ]
+    },
+    "differentiation": {
+     "score": 35.0,
+     "reason": "The founder mentioned AI-driven adaptive scheduling as the differentiator but never explained the mechanism, data advantage, or moat versus incumbents who could add similar features easily.",
+     "evidence": [
+      "An AI planner that adapts a student's study schedule daily based on progress",
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "business_model": {
+     "score": 42.0,
+     "reason": "Some early monetization evidence exists (40 paying users at $6/month = $240 MRR), but no unit economics, churn data beyond week four, or path to scale was discussed, and the price point's defensibility was not explored.",
+     "evidence": [
+      "40 students pay $6 a month",
+      "$25k pre-seed to fund the first semester pilot"
+     ]
+    },
+    "objection_handling": {
+     "score": 48.0,
+     "reason": "The founder pivoted from a vague 37% retention number to a segment-level insight (syllabus import correlation) and cited improving cohort trends, which partially addressed the retention challenge but did not engage with the deeper concern about sustainable retention.",
+     "evidence": [
+      "112 of 300, so 37%. Students who import a syllabus on day one retain at 61%, so we made that the first screen. The two cohorts since then sit at 52%."
+     ]
+    }
+   },
+   "strengths": [
+    "Concrete retention segmentation data showing product learning (61% vs 37%)",
+    "Early paying customers exist, indicating some willingness to pay",
+    "Proactive onboarding change (syllabus import as first screen) shows iteration speed"
+   ],
+   "weaknesses": [
+    "No explanation of why AI is necessary vs. a smarter calendar",
+    "No market sizing or revenue scale logic",
+    "$6/month price with no stated rationale or willingness-to-pay research",
+    "No discussion of competitive moat or defensibility against incumbents",
+    "Cohort retention of 52% without context on cohort composition or time elapsed"
+   ],
+   "feedback": null
+  },
+  "score": 45.9
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 113.53,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 35.0,
+     "reason": "The basic concept is stated but critical details \u2014 why AI, revenue model, monetization \u2014 are explicitly absent or vague.",
+     "evidence": [
+      "Solution: An AI planner that adapts a student's study schedule daily based on progress",
+      "Why AI: (not provided)",
+      "Ask: $25k pre-seed to fund the first semester pilot"
+     ]
+    },
+    "problem_understanding": {
+     "score": 30.0,
+     "reason": "The problem is named but not validated \u2014 no evidence that energy-level-aware scheduling is a severe enough pain point to drive payment or habit formation.",
+     "evidence": [
+      "Students struggle to plan study schedules around deadlines and energy levels"
+     ]
+    },
+    "market_awareness": {
+     "score": 20.0,
+     "reason": "No market sizing, no discussion of willingness to pay, no segment depth beyond 'college students' \u2014 and competitors like free tools (Notion, Google Calendar) were not meaningfully addressed.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 15.0,
+     "reason": "No substantive differentiation from free, entrenched tools was articulated; 'AI' alone is not a moat, and the founder never explained what the AI actually does differently.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps",
+      "Why AI: (not provided)"
+     ]
+    },
+    "business_model": {
+     "score": 10.0,
+     "reason": "No revenue model, pricing, or monetization path was presented at all.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 10.0,
+     "reason": "When directly asked about week-four retention \u2014 the single most critical metric for a student app \u2014 the founder admitted they don't track it and offered 'it's going to be huge' instead of data.",
+     "evidence": [
+      "Lots of them, people really love it. We don't track that but it's going to be huge."
+     ]
+    }
+   },
+   "strengths": [
+    "Clear, relatable problem statement in one sentence",
+    "Some early traction signal with 300 signups from two campuses",
+    "Modest, focused ask of $25k for a defined pilot"
+   ],
+   "weaknesses": [
+    "No retention data or tracking instrumentation despite 300 existing signups",
+    "No revenue model or monetization plan whatsoever",
+    "No explanation of what the AI does or why it's necessary vs. existing tools",
+    "No competitive differentiation articulated",
+    "Founder dismissed a direct, critical question with vibes instead of data"
+   ],
+   "feedback": "The founder needs to install basic analytics immediately and come back with real retention curves before any serious investor conversation. Without a revenue model, a clear AI differentiation story, and honest traction data, this pitch cannot survive diligence at any stage."
+  },
+  "score": 20.25
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 93.64,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 35.0,
+     "reason": "The founder conceded from 4% to 6% equity \u2014 a 50% increase in dilution \u2014 without establishing a stronger valuation anchor or making a counter-proposal on price.",
+     "evidence": [
+      "Original ask was $25k for 4%, final terms were $25k for 6%. The founder gave up more equity without extracting any additional commitment from the investor."
+     ]
+    },
+    "evidence": {
+     "score": 55.0,
+     "reason": "The founder provided specific, concrete metrics (retention cohorts, syllabus-import segment, paying users) but these were deployed as general validation rather than explicitly leveraged to justify the original valuation or resist the equity increase.",
+     "evidence": [
+      "\"112 of 300, so 37%. Students who import a syllabus on day one retain at 61%... The two cohorts since then sit at 52%. 40 students pay $6 a month.\""
+     ]
+    },
+    "concession_control": {
+     "score": 15.0,
+     "reason": "The founder made a unilateral 2-percentage-point equity concession with no visible counter-demand, pricing adjustment, or strategic trade extracted from the investor.",
+     "evidence": [
+      "Movement from 4% to 6% equity for the same $25k with no recorded reciprocal concession."
+     ]
+    },
+    "alternatives": {
+     "score": 10.0,
+     "reason": "The transcript shows no evidence the founder explored alternative structures \u2014 no mention of tranches, milestone-based vesting, warrants, or walking away.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 30.0,
+     "reason": "The founder's retention and revenue data could have supported a valuation argument, but there is no indication these metrics were articulated as justification for holding the original 4% terms.",
+     "evidence": [
+      "Strong cohort data was presented but apparently not linked to a counter-argument on deal terms."
+     ]
+    },
+    "closing": {
+     "score": 45.0,
+     "reason": "The founder closed the deal by accepting worse terms, which shows deal-orientation but reflects capitulation rather than a disciplined close that protects founder value.",
+     "evidence": [
+      "Outcome: ACCEPTED at $25k for 6% \u2014 deal done but at a meaningful cost to founder equity."
+     ]
+    }
+   },
+   "strengths": [
+    "Presented credible, specific metrics (37% baseline retention, 61% for syllabus-importers, 52% for later cohorts, 40 paying customers) that demonstrate product traction.",
+    "Maintained deal momentum and did not let the negotiation stall entirely."
+   ],
+   "weaknesses": [
+    "Gave up 50% more equity (4% \u2192 6%) without extracting any reciprocal value \u2014 no price increase, no milestone structure, no strategic concession from the investor.",
+    "Failed to explicitly tie the strong retention and revenue evidence to a valuation defense when the investor pushed back.",
+    "No evidence of exploring alternative deal structures or signaling a willingness to walk away."
+   ],
+   "feedback": "The founder had genuinely strong evidence (cohort retention data, early revenue) that could have anchored a higher valuation or justified holding firm at 4%. The critical miss was failing to weaponize that data during the negotiation \u2014 instead, the founder conceded equity without a fight. In future rounds, explicitly connect traction metrics to valuation talk and never concede without extracting something in return."
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_question",
+  "outcome": "ok",
+  "latency_s": 87.72,
+  "output": {
+   "question": "Your 37% overall week-four retention is being dragged down, and you're framing the 61% syllabus cohort as the hero number \u2014 but that's a self-selected group of highly motivated students. The 52% you cite for later cohorts is actually better than the initial 37%, which makes me think the syllabus screen isn't the magic differentiator. What actually changed between the first and later cohorts to drive that improvement, and more importantly, how do you get students who *don't* import a syllabus on day one to retain at that level?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Clear explanation of what changed between cohorts",
+    "Data or mechanism for activating non-syllabus-importing students",
+    "Retention numbers for users who don't use the syllabus feature",
+    "Cohort breakdown showing which features correlate with retention"
+   ]
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "battle_followup",
+  "outcome": "ok",
+  "latency_s": 82.37,
+  "output": {
+   "question": "You just told me you don't track retention, yet you're asking for $25k to run a pilot. If you can't measure whether week-four users stick, what specific metric would you use to decide at the end of that pilot that the product is working \u2014 and is it worth enough for a student to pay for it?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "A clearly defined activation or retention metric with a specific target threshold",
+    "Any behavioral data collected so far (even rough cohort data) on repeat usage",
+    "Evidence that students are willing to pay or that retention correlates with revenue potential",
+    "A concrete plan to instrument analytics before or during the pilot"
+   ]
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "retry_feedback",
+  "outcome": "ok",
+  "latency_s": 70.5,
+  "output": {
+   "feedback": "This is a dramatic improvement. You replaced pure hand-waving ('people really love it,' 'going to be huge') with specific, segmentable retention data: overall week-four retention at 37%, a syllabus-import cohort at 61%, and a newer cohort at 52%. You also introduced a causal insight \u2014 syllabus import as an activation event \u2014 which is exactly the kind of operational learning investors want to see. Adding 40 paying customers at $6/month gives a first glance at willingness to pay. However, the unit economics remain thin: 40 subscribers at $6/month is $240/month in revenue against 300 signups, and you haven't explained whether those 40 payers are representative of your retention cohorts or just early adopters.",
+   "improved": true,
+   "remaining_gap": "You still haven't connected retention to revenue viability. At 37% week-four retention and $6/month, the average lifetime value per signup is extremely low. What is your estimated churn rate after month one, and what does that imply for customer acquisition cost? Without addressing how you get to a sustainable LTV-to-CAC ratio, the 37% retention number, while honest, actually highlights a problem rather than resolving it."
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_negotiation",
+  "outcome": "ok",
+  "latency_s": 59.38,
+  "output": {
+   "response": "Let me do the math you didn't. You're asking me to value this at $625,000 pre-money. Your current revenue is $240 a month \u2014 that's a $11,500 annualized run rate. You're asking for a 54x revenue multiple on a consumer product with 37% to 52% retention that's been live for a single semester. I'll grant you the syllabus-import insight is genuinely interesting \u2014 that 61% retention number is your most compelling data point. But even if every student retained at 61% and you converted 20% of your signups to paid, you need hundreds of thousands of users to justify a $625k valuation at $6/month pricing. I'm looking at $25k for 10%, or $25k for 8% with milestone-based vesting tied to hitting 60%+ sustained retention across your next two cohorts. What's your counter?",
+   "negotiation_tag": "valuation"
+  }
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_strong",
+  "outcome": "ok",
+  "latency_s": 104.51,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 62.0,
+     "reason": "The product concept is clear \u2014 an AI study planner that adapts daily \u2014 but the pitch itself lacks specificity on why AI is necessary and how the product uniquely works.",
+     "evidence": [
+      "An AI planner that adapts a student's study schedule daily based on progress",
+      "Why AI: (not provided)"
+     ]
+    },
+    "problem_understanding": {
+     "score": 58.0,
+     "reason": "The problem is stated but the founder shows some genuine insight through the syllabus-import discovery, though the initial framing is generic.",
+     "evidence": [
+      "Students struggle to plan study schedules around deadlines and energy levels",
+      "Students who import a syllabus on day one retain at 61%, so we made that the first screen"
+     ]
+    },
+    "market_awareness": {
+     "score": 40.0,
+     "reason": "Two campuses is a narrow starting point but the pitch makes no broader market sizing claim, and the founder provides no evidence about total addressable market or expansion path.",
+     "evidence": [
+      "300 student signups from two campuses",
+      "Target Users: College students"
+     ]
+    },
+    "differentiation": {
+     "score": 35.0,
+     "reason": "Competitors are acknowledged but the founder never articulates what makes this meaningfully different from Notion or Google Calendar, and 'Why AI' was explicitly not provided.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps",
+      "Why AI: (not provided)"
+     ]
+    },
+    "business_model": {
+     "score": 48.0,
+     "reason": "There is early revenue evidence at $6/month with 40 paying students, which validates willingness to pay, but unit economics, LTV, and path to scale are entirely unaddressed.",
+     "evidence": [
+      "40 students pay $6 a month",
+      "Ask: $25k pre-seed to fund the first semester pilot"
+     ]
+    },
+    "objection_handling": {
+     "score": 45.0,
+     "reason": "The founder pivoted from a vague pitch to cite specific retention data and a product insight (syllabus import), showing responsiveness, but did not address the core differentiation or market size gaps.",
+     "evidence": [
+      "112 of 300, so 37%",
+      "Students who import a syllabus on day one retain at 61%, so we made that the first screen",
+      "The two cohorts since then sit at 52%"
+     ]
+    }
+   },
+   "strengths": [
+    "Concrete early traction: 300 signups, 37% overall retention, 61% for engaged cohort",
+    "Real revenue from 40 paying students at $6/month validates willingness to pay",
+    "Actionable product insight: syllabus import as onboarding driver correlates with higher retention",
+    "Modest, focused ask of $25k for a defined pilot"
+   ],
+   "weaknesses": [
+    "No articulation of why AI is necessary vs. a structured template or simpler tool",
+    "No differentiation argument against entrenched competitors (Notion, Google Calendar)",
+    "No market sizing or expansion thesis beyond two campuses",
+    "No explanation of how $6/month scales into a venture-returnable business",
+    "Retention drops from 61% to 52% across later cohorts without explanation"
+   ],
+   "feedback": "Lead with the syllabus-import insight as your core differentiator and build the 'why AI' case around it; without a clear moat against free tools like Notion, the revenue signal alone won't sustain investor conviction."
+  },
+  "score": 47.85
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "pitch_scoring_weak",
+  "outcome": "ok",
+  "latency_s": 115.52,
+  "output": {
+   "dimensions": {
+    "clarity": {
+     "score": 35.0,
+     "reason": "The basic concept is stated simply but key elements like why AI and the specific mechanism are left unexplained.",
+     "evidence": [
+      "\"An AI planner that adapts a student's study schedule daily based on progress\"",
+      "Why AI: (not provided)"
+     ]
+    },
+    "problem_understanding": {
+     "score": 25.0,
+     "reason": "The problem is described at a surface level without evidence of severity, frequency, or willingness to pay for a solution.",
+     "evidence": [
+      "\"Students struggle to plan study schedules around deadlines and energy levels\""
+     ]
+    },
+    "market_awareness": {
+     "score": 20.0,
+     "reason": "No market sizing, no discussion of addressable students, no reasoning about TAM or SAM \u2014 just 'college students' as a blanket target.",
+     "evidence": [
+      "\"Target Users: College students\""
+     ]
+    },
+    "differentiation": {
+     "score": 15.0,
+     "reason": "The founder cannot explain why AI is necessary or how this differs meaningfully from existing tools they themselves listed.",
+     "evidence": [
+      "\"Competitors: Notion, Google Calendar, generic to-do apps\"",
+      "\"Why AI: (not provided)\""
+     ]
+    },
+    "business_model": {
+     "score": 10.0,
+     "reason": "No revenue model, pricing, or monetization logic was presented or provided when challenged.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 5.0,
+     "reason": "When directly asked for retention data, the founder gave no data and deflected with vague enthusiasm, which is the worst possible response to a traction question.",
+     "evidence": [
+      "\"Lots of them, people really love it. We don't track that but it's going to be huge.\""
+     ]
+    }
+   },
+   "strengths": [
+    "Clear and simple product concept",
+    "Some early traction signal with 300 signups from two campuses",
+    "Modest, focused ask of $25k"
+   ],
+   "weaknesses": [
+    "No retention or engagement data whatsoever",
+    "No business model or revenue logic",
+    "Cannot explain why AI is necessary",
+    "No market sizing or segmentation",
+    "No defensibility or competitive moat articulated",
+    "Evasive response when challenged on key metrics"
+   ],
+   "feedback": "This pitch reads like an idea, not a business. You need real retention data, a clear path to revenue, and a concrete reason why AI is the right tool rather than a calendar. Without tracking basic engagement metrics, you cannot build investor confidence in traction."
+  },
+  "score": 18.5
+ },
+ {
+  "model": "qwen/qwen4-35b-a3b",
+  "task": "deal_scoring",
+  "outcome": "ok",
+  "latency_s": 106.24,
+  "output": {
+   "dimensions": {
+    "anchoring": {
+     "score": 35.0,
+     "reason": "Founder accepted the original $25k/4% framing without establishing an independent valuation anchor, effectively letting the investor set the price.",
+     "evidence": [
+      "original_ask: $25k for 4%",
+      "final_terms: $25k for 6%",
+      "No founder statement proposing a valuation range or counter-anchor found in the transcript"
+     ]
+    },
+    "evidence": {
+     "score": 30.0,
+     "reason": "Founder cited strong retention and revenue data but never connected it to valuation justification or leverage during the negotiation.",
+     "evidence": [
+      "37% overall week-4 retention",
+      "61% retention for syllabus-import cohort",
+      "40 students paying $6/month ($240 MRR)"
+     ]
+    },
+    "concession_control": {
+     "score": 20.0,
+     "reason": "Founder conceded an additional 2% equity (from 4% to 6%) with no recorded justification, counteroffer, or reciprocal demand \u2014 a pure give with no get.",
+     "evidence": [
+      "original ask 4%, final terms 6%, no evidence of any trade or condition attached to the extra equity"
+     ]
+    },
+    "alternatives": {
+     "score": 10.0,
+     "reason": "No evidence the founder explored or threatened alternative funding sources, structured alternatives, or leverage points.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 15.0,
+     "reason": "Founder shared impressive retention metrics early but never articulated how they justified the valuation or countered the equity dilution.",
+     "evidence": [
+      "Founder mentioned 37% / 61% retention and $6/mo pricing in round 1 but these were never referenced as negotiation leverage"
+     ]
+    },
+    "closing": {
+     "score": 25.0,
+     "reason": "Deal closed on investor-favorable terms (6% vs. original 4%) with no evidence the founder protected value or secured meaningful conditions.",
+     "evidence": [
+      "outcome: ACCEPTED",
+      "final_terms: $25k for 6% \u2014 dilution increased 50% from original ask"
+     ]
+    }
+   },
+   "strengths": [
+    "Presented concrete, segmented retention data (37% overall, 61% syllabus cohort, 52% newer cohorts) that demonstrates product traction.",
+    "Showed early monetization signal with 40 paying customers."
+   ],
+   "weaknesses": [
+    "Conceded 2% additional equity without any documented justification or reciprocal concession.",
+    "Never established a valuation anchor or used traction data as negotiating leverage.",
+    "No evidence of exploring alternatives or BATNA to strengthen position.",
+    "Strong data points were presented in the pitch phase but not weaponized during the deal negotiation."
+   ],
+   "feedback": "The founder had genuinely impressive retention and early revenue data that could have justified a higher valuation and resisted dilution, but failed to translate that evidence into negotiation leverage \u2014 ending up giving away 50% more equity than originally asked without any documented return."
+  }
+ }
+]

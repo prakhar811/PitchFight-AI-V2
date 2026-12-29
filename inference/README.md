@@ -1,109 +1,114 @@
-# Inference — Standalone Model Serving (Phase 12A)
+# Inference: self-hosted model serving
 
-## Architecture
-
-```
-FastAPI backend (later, Phase 12B)
-        v
-      Modal
-        v
-      vLLM
-        v
-    Nemotron
-```
-
-**Phase 12A only tests the bottom three layers, standalone:**
+Runs PitchFight's model on a Modal GPU with vLLM, behind an OpenAI-compatible HTTP API.
 
 ```
-Modal (H100)  ->  vLLM  ->  Nemotron  ->  OpenAI-compatible HTTP API
+FastAPI backend  ->  Modal proxy (auth)  ->  vLLM on 1x H100  ->  Nemotron 3.5 Lightning
 ```
 
-Nothing in `backend/app/ai/` talks to this yet. That integration is Phase 12B, after this server is proven to work on its own.
+The backend talks to it over HTTP only, through `backend/app/ai/providers/vllm.py`. Nothing here is installed into the backend's virtualenv, and no model runs on your own machine.
 
-## Model
-
-| | |
+| File | Purpose |
 |---|---|
-| Model | `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4` |
-| Revision | `main` (not yet pinned to a commit sha — see [PHASE_12A_RESULTS.md](./PHASE_12A_RESULTS.md)) |
-| Served name | `pitchfight-nemotron` |
-| GPU | 1 × H100 (no tensor parallelism, no multi-replica) |
-| vLLM | `vllm/vllm-openai:v0.27.1` (official NVIDIA/vLLM day-0 recipe image) |
-| Context length | 32768 tokens (product decision — the model supports up to ~1M; PitchFight doesn't need it, and a smaller context means less KV-cache memory and more GPU headroom) |
-| Max concurrent sequences | 32 (NVIDIA's published recipe uses 256, tuned for batch throughput; PitchFight needs interactive latency, not batch throughput — see [PHASE_12A_RESULTS.md](./PHASE_12A_RESULTS.md) for benchmark-informed tuning) |
-| Speculative decoding | OFF (stable baseline first) |
+| `config.py` | Models that can be served (profiles), GPU, limits, cache volumes |
+| `serving.py` | Builds the `vllm serve` command and waits until it is ready |
+| `modal_app.py` | The Modal deployment |
+| `smoke_test.py` | Checks a deployed server without the backend |
+| `benchmark.py` | Latency, TTFT and tokens/sec, for this server or NVIDIA's hosted API |
+| `results/` | Raw benchmark and evaluation data |
+| `tests/` | Local tests, no GPU or network |
 
-All of the above is centralized in `config.py` — no magic strings scattered across files.
+Related: [model choice](../docs/MODEL_EVALUATION.md), [measurements](../docs/MODEL_BENCHMARKS.md), [first deployment log](./PHASE_12A_RESULTS.md).
 
-## Cache volumes
+## Cost
 
-- `pitchfight-hf-cache` → `/root/.cache/huggingface` (downloaded model weights)
-- `pitchfight-vllm-cache` → `/root/.cache/vllm` (vLLM JIT/compile artifacts)
+Rates from `modal billing rates` on 2026-12-29: an H100 is **$4.29/hour**, plus small CPU and memory charges.
 
-First cold boot downloads ~20+ GB of weights into these. Every later container reuses them instead of re-downloading.
+- **Deploying does not start the GPU.** It starts with the first request, and any request starts it, including a health check or `/v1/models`.
+- **It then runs until 10 minutes after the last request** (`SCALEDOWN_WINDOW_SECONDS`). One stray request therefore costs the cold start plus 10 minutes, roughly $1.
+- **At most one GPU runs at a time** (`max_containers=1`).
+- For scale: a full test session on 2026-12-29 (cold start, all checks, benchmark, idle window) cost $1.43.
 
-## Secret
+Never point an uptime monitor at this server: it would keep the GPU running all day, about $103.
 
-The server uses the existing Modal secret **`huggingface-secret`** (name only — never its value) to inject `HF_TOKEN` into the container. Nothing in this codebase prints, logs, or stores that token.
-
-## Security
-
-This server does **not** set `unauthenticated=True`. Modal's proxy authentication stays on, so requests need a **Proxy Auth Token**. Generate one for your workspace:
+## One-time setup
 
 ```bash
-modal workspace proxy-tokens create
+pip install -r inference/requirements.txt
+modal setup                                          # log in
+modal secret create huggingface-secret HF_TOKEN=...  # model downloads
+modal workspace proxy-tokens create                  # prints a wk-... / ws-... pair
 ```
 
-This prints a `wk-...` / `ws-...` pair. Export them before running the test scripts (never commit or print them elsewhere):
+The proxy token is what clients authenticate with; requests without it are rejected. Export it for the scripts here, and put it in `.env` for the backend. Never commit it.
 
 ```bash
 export MODAL_KEY=wk-...
 export MODAL_SECRET=ws-...
 ```
 
-`smoke_test.py` and `benchmark.py` send these as the `Modal-Key` / `Modal-Secret` request headers.
-
-## Developer commands
-
-All commands assume the Modal CLI is installed and authenticated (`modal profile current` should show your workspace).
+## Deploy, check, stop
 
 ```bash
-# Deploy (starts consuming GPU credits once a request arrives — scale-to-zero when idle)
-modal deploy inference/modal_app.py
-
-# Tail logs
+modal deploy inference/modal_app.py                  # prints the server URL
+python inference/smoke_test.py https://<server-url>  # starts the GPU
 modal app logs pitchfight-nemotron-inference
-
-# Stop / tear down the deployment
-modal app stop pitchfight-nemotron-inference
-
-# After deploying, run the smoke test against the printed URL
-python inference/smoke_test.py https://<your-workspace>--pitchfight-nemotron-inference-server.modal.run
-
-# Then a small latency benchmark (5 requests by default)
-python inference/benchmark.py https://<your-workspace>--pitchfight-nemotron-inference-server.modal.run 5
+modal app stop pitchfight-nemotron-inference         # stops the GPU and removes the deployment
 ```
 
-Install script dependencies locally (isolated from the backend venv):
+The very first start also downloads about 22 GB into the `pitchfight-hf-cache` volume. Later starts reuse it and take about 5 minutes. `smoke_test.py` does not wait, so rerun it if it fails with a 503 while the GPU is starting. If the model fails to load, the container now fails immediately with vLLM's exit code instead of holding the GPU for the 20-minute startup limit.
+
+After `modal app stop`, deploy again before the next use.
+
+### Serving the other model
+
+`config.py` defines two profiles. `nemotron` is the default and is validated. `qwen` (Qwen4-35B-A3B) follows vLLM's published recipe but **has not been deployed yet**. It becomes a separate Modal app, so it doesn't replace Nemotron.
 
 ```bash
-pip install -r inference/requirements.txt
+INFERENCE_PROFILE=qwen modal deploy inference/modal_app.py
+INFERENCE_PROFILE=qwen python inference/smoke_test.py https://<qwen-server-url>
+modal app stop pitchfight-qwen-inference
 ```
 
-## Cold start vs. warm latency
+In PowerShell, set it first: `$env:INFERENCE_PROFILE = "qwen"`.
 
-These are two very different numbers — don't mix them up:
+## Streaming
 
-- **Cold start** = time for a fresh container to boot, download/load the model, and start accepting requests. Can be several minutes, especially the very first deploy before the cache volumes are warm. This is why `startup_timeout` is set to 20 minutes, not 30 seconds.
-- **Warm latency** = time for one request against an already-running server. This is what `benchmark.py` measures. It explicitly excludes the warmup request and never conflates the two.
+Send `"stream": true` to `/v1/chat/completions` and vLLM answers with Server-Sent Events. Always send `"chat_template_kwargs": {"enable_thinking": false}` too: with thinking on, short answers come back empty.
 
-## Scope of Phase 12A
+```bash
+curl -N https://<server-url>/v1/chat/completions \
+  -H "Authorization: Bearer $MODAL_KEY.$MODAL_SECRET" -H "Content-Type: application/json" \
+  -d '{"model": "pitchfight-nemotron", "stream": true, "max_tokens": 100,
+       "messages": [{"role": "user", "content": "Ask a founder one sharp question."}],
+       "chat_template_kwargs": {"enable_thinking": false}}'
+```
 
-This directory implements **only** standalone model serving: the Modal app, the vLLM server configuration, cache volumes, a smoke test, and a benchmark script. It does **not**:
+In the backend, use `ModelClient.stream()`; see the [model abstraction guide](../docs/architecture/MODEL_ABSTRACTION_GUIDE.md).
 
-- connect to PitchFight's `ModelClient`/`ModelRouter` (that's `backend/app/ai/`, untouched)
-- implement scoring, the AI orchestrator, or any simulation logic
-- require Postgres, MongoDB, or Redis
-- download any weights onto your local machine, or require a local GPU
+## Benchmark
 
-See [PHASE_12A_RESULTS.md](./PHASE_12A_RESULTS.md) for deployment/benchmark results once the server has been deployed and tested.
+```bash
+# This server (starts the GPU)
+python inference/benchmark.py https://<server-url> --output inference/results/vllm-nemotron.json
+
+# NVIDIA's hosted API (needs NVIDIA_API_KEY exported)
+python inference/benchmark.py --provider nvidia \
+  --model nvidia/nemotron-3.5-lightning-30b-a3b --output inference/results/nvidia-hosted-nemotron.json
+```
+
+The same `--seed` sends the same prompts, so use one seed to compare providers, and a new one to repeat a run on a server that is still warm. If the GPU is off, the benchmark waits for it to start.
+
+By default it sends 20 requests for each of three prompt sizes, one at a time and then four at a time. A cold start is recorded separately and never mixed into the results.
+
+## Tests
+
+```bash
+cd inference
+python -m pytest
+```
+
+## Known limits
+
+- If vLLM crashes after it has started, such as running out of GPU memory mid-request, the container isn't replaced until Modal scales it down. Clients see errors until then; `modal app stop` and a new deploy fix it immediately.
+- Running these commands on Windows may need `PYTHONUTF8=1`, because the Modal CLI prints characters the default console encoding rejects.

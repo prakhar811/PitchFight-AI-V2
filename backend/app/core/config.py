@@ -3,7 +3,7 @@
 Exposes generic app configuration, PostgreSQL connection settings, JWT
 authentication settings, MongoDB connection settings, Redis live-state
 settings, and model-abstraction settings (default alias, plus the
-Modal-hosted vLLM/Nemotron endpoint config for the real provider).
+self-hosted vLLM endpoint and NVIDIA hosted API provider settings).
 """
 
 from pathlib import Path
@@ -59,6 +59,13 @@ class Settings(BaseSettings):
     MODAL_KEY: str | None = None
     MODAL_SECRET: str | None = None
     MODEL_REQUEST_TIMEOUT: float = 30.0
+
+    # NVIDIA hosted API — registered as the "nvidia" alias when a key is set.
+    # The key and base URL are the same variables V1 (legacy/) reads; the V2
+    # model has its own name because V1's NVIDIA_OMNI_MODEL is an audio model.
+    NVIDIA_API_KEY: str | None = None
+    NVIDIA_BASE_URL: str = "https://integrate.api.nvidia.com/v1"
+    MODEL_NVIDIA_NAME: str = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
 
 settings = Settings()

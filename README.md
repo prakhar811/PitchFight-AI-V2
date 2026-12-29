@@ -45,7 +45,7 @@ Those layers are scaffolded as packages. Business logic is not implemented in th
 .
 ├── backend/          FastAPI application (V2)
 ├── frontend/         Existing V1 custom UI (unchanged in this phase)
-├── inference/        Future Modal / vLLM model serving
+├── inference/        Self-hosted model serving (Modal + vLLM)
 ├── infra/            Future Docker Compose (PostgreSQL, MongoDB, Redis)
 ├── docs/             Architecture notes and V1 field notes
 ├── legacy/           V1 implementation, migration reference only

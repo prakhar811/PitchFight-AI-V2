@@ -1,0 +1,61 @@
+Live checks against the self-hosted server, 2026-12-29 (v3 deployment, 1x H100).
+
+=== Authentication and cold start
+no credentials 401 {"error":"proxy auth required"}
+wrong credentials 401 {"error":"Webhook token not found: wk-wrong"}
+containers after rejected requests: False
+T0 20:08:43
+response 503 at 1.3 {"error":"no upstreams available"}
+response 200 at 290.9
+models ['pitchfight-nemotron']
+first completion 200 1.71 {'role': 'assistant', 'content': 'Ready.', 'refusal': None, 'annotations': None, 'audio': None, 'function_call': None, 'reasoning': None}
+health 200
+COLD START 290.9 s
+
+=== Backend model layer
+health: healthy=True model=pitchfight-nemotron (1418 ms)
+
+generate: 'How many hours of manual curation have you saved compared to a human tutor, and what is your willingness-to-pay threshold to justify your margins?'
+  448 ms, tokens: 37 in, 31 out
+
+stream: How does your AI differentiate between a student *struggling* with a concept and one who simply hasn't done the reading?
+  26 pieces, first after 355 ms, 605 ms total, tokens: 37 in, 27 out
+
+=== Streaming, timeouts, errors, full app. The one FAIL was the check itself: vLLM's running-requests gauge lags. Repeated properly in the next section
+PASS MODEL_DEFAULT_ALIAS=nemotron selects vLLM
+PASS stream progressive 300 pieces over 0.84s
+PASS stream final chunk length input_tokens=32 output_tokens=300 total_tokens=332 ttft=1459ms
+FAIL early close stops generation on the GPU running 0.0 -> 0.0
+PASS timeout generate 1.74s vLLM request timed out
+PASS timeout stream 1.01s vLLM request timed out
+PASS timed-out requests are cancelled on the GPU
+PASS invalid request vLLM endpoint rejected the request: Error code: 400 - {'error': {'message': 'max_tokens=999999 cannot be greater than max_model_len=max_total_tokens=32768. Plea
+PASS wrong credentials vLLM endpoint rejected the Modal proxy credentials (401)
+PASS wrong model name unhealthy vLLM does not list model 'nope'
+PASS app: start simulation {'question': 'You have 300 signups and are targeting all college students. What is your actual market size, and how did you calculate it?', 'attack_tag': 'Market Size', 'is_follow_up': False, 'expected_evidence': ['TAM/SAM/SOM breakdown with serviceable obtainable figures', 'Number of targetable students who have this specific problem', 'Pricing and conversion assumptions underlying the market estimate']}
+PASS app: answer gets next question {"simulation":{"id":"b28e7683-09d0-482d-9e0f-6a9e1f63fe11","status":"ACTIVE","current_phase":"PITCH_BATTLE","difficulty":"INVESTOR","judge_config_version":"skeptical_vc-v1","battle_round_count":2,"deal_round_count":0,"deal_status":"NOT_AVAILABLE","active_attack_tag":"Retention","attack_attempts":{"M
+FAILED: ['early close stops generation on the GPU']
+
+=== Stream termination, by server token counter
+ 1.26s before         running=0 tokens=1474
+ 2.38s streaming      running=0 tokens=1474
+ 3.61s streaming      running=1 tokens=1764
+ 4.77s streaming      running=1 tokens=2203
+client close after 751 pieces
+ 6.57s +1.5s          running=0 tokens=2330
+ 9.87s +4.5s          running=0 tokens=2330
+client close PASS
+10.97s streaming      running=1 tokens=2333
+12.07s streaming      running=1 tokens=2727
+13.17s streaming      running=1 tokens=3118
+raised ModelTimeoutError
+timeout after 1031 pieces
+15.66s +1.5s          running=0 tokens=3468
+18.99s +4.5s          running=0 tokens=3468
+timeout PASS
+
+=== Connection setup share of TTFT
+short reused conn: new connections 0 ttft p50 0.386 max 0.394 latency p50 0.482
+long reused conn: new connections 0 ttft p50 0.464 max 0.471 latency p50 1.885
+health on reused conn p50 0.306
+short fresh conn ttft p50 1.139
