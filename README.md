@@ -6,9 +6,9 @@ PitchFight AI is an AI founder pressure arena: student builders practice startup
 
 ## Status
 
-Phases 0 to 13 are complete: database, authentication, simulation engine, prompts, model serving and the AI orchestrator. Phase 14 (scoring and deals) is built and tested, and was checked on a real model. Deal scores are still weak: see [known limitations](docs/KNOWN_LIMITATIONS.md). Phase 15 (the simulation API) is built and tested with the fake model.
+Phases 0 to 13 are complete: database, authentication, simulation engine, prompts, model serving and the AI orchestrator. Phase 14 (scoring and deals) is built and tested, and was checked on a real model. Its open issues are in [known limitations](docs/KNOWN_LIMITATIONS.md). Phase 15 (the simulation API) is built and tested with the fake model. Phase 16 (evaluation and reliability) is built and was checked on a real model: deal scores now separate good from bad negotiating, but pitch scores vary more between repeats and the judge mishandles fair offers. Phase 16.2 adds a new scoring and negotiation pipeline for these problems. In a live comparison it did better with Qwen4 but missed two targets, so it is off by default (`GROUNDED_AI`). Phase 16.3 fixed the causes and prepared a [final comparison](docs/research/FINAL_EVALUATION_PLAN.md), which has not run yet.
 
-The repository also holds a working **implementation baseline** for later phases: reliability work and the React frontend. It is tested, but those phases are not officially finished. Known gaps and the phase that owns each one are in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+The repository also holds a working **implementation baseline** of the React frontend. It is tested, but that phase is not officially finished. Known gaps and the phase that owns each one are in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## Layout
 
@@ -47,6 +47,8 @@ cd backend;  uvicorn app.main:app --reload
 cd frontend; npm run dev
 ```
 
+After pulling a new version, run `alembic upgrade head` in `backend/` again.
+
 Open http://localhost:5173. `.env` needs `CORS_ALLOWED_ORIGINS=http://localhost:5173`, which `.env.example` already has.
 
 `MODEL_DEFAULT_ALIAS` chooses the model: `fake` (canned answers, the default), `nvidia` (hosted API) or `nemotron` (our own **paid** GPU). See the [model abstraction guide](docs/architecture/MODEL_ABSTRACTION_GUIDE.md).
@@ -65,6 +67,7 @@ The browser tests are described in the [frontend README](frontend/README.md). No
 
 - [API reference](docs/architecture/API_REFERENCE.md)
 - [AI orchestrator](docs/architecture/AI_ORCHESTRATOR_GUIDE.md), [scoring and deals](docs/architecture/SCORING_GUIDE.md), [prompts](docs/architecture/PROMPT_SYSTEM_GUIDE.md), [model abstraction](docs/architecture/MODEL_ABSTRACTION_GUIDE.md), [reliability](docs/architecture/PHASE_16_RELIABILITY.md)
+- New pipeline: [evaluation](docs/architecture/AI_EVALUATION_ARCHITECTURE.md), [negotiation](docs/architecture/NEGOTIATION_ENGINE_GUIDE.md), [research and experiment](docs/research/AI_EVALUATION_RESEARCH.md)
 - [Model evaluation](docs/MODEL_EVALUATION.md) and [benchmarks](docs/MODEL_BENCHMARKS.md)
 - [Model serving](inference/README.md) and [local databases](infra/README.md)
 - [Frontend](docs/Design/PHASE_17_COMPLETE.md)

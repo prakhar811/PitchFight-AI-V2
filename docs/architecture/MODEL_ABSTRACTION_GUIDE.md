@@ -76,6 +76,10 @@ client = router.get_client("fake")  # explicit alias
 
 Registration is explicit — no scanning `app/ai/providers/` for classes. An unknown alias raises `ModelConfigurationError`. Registering the same alias twice raises unless you pass `replace=True` — that's a deliberate act, not an accident. The router only resolves aliases to clients; it doesn't build prompts, touch Mongo/Redis, retry failed calls, or fall back to another provider on failure. Nothing retries a provider error or falls back today; see [PHASE_16_RELIABILITY.md](./PHASE_16_RELIABILITY.md).
 
+### A different model per task
+
+`MODEL_TASK_ALIASES` sends single tasks to another alias, for example `{"PITCH_CHECKLIST": "evaluator"}`. `evaluator` is a second model on NVIDIA's API, named in `MODEL_EVALUATOR_NAME`. Without it, every task uses `MODEL_DEFAULT_ALIAS`. Services don't know which model answers.
+
 ## ModelRequest
 
 Provider-neutral — no OpenAI message IDs, no Anthropic blocks, no Nemotron chat-template tokens.

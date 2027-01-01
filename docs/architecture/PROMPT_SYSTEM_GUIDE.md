@@ -40,6 +40,8 @@ Alongside that, `shared/safety_rules.md` spells out instruction-priority: the pi
 
 The four conversation tasks (question, follow-up, retry feedback, deal) also get `shared/facts_and_numbers.md`: don't credit the founder with things they never said, keep each number with what it measures, and recheck calculations. Scoring prompts don't include it.
 
+**Scoring has a role of its own** (`shared/scorer.md`) instead of the judge's rules, persona and difficulty. A judge told to doubt everything lowered scores for things a founder can't prove in a text chat, and repeated examples from the persona file as if the founder had said them. With `GROUNDED_AI=true`, scorecards use `shared/checker.md` instead: the model points to evidence and gives advice, and never describes what the founder did.
+
 ## 3. Skeptical VC
 
 **Memory trick:** *"Would I invest in this business?"*
@@ -97,6 +99,8 @@ Question examples:
 | **Retry Feedback** | Compare a retry answer to the original and give short coaching. **No official score** — that's the scoring tasks' job. |
 | **Deal Negotiation** | Judge behavior for the Deal phase (valuation, equity, terms, concessions). Each reply is a decision (accept, reject, counter or discuss), checked by the application. |
 | **Pitch / Deal Scoring** | Score each rubric dimension. `app/scoring/` computes the totals, never the model. See [SCORING_GUIDE.md](./SCORING_GUIDE.md). |
+| **Pitch / Deal Checklist** | Only with `GROUNDED_AI=true`. Name the numbered sentences that show each check. The application makes the scores. See [AI evaluation architecture](./AI_EVALUATION_ARCHITECTURE.md). |
+| **Deal Reply** | Only with `GROUNDED_AI=true`. Pick one of the options the application worked out and word it. See [Negotiation engine](./NEGOTIATION_ENGINE_GUIDE.md). |
 
 ## 8. Prompt Composition
 
@@ -119,7 +123,7 @@ The split matters: the **system prompt** carries every instruction (who the judg
 
 Inside the user prompt, every line of founder or conversation text after the first is indented, so it can't imitate a section header or a state line. Each piece of text is cut at 4,000 characters (marked `[truncated]`), and only the latest 20 events are included. Scoring is the exception: it gets up to 200 events, which share the same total limit.
 
-A battle question prompt ends with a `NEXT QUESTION` section naming the topic the application chose and the topics already closed. It comes last because, without it, the hosted Nemotron often pressed on the founder's latest answer instead.
+A battle question prompt ends with a `NEXT QUESTION` section naming the topic the application chose, what that topic means (`app/ai/attack_tags.py`), and the topics already closed. It comes last because, without it, the hosted Nemotron often pressed on the founder's latest answer instead.
 
 `PromptBuilder` (`app/ai/prompt_builder.py`) only composes text. It never calls a model, queries Postgres/Mongo/Redis, or decides the next simulation phase — that's `SimulationService`'s job (Phase 9). It receives a `PromptContext` and returns a `BuiltPrompt`:
 
@@ -186,6 +190,8 @@ The expected model output shape for this task:
   "expected_evidence": ["..."]
 }
 ```
+
+Task, shared and difficulty prompts are not versioned per simulation: a change applies to running simulations too. Scorecards record `scoring_prompt_version` in `coaching`, because scores from different scoring prompts can't be compared. Raise `SCORING_PROMPT_VERSION` in `prompt_builder.py` when you change how scoring is asked for.
 
 No chain-of-thought or hidden reasoning is ever requested — just the observable answer.
 

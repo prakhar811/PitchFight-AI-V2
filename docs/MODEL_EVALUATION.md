@@ -160,6 +160,169 @@ Same day, same hosted model: the 12 affected cases, 12 requests (`scoring-nvidia
 
 Two last requests tested that stop (`scoring-nvidia-blank-line-stop.json`). One answer was complete. The other got stuck and ended after 1.5 s. The request limit then blocked the second attempt, so **a successful second attempt after a stuck scorecard has not been seen live**.
 
+## Scoring after the prompt rewrite (Phase 16)
+
+Measured on 2027-01-01 on NVIDIA's hosted Nemotron with invented startups: 61 requests (43 scoring cases with 5 second attempts, 13 battle questions), 120,000 tokens in and 22,000 out. No request failed. Raw answers: `inference/results/scoring-nvidia-phase16.json` and `orchestrator-nvidia-phase16.json`. Our own GPU was not used.
+
+**Deal scores now separate good from bad negotiating. Pitch scores became less repeatable, and the judge still can't handle a fair offer.**
+
+The targets were set before the run:
+
+| Measure | Phase 14, after its fixes* | Target | Phase 16 | |
+|---|---|---|---|---|
+| Usable deal scorecards | 8/8 | 17/18 | 18/18 | met |
+| Better negotiation scores higher | 4/4 pairs, closest 7 points | all pairs, averages 15 apart | 26/26 pairs, closest strong and weak 40 points | met |
+| Largest difference between repeats of one deal | 11.7 | 8 | 11.7 (3 of 9 deals are over 8) | **missed** |
+| Deal scorecards contradicting the deal record | 2/8 | 1/18 | 0/18 by the automatic check, **4/18 by reading** | met only by the check |
+| Fair offer | rejected | accepted or countered | no valid reply in two attempts | **missed** |
+| Questions that match their tag | 8/10 | 12/13 | 12/13 | met |
+| Pitch ranking strong > average > weak | yes | yes | yes, closest 3 points | met |
+
+*The saved Phase 14 answers, put through today's checks. Questions: Phase 13.
+
+| Negotiation | Phase 14, first run | After its fixes | Phase 16 |
+|---|---|---|---|
+| Negotiated well, agreed | 23.33, one cut off | 28.33, 40.00 | 65.83, 60.83 |
+| Negotiated well, rejected | 30.83, 28.33 | 30.83, 28.33 | 53.33, 64.17 |
+| Argued badly, unresolved | 12.50, 12.50 | 10.83, 10.83 | 10.00, 21.67 |
+| Gave in at once, agreed | 23.33, 23.33 | 26.67, 18.33 | 6.67, 8.33 |
+| One number, small step, agreed | | | 30.00, 36.67 |
+| Big claims, no facts, unresolved | | | 22.50, 15.00 |
+| Held out: traded terms, unresolved | | | 61.67, 62.33 |
+| Held out: held firm politely, rejected | | | 33.33, 40.00 |
+| Held out: took the first counter, agreed | | | 17.50, 8.33 |
+
+| Pitch | Phase 14 | Phase 16 |
+|---|---|---|
+| Strong | 47.75, 45.75, 47.25 | 66.00, 62.75, 62.00 |
+| Average | 35.75, 34.00, 36.25 | **38.40, 59.00, 58.50** |
+| Weak | 28.00, 29.00, 31.00 | **32.75, 17.75, 23.00** |
+| Claims without proof | 33.25, one cut off | 29.25, 30.00 |
+| Wrong arithmetic | 46.50, 34.50 | 53.25, 47.00 |
+| Incomplete answers | 29.75, 29.00 | **0.00, 20.50** |
+
+What reading the answers showed:
+
+- **The outcome no longer decides the deal score.** A well-argued rejection scores about 59, an immediate yes about 8.
+- **Pitch scores use more of the scale but repeat worse.** The same average pitch got 38 and 59. Three cases now differ by 15 to 21 points between repeats; in Phase 14 the same three differed by at most 3. Likely cause, not tested: deal dimensions have written levels and pitch dimensions don't.
+- **Some reasons are still false**, in words the checks can't test. Deals: "held $25k for 4% throughout" when the founder had moved to 5%; "held the position through the judge's counter" when they accepted at once; and both repeats of the held-out trade got the founder's moves wrong. Pitches: at least 4 of 15, for example blaming a founder for not answering follow-up questions nobody asked.
+- **"Not sure", "pass" and one good answer got 0 in every dimension once.** The good answer deserved something.
+- **Fair offer.** Offered 10%, the judge countered with 6% and then 7.5% for the same money, both worse for itself. The code refused both, so the player would get a 502. The second reply also invented that students pay $375.
+- **Other deal replies.** Two needed correcting once (6% offered, 6% "countered"; an agreed deal reopened) and were then right. One REJECT also named new terms in its text ("Counteroffer: $250,000 for 15%"), which the text check missed. One answered the founder's question by asking it back.
+- **Calculations.** Both wrong ones were caught both times, and the feedback says to fix them. No scorecard contained an unknown number.
+- **Quotes.** 67 of 79 quotes in deal scorecards were the founder's own words, and 86 of 86 in pitches. The other 12, such as "ACCEPTED_JUDGE_OFFER", were removed.
+- **Questions.** All ten tags seen before and all three held out were kept. One "Latency" question asks about data lost without signal. One question was an instruction without a question mark.
+- **Recovery.** 4 of 5 second attempts worked, including 2 of 2 scorecards, the first time this was seen live. No scorecard got stuck (4 of 35 in Phase 14), so recovery from a stuck one is still unseen.
+
+| Median (slowest) in seconds, second attempts included | Phase 14, first run | Phase 16 |
+|---|---|---|
+| Pitch scorecard | 7.6 (22.6) | 7.5 (14.5) |
+| Deal scorecard | 8.1 (23.3) | 9.3 (27.3) |
+| Deal reply | 2.3 (4.2) | 1.9 (15.8) |
+| Battle question | 1.8 (2.2), Phase 13 | 1.8 (5.0) |
+
+Two or three repeats show large problems, not small ones. Who negotiated well was decided by the author of the cases.
+
+Why deal scores were weak, from reading the saved prompts and answers:
+
+1. **The scorer played the judge.** It got the persona, the difficulty and "challenge unsupported claims", and marked founders down for not proving things in a chat.
+2. **It had to work out the negotiation by itself**, and got it wrong: who moved, by how much, whether a condition was attached.
+3. **The scale had no levels**, so most scores fell between 10 and 45 whatever happened.
+4. **The score came before the reason**, which then defended a number already written.
+5. **The old cases couldn't show improvement**: four conversations, twice each.
+
+The evaluation has 9 negotiations (3 held out: never used while writing these prompts; now that they have been read, a later prompt needs new ones), 10 decisions and 15 pitch scorecards, plus 3 held-out battle questions. Every saved answer carries its case ID, prompt version, model and settings. Code measures order, spread, real quotes and contradictions. Whether a reason is *fair* still has to be read by a person.
+
+Attack tags: today's word check on the saved Phase 13 questions finds 4 of 10 on topic before those fixes and 8 of 10 after, the same as reading them.
+
+### Old and new pipeline compared (Phase 16.2)
+
+Measured on 2027-01-01 on NVIDIA's hosted API with invented startups: 198 of 200 approved requests, no quota or billing errors. Raw answers: `inference/results/scoring-a-heldout.json`, `scoring-a-missing-case.json`, `scoring-b-heldout.json`, `scoring-b-benchmark.json` and `scoring-c-heldout.json`.
+
+**The best configuration is Qwen4 with the new pipeline, and it still misses two targets. `GROUNDED_AI` stays off.** With Nemotron, the new pipeline repeats deal scores better and never fails to answer, but it makes more false statements than the old one.
+
+| | A: Nemotron, old | B: Nemotron, new | C: Qwen4, new |
+|---|---|---|---|
+| Requests (46 cases each) | 54 | 50 | 47 |
+| Usable scorecards | 30/30 | 30/30 | 30/30 |
+| Needed a second attempt, deal scorecards | 5/15 | 0/15 | 0/15 |
+| Largest pitch difference between repeats | 10.0 | 11.0 | **6.8** |
+| Largest deal difference between repeats | 15.8 | 6.7 | **3.3** |
+| Strong above weak | every pair | every pair | every pair |
+| Lowest strong minus highest weak, pitch / deal | 65 / 37 | 68 / 29 | 50 / 47 |
+| Scorecards with a false statement, by reading | 10/30 | **20/30** | 7/30 |
+| Agreement with the author's labels, pitch / deal | can't be measured | 79/90, 63/75 | 80/90, 75/75 |
+| Deal replies usable | 15/16 | 16/16 | 16/16 |
+| Deal replies, read blind, 0 to 2 | 0.62 | 0.81 | **1.81** |
+| Weak founder above 40 points | 0 of 2 | 0 of 2 | **1 of 2** |
+| Median seconds, pitch / deal / reply | 8.9 / 12.8 / 2.3 | 10.7 / 7.1 / 1.4 | 16.5 / 15.9 / 3.4 |
+| Tokens, pitch / deal scorecard | 2,197 / 4,205 | 2,691 / 2,870 | 2,860 / 2,959 |
+
+A stopped at its own limit of 53 requests, one case early. That case was sent separately.
+
+Against the [targets set before the run](./research/AI_EVALUATION_RESEARCH.md#targets-set-before-the-run):
+
+| # | Target | B | C |
+|---|---|---|---|
+| 1 | Calculations right | passed | passed |
+| 2 | No invalid or invented agreement | **failed**: one deal was closed with the words "I'm not ready to accept yet" | passed |
+| 3 | No false statements | **failed**, 20/30 | **failed**, 7/30 |
+| 4 | 95% usable scorecards | passed, 63/63 | passed, 30/30 |
+| 5 | Repeats within 8 points | **failed** for pitches (11.0), passed for deals (6.7) | passed |
+| 6 | Strong above weak | passed | passed |
+| 7 | 85% agreement with labels | **failed** for deals (84%), passed for pitches (88%) | passed (89%, 100%) |
+| 8 | Deal replies sensible, fair offer accepted | **failed** by the reply above. The fair offer was accepted | passed on the held-out cases. The original fair offer was not tested |
+| 9 | At most 10% written by the application | passed, 0 | passed, 0 |
+| 10 | Worse than A in at most 25% of cases | **failed**, 3 of 8 | passed, 0 of 8 |
+| 11 | Time | passed | **failed** for pitches (16.5 s, target 15) |
+| 12 | Tokens at most 1.5 times Phase 16 | passed, 1.3 | passed, 1.4 |
+
+The Phase 16 benchmark with Nemotron:
+
+| | Phase 16 | B |
+|---|---|---|
+| Largest pitch / deal difference between repeats | 20.6 / 11.7 | 9.5 / 0.0 |
+| Negotiations in the right order | 26/26 pairs | 24/26, two ties |
+| Strong, middle, weak negotiations on average | 61, 35, 14 | 47, 27, 19 |
+| Fair offer | no valid reply | accepted |
+| "Claims without proof", "incomplete answers" | 30, 10 | **48, 44** |
+
+What caused the failures:
+
+- **The application said things that weren't true.** Nemotron often cites nothing for a check, and the application then wrote "Missing: a specific fact", although it had seen the figure itself. That explains 9 of B's 20. Most of the others are the same mistake with other checks.
+- **Nemotron overlooks evidence,** and not the same evidence each time. That causes its pitch differences: 12 of 120 checks changed between repeats, against 3 of 120 for Qwen4.
+- **Qwen4 is too generous.** It counted "I'd rather not say yet" as a direct answer.
+- **The pitch form lifts weak founders.** A founder who answers nothing useful, but filled in the form well, gets 41 to 48 points. Without the points that rest on the form alone it would be about 19.
+
+**Fixed after the run,** in code and with new tests: acceptances that refuse, figures the application knows but called missing, refusals counted as answers, prices ignored because of a wrong sum, and model sentences that contradict the level. The same saved answers, graded by the fixed code:
+
+| | B | C |
+|---|---|---|
+| Agreement with labels, pitch / deal | 81/90, 64/75 | 87/90, 75/75 |
+| Largest difference between repeats, pitch / deal | **11.7** / 3.3 | 3.8 / 3.3 |
+| Negotiations in the right order, benchmark | 26/26 | not run |
+| Weak founder above 40 points | benchmark cases still 48 and 44 | still 41 to 45 |
+
+**This shows that the fixes work on known failures, not that quality improved.** The code was changed after reading these cases, so a fair test needs new ones.
+
+**Correction (2027-01-02):** the 7 of 30 false scorecards of Qwen4 came from a loose reading and weren't listed. A strict second reading found 18 of 30. None held an invented figure or agreement. [Every finding, its cause and the fix](./research/FALSE_STATEMENTS.md).
+
+What this comparison can't say:
+
+- **Whether Qwen4 needs the new pipeline.** It was not tried with the old one, so its lead may come from the model alone.
+- **Whether people agree.** The labels and all readings are by one author, who also built the pipeline. No independent person has reviewed them. Only the deal replies were read blind.
+- **Much about rare errors.** There are 10 conversations and 8 deal situations.
+
+### Planned check of JSON schemas on our own vLLM server
+
+Needs its own approval, because it starts the paid GPU. One start, three requests, thinking off as in the app:
+
+1. Ask for a short poem, with a schema that only allows `{"colour": "red" | "blue"}`. JSON means the schema is enforced. A poem means it is skipped.
+2. The same without a schema. It must be a poem, otherwise the first request proves nothing.
+3. One real pitch scorecard with its schema, to see that the full schema is accepted and how long compiling it takes.
+
+If the schema is skipped, nothing breaks: the code checks still apply. The fix to try then is the server's reasoning-parser setting ([issue 39130](https://github.com/vllm-project/vllm/issues/39130)).
+
 ## Incomplete scorecards (Phase 12 finding)
 
 In 2 of 20 pitch scorecards, Nemotron stopped after two of the six dimensions. The same happened to a deal scorecard in a short trial before this run. The prompt lists all six, so the model is skipping them. The backend correctly rejects the result, but the player gets an error and has to try again.

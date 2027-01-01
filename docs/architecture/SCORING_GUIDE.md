@@ -1,5 +1,7 @@
 # Scoring and deals
 
+This describes the default pipeline. With `GROUNDED_AI=true`, scorecards and deal replies are made differently: see [AI evaluation architecture](./AI_EVALUATION_ARCHITECTURE.md) and [Negotiation engine](./NEGOTIATION_ENGINE_GUIDE.md).
+
 The model judges. The backend owns the rules: it checks the judgment, does the maths, decides what was agreed, and saves the result.
 
 | The model decides | The backend decides |
@@ -29,7 +31,7 @@ Defined in `app/scoring/engine.py` and unchanged from V1. All three judges use t
 
 1. `SimulationWorkflowService._finish_battle` runs after the sixth answer and passes on the whole battle.
 2. `ScoringService` checks the founder's calculations and adds the results to the prompt.
-3. `AIOrchestrator` asks for the six dimensions and checks the answer.
+3. `AIOrchestrator` asks a neutral scorer, not the judge, for the six dimensions and checks the answer.
 4. Quotes the founder never wrote are removed.
 5. `ScoringEngine` calculates the total. The scorecard is saved, and only then does the phase change.
 
@@ -58,6 +60,16 @@ Terms are `{"amount": ..., "equity_percent": ...}`.
 
 The outcome is `AGREED`, `REJECTED` (the judge's last decision was a rejection) or `UNRESOLVED`. The deal scorer gets the outcome, every move and the whole negotiation. How well the founder negotiated is scored separately from the outcome. `deal_status = COMPLETED` only means that the deal phase is over.
 
+### What the deal scorer is told
+
+The model judges the negotiation; the application supplies the facts. The prompt has the opening ask, every offer, how far each side moved, who accepted what, whether the founder took the judge's first counteroffer, and the outcome. It also lists founder sentences that look like a condition, another option, a proof or a next step. These are found by keyword, so the prompt calls them places to look, not findings.
+
+Code never turns these facts into points. It only objects when a score contradicts them, for example "alternatives" in the lowest level although the founder named another offer. Then the scorecard is asked for once more. If that doesn't help it is saved as the model gave it, and `coaching.contradicts_record` says what is odd. Acceptance earns nothing by itself, and a rejection costs nothing.
+
+Every dimension has written levels (`DEAL_LEVELS` in `output_schemas.py`), and the model writes quotes, then the reason, then the score.
+
+### How offers are read
+
 Offers are read with fixed patterns: an amount with a share ("$25k for 4%"), or one of them when the other is already on the table ("can we meet at 6%?"). Other wording is treated as conversation.
 
 ## Checks on every scorecard
@@ -67,6 +79,10 @@ Offers are read with fixed patterns: an amount with a share ("$25k for 4%"), or 
 | Missing, extra or repeated dimension; score outside 0 to 100, not a number, NaN or infinity; blank reason; bad JSON | One more attempt with the reason given, then HTTP 502. Nothing is saved or filled in |
 | A quote the founder never wrote | The quote is removed |
 | A score above 50 with no real quote | One more attempt. If it happens again the scorecard is saved, and the dimension is listed in `coaching.scored_without_evidence` |
+| A number over 10, or a quote, in a reason, strength or weakness that appears nowhere in the material | One more attempt. Then saved, and listed in `coaching.unsupported_claims` |
+| A deal score that contradicts the deal record | One more attempt. Then saved, and listed in `coaching.contradicts_record` |
+
+False statements without a number or a quote are not found.
 
 Quotes are compared with this simulation's pitch and founder messages only. Case and punctuation are ignored; words and numbers must match.
 
@@ -94,9 +110,9 @@ Quotes are compared with this simulation's pitch and founder messages only. Case
 ## Saving
 
 - One scorecard per type and simulation, enforced by the database. Scorecards are never changed.
-- If two requests score at once, one scorecard is saved and both use it. The second model call is wasted.
+- If two requests score at once, the second waits and returns the same scorecard. The model is asked once.
 - If a request fails after the scorecard was saved, the next one finishes the phase change without scoring again.
-- The application's own findings are in the existing `coaching` field: `number_checks`, `scored_without_evidence` and, for deals, `deal`. No migration was needed.
+- The application's own findings are in the existing `coaching` field: `scoring_prompt_version`, `number_checks`, `scored_without_evidence`, `unsupported_claims`, and for deals `contradicts_record` and `deal`. No migration was needed.
 
 ## Errors
 
@@ -119,11 +135,12 @@ Messages never include model output, prompts or database details. After any of t
 | Second attempt, schemas | `test_ai_orchestrator.py`, `test_output_schemas.py` in `tests/unit/` |
 | Whole workflow, crashes, two requests at once | `tests/integration/test_scoring_workflow.py` |
 
-These use scripted answers, so they show that the rules work. They say nothing about how well a real model scores. That needs the live check. [MODEL_EVALUATION.md](../MODEL_EVALUATION.md#scoring-and-deal-decisions-phase-14) has the results so far.
+These use scripted answers, so they show that the rules work. They say nothing about how well a real model scores. That needs the live check. [MODEL_EVALUATION.md](../MODEL_EVALUATION.md#scoring-and-deal-decisions-phase-14) has the results so far. The scoring prompts of Phase 16 (`scoring-v2`) were checked live once.
 
 ```bash
 cd backend
 python -m scripts.evaluate_scoring --output results.json                  # fake, free
-python -m scripts.evaluate_scoring --alias nvidia --output results.json   # up to 50 requests
+python -m scripts.evaluate_scoring --replay OLD.json --output new.json    # old answers, today's checks, free
+python -m scripts.evaluate_scoring --alias nvidia --output results.json   # real requests
 python -m scripts.evaluate_scoring --alias nvidia --kind deal --max-requests 14 --output results.json
 ```
