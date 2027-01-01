@@ -8,11 +8,12 @@ app/services/simulation_workflow_service.py and app/scoring/ for that.
 
 Every route requires an authenticated user (get_current_user) and resolves
 ownership through the existing service/repository layer, which never
-distinguishes "not yours" from "doesn't exist" (see app/api/errors.py) —
-both surface as 404.
+distinguishes "not yours" from "doesn't exist" — both surface as 404.
+Errors become responses in app/api/errors.py.
 """
 
 import uuid
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -23,10 +24,11 @@ from app.api.deps import (
     get_simulation_service,
     get_simulation_workflow_service,
 )
-from app.api.errors import DOMAIN_ERRORS, http_exception_for
-from app.models import ScorecardType, User
+from app.api.openapi import AI_ERRORS, CONFLICT, NOT_FOUND, UNAUTHORIZED, Offset
+from app.models import ScorecardType, SimulationStatus, User
 from app.repositories.score_repository import ScoreRepository
 from app.repositories.session_repository import SimulationSessionRepository
+from app.schemas.common import MAX_OFFSET
 from app.schemas.scorecard import ScorecardRead
 from app.schemas.simulation import (
     AnswerActionRequest,
@@ -51,7 +53,7 @@ from app.schemas.simulation import (
 from app.services.simulation_service import SimulationService
 from app.services.simulation_workflow_service import SimulationWorkflowService
 
-router = APIRouter()
+router = APIRouter(responses=UNAUTHORIZED)
 
 
 async def _state_response(
@@ -62,22 +64,28 @@ async def _state_response(
     return SimulationStateRead.from_session_and_state(session_row, live_state)
 
 
-@router.post("", response_model=StartSimulationResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    response_model=StartSimulationResponse,
+    status_code=status.HTTP_201_CREATED,
+    responses=NOT_FOUND | AI_ERRORS,
+)
 async def start_simulation(
     payload: StartSimulationRequest,
     current_user: User = Depends(get_current_user),
     simulations: SimulationService = Depends(get_simulation_service),
     workflow: SimulationWorkflowService = Depends(get_simulation_workflow_service),
 ) -> StartSimulationResponse:
-    try:
-        result = await workflow.start_simulation(
-            user_id=current_user.id,
-            pitch_id=payload.pitch_id,
-            persona_type=payload.persona_type,
-            difficulty=payload.difficulty,
-        )
-    except DOMAIN_ERRORS as exc:
-        raise http_exception_for(exc) from None
+    """Starts a battle on one of your pitches and returns the first question.
+
+    The pitch is copied, so later edits don't change the simulation. If the
+    first question fails, nothing is kept and the request can be sent again."""
+    result = await workflow.start_simulation(
+        user_id=current_user.id,
+        pitch_id=payload.pitch_id,
+        persona_type=payload.persona_type,
+        difficulty=payload.difficulty,
+    )
 
     state = await _state_response(simulations, result.session.id, current_user.id)
     return StartSimulationResponse(
@@ -88,68 +96,80 @@ async def start_simulation(
 @router.get("", response_model=SimulationHistoryResponse)
 async def list_simulations(
     limit: int = Query(default=20, ge=1, le=100),
-    offset: int = Query(default=0, ge=0),
+    offset: Offset = 0,
+    status: SimulationStatus | None = None,
     current_user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ) -> SimulationHistoryResponse:
-    """History index — Postgres SimulationSession rows only, never a Mongo
-    scan (Mongo holds per-simulation conversation detail, not the list)."""
+    """Your simulations, newest first."""
+    # Postgres only. Mongo holds each simulation's conversation, not the list.
     sessions = SimulationSessionRepository(session)
     scores = ScoreRepository(session)
 
-    rows = await sessions.list_by_user(current_user.id, limit=limit, offset=offset)
-    items = []
-    for row in rows:
-        final = await scores.get_by_session_and_type(row.id, ScorecardType.FINAL)
-        items.append(
-            SimulationHistoryItem(
-                id=row.id,
-                pitch_id=row.pitch_id,
-                startup_name=row.pitch_snapshot.get("startup_name"),
-                persona_type=row.judge_config_version.rpartition("-v")[0],
-                difficulty=row.difficulty,
-                status=row.status,
-                current_phase=row.current_phase,
-                final_score=final.overall_score if final else None,
-                started_at=row.started_at,
-                completed_at=row.completed_at,
-            )
+    if status is None:
+        rows = await sessions.list_by_user(current_user.id, limit=limit, offset=offset)
+    else:
+        rows = await sessions.list_by_user_and_status(
+            current_user.id, status, limit=limit, offset=offset
         )
+    final_scores = await scores.final_scores(row.id for row in rows)
+    items = [
+        SimulationHistoryItem(
+            id=row.id,
+            pitch_id=row.pitch_id,
+            startup_name=row.pitch_snapshot.get("startup_name"),
+            persona_type=row.judge_config_version.rpartition("-v")[0],
+            difficulty=row.difficulty,
+            status=row.status,
+            current_phase=row.current_phase,
+            final_score=final_scores.get(row.id),
+            started_at=row.started_at,
+            completed_at=row.completed_at,
+        )
+        for row in rows
+    ]
     return SimulationHistoryResponse(items=items, limit=limit, offset=offset)
 
 
-@router.get("/{simulation_id}", response_model=SimulationStateRead)
+@router.get("/{simulation_id}", response_model=SimulationStateRead, responses=NOT_FOUND)
 async def get_simulation(
     simulation_id: uuid.UUID,
     current_user: User = Depends(get_current_user),
     simulations: SimulationService = Depends(get_simulation_service),
 ) -> SimulationStateRead:
-    try:
-        return await _state_response(simulations, simulation_id, current_user.id)
-    except DOMAIN_ERRORS as exc:
-        raise http_exception_for(exc) from None
+    """The phase, the rounds played and what is available next."""
+    return await _state_response(simulations, simulation_id, current_user.id)
 
 
-@router.get("/{simulation_id}/conversation", response_model=ConversationReplayResponse)
+@router.get(
+    "/{simulation_id}/conversation",
+    response_model=ConversationReplayResponse,
+    responses=NOT_FOUND,
+)
 async def get_conversation(
     simulation_id: uuid.UUID,
+    after: Annotated[int, Query(ge=0, le=MAX_OFFSET, description="A previous `next_after`.")] = 0,
+    limit: int = Query(default=200, ge=1, le=500),
     current_user: User = Depends(get_current_user),
     simulations: SimulationService = Depends(get_simulation_service),
 ) -> ConversationReplayResponse:
-    try:
-        await simulations.get_simulation(simulation_id, current_user.id)  # ownership check
-        document = await simulations.conversations.get_by_simulation_id(simulation_id)
-    except DOMAIN_ERRORS as exc:
-        raise http_exception_for(exc) from None
-
-    events = document["events"] if document else []
+    """Everything said so far, oldest first. Kept after the simulation ends."""
+    await simulations.get_simulation(simulation_id, current_user.id)  # ownership check
+    # One more than asked for shows whether there is a next page.
+    events = await simulations.conversations.get_events(simulation_id, after=after, limit=limit + 1)
+    page = events[:limit]
     return ConversationReplayResponse(
         simulation_id=simulation_id,
-        events=[ConversationEventRead.model_validate(event) for event in events],
+        events=[ConversationEventRead.model_validate(event) for event in page],
+        next_after=page[-1]["sequence"] if len(events) > limit else None,
     )
 
 
-@router.post("/{simulation_id}/answer", response_model=AnswerActionResponse)
+@router.post(
+    "/{simulation_id}/answer",
+    response_model=AnswerActionResponse,
+    responses=NOT_FOUND | CONFLICT | AI_ERRORS,
+)
 async def submit_answer(
     simulation_id: uuid.UUID,
     payload: AnswerActionRequest,
@@ -157,12 +177,13 @@ async def submit_answer(
     simulations: SimulationService = Depends(get_simulation_service),
     workflow: SimulationWorkflowService = Depends(get_simulation_workflow_service),
 ) -> AnswerActionResponse:
-    try:
-        result = await workflow.submit_answer(
-            simulation_id, current_user.id, answer=payload.answer, input_mode=payload.input_mode
-        )
-    except DOMAIN_ERRORS as exc:
-        raise http_exception_for(exc) from None
+    """Answers the current question.
+
+    Returns the next question, or after the last round the pitch scorecard.
+    After an error, send the same answer again: it is saved only once."""
+    result = await workflow.submit_answer(
+        simulation_id, current_user.id, answer=payload.answer, input_mode=payload.input_mode, round=payload.round
+    )
 
     state = await _state_response(simulations, simulation_id, current_user.id)
     return AnswerActionResponse(
@@ -176,7 +197,11 @@ async def submit_answer(
     )
 
 
-@router.post("/{simulation_id}/retry", response_model=RetryActionResponse)
+@router.post(
+    "/{simulation_id}/retry",
+    response_model=RetryActionResponse,
+    responses=NOT_FOUND | CONFLICT | AI_ERRORS,
+)
 async def submit_retry(
     simulation_id: uuid.UUID,
     payload: RetryActionRequest,
@@ -184,21 +209,25 @@ async def submit_retry(
     simulations: SimulationService = Depends(get_simulation_service),
     workflow: SimulationWorkflowService = Depends(get_simulation_workflow_service),
 ) -> RetryActionResponse:
-    try:
-        result = await workflow.submit_retry(
-            simulation_id,
-            current_user.id,
-            original_answer=payload.original_answer,
-            retry_answer=payload.retry_answer,
-        )
-    except DOMAIN_ERRORS as exc:
-        raise http_exception_for(exc) from None
+    """Practises a better answer to one of the battle questions.
+
+    Possible after the battle and before a deal. The score doesn't change."""
+    result = await workflow.submit_retry(
+        simulation_id,
+        current_user.id,
+        original_answer=payload.original_answer,
+        retry_answer=payload.retry_answer,
+    )
 
     state = await _state_response(simulations, simulation_id, current_user.id)
     return RetryActionResponse(simulation=state, feedback=RetryFeedbackRead.model_validate(result.feedback))
 
 
-@router.post("/{simulation_id}/deal", response_model=DealActionResponse)
+@router.post(
+    "/{simulation_id}/deal",
+    response_model=DealActionResponse,
+    responses=NOT_FOUND | CONFLICT | AI_ERRORS,
+)
 async def submit_deal(
     simulation_id: uuid.UUID,
     payload: DealActionRequest,
@@ -206,12 +235,17 @@ async def submit_deal(
     simulations: SimulationService = Depends(get_simulation_service),
     workflow: SimulationWorkflowService = Depends(get_simulation_workflow_service),
 ) -> DealActionResponse:
-    try:
-        result = await workflow.submit_deal_action(
-            simulation_id, current_user.id, founder_message=payload.message, finalize=payload.finalize
-        )
-    except DOMAIN_ERRORS as exc:
-        raise http_exception_for(exc) from None
+    """Sends an offer or message to the judge. The first one starts the deal.
+
+    With `finalize`, the deal is then scored and the simulation completed. If
+    that fails, send the same message again: no round is added."""
+    result = await workflow.submit_deal_action(
+        simulation_id,
+        current_user.id,
+        founder_message=payload.message,
+        finalize=payload.finalize,
+        round=payload.round,
+    )
 
     state = await _state_response(simulations, simulation_id, current_user.id)
     return DealActionResponse(
@@ -226,17 +260,22 @@ async def submit_deal(
     )
 
 
-@router.post("/{simulation_id}/complete", response_model=CompleteActionResponse)
+@router.post(
+    "/{simulation_id}/complete",
+    response_model=CompleteActionResponse,
+    responses=NOT_FOUND | CONFLICT,
+)
 async def complete_simulation(
     simulation_id: uuid.UUID,
     current_user: User = Depends(get_current_user),
     simulations: SimulationService = Depends(get_simulation_service),
     workflow: SimulationWorkflowService = Depends(get_simulation_workflow_service),
 ) -> CompleteActionResponse:
-    try:
-        result = await workflow.complete_simulation(simulation_id, current_user.id)
-    except DOMAIN_ERRORS as exc:
-        raise http_exception_for(exc) from None
+    """Ends the simulation without a deal and creates the final scorecard.
+
+    Repeating it returns the same scorecard. Not possible during a deal: end
+    that with `finalize`."""
+    result = await workflow.complete_simulation(simulation_id, current_user.id)
 
     state = await _state_response(simulations, simulation_id, current_user.id)
     return CompleteActionResponse(
@@ -246,17 +285,17 @@ async def complete_simulation(
     )
 
 
-@router.get("/{simulation_id}/scorecards", response_model=ScorecardListResponse)
+@router.get(
+    "/{simulation_id}/scorecards", response_model=ScorecardListResponse, responses=NOT_FOUND
+)
 async def get_scorecards(
     simulation_id: uuid.UUID,
     current_user: User = Depends(get_current_user),
     simulations: SimulationService = Depends(get_simulation_service),
     session: AsyncSession = Depends(get_db),
 ) -> ScorecardListResponse:
-    try:
-        await simulations.get_simulation(simulation_id, current_user.id)  # ownership check
-    except DOMAIN_ERRORS as exc:
-        raise http_exception_for(exc) from None
+    """The simulation's scorecards. Those that don't exist yet are null."""
+    await simulations.get_simulation(simulation_id, current_user.id)  # ownership check
 
     scores = ScoreRepository(session)
     pitch = await scores.get_by_session_and_type(simulation_id, ScorecardType.PITCH)

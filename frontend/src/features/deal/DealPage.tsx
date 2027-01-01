@@ -9,13 +9,13 @@ import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
 import { PageHeader } from '../../components/PageHeader'
 import { Textarea } from '../../components/Textarea'
-import { isApiError } from '../../lib/apiError'
+import { canSendAgain, isMessageSaved } from '../../lib/apiError'
 import { JUDGE_DISPLAY_NAME, judgeAssetUrl } from '../../lib/judgeAssets'
 import type { JudgePersonaType } from '../../lib/judgeAssets'
 import { useCompleteSimulation, useConversation, useSubmitDeal } from '../simulation/api'
 import { useSimulationRouteGuard } from '../simulation/simulationRouting'
 import { ThinkingState } from '../arena/ThinkingState'
-import type { ConversationEventRead } from '../../types/api'
+import { MAX_MESSAGE_CHARS, type ConversationEventRead } from '../../types/api'
 
 function isDealMessage(event: ConversationEventRead): boolean {
   return event.event_type === 'founder_deal_message' || event.event_type === 'judge_deal_response'
@@ -29,7 +29,6 @@ export function DealPage() {
   const submitDeal = useSubmitDeal(simulationId)
   const completeSimulation = useCompleteSimulation(simulationId)
   const [message, setMessage] = useState('')
-  const [savedNotice, setSavedNotice] = useState<'send' | 'finalize' | null>(null)
 
   if (guard.redirectTo) return <Navigate to={guard.redirectTo} replace />
   if (guard.isLoading) return <LoadingState label="Loading the deal room…" />
@@ -71,16 +70,18 @@ export function DealPage() {
 
   async function send(finalize: boolean) {
     if (!message.trim() || submitDeal.isPending) return
-    setSavedNotice(null)
     try {
-      const result = await submitDeal.mutateAsync({ message, finalize })
+      const result = await submitDeal.mutateAsync({
+        message,
+        finalize,
+        round: simulation.deal_round_count + 1,
+      })
       setMessage('')
       if (finalize && result.final_scorecard) {
         navigate(`/arena/${simulationId}/report`)
       }
-    } catch (error) {
-      if (isApiError(error) && error.kind === 'conflict') return
-      setSavedNotice(finalize ? 'finalize' : 'send')
+    } catch {
+      // shown via submitDeal.error below
     }
   }
 
@@ -141,16 +142,22 @@ export function DealPage() {
             </div>
           )}
 
-          {savedNotice && !submitDeal.isPending && (
+          {submitDeal.error && !submitDeal.isPending && (
             <div className="mt-4">
               <ErrorState
                 error={submitDeal.error}
                 fallbackMessage={
-                  savedNotice === 'finalize'
-                    ? "The negotiation was saved. Final scoring couldn't finish yet — try again."
-                    : "Your message was saved. The judge didn't respond yet — try again."
+                  !isMessageSaved(submitDeal.error)
+                    ? undefined
+                    : submitDeal.variables?.finalize
+                      ? "The negotiation was saved. Final scoring couldn't finish yet — try again."
+                      : "Your message was saved. The judge didn't respond yet — try again."
                 }
-                onRetry={() => send(savedNotice === 'finalize')}
+                onRetry={
+                  canSendAgain(submitDeal.error)
+                    ? () => send(Boolean(submitDeal.variables?.finalize))
+                    : undefined
+                }
               />
             </div>
           )}
@@ -162,6 +169,7 @@ export function DealPage() {
               onChange={(event) => setMessage(event.target.value)}
               placeholder="Make your case…"
               rows={3}
+              maxLength={MAX_MESSAGE_CHARS}
               disabled={submitDeal.isPending}
             />
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">

@@ -17,6 +17,7 @@ clarification so sequence correctness never depends on caller discipline.
 
 import uuid
 from abc import ABC, abstractmethod
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from typing import Any, TypedDict
 
@@ -61,6 +62,10 @@ class ConversationNotFoundError(Exception):
     none exists for the given simulation_id (e.g. append_event)."""
 
 
+class EventAlreadyRecordedError(Exception):
+    """append_event(unless=...) found a matching event and saved nothing."""
+
+
 class ConversationRepository(ABC):
     """Async contract for per-simulation conversation persistence."""
 
@@ -80,14 +85,29 @@ class ConversationRepository(ABC):
 
     @abstractmethod
     async def append_event(
-        self, simulation_id: uuid.UUID, event: ConversationEvent
+        self,
+        simulation_id: uuid.UUID,
+        event: ConversationEvent,
+        *,
+        unless: Sequence[Mapping[str, Any]] = (),
     ) -> ConversationEvent:
         """Append one event and return it as persisted (with its assigned
         event_id, sequence, and created_at).
 
         Raises ConversationNotFoundError if no conversation document exists
         for simulation_id — an event is never silently dropped.
+
+        `unless` makes an event happen once: if a saved event has all the
+        given values of any entry, nothing is saved and
+        EventAlreadyRecordedError is raised. Check and write are one atomic
+        step, so simultaneous requests can't both pass.
         """
+
+    @abstractmethod
+    async def get_events(
+        self, simulation_id: uuid.UUID, *, after: int = 0, limit: int
+    ) -> list[ConversationEvent]:
+        """Up to `limit` events with a sequence above `after`, oldest first."""
 
     @abstractmethod
     async def delete_by_simulation_id(self, simulation_id: uuid.UUID) -> None:

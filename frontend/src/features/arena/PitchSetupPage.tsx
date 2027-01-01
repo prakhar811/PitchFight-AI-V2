@@ -135,7 +135,11 @@ export function PitchSetupPage() {
               <div className="mb-4">
                 <ErrorState
                   error={mutationError}
-                  fallbackMessage="Couldn't save your pitch — check your connection and try again."
+                  fallbackMessage={
+                    Object.keys(fieldErrorsFromApiError(mutationError)).length > 0
+                      ? 'Some fields need a change before your pitch can be saved.'
+                      : "Couldn't save your pitch — check your connection and try again."
+                  }
                 />
               </div>
             )}

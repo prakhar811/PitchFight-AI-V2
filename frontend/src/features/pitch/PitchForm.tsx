@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { Input } from '../../components/Input'
 import { Textarea } from '../../components/Textarea'
 import type { PitchCreate } from '../../types/api'
-import { PITCH_FIELDS } from './pitchFields'
+import { maxFieldChars, PITCH_FIELDS } from './pitchFields'
 
 export function PitchForm({
   values,
@@ -46,6 +46,7 @@ export function PitchForm({
                   required={field.required}
                   placeholder={field.placeholder}
                   value={value}
+                  maxLength={maxFieldChars(field.key)}
                   rows={3}
                   onChange={(event) => onChange(field.key, event.target.value)}
                   error={errors[field.key]}
@@ -57,6 +58,7 @@ export function PitchForm({
                   required={field.required}
                   placeholder={field.placeholder}
                   value={value}
+                  maxLength={maxFieldChars(field.key)}
                   onChange={(event) => onChange(field.key, event.target.value)}
                   error={errors[field.key]}
                 />

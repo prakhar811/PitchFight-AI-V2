@@ -38,6 +38,10 @@ no phase, schema, or state field was added or renamed.
   `/answer` call is safe (see
   `test_model_error_mid_battle_does_not_advance_round_and_answer_is_safely_retryable`
   in `tests/integration/test_simulation_api.py`).
+- **Phase 15 added:** sending the same text again saves it once, and each round
+  gets one judge reply even when requests overlap. This is decided by the atomic
+  append to the conversation, so no lock is held while the model works. See
+  "Sending a request again" in `API_REFERENCE.md`.
 - Duplicate/malformed/out-of-range AI JSON output for every task (including
   duplicate JSON keys and missing scoring dimensions) is rejected before it
   ever reaches a scorecard or workflow state — this was already thoroughly
@@ -76,15 +80,9 @@ no phase, schema, or state field was added or renamed.
 - **No secondary/fallback model provider.** `ModelRouter` supports
   registering multiple aliases, but nothing automatically falls back from
   `nemotron` to another model on failure. Out of scope for this phase.
-- **`start_simulation`'s first-question failure is a minor rough edge.** If
-  the very first battle-question AI call fails right after a simulation is
-  created, the `SimulationSession` row exists with no question ever shown.
-  It is *not* corrupted or stuck — the founder can submit an answer directly
-  and the workflow proceeds normally (falling back to a default attack tag)
-  — but the UX is a little odd (an answer with no visible preceding
-  question). Not fixed this phase since it isn't a state-corruption or
-  stuck-state issue, just a rough edge; a future phase could special-case it
-  with a "regenerate first question" affordance if it matters in practice.
+- **A failed first question (fixed in Phase 15).** The new simulation is now
+  removed and the client can start again. Only a server that stops at exactly
+  that moment can leave one without a question; answering it is a 409.
 - **Scoring depends on structured model compliance, mitigated by strict
   schema validation.** The model is asked for exact JSON with an exact
   dimension key set; anything else (malformed JSON, wrong/missing/extra

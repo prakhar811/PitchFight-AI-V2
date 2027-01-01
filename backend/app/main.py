@@ -6,6 +6,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.body_limit import BodyLimitMiddleware
+from app.api.errors import register_error_handlers
 from app.api.v1.router import api_router
 from app.core.config import settings
 from app.database.mongo import close_mongo_client, ensure_indexes
@@ -25,7 +27,14 @@ async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
     await close_mongo_client()
 
 
-app = FastAPI(title=settings.APP_NAME, lifespan=lifespan)
+app = FastAPI(
+    title=settings.APP_NAME,
+    description="Practise a startup pitch against an AI judge: battle, retry, deal, score.",
+    lifespan=lifespan,
+)
+register_error_handlers(app)
+# Added before CORS, so CORS headers are on its errors too.
+app.add_middleware(BodyLimitMiddleware)
 
 if settings.cors_allowed_origins:
     app.add_middleware(

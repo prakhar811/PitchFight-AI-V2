@@ -32,7 +32,7 @@ function state(overrides: Partial<SimulationStateRead> = {}): SimulationStateRea
   }
 }
 
-const emptyConversation: ConversationReplayResponse = { simulation_id: SIMULATION_ID, events: [] }
+const emptyConversation: ConversationReplayResponse = { simulation_id: SIMULATION_ID, next_after: null, events: [] }
 
 function newClient() {
   return new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })
@@ -113,7 +113,7 @@ describe('DealPage', () => {
     await user.click(screen.getByRole('button', { name: /^send$/i }))
 
     await waitFor(() =>
-      expect(postBody).toEqual({ message: 'We want $500k at a $5M cap.', finalize: false }),
+      expect(postBody).toEqual({ message: 'We want $500k at a $5M cap.', finalize: false, round: 2 }),
     )
     expect(await screen.findByText('Show me more traction first.')).toBeInTheDocument()
     expect(screen.getByText('equity')).toBeInTheDocument()

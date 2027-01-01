@@ -18,9 +18,11 @@ coordination only. Routes are not part of this phase.
 
 import logging
 import uuid
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 from typing import Any
 
+from redis.exceptions import RedisError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import (
@@ -222,8 +224,24 @@ class SimulationService:
 
     async def reload_for_update(self, session_row: SimulationSession) -> None:
         """Read the row again and lock it until the next commit. Use after slow
-        work, when another request may have moved the simulation on."""
-        await self.session.refresh(session_row, with_for_update=True)
+        work, when another request may have moved the simulation on.
+
+        key_share: a request that is saving a scorecard, which refers to this
+        row, doesn't have to wait. Otherwise two requests completing the same
+        simulation could each wait for the other."""
+        await self.session.refresh(session_row, with_for_update={"key_share": True})
+
+    async def release(self) -> None:
+        """Give up a reload_for_update lock without changing anything."""
+        await self.session.commit()
+
+    async def _get_locked(self, simulation_id: uuid.UUID, user_id: uuid.UUID) -> SimulationSession:
+        """Every change starts here. The session keeps rows it has read, so
+        without this a change would be checked against old values and could,
+        for example, move a completed simulation back to the deal."""
+        session_row = await self.get_simulation(simulation_id, user_id)
+        await self.reload_for_update(session_row)
+        return session_row
 
     async def get_live_state(
         self, simulation_id: uuid.UUID, user_id: uuid.UUID
@@ -233,18 +251,33 @@ class SimulationService:
         A terminal session (COMPLETED/FAILED/ABANDONED) with no cached
         state is NOT revived into a fresh active state — it simply has no
         live state anymore, which this reports as None.
+
+        Redis is only a cache, so being unable to reach it counts as a miss,
+        and so does a state from an earlier round: after an outage it can have
+        missed updates.
         """
         session_row = await self.get_simulation(simulation_id, user_id)
 
-        state = await self.redis_state.get_state(simulation_id)
-        if state is not None:
+        try:
+            state = await self.redis_state.get_state(simulation_id)
+        except RedisError:
+            logger.warning("Redis unavailable, reading %s from the databases", simulation_id)
+            state = None
+        if (
+            state is not None
+            and state.get("battle_round") == session_row.battle_round_count
+            and state.get("deal_round") == session_row.deal_round_count
+        ):
             return state
 
         if session_row.status != SimulationStatus.ACTIVE:
             return None
 
         reconstructed = await self._reconstruct_live_state(session_row)
-        await self.redis_state.set_state(simulation_id, reconstructed)
+        try:
+            await self.redis_state.set_state(simulation_id, reconstructed)
+        except RedisError:
+            logger.warning("Could not cache the live state of %s", simulation_id)
         return reconstructed
 
     async def _reconstruct_live_state(self, session_row: SimulationSession) -> dict[str, Any]:
@@ -284,7 +317,9 @@ class SimulationService:
         input_mode: str | None = None,
         metadata: dict[str, Any] | None = None,
         state_patch: dict[str, Any] | None = None,
+        unless: Sequence[Mapping[str, Any]] = (),
     ) -> ConversationEvent:
+        """`unless`: see ConversationRepository.append_event."""
         session_row = await self.get_simulation(simulation_id, user_id)
         self._ensure_active(session_row)
 
@@ -318,7 +353,7 @@ class SimulationService:
 
         # Mongo first: it's the permanent record. If the later Redis sync
         # fails, the event is still safe and Redis can be reconstructed.
-        persisted = await self.conversations.append_event(simulation_id, event)
+        persisted = await self.conversations.append_event(simulation_id, event, unless=unless)
 
         redis_updates: dict[str, Any] = {"last_event_sequence": persisted["sequence"]}
         if state_patch:
@@ -348,7 +383,7 @@ class SimulationService:
         deal_status: DealStatus | Unset = UNSET,
         deal_type: str | None | Unset = UNSET,
     ) -> SimulationSession:
-        session_row = await self.get_simulation(simulation_id, user_id)
+        session_row = await self._get_locked(simulation_id, user_id)
         self._ensure_active(session_row)
 
         if battle_round_count is not UNSET:
@@ -396,17 +431,17 @@ class SimulationService:
     ) -> SimulationSession:
         """`deal_status` is saved in the same commit, so a crash can't leave a
         phase without the deal status that belongs to it."""
-        session_row = await self.get_simulation(simulation_id, user_id)
+        session_row = await self._get_locked(simulation_id, user_id)
         self._ensure_active(session_row)
         self._ensure_transition_allowed(session_row.current_phase, target_phase)
 
         if (
             target_phase == SimulationPhase.DEAL
-            and session_row.deal_status == DealStatus.NOT_AVAILABLE
+            and session_row.deal_status != DealStatus.AVAILABLE
         ):
             raise InvalidSimulationTransitionError(
                 f"Cannot enter DEAL phase for simulation {simulation_id}: "
-                "deal_status is NOT_AVAILABLE"
+                f"deal_status is {session_row.deal_status.value}"
             )
 
         updated = await self.sessions.update_checkpoint(
@@ -438,7 +473,7 @@ class SimulationService:
     ) -> SimulationSession:
         """Finalizes the lifecycle once a future scoring flow says the
         simulation is done. Does not create Scorecards itself."""
-        session_row = await self.get_simulation(simulation_id, user_id)
+        session_row = await self._get_locked(simulation_id, user_id)
         self._ensure_active(session_row)
         self._ensure_transition_allowed(session_row.current_phase, SimulationPhase.COMPLETED)
 
@@ -455,7 +490,7 @@ class SimulationService:
     async def mark_abandoned(
         self, simulation_id: uuid.UUID, user_id: uuid.UUID
     ) -> SimulationSession:
-        session_row = await self.get_simulation(simulation_id, user_id)
+        session_row = await self._get_locked(simulation_id, user_id)
         self._ensure_active(session_row)
 
         updated = await self.sessions.update_checkpoint(
@@ -468,7 +503,7 @@ class SimulationService:
     async def mark_failed(
         self, simulation_id: uuid.UUID, user_id: uuid.UUID, *, failure_reason: str
     ) -> SimulationSession:
-        session_row = await self.get_simulation(simulation_id, user_id)
+        session_row = await self._get_locked(simulation_id, user_id)
         self._ensure_active(session_row)
 
         # Bound length; callers pass a safe summary, never a raw stack trace.

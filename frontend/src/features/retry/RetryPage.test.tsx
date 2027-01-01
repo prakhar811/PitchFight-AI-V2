@@ -39,6 +39,7 @@ function state(overrides: Partial<SimulationStateRead> = {}): SimulationStateRea
 
 const conversation: ConversationReplayResponse = {
   simulation_id: SIMULATION_ID,
+  next_after: null,
   events: [
     {
       sequence: 1,

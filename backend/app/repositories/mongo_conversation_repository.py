@@ -10,6 +10,7 @@
 """
 
 import uuid
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Any
@@ -24,6 +25,7 @@ from app.repositories.conversation_repository import (
     ConversationEvent,
     ConversationNotFoundError,
     ConversationRepository,
+    EventAlreadyRecordedError,
 )
 
 SCHEMA_VERSION = 1
@@ -96,7 +98,11 @@ class MongoConversationRepository(ConversationRepository):
         return _to_conversation_document(document)
 
     async def append_event(
-        self, simulation_id: uuid.UUID, event: ConversationEvent
+        self,
+        simulation_id: uuid.UUID,
+        event: ConversationEvent,
+        *,
+        unless: Sequence[Mapping[str, Any]] = (),
     ) -> ConversationEvent:
         sim_id = str(simulation_id)
         now = datetime.now(timezone.utc)
@@ -116,8 +122,15 @@ class MongoConversationRepository(ConversationRepository):
         # race each other into assigning the same sequence — MongoDB
         # serializes writes to one document. One round trip: the same
         # operation both writes and returns the persisted event.
+        query: dict[str, Any] = {"simulation_id": sim_id}
+        if unless:
+            # $eq, so that text starting with "$" is compared as text.
+            query["$nor"] = [
+                {"events": {"$elemMatch": {key: {"$eq": value} for key, value in match.items()}}}
+                for match in unless
+            ]
         result_doc = await self._collection.find_one_and_update(
-            {"simulation_id": sim_id},
+            query,
             [
                 {
                     "$set": {
@@ -146,10 +159,22 @@ class MongoConversationRepository(ConversationRepository):
         )
 
         if result_doc is None:
+            if unless and await self._collection.find_one({"simulation_id": sim_id}, {"_id": 1}):
+                raise EventAlreadyRecordedError(f"Event already recorded for {sim_id}")
             raise ConversationNotFoundError(
                 f"No conversation document exists for simulation_id={sim_id}"
             )
         return result_doc["events"][0]
+
+    async def get_events(
+        self, simulation_id: uuid.UUID, *, after: int = 0, limit: int
+    ) -> list[ConversationEvent]:
+        # Events are only ever appended, so number N is at position N - 1.
+        document = await self._collection.find_one(
+            {"simulation_id": str(simulation_id)},
+            projection={"events": {"$slice": [after, limit]}, "_id": 0},
+        )
+        return document.get("events", []) if document else []
 
     async def delete_by_simulation_id(self, simulation_id: uuid.UUID) -> None:
         await self._collection.delete_one({"simulation_id": str(simulation_id)})

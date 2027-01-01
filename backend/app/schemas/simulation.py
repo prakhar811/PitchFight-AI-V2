@@ -8,12 +8,13 @@ part of this schema.
 import uuid
 from datetime import datetime
 from decimal import Decimal
-from typing import Any
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.ai.schemas import DealDecision, DealTerms
 from app.models.enums import DealStatus, Difficulty, SimulationPhase, SimulationStatus
+from app.schemas.common import RequiredText, Storable
 from app.schemas.scorecard import ScorecardRead
 
 
@@ -46,24 +47,68 @@ class SimulationRead(BaseModel):
 
 
 class StartSimulationRequest(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "pitch_id": "3f0c6a52-5b1e-4f0e-9a43-0d6f6f1f2a11",
+                    "persona_type": "skeptical_vc",
+                    "difficulty": "JUDGE",
+                }
+            ]
+        }
+    )
+
     pitch_id: uuid.UUID
-    persona_type: str
+    persona_type: Annotated[str, StringConstraints(min_length=1, max_length=64), Storable]
     difficulty: Difficulty
 
 
 class AnswerActionRequest(BaseModel):
-    answer: str
-    input_mode: str | None = None
+    model_config = ConfigDict(json_schema_extra={"examples": [{"answer": "42 of 60 trial users came back in week two.", "round": 1}]})
+
+    answer: RequiredText
+    input_mode: Literal["text", "voice"] | None = None
+    round: int | None = Field(
+        default=None,
+        ge=1,
+        le=1000,
+        description="The round being answered: `battle_round_count` from the latest state. "
+        "With it, a late or repeated request can't answer the next question by accident.",
+    )
 
 
 class RetryActionRequest(BaseModel):
-    original_answer: str
-    retry_answer: str
+    """`original_answer` is the exact text of a saved battle answer."""
+
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "original_answer": "We have some users.",
+                    "retry_answer": "We have 60 trial users, and 42 came back in week two.",
+                }
+            ]
+        }
+    )
+
+    original_answer: RequiredText
+    retry_answer: RequiredText
 
 
 class DealActionRequest(BaseModel):
-    message: str
-    finalize: bool = False
+    model_config = ConfigDict(json_schema_extra={"examples": [{"message": "$25k for 4%", "finalize": False, "round": 1}]})
+
+    message: RequiredText
+    finalize: bool = Field(
+        default=False, description="Score the deal and complete the simulation after this message."
+    )
+    round: int | None = Field(
+        default=None,
+        ge=1,
+        le=1000,
+        description="The round this message opens: `deal_round_count` + 1 from the latest state.",
+    )
 
 
 class JudgeQuestionRead(BaseModel):
@@ -196,6 +241,9 @@ class ConversationEventRead(BaseModel):
 class ConversationReplayResponse(BaseModel):
     simulation_id: uuid.UUID
     events: list[ConversationEventRead]
+    next_after: int | None = Field(
+        default=None, description="Send it as `after` for the next page. Null on the last page."
+    )
 
 
 class SimulationHistoryItem(BaseModel):

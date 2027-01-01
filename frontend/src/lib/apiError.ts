@@ -43,6 +43,18 @@ export const ARENA_ERROR_COPY: Partial<Record<ApiErrorKind, string>> = {
   timeout: 'The judge is taking longer than expected. Your setup is safe — try again.',
 }
 
+// A founder's message is saved before the judge is asked, so it is safe after a
+// server error. It isn't when the request was refused or never arrived.
+export function isMessageSaved(error: unknown): boolean {
+  return isApiError(error) && error.status !== null && error.status >= 500
+}
+
+// A 409 means the page was out of date. Sending the same text again could
+// answer a question the founder hasn't read yet.
+export function canSendAgain(error: unknown): boolean {
+  return !isApiError(error) || error.kind !== 'conflict'
+}
+
 export function isApiError(value: unknown): value is ApiError {
   return typeof value === 'object' && value !== null && 'kind' in value && 'status' in value
 }

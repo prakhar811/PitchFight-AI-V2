@@ -23,6 +23,14 @@ class JudgePersonaRepository(BaseRepository):
             return None
         return persona
 
+    async def list_active(self) -> list[JudgePersona]:
+        result = await self.session.execute(
+            select(JudgePersona)
+            .where(JudgePersona.active.is_(True))
+            .order_by(JudgePersona.created_at, JudgePersona.persona_type)
+        )
+        return list(result.scalars().all())
+
     async def get_by_persona_type(self, persona_type: str) -> JudgePersona | None:
         result = await self.session.execute(
             select(JudgePersona).where(JudgePersona.persona_type == persona_type)

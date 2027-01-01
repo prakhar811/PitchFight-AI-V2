@@ -2,15 +2,14 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
-import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '../../components/Button'
 import { Card, CardTitle } from '../../components/Card'
 import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
-import { isApiError } from '../../lib/apiError'
-import { queryKeys } from '../../lib/queryKeys'
+import { canSendAgain, isMessageSaved } from '../../lib/apiError'
 import { DIFFICULTY_LABEL, JUDGE_DISPLAY_NAME, judgeAssetUrl } from '../../lib/judgeAssets'
 import type { JudgePersonaType } from '../../lib/judgeAssets'
+import { MAX_MESSAGE_CHARS } from '../../types/api'
 import { useConversation, useSubmitAnswer } from '../simulation/api'
 import { useSimulationRouteGuard } from '../simulation/simulationRouting'
 import { BattleLog } from './BattleLog'
@@ -24,12 +23,10 @@ const MAX_BATTLE_ROUNDS = 6
 export function ArenaPage() {
   const { simulationId = '' } = useParams()
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
   const guard = useSimulationRouteGuard(simulationId, 'battle')
   const conversation = useConversation(simulationId)
   const submitAnswer = useSubmitAnswer(simulationId)
   const [answer, setAnswer] = useState('')
-  const [persistedNotice, setPersistedNotice] = useState(false)
 
   const currentQuestion = useCurrentQuestion(simulationId, conversation.data?.events)
 
@@ -45,23 +42,15 @@ export function ArenaPage() {
 
   async function handleSubmit() {
     if (!answer.trim() || submitAnswer.isPending) return
-    setPersistedNotice(false)
     try {
-      const result = await submitAnswer.mutateAsync({ answer })
+      const result = await submitAnswer.mutateAsync({ answer, round: simulation.battle_round_count })
       if (result.pitch_scorecard) {
         navigate(`/arena/${simulationId}/score`)
         return
       }
       setAnswer('')
-    } catch (error) {
-      if (isApiError(error) && error.kind === 'conflict') {
-        queryClient.invalidateQueries({ queryKey: queryKeys.simulations.state(simulationId) })
-        return
-      }
-      // submit_answer always persists the founder's answer before calling
-      // the judge — any failure here means the answer is safe, only the
-      // judge's reply didn't come back yet (see PHASE_16_RELIABILITY.md).
-      setPersistedNotice(true)
+    } catch {
+      // shown via submitAnswer.error below
     }
   }
 
@@ -197,12 +186,16 @@ export function ArenaPage() {
               </div>
             )}
 
-            {persistedNotice && !submitAnswer.isPending && (
+            {submitAnswer.error && !submitAnswer.isPending && (
               <div className="mb-5">
                 <ErrorState
                   error={submitAnswer.error}
-                  fallbackMessage="Your answer was saved. The judge couldn't respond yet — try again."
-                  onRetry={handleSubmit}
+                  fallbackMessage={
+                    isMessageSaved(submitAnswer.error)
+                      ? "Your answer was saved. The judge couldn't respond yet — try again."
+                      : undefined
+                  }
+                  onRetry={canSendAgain(submitAnswer.error) ? handleSubmit : undefined}
                 />
               </div>
             )}
@@ -214,6 +207,7 @@ export function ArenaPage() {
               onChange={(event) => setAnswer(event.target.value)}
               placeholder="Type your response…"
               disabled={submitAnswer.isPending}
+              maxLength={MAX_MESSAGE_CHARS}
               rows={5}
               className="w-full resize-y rounded-md border border-border-default bg-deep/60 px-4 py-3.5 text-text-primary transition-colors duration-200 outline-none placeholder:text-text-tertiary hover:border-border-strong focus:border-red-500"
             />

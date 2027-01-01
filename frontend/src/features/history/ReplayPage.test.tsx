@@ -57,6 +57,7 @@ describe('ReplayPage', () => {
   it('renders the full conversation in sequence order with a final score', async () => {
     const conversation: ConversationReplayResponse = {
       simulation_id: SIMULATION_ID,
+      next_after: null,
       events: [
         {
           sequence: 1,

@@ -91,7 +91,7 @@ async def test_battle_retry_deal_and_final_score(client, persona) -> None:
     assert result["simulation"]["deal_status"] == "AVAILABLE"
 
     await _post(
-        client, simulation_id, "retry", original_answer=WEAK_ANSWER, retry_answer=STRONG_ANSWER
+        client, simulation_id, "retry", original_answer=STRONG_ANSWER, retry_answer="50 now pay $6."
     )
     result = await _post(client, simulation_id, "deal", message="$25k for 4%")
     assert result["simulation"]["current_phase"] == "DEAL"

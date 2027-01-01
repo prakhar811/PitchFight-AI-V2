@@ -215,6 +215,9 @@ async def _start_simulation(
     return response.json()
 
 
+BATTLE_ANSWER = "We have 500 paying users and grew 20% month over month."
+
+
 async def _finish_battle(client: httpx.AsyncClient, headers: dict[str, str], simulation_id: str) -> dict:
     """Submit answers until the battle ends and PITCH gets scored."""
     last = {}
@@ -222,7 +225,7 @@ async def _finish_battle(client: httpx.AsyncClient, headers: dict[str, str], sim
         response = await client.post(
             f"/api/v1/simulations/{simulation_id}/answer",
             headers=headers,
-            json={"answer": "We have 500 paying users and grew 20% month over month."},
+            json={"answer": BATTLE_ANSWER},
         )
         assert response.status_code == 200, response.text
         last = response.json()
@@ -496,7 +499,7 @@ async def test_valid_retry_returns_feedback(
         response = await client.post(
             f"/api/v1/simulations/{simulation_id}/retry",
             headers=headers,
-            json={"original_answer": "We have some users.", "retry_answer": "We have 500 paying users."},
+            json={"original_answer": BATTLE_ANSWER, "retry_answer": "We have 500 paying users."},
         )
         assert response.status_code == 200, response.text
         assert response.json()["feedback"]["improved"] is True
@@ -1288,7 +1291,7 @@ async def test_full_workflow_pitch_and_deal(
         retry = await client.post(
             f"/api/v1/simulations/{simulation_id}/retry",
             headers=headers,
-            json={"original_answer": "We have some users.", "retry_answer": "We have 500 paying users."},
+            json={"original_answer": BATTLE_ANSWER, "retry_answer": "We have 500 paying users."},
         )
         assert retry.status_code == 200
         assert retry.json()["feedback"]["improved"] is True

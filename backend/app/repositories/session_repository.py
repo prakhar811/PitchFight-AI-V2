@@ -60,7 +60,7 @@ class SimulationSessionRepository(BaseRepository):
         result = await self.session.execute(
             select(SimulationSession)
             .where(SimulationSession.user_id == user_id)
-            .order_by(SimulationSession.created_at.desc())
+            .order_by(SimulationSession.created_at.desc(), SimulationSession.id)
             .limit(clamp_limit(limit))
             .offset(offset)
         )
@@ -77,7 +77,7 @@ class SimulationSessionRepository(BaseRepository):
         result = await self.session.execute(
             select(SimulationSession)
             .where(SimulationSession.user_id == user_id, SimulationSession.status == status)
-            .order_by(SimulationSession.created_at.desc())
+            .order_by(SimulationSession.created_at.desc(), SimulationSession.id)
             .limit(clamp_limit(limit))
             .offset(offset)
         )

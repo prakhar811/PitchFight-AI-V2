@@ -96,6 +96,7 @@ describe('ArenaPage', () => {
     const queryClient = newTestClient()
     const conversation: ConversationReplayResponse = {
       simulation_id: SIMULATION_ID,
+      next_after: null,
       events: [
         {
           sequence: 1,
@@ -122,7 +123,7 @@ describe('ArenaPage', () => {
     expect(screen.getAllByText('Why Now').length).toBeGreaterThan(0)
   })
 
-  it('submits the answer with exactly {answer} and renders the next question', async () => {
+  it('submits exactly {answer, round} and renders the next question', async () => {
     const queryClient = newTestClient()
     queryClient.setQueryData(queryKeys.simulations.state(SIMULATION_ID), baseSimulationState())
     queryClient.setQueryData(queryKeys.simulations.currentQuestion(SIMULATION_ID), {
@@ -137,7 +138,7 @@ describe('ArenaPage', () => {
       if (path.endsWith('/conversation')) {
         return Promise.resolve({ simulation_id: SIMULATION_ID, events: [] }) as never
       }
-      return Promise.resolve(baseSimulationState({ battle_round_count: 2 })) as never
+      return Promise.resolve(baseSimulationState({ battle_round_count: postBody ? 2 : 1 })) as never
     })
     vi.spyOn(apiClient, 'post').mockImplementation((_path: string, body: unknown) => {
       postBody = body
@@ -161,7 +162,7 @@ describe('ArenaPage', () => {
     await user.type(screen.getByLabelText('Your response'), 'We have real traction.')
     await user.click(screen.getByRole('button', { name: /submit answer/i }))
 
-    await waitFor(() => expect(postBody).toEqual({ answer: 'We have real traction.' }))
+    await waitFor(() => expect(postBody).toEqual({ answer: 'We have real traction.', round: 1 }))
   })
 
   it('routes to the scorecard when the answer response includes pitch_scorecard', async () => {
@@ -228,6 +229,56 @@ describe('ArenaPage', () => {
     expect(await screen.findByText(/your answer was saved/i)).toBeInTheDocument()
     expect(screen.queryByText(/503/)).not.toBeInTheDocument()
     expect(screen.getByLabelText('Your response')).toHaveValue('My real answer.')
+  })
+
+  it.each([
+    { kind: 'conflict', status: 409, message: 'This round was already played.', again: false },
+    { kind: 'validation', status: 422, message: 'Too long.', again: true },
+    { kind: 'network', status: null, message: 'Could not reach the server.', again: true },
+  ])('does not claim a refused answer was saved ($kind)', async ({ again, ...error }) => {
+    const queryClient = newTestClient()
+    const get = vi.spyOn(apiClient, 'get').mockImplementation((path: string) => {
+      if (path.endsWith('/conversation')) {
+        return Promise.resolve({ simulation_id: SIMULATION_ID, events: [] }) as never
+      }
+      return Promise.resolve(baseSimulationState()) as never
+    })
+    vi.spyOn(apiClient, 'post').mockRejectedValue(error)
+
+    const user = userEvent.setup()
+    renderArena(queryClient)
+    await user.type(await screen.findByLabelText('Your response'), 'My answer.')
+    const loads = get.mock.calls.length
+    await user.click(screen.getByRole('button', { name: /submit answer/i }))
+
+    expect(await screen.findByText(error.message)).toBeInTheDocument()
+    expect(screen.queryByText(/was saved/i)).not.toBeInTheDocument()
+    expect(Boolean(screen.queryByRole('button', { name: /try again/i }))).toBe(again)
+    // The page loads what is really there: state and conversation.
+    await waitFor(() => expect(get.mock.calls.length).toBe(loads + 2))
+  })
+
+  it('loads every page of a long conversation', async () => {
+    const event = (sequence: number, content: string) => ({
+      sequence,
+      event_type: 'judge_question',
+      content,
+      round: sequence,
+      metadata: {},
+    })
+    vi.spyOn(apiClient, 'get').mockImplementation((path: string) => {
+      if (path.endsWith('/conversation')) {
+        return Promise.resolve({ events: [event(1, 'Old question')], next_after: 1 }) as never
+      }
+      if (path.endsWith('/conversation?after=1')) {
+        return Promise.resolve({ events: [event(2, 'Newest question')], next_after: null }) as never
+      }
+      return Promise.resolve(baseSimulationState()) as never
+    })
+
+    renderArena(newTestClient())
+
+    expect((await screen.findAllByText('Newest question')).length).toBeGreaterThan(0)
   })
 
   it('redirects to the correct screen when the simulation is no longer in PITCH_BATTLE', async () => {

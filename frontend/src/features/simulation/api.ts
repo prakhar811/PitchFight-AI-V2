@@ -28,11 +28,23 @@ export function useSimulation(simulationId: string | undefined) {
   })
 }
 
+// The server sends long conversations in pages. The screens need all of it:
+// the current question is at the end, the retry options are all over.
+async function fetchConversation(simulationId: string): Promise<ConversationReplayResponse> {
+  const path = `/simulations/${simulationId}/conversation`
+  let page = await apiClient.get<ConversationReplayResponse>(path)
+  const events = [...page.events]
+  while (page.next_after) {
+    page = await apiClient.get<ConversationReplayResponse>(`${path}?after=${page.next_after}`)
+    events.push(...page.events)
+  }
+  return { ...page, events }
+}
+
 export function useConversation(simulationId: string | undefined) {
   return useQuery({
     queryKey: queryKeys.simulations.conversation(simulationId ?? ''),
-    queryFn: () =>
-      apiClient.get<ConversationReplayResponse>(`/simulations/${simulationId}/conversation`),
+    queryFn: () => fetchConversation(simulationId ?? ''),
     enabled: Boolean(simulationId),
   })
 }
@@ -68,12 +80,24 @@ function useSimulationCacheUpdater(simulationId: string) {
   }
 }
 
+// After an error the server may be further than this page: the message can be
+// saved, or another tab may have moved on. Load what is really there.
+function useSimulationReload(simulationId: string) {
+  const queryClient = useQueryClient()
+  return () => {
+    queryClient.invalidateQueries({ queryKey: queryKeys.simulations.state(simulationId) })
+    queryClient.invalidateQueries({ queryKey: queryKeys.simulations.conversation(simulationId) })
+  }
+}
+
 export function useSubmitAnswer(simulationId: string) {
   const updateCache = useSimulationCacheUpdater(simulationId)
+  const reload = useSimulationReload(simulationId)
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (payload: AnswerActionRequest) =>
       apiClient.post<AnswerActionResponse>(`/simulations/${simulationId}/answer`, payload),
+    onError: reload,
     onSuccess: (data) => {
       updateCache(data.simulation)
       if (data.pitch_scorecard) {
@@ -88,19 +112,23 @@ export function useSubmitAnswer(simulationId: string) {
 
 export function useSubmitRetry(simulationId: string) {
   const updateCache = useSimulationCacheUpdater(simulationId)
+  const reload = useSimulationReload(simulationId)
   return useMutation({
     mutationFn: (payload: RetryActionRequest) =>
       apiClient.post<RetryActionResponse>(`/simulations/${simulationId}/retry`, payload),
+    onError: reload,
     onSuccess: (data) => updateCache(data.simulation),
   })
 }
 
 export function useSubmitDeal(simulationId: string) {
   const updateCache = useSimulationCacheUpdater(simulationId)
+  const reload = useSimulationReload(simulationId)
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (payload: DealActionRequest) =>
       apiClient.post<DealActionResponse>(`/simulations/${simulationId}/deal`, payload),
+    onError: reload,
     onSuccess: (data) => {
       updateCache(data.simulation)
       if (data.deal_scorecard || data.final_scorecard) {
@@ -112,9 +140,11 @@ export function useSubmitDeal(simulationId: string) {
 
 export function useCompleteSimulation(simulationId: string) {
   const updateCache = useSimulationCacheUpdater(simulationId)
+  const reload = useSimulationReload(simulationId)
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: () => apiClient.post<CompleteActionResponse>(`/simulations/${simulationId}/complete`, {}),
+    onError: reload,
     onSuccess: (data) => {
       updateCache(data.simulation)
       queryClient.invalidateQueries({ queryKey: queryKeys.simulations.scorecards(simulationId) })

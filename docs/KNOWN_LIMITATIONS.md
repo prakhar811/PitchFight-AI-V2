@@ -2,7 +2,7 @@
 
 What is known to be wrong or missing as of 2027-01-01, and the phase that should fix it. The AI findings come from the live checks in [MODEL_EVALUATION.md](./MODEL_EVALUATION.md).
 
-Code for phases 15 to 17 already exists as a tested baseline. Those phases are not officially complete.
+Code for phases 16 and 17 already exists as a tested baseline. Those phases are not officially complete.
 
 ## Scoring and deals (Phase 14)
 
@@ -32,6 +32,20 @@ Still open:
 - Two scoring requests at once no longer cause a 500.
 - Messages starting with `$`, such as "$25k for 4%", were saved without their text. Messages lost before this fix can't be recovered.
 
+## Fixed in Phase 15
+
+- A failed first question no longer leaves an unplayable simulation behind.
+- Sending an answer, retry or deal message again no longer saves it twice or plays two rounds.
+- Completing and starting a deal at the same moment can't leave a completed simulation in the deal phase.
+- Text over 4,000 characters is refused instead of being judged on its first part.
+- A retry must be of an answer that was really given.
+- An unsupported judge version is a 409 and an unreachable database a 503. Both were a 500.
+- Simulations can be read and played while Redis is down.
+- `/scores` works, and long conversations come in pages.
+- A test checks that the frontend's types match the backend.
+
+[API reference](./architecture/API_REFERENCE.md) has the details.
+
 ## AI behavior
 
 | Limitation | Phase |
@@ -46,11 +60,13 @@ Still open:
 
 | Limitation | Phase |
 |---|---|
-| An unknown prompt version (`PromptVersionNotFoundError`) returns HTTP 500 | 15 |
-| Answers have no length limit in the API. Only the first 4,000 characters are used | 15 |
-| `/api/v1/scores` is an empty placeholder. Scorecards come from `/simulations/{id}/scorecards` | 15 |
-| Two scoring requests at once both call the model, though only one scorecard is saved | 16 |
-| If the first question fails, the simulation exists without one | 16 |
+| Two identical requests at once can both call the model, though only one result is saved | 16 |
+| Two different messages for the same round at the same moment are both saved. The judge replies once, and scoring sees both | 16 |
+| An answer edited after a failed request is saved next to the first version. Scoring sees both | 16 |
+| Two start requests create two simulations | 16 |
+| If the server itself stops while starting a simulation, one without a question can remain. It can't be played or removed | 16 |
+| No limit on login attempts, or on the number of retries and deal rounds. Each of those rounds calls the model | 16 |
+| Pitches and simulations can't be deleted through the API | 17 |
 | Logging is not configured, so successful AI calls leave no visible log | 16 |
 | No automatic retry after provider errors and no fallback model, by design | 16 |
 
@@ -59,5 +75,5 @@ Still open:
 | Limitation | Phase |
 |---|---|
 | The deal decision, outcome, checked calculations and missing-evidence notes are in the API but not shown | 17 |
-| `types/api.ts` copies the backend schemas by hand, and nothing checks that they match | 17 |
+| The app shows only the latest 50 simulations, and has no screen for `/scores` | 17 |
 | Browser tests are started by hand, and there is no CI | 17 |

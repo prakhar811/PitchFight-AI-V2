@@ -6,9 +6,9 @@ PitchFight AI is an AI founder pressure arena: student builders practice startup
 
 ## Status
 
-Phases 0 to 13 are complete: database, authentication, simulation engine, prompts, model serving and the AI orchestrator. Phase 14 (scoring and deals) is built and tested, and was checked on a real model. Deal scores are still weak: see [known limitations](docs/KNOWN_LIMITATIONS.md).
+Phases 0 to 13 are complete: database, authentication, simulation engine, prompts, model serving and the AI orchestrator. Phase 14 (scoring and deals) is built and tested, and was checked on a real model. Deal scores are still weak: see [known limitations](docs/KNOWN_LIMITATIONS.md). Phase 15 (the simulation API) is built and tested with the fake model.
 
-The repository also holds a working **implementation baseline** for later phases: the simulation API, reliability work and the React frontend. It is tested, but those phases are not officially finished. Known gaps and the phase that owns each one are in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+The repository also holds a working **implementation baseline** for later phases: reliability work and the React frontend. It is tested, but those phases are not officially finished. Known gaps and the phase that owns each one are in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## Layout
 
@@ -63,6 +63,7 @@ The browser tests are described in the [frontend README](frontend/README.md). No
 
 ## Documentation
 
+- [API reference](docs/architecture/API_REFERENCE.md)
 - [AI orchestrator](docs/architecture/AI_ORCHESTRATOR_GUIDE.md), [scoring and deals](docs/architecture/SCORING_GUIDE.md), [prompts](docs/architecture/PROMPT_SYSTEM_GUIDE.md), [model abstraction](docs/architecture/MODEL_ABSTRACTION_GUIDE.md), [reliability](docs/architecture/PHASE_16_RELIABILITY.md)
 - [Model evaluation](docs/MODEL_EVALUATION.md) and [benchmarks](docs/MODEL_BENCHMARKS.md)
 - [Model serving](inference/README.md) and [local databases](infra/README.md)

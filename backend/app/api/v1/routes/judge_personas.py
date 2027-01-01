@@ -6,11 +6,10 @@ to render judge selection.
 """
 
 from fastapi import APIRouter, Depends
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.postgres import get_db
-from app.models import JudgePersona
+from app.repositories.judge_persona_repository import JudgePersonaRepository
 from app.schemas.judge_persona import JudgePersonaRead
 
 router = APIRouter()
@@ -18,7 +17,6 @@ router = APIRouter()
 
 @router.get("", response_model=list[JudgePersonaRead])
 async def list_judge_personas(session: AsyncSession = Depends(get_db)) -> list[JudgePersonaRead]:
-    result = await session.execute(
-        select(JudgePersona).where(JudgePersona.active.is_(True)).order_by(JudgePersona.created_at)
-    )
-    return [JudgePersonaRead.model_validate(persona) for persona in result.scalars().all()]
+    """The judges you can choose. Send `persona_type` to start a simulation."""
+    personas = await JudgePersonaRepository(session).list_active()
+    return [JudgePersonaRead.model_validate(persona) for persona in personas]

@@ -1,4 +1,4 @@
-import type { PitchCreate } from '../../types/api'
+import { MAX_MESSAGE_CHARS, MAX_NAME_CHARS, type PitchCreate } from '../../types/api'
 
 export interface FieldMeta {
   key: keyof PitchCreate
@@ -13,8 +13,8 @@ export interface FieldMeta {
 // Order matters: the two short required fields pair up on one row, then
 // the long-form ones span the full width, then the optional pairs — which
 // keeps the two-column desktop grid balanced (reference 07).
-// Soft limits are guidance only — the backend places no max-length
-// constraint on these Text columns, so counters never block submission.
+// Soft limits are guidance only, so counters never block submission. The
+// backend's real limits are much higher (see maxFieldChars).
 export const PITCH_FIELDS: FieldMeta[] = [
   { key: 'startup_name', label: 'Startup name', required: true, placeholder: 'StudyPlanner AI', softLimit: 60 },
   {
@@ -75,3 +75,7 @@ export const PITCH_FIELDS: FieldMeta[] = [
 export const REQUIRED_PITCH_FIELDS = PITCH_FIELDS.filter((field) => field.required).map(
   (f) => f.key,
 )
+
+export function maxFieldChars(key: keyof PitchCreate): number {
+  return key === 'startup_name' ? MAX_NAME_CHARS : MAX_MESSAGE_CHARS
+}

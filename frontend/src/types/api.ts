@@ -1,6 +1,10 @@
 // Mirrors real backend schemas (backend/app/schemas/*.py). Never invent
 // fields that don't exist on the real response models.
 
+// The backend's limits (backend/app/schemas/common.py). Longer text is refused.
+export const MAX_MESSAGE_CHARS = 4000
+export const MAX_NAME_CHARS = 255
+
 // Python Decimals arrive as JSON strings, e.g. "82.50". Convert with Number()
 // before comparing or rounding: as text, "9.50" > "85.00".
 export type DecimalString = string
@@ -186,6 +190,9 @@ export interface StartSimulationResponse {
 
 export interface AnswerActionRequest {
   answer: string
+  // The round being answered (battle_round_count), so that a late or repeated
+  // request can't answer the next question.
+  round?: number
 }
 
 export interface AnswerActionResponse {
@@ -213,6 +220,8 @@ export interface RetryActionResponse {
 export interface DealActionRequest {
   message: string
   finalize: boolean
+  // The round this message opens: deal_round_count + 1.
+  round?: number
 }
 
 export type DealDecision = 'ACCEPT' | 'REJECT' | 'COUNTER' | 'DISCUSS'
@@ -258,6 +267,8 @@ export interface ConversationEventRead {
 export interface ConversationReplayResponse {
   simulation_id: string
   events: ConversationEventRead[]
+  // Send as `after` for the next page. null on the last page.
+  next_after: number | null
 }
 
 export interface ScorecardListResponse {

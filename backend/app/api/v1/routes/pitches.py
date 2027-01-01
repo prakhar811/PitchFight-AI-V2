@@ -9,16 +9,17 @@ docs/architecture/PHASE_16_RELIABILITY.md).
 
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_user
+from app.api.openapi import NOT_FOUND, UNAUTHORIZED, Offset
 from app.database.postgres import get_db
 from app.models import User
 from app.repositories.pitch_repository import PitchRepository
 from app.schemas.pitch import PitchCreate, PitchRead, PitchUpdate
 
-router = APIRouter()
+router = APIRouter(responses=UNAUTHORIZED)
 
 
 @router.post("", response_model=PitchRead, status_code=status.HTTP_201_CREATED)
@@ -34,14 +35,19 @@ async def create_pitch(
 
 @router.get("", response_model=list[PitchRead])
 async def list_pitches(
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: Offset = 0,
     current_user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ) -> list[PitchRead]:
-    pitches = await PitchRepository(session).list_by_user(current_user.id)
+    """Your pitches, newest first."""
+    pitches = await PitchRepository(session).list_by_user(
+        current_user.id, limit=limit, offset=offset
+    )
     return [PitchRead.model_validate(pitch) for pitch in pitches]
 
 
-@router.get("/{pitch_id}", response_model=PitchRead)
+@router.get("/{pitch_id}", response_model=PitchRead, responses=NOT_FOUND)
 async def get_pitch(
     pitch_id: uuid.UUID,
     current_user: User = Depends(get_current_user),
@@ -53,13 +59,14 @@ async def get_pitch(
     return PitchRead.model_validate(pitch)
 
 
-@router.patch("/{pitch_id}", response_model=PitchRead)
+@router.patch("/{pitch_id}", response_model=PitchRead, responses=NOT_FOUND)
 async def update_pitch(
     pitch_id: uuid.UUID,
     payload: PitchUpdate,
     current_user: User = Depends(get_current_user),
     session: AsyncSession = Depends(get_db),
 ) -> PitchRead:
+    """Changes the fields sent. Simulations already started keep the old text."""
     repository = PitchRepository(session)
     pitch = await repository.get_by_id_for_user(pitch_id, current_user.id)
     if pitch is None:

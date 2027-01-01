@@ -14,7 +14,8 @@ import { useSimulationRouteGuard } from '../simulation/simulationRouting'
 import { ThinkingState } from '../arena/ThinkingState'
 import { JUDGE_DISPLAY_NAME, judgeAssetUrl } from '../../lib/judgeAssets'
 import type { JudgePersonaType } from '../../lib/judgeAssets'
-import type { ConversationEventRead } from '../../types/api'
+import { isMessageSaved } from '../../lib/apiError'
+import { MAX_MESSAGE_CHARS, type ConversationEventRead } from '../../types/api'
 
 interface AnswerOption {
   event: ConversationEventRead
@@ -135,6 +136,7 @@ export function RetryPage() {
               onChange={(event) => setRetryAnswer(event.target.value)}
               placeholder="Sharpen your response with specifics and evidence…"
               rows={5}
+              maxLength={MAX_MESSAGE_CHARS}
               disabled={submitRetry.isPending}
             />
 
@@ -164,7 +166,11 @@ export function RetryPage() {
             {submitRetry.error && !submitRetry.isPending && (
               <ErrorState
                 error={submitRetry.error}
-                fallbackMessage="Couldn't get feedback just now — your answers are safe, try again."
+                fallbackMessage={
+                  isMessageSaved(submitRetry.error)
+                    ? "Couldn't get feedback just now — your answers are safe, try again."
+                    : undefined
+                }
                 onRetry={handleSubmit}
               />
             )}

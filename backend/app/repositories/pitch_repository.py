@@ -58,7 +58,7 @@ class PitchRepository(BaseRepository):
         result = await self.session.execute(
             select(Pitch)
             .where(Pitch.user_id == user_id)
-            .order_by(Pitch.created_at.desc())
+            .order_by(Pitch.created_at.desc(), Pitch.id)
             .limit(clamp_limit(limit))
             .offset(offset)
         )
