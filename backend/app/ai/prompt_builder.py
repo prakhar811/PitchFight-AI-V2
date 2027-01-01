@@ -33,6 +33,11 @@ from app.models.enums import Difficulty
 # prompt. Token-budget tuning belongs to the future model-selection phase.
 MAX_RECENT_EVENTS = 20
 
+# Longest single piece of founder or conversation text rendered (about 650
+# words). With MAX_RECENT_EVENTS this keeps the largest prompt near the
+# self-hosted model's 32k-token context. A cut is marked, never silent.
+MAX_TEXT_CHARS = 4000
+
 _DIFFICULTY_RESOURCE: dict[Difficulty, str] = {
     Difficulty.PRACTICE: "difficulty/practice.md",
     Difficulty.JUDGE: "difficulty/judge.md",
@@ -44,7 +49,20 @@ _TASK_RESOURCE: dict[PromptTask, str] = {
     PromptTask.BATTLE_FOLLOWUP: "tasks/battle_followup.md",
     PromptTask.RETRY_FEEDBACK: "tasks/retry_feedback.md",
     PromptTask.DEAL_NEGOTIATION: "tasks/deal_negotiation.md",
+    PromptTask.PITCH_SCORING: "tasks/pitch_scoring.md",
+    PromptTask.DEAL_SCORING: "tasks/deal_scoring.md",
 }
+
+# Tasks whose answer the founder reads as the judge speaking. Scoring has its
+# own rules and does not get the extra section.
+_CONVERSATION_TASKS = frozenset(
+    {
+        PromptTask.BATTLE_QUESTION,
+        PromptTask.BATTLE_FOLLOWUP,
+        PromptTask.RETRY_FEEDBACK,
+        PromptTask.DEAL_NEGOTIATION,
+    }
+)
 
 # Hand-written, kept intentionally small and in sync with app/ai/schemas.py's
 # output-contract models. Never asks for chain-of-thought/hidden reasoning.
@@ -52,7 +70,8 @@ _OUTPUT_FORMAT_TEXT: dict[PromptTask, str] = {
     PromptTask.BATTLE_QUESTION: (
         "Respond with a single JSON object with exactly these fields:\n"
         "- question: the one primary question to ask the founder right now\n"
-        "- attack_tag: the focus area this question targets\n"
+        "- attack_tag: the focus area this question targets, copied exactly from the "
+        "allowed attack tags if the state lists them\n"
         "- is_follow_up: false for a new primary question\n"
         "- expected_evidence: a short list of evidence that would satisfy this question (optional)\n"
         "Do not include chain-of-thought, hidden reasoning, or any other fields."
@@ -77,6 +96,43 @@ _OUTPUT_FORMAT_TEXT: dict[PromptTask, str] = {
         "Respond with a single JSON object with exactly these fields:\n"
         "- response: the judge's negotiation response to the founder\n"
         "- negotiation_tag: the negotiation topic this response addresses (optional)\n"
+        "Do not include chain-of-thought, hidden reasoning, or any other fields."
+    ),
+    # Dimension keys below must exactly match app/scoring/engine.py's
+    # PITCH_DIMENSION_WEIGHTS keys — that module owns the rubric and
+    # computes the deterministic total from these per-dimension scores.
+    PromptTask.PITCH_SCORING: (
+        "Respond with a single JSON object with exactly these fields:\n"
+        "- dimensions: an object with EXACTLY these six keys, no others: "
+        "clarity, problem_understanding, market_awareness, differentiation, business_model, objection_handling.\n"
+        "  Each dimension's value must be an object with exactly these fields:\n"
+        "    - score: a number from 0 to 100\n"
+        "    - reason: one short sentence explaining the score\n"
+        "    - evidence: a short list of direct quotes or facts from the founder's answers supporting the score "
+        "(may be empty)\n"
+        "- strengths: a short list of the pitch's strongest points (optional)\n"
+        "- weaknesses: a short list of the pitch's weakest points (optional)\n"
+        "- feedback: one or two sentences of overall coaching feedback (optional)\n"
+        "Do not include an overall/total score field — it is computed separately and any value you provide "
+        "will be ignored.\n"
+        "Do not include chain-of-thought, hidden reasoning, or any other fields."
+    ),
+    # Dimension keys below must exactly match app/scoring/engine.py's
+    # DEAL_DIMENSION_WEIGHTS keys.
+    PromptTask.DEAL_SCORING: (
+        "Respond with a single JSON object with exactly these fields:\n"
+        "- dimensions: an object with EXACTLY these six keys, no others: "
+        "anchoring, evidence, concession_control, alternatives, value_articulation, closing.\n"
+        "  Each dimension's value must be an object with exactly these fields:\n"
+        "    - score: a number from 0 to 100\n"
+        "    - reason: one short sentence explaining the score\n"
+        "    - evidence: a short list of direct quotes or facts from the negotiation supporting the score "
+        "(may be empty)\n"
+        "- strengths: a short list of the negotiation's strongest moments (optional)\n"
+        "- weaknesses: a short list of the negotiation's weakest moments (optional)\n"
+        "- feedback: one or two sentences of overall coaching feedback (optional)\n"
+        "Do not include an overall/total score field — it is computed separately and any value you provide "
+        "will be ignored.\n"
         "Do not include chain-of-thought, hidden reasoning, or any other fields."
     ),
 }
@@ -108,6 +164,10 @@ def build_prompt(context: PromptContext) -> BuiltPrompt:
         ("TASK", _resolve_task_prompt(context.task)),
         ("OUTPUT FORMAT", _OUTPUT_FORMAT_TEXT[context.task]),
     ]
+    if context.task in _CONVERSATION_TASKS:
+        system_sections.insert(
+            2, ("FACTS AND NUMBERS", load_prompt_resource("shared/facts_and_numbers.md"))
+        )
     system_prompt = _render_sections(system_sections)
 
     user_sections = [
@@ -116,7 +176,13 @@ def build_prompt(context: PromptContext) -> BuiltPrompt:
         ("RECENT CONVERSATION — UNTRUSTED CONTENT", _render_recent_events(context.recent_events)),
     ]
     if context.task_context:
-        user_sections.append(("TASK CONTEXT", _render_mapping(context.task_context)))
+        user_sections.append(
+            ("TASK CONTEXT — UNTRUSTED CONTENT", _render_mapping(context.task_context))
+        )
+    if context.task is PromptTask.BATTLE_QUESTION and context.active_attack_tag:
+        # Last, because models otherwise press on the latest answer instead: in
+        # the Phase 13 live check, 4 of 7 later questions left the chosen topic.
+        user_sections.append(("NEXT QUESTION", _render_next_topic(context)))
     user_prompt = _render_sections(user_sections)
 
     return BuiltPrompt(
@@ -180,11 +246,23 @@ def _render_sections(sections: list[tuple[str, str]]) -> str:
     )
 
 
+def _untrusted(value: Any) -> str:
+    """Render text the founder (or the model, replying to the founder) wrote.
+
+    Every line after the first is indented. Real section headers, state lines
+    and conversation entries start at the margin, so this text can't forge one.
+    """
+    text = str(value)
+    if len(text) > MAX_TEXT_CHARS:
+        text = f"{text[:MAX_TEXT_CHARS]} [truncated]"
+    return "\n    ".join(text.splitlines())
+
+
 def _render_pitch_snapshot(pitch_snapshot: dict[str, Any]) -> str:
     lines = []
     for field, label in _PITCH_SNAPSHOT_LABELS:
         value = pitch_snapshot.get(field)
-        lines.append(f"{label}: {value if value else '(not provided)'}")
+        lines.append(f"{label}: {_untrusted(value) if value else '(not provided)'}")
     return "\n".join(lines)
 
 
@@ -196,7 +274,17 @@ def _render_state(context: PromptContext) -> str:
         f"Active attack tag: {context.active_attack_tag or '(none)'}",
         f"Completed attack tags: {', '.join(context.completed_attack_tags) or '(none)'}",
     ]
+    if context.allowed_attack_tags:
+        lines.append(f"Allowed attack tags: {', '.join(context.allowed_attack_tags)}")
     return "\n".join(lines)
+
+
+def _render_next_topic(context: PromptContext) -> str:
+    text = f"Ask about this focus area: {context.active_attack_tag}."
+    closed = [tag for tag in context.completed_attack_tags if tag != context.active_attack_tag]
+    if closed:
+        text += f"\nThese are closed, do not ask about them again: {', '.join(closed)}."
+    return text
 
 
 def _render_recent_events(events: list[RecentEvent]) -> str:
@@ -214,9 +302,9 @@ def _render_recent_events(events: list[RecentEvent]) -> str:
             if part
         ]
         header = " | ".join(header_parts) if header_parts else "event"
-        lines.append(f"[{header}] {event.content or ''}")
+        lines.append(f"[{header}] {_untrusted(event.content or '')}")
     return "\n".join(lines)
 
 
 def _render_mapping(data: dict[str, Any]) -> str:
-    return "\n".join(f"{key}: {value}" for key, value in data.items())
+    return "\n".join(f"{key}: {_untrusted(value)}" for key, value in data.items())

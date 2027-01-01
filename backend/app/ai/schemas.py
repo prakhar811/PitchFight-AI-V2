@@ -12,11 +12,14 @@ are intent/contract types only.
 """
 
 import enum
-from typing import Any
+from typing import Annotated, Any
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from app.models.enums import Difficulty
+
+# Text the player or the workflow depends on: a blank answer is not an answer.
+NonBlankStr = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 
 class PromptTask(str, enum.Enum):
@@ -27,6 +30,8 @@ class PromptTask(str, enum.Enum):
     BATTLE_FOLLOWUP = "BATTLE_FOLLOWUP"
     RETRY_FEEDBACK = "RETRY_FEEDBACK"
     DEAL_NEGOTIATION = "DEAL_NEGOTIATION"
+    PITCH_SCORING = "PITCH_SCORING"
+    DEAL_SCORING = "DEAL_SCORING"
 
 
 class RecentEvent(BaseModel):
@@ -63,6 +68,9 @@ class PromptContext(BaseModel):
     deal_round: int = 0
     active_attack_tag: str | None = None
     completed_attack_tags: list[str] = []
+    # The tags this judge may use. When given, a battle question with any other
+    # tag is rejected. The caller owns the vocabulary.
+    allowed_attack_tags: list[str] = []
 
     recent_events: list[RecentEvent] = []
 
@@ -96,8 +104,8 @@ class BuiltPrompt(BaseModel):
 class BattleQuestionOutput(BaseModel):
     """Expected output shape for BATTLE_QUESTION / BATTLE_FOLLOWUP."""
 
-    question: str
-    attack_tag: str
+    question: NonBlankStr
+    attack_tag: NonBlankStr
     is_follow_up: bool = False
     expected_evidence: list[str] = []
 
@@ -105,7 +113,7 @@ class BattleQuestionOutput(BaseModel):
 class RetryFeedbackOutput(BaseModel):
     """Expected output shape for RETRY_FEEDBACK. Coaching only — no score."""
 
-    feedback: str
+    feedback: NonBlankStr
     improved: bool
     remaining_gap: str | None = None
 
@@ -113,8 +121,52 @@ class RetryFeedbackOutput(BaseModel):
 class DealNegotiationOutput(BaseModel):
     """Expected output shape for DEAL_NEGOTIATION."""
 
-    response: str
+    response: NonBlankStr
     negotiation_tag: str | None = None
+
+
+# ---------------------------------------------------------------------------
+# Scoring (Phase 14) structured output contracts.
+#
+# The model evaluates each rubric dimension and supplies a score/reason/
+# evidence per dimension — that's it. It never supplies (and these schemas
+# never define a field for) an overall/total score: the deterministic
+# ScoringEngine (app/scoring/engine.py) computes that in Python from these
+# per-dimension scores, so there is nothing here for it to "trust" or
+# "ignore" — an extra field the model invents anyway is dropped by
+# Pydantic's default extra="ignore" behavior.
+# ---------------------------------------------------------------------------
+
+
+class DimensionEvaluation(BaseModel):
+    """One rubric dimension's AI-supplied evaluation. `score` is validated
+    to the 0-100 range here; which dimension keys are actually required for
+    a given rubric (pitch vs deal) is a scoring-domain concern, checked by
+    app/scoring/engine.py, not here."""
+
+    score: float = Field(ge=0, le=100)
+    reason: str
+    evidence: list[str] = []
+
+
+class PitchScoringOutput(BaseModel):
+    """Expected output shape for PITCH_SCORING. `dimensions` keys are
+    validated against the pitch rubric by ScoringEngine, not here."""
+
+    dimensions: dict[str, DimensionEvaluation]
+    strengths: list[str] = []
+    weaknesses: list[str] = []
+    feedback: str | None = None
+
+
+class DealScoringOutput(BaseModel):
+    """Expected output shape for DEAL_SCORING. `dimensions` keys are
+    validated against the deal rubric by ScoringEngine, not here."""
+
+    dimensions: dict[str, DimensionEvaluation]
+    strengths: list[str] = []
+    weaknesses: list[str] = []
+    feedback: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -144,6 +196,9 @@ class BaseGenerationRequest(BaseModel):
     deal_round: int = 0
     active_attack_tag: str | None = None
     completed_attack_tags: list[str] = []
+    # The tags this judge may use. When given, a battle question with any other
+    # tag is rejected. The caller owns the vocabulary.
+    allowed_attack_tags: list[str] = []
 
     recent_events: list[RecentEvent] = []
 
@@ -159,12 +214,31 @@ class BattleFollowupRequest(BaseGenerationRequest):
 
 
 class RetryFeedbackRequest(BaseGenerationRequest):
+    # What the judge had asked. None when the caller can't tell.
+    question: str | None = None
     original_answer: str
     retry_answer: str
 
 
 class DealNegotiationRequest(BaseGenerationRequest):
     founder_offer: str | None = None
+
+
+class PitchScoringRequest(BaseGenerationRequest):
+    """No task-specific fields — the full battle Q&A (and any retry
+    exchange) needed to score a pitch already flows through the shared
+    pitch_snapshot/recent_events/active+completed_attack_tags fields."""
+
+
+class DealScoringRequest(BaseGenerationRequest):
+    """Deal-specific scoring context. The negotiation conversation itself
+    flows through the shared recent_events field (same pattern as
+    DealNegotiationRequest) — these are the extra facts a transcript alone
+    doesn't carry."""
+
+    original_ask: str | None = None
+    final_terms: str | None = None
+    outcome: str | None = None
 
 
 # ---------------------------------------------------------------------------

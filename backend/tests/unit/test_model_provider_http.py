@@ -17,6 +17,7 @@ import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 
+from app.ai import AIOrchestrator, AIOutputParseError
 from app.ai.model_client import ModelClient
 from app.ai.model_errors import (
     ModelConfigurationError,
@@ -25,8 +26,16 @@ from app.ai.model_errors import (
     ModelTimeoutError,
     ModelUnavailableError,
 )
+from app.ai.model_router import ModelRouter
 from app.ai.providers import FakeModelClient, NvidiaModelClient, VLLMModelClient
-from app.ai.schemas import ModelRequest, ModelResponseFormat, ModelStreamChunk
+from app.ai.schemas import (
+    BattleFollowupRequest,
+    ModelRequest,
+    ModelResponseFormat,
+    ModelStreamChunk,
+)
+from app.api import deps
+from app.models.enums import Difficulty
 
 MODEL = "test-model"
 WORDS = ["What ", "evidence ", "supports ", "that?"]
@@ -44,6 +53,7 @@ class StubServer:
 
     def reset(self) -> None:
         self.mode = "ok"
+        self.answer = "".join(WORDS)
         self.requests: list[dict] = []
         self.auth_headers: list[str | None] = []
         self.client_disconnected = asyncio.Event()
@@ -80,7 +90,7 @@ class StubServer:
                     {
                         "index": 0,
                         "finish_reason": "stop",
-                        "message": {"role": "assistant", "content": "".join(WORDS)},
+                        "message": {"role": "assistant", "content": self.answer},
                     }
                 ],
                 "usage": {"prompt_tokens": 9, "completion_tokens": 4, "total_tokens": 13},
@@ -360,3 +370,86 @@ async def test_default_stream_falls_back_to_generate() -> None:
     delta, final = await _collect(FakeModelClient(response_content="hello"))
     assert delta.content_delta == "hello"
     assert final.is_final and final.finish_reason == "stop"
+
+
+# --- Provider selection by configuration ------------------------------------
+
+
+@pytest.fixture
+def configure(monkeypatch):
+    def _configure(alias: str, *, vllm: bool = True, nvidia: bool = True):
+        values = {
+            "MODEL_DEFAULT_ALIAS": alias,
+            "MODEL_NEMOTRON_BASE_URL": "http://vllm.test" if vllm else None,
+            "MODAL_KEY": "wk" if vllm else None,
+            "MODAL_SECRET": "ws" if vllm else None,
+            "NVIDIA_API_KEY": "nv" if nvidia else None,
+        }
+        for name, value in values.items():
+            monkeypatch.setattr(deps.settings, name, value)
+        monkeypatch.setattr(deps, "_model_router", None)
+        return deps.get_model_router()
+
+    return _configure
+
+
+@pytest.mark.parametrize(
+    ("alias", "expected"),
+    [("fake", FakeModelClient), ("nemotron", VLLMModelClient), ("nvidia", NvidiaModelClient)],
+)
+def test_configured_alias_selects_the_provider(configure, alias, expected) -> None:
+    assert isinstance(configure(alias).get_client(), expected)
+
+
+def test_providers_without_credentials_are_not_registered(configure) -> None:
+    router = configure("nvidia", vllm=False, nvidia=False)
+    assert router.registered_aliases == {"fake"}
+    with pytest.raises(ModelConfigurationError):
+        router.get_client()
+
+
+# --- The orchestrator on the real clients -----------------------------------
+
+
+async def _ask_followup(client: ModelClient):
+    router = ModelRouter(default_alias="provider")
+    router.register("provider", client)
+    return await AIOrchestrator(router).generate_battle_followup(
+        BattleFollowupRequest(
+            judge_config_version="skeptical_vc-v1",
+            difficulty=Difficulty.JUDGE,
+            pitch_snapshot={"startup_name": "Acme"},
+            current_phase="PITCH_BATTLE",
+            active_attack_tag="Moat",
+            prior_answer="We have 112 of 300 users left.",
+        )
+    )
+
+
+async def test_orchestrator_works_through_each_provider(client, stub) -> None:
+    stub.answer = '{"question": "Why you?", "attack_tag": "moat", "is_follow_up": false}'
+    result = await _ask_followup(client)
+    assert (result.question, result.attack_tag, result.is_follow_up) == ("Why you?", "Moat", True)
+
+    (sent,) = stub.requests
+    assert [message["role"] for message in sent["messages"]] == ["system", "user"]
+    assert "112 of 300" in sent["messages"][1]["content"]
+    assert "112 of 300" not in sent["messages"][0]["content"]
+    assert sent["response_format"] == {"type": "json_object"}
+
+
+@pytest.mark.parametrize(
+    ("mode", "error"),
+    [
+        ("ok", AIOutputParseError),  # the stub's default answer is prose
+        ("slow", ModelTimeoutError),
+        ("bad-request", ModelRequestError),
+        ("oom", ModelUnavailableError),
+    ],
+)
+@pytest.mark.parametrize("make_client", [_vllm, _nvidia])
+async def test_orchestrator_reports_each_providers_failures(stub, make_client, mode, error) -> None:
+    stub.mode = mode
+    with pytest.raises(error):
+        await _ask_followup(make_client(stub, default_timeout_seconds=0.4))
+    assert len(stub.requests) == 1  # never retried

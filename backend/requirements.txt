@@ -12,7 +12,7 @@ sqlalchemy[asyncio]
 asyncpg
 alembic
 
-pymongo[srv]
+pymongo[srv]>=4.9
 redis[hiredis]
 
 PyJWT

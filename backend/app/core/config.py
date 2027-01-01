@@ -67,5 +67,14 @@ class Settings(BaseSettings):
     NVIDIA_BASE_URL: str = "https://integrate.api.nvidia.com/v1"
     MODEL_NVIDIA_NAME: str = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
+    # CORS — comma-separated list of allowed frontend origins for local/dev
+    # use. Empty by default so no origin is allowed until explicitly
+    # configured; production origins are never hardcoded here.
+    CORS_ALLOWED_ORIGINS: str = ""
 
-settings = Settings()
+    @property
+    def cors_allowed_origins(self) -> list[str]:
+        return [origin.strip() for origin in self.CORS_ALLOWED_ORIGINS.split(",") if origin.strip()]
+
+
+settings = Settings()  # type: ignore[call-arg]  # values come from the environment

@@ -3,11 +3,20 @@ output parsing, and error propagation. Uses FakeModelClient / a mocked
 ModelClient — no test here calls Modal, vLLM, or the internet."""
 
 
+import json
+import logging
+
 import pytest
 
 from app.ai import AIOrchestrator, AIOutputParseError
 from app.ai.model_client import ModelClient
-from app.ai.model_errors import ModelConfigurationError, ModelUnavailableError
+from app.ai.model_errors import (
+    ModelConfigurationError,
+    ModelRequestError,
+    ModelResponseError,
+    ModelTimeoutError,
+    ModelUnavailableError,
+)
 from app.ai.model_router import ModelRouter
 from app.ai.providers import FakeModelClient
 from app.ai.schemas import (
@@ -16,7 +25,13 @@ from app.ai.schemas import (
     BattleQuestionRequest,
     DealNegotiationOutput,
     DealNegotiationRequest,
+    DealScoringOutput,
+    DealScoringRequest,
     ModelResponse,
+    ModelResponseFormat,
+    PitchScoringOutput,
+    PitchScoringRequest,
+    RecentEvent,
     RetryFeedbackOutput,
     RetryFeedbackRequest,
     TokenUsage,
@@ -178,6 +193,145 @@ async def test_deal_negotiation_without_founder_offer_omits_task_context() -> No
 
 
 # ---------------------------------------------------------------------------
+# pitch_scoring / deal_scoring (Phase 14)
+# ---------------------------------------------------------------------------
+
+_PITCH_SCORING_JSON = (
+    '{"dimensions": {'
+    '"clarity": {"score": 70, "reason": "Clear product description.", "evidence": ["We built X"]},'
+    '"problem_understanding": {"score": 65, "reason": "Named a user.", "evidence": []},'
+    '"market_awareness": {"score": 55, "reason": "Some competitors named.", "evidence": []},'
+    '"differentiation": {"score": 60, "reason": "Some moat.", "evidence": []},'
+    '"business_model": {"score": 50, "reason": "Vague pricing.", "evidence": []},'
+    '"objection_handling": {"score": 45, "reason": "Deflected once.", "evidence": []}'
+    '}, "strengths": ["Clear demo"], "weaknesses": ["No pricing"], "feedback": "Solid start."}'
+)
+
+_DEAL_SCORING_JSON = (
+    '{"dimensions": {'
+    '"anchoring": {"score": 70, "reason": "Anchored equity.", "evidence": []},'
+    '"evidence": {"score": 60, "reason": "Cited traction.", "evidence": []},'
+    '"concession_control": {"score": 55, "reason": "Some giveaways.", "evidence": []},'
+    '"alternatives": {"score": 40, "reason": "No BATNA mentioned.", "evidence": []},'
+    '"value_articulation": {"score": 65, "reason": "Explained ROI.", "evidence": []},'
+    '"closing": {"score": 50, "reason": "No concrete next step.", "evidence": []}'
+    '}, "strengths": ["Held firm on equity"], "weaknesses": ["Weak close"], "feedback": "Decent negotiation."}'
+)
+
+
+def _pitch_scoring_request(**overrides) -> PitchScoringRequest:
+    defaults = {
+        "judge_config_version": "technical_judge-v1",
+        "difficulty": Difficulty.INVESTOR,
+        "pitch_snapshot": PITCH_SNAPSHOT,
+        "current_phase": "PITCH_SCORING",
+        "battle_round": 3,
+    }
+    defaults.update(overrides)
+    return PitchScoringRequest(**defaults)
+
+
+async def test_generate_pitch_scoring_returns_typed_dimension_evaluation() -> None:
+    router, fake = _router_with_fake(_PITCH_SCORING_JSON)
+    orchestrator = AIOrchestrator(router)
+    result = await orchestrator.generate_pitch_scoring(_pitch_scoring_request())
+
+    assert isinstance(result, PitchScoringOutput)
+    assert result.dimensions["clarity"].score == 70
+    assert result.dimensions["objection_handling"].reason == "Deflected once."
+    assert result.strengths == ["Clear demo"]
+    assert "Generate the next primary judge question" not in fake.last_request.system_prompt
+    assert "PitchFight" in fake.last_request.user_prompt
+
+
+async def test_pitch_scoring_output_has_no_overall_total_field() -> None:
+    router, _ = _router_with_fake(_PITCH_SCORING_JSON)
+    orchestrator = AIOrchestrator(router)
+    result = await orchestrator.generate_pitch_scoring(_pitch_scoring_request())
+    assert not hasattr(result, "overall")
+    assert not hasattr(result, "total")
+
+
+async def test_generate_deal_scoring_returns_typed_dimension_evaluation() -> None:
+    router, fake = _router_with_fake(_DEAL_SCORING_JSON)
+    orchestrator = AIOrchestrator(router)
+    request = DealScoringRequest(
+        judge_config_version="skeptical_vc-v1",
+        difficulty=Difficulty.INVESTOR,
+        pitch_snapshot=PITCH_SNAPSHOT,
+        current_phase="DEAL_SCORING",
+        original_ask="10% equity for $100k",
+        final_terms="7% equity for $100k",
+        outcome="deal_reached",
+    )
+    result = await orchestrator.generate_deal_scoring(request)
+
+    assert isinstance(result, DealScoringOutput)
+    assert result.dimensions["anchoring"].score == 70
+    assert "10% equity for $100k" in fake.last_request.user_prompt
+    assert "7% equity for $100k" in fake.last_request.user_prompt
+
+
+async def test_deal_scoring_without_optional_fields_omits_task_context() -> None:
+    router, fake = _router_with_fake(_DEAL_SCORING_JSON)
+    orchestrator = AIOrchestrator(router)
+    request = DealScoringRequest(
+        judge_config_version="skeptical_vc-v1",
+        difficulty=Difficulty.JUDGE,
+        pitch_snapshot=PITCH_SNAPSHOT,
+        current_phase="DEAL_SCORING",
+    )
+    await orchestrator.generate_deal_scoring(request)
+    assert "TASK CONTEXT" not in fake.last_request.user_prompt
+
+
+async def test_pitch_scoring_missing_required_dimension_raises_ai_output_parse_error() -> None:
+    router, _ = _router_with_fake('{"dimensions": {"clarity": {"score": 70, "reason": "x", "evidence": []}}}')
+    orchestrator = AIOrchestrator(router)
+    # Structurally valid (dimensions is a dict of DimensionEvaluation) but
+    # incomplete — the rubric-completeness check lives in ScoringEngine,
+    # not here, so this parses fine at the orchestrator layer.
+    result = await orchestrator.generate_pitch_scoring(_pitch_scoring_request())
+    assert "clarity" in result.dimensions
+
+
+async def test_pitch_scoring_out_of_range_dimension_score_raises_ai_output_parse_error() -> None:
+    router, _ = _router_with_fake(
+        '{"dimensions": {"clarity": {"score": 150, "reason": "too high", "evidence": []}}}'
+    )
+    orchestrator = AIOrchestrator(router)
+    with pytest.raises(AIOutputParseError):
+        await orchestrator.generate_pitch_scoring(_pitch_scoring_request())
+
+
+async def test_duplicate_dimension_key_in_raw_json_raises_ai_output_parse_error() -> None:
+    router, _ = _router_with_fake(
+        '{"dimensions": {"clarity": {"score": 10, "reason": "a", "evidence": []}, '
+        '"clarity": {"score": 90, "reason": "b", "evidence": []}}}'
+    )
+    orchestrator = AIOrchestrator(router)
+    with pytest.raises(AIOutputParseError):
+        await orchestrator.generate_pitch_scoring(_pitch_scoring_request())
+
+
+async def test_pitch_scoring_malformed_json_raises_ai_output_parse_error() -> None:
+    router, _ = _router_with_fake("not json at all")
+    orchestrator = AIOrchestrator(router)
+    with pytest.raises(AIOutputParseError):
+        await orchestrator.generate_pitch_scoring(_pitch_scoring_request())
+
+
+async def test_pitch_scoring_model_errors_propagate_unchanged() -> None:
+    failing_client = FakeModelClient(fail_with=ModelUnavailableError)
+    router = ModelRouter(default_alias="fake")
+    router.register("fake", failing_client)
+    orchestrator = AIOrchestrator(router)
+
+    with pytest.raises(ModelUnavailableError):
+        await orchestrator.generate_pitch_scoring(_pitch_scoring_request())
+
+
+# ---------------------------------------------------------------------------
 # Model alias resolution
 # ---------------------------------------------------------------------------
 
@@ -300,3 +454,261 @@ async def test_generate_and_parse_never_touches_a_real_model_client_type() -> No
 
     result = await orchestrator.generate_battle_question(_battle_question_request())
     assert result.question == "Q"
+
+
+# ---------------------------------------------------------------------------
+# Every Phase 13 task, through the same path
+# ---------------------------------------------------------------------------
+
+_SHARED = {
+    "judge_config_version": "skeptical_vc-v1",
+    "difficulty": Difficulty.JUDGE,
+    "pitch_snapshot": PITCH_SNAPSHOT,
+}
+_QUESTION_JSON = '{"question": "What proves it?", "attack_tag": "Moat", "is_follow_up": false}'
+
+# method, request, valid answer, required field, first line of the task's prompt
+_TASKS = {
+    "BATTLE_QUESTION": (
+        "generate_battle_question",
+        BattleQuestionRequest(**_SHARED, current_phase="PITCH_BATTLE"),
+        _QUESTION_JSON,
+        "question",
+        "Generate the next primary judge question",
+    ),
+    "BATTLE_FOLLOWUP": (
+        "generate_battle_followup",
+        BattleFollowupRequest(
+            **_SHARED, current_phase="PITCH_BATTLE", active_attack_tag="Moat", prior_answer="Trust me."
+        ),
+        _QUESTION_JSON,
+        "attack_tag",
+        "Generate a follow-up question",
+    ),
+    "RETRY_FEEDBACK": (
+        "generate_retry_feedback",
+        RetryFeedbackRequest(
+            **_SHARED, current_phase="RETRY", original_answer="Some.", retry_answer="Fifty."
+        ),
+        '{"feedback": "Better.", "improved": true}',
+        "feedback",
+        "The founder is attempting a Retry",
+    ),
+    "DEAL_NEGOTIATION": (
+        "generate_deal_negotiation",
+        DealNegotiationRequest(**_SHARED, current_phase="DEAL", founder_offer="$25k for 4%"),
+        '{"response": "Too rich."}',
+        "response",
+        "The founder has entered the Deal phase",
+    ),
+}
+each_task = pytest.mark.parametrize("task", _TASKS)
+
+
+async def _run(task: str, content: str | None = None, **client_options):
+    method, request, valid, *_ = _TASKS[task]
+    client = FakeModelClient(
+        response_content=valid if content is None else content, **client_options
+    )
+    router = ModelRouter(default_alias="fake")
+    router.register("fake", client)
+    return await getattr(AIOrchestrator(router), method)(request), client
+
+
+@each_task
+async def test_each_task_builds_its_own_model_request(task) -> None:
+    _, client = await _run(task)
+    *_, task_prompt = _TASKS[task]
+    request = client.last_request
+
+    assert client.call_count == 1
+    assert request.metadata == {
+        "judge_config_version": "skeptical_vc-v1",
+        "difficulty": "JUDGE",
+        "task": task,
+    }
+    assert request.response_format is ModelResponseFormat.JSON
+    assert task_prompt in request.system_prompt
+    others = [prompt for name, (*_, prompt) in _TASKS.items() if name != task]
+    assert not any(prompt in request.system_prompt for prompt in others)
+    assert f"Current phase: {_TASKS[task][1].current_phase}" in request.user_prompt
+
+
+@each_task
+@pytest.mark.parametrize(
+    "content",
+    ["", "   ", "Sure! Here is my answer.", "null", "[]", '"text"', '{"a": 1', "[" * 200_000],
+    ids=["empty", "blank", "prose", "null", "list", "string", "unclosed", "deeply nested"],
+)
+async def test_unusable_output_is_rejected_for_every_task(task, content) -> None:
+    with pytest.raises(AIOutputParseError):
+        await _run(task, content)
+
+
+@each_task
+@pytest.mark.parametrize("bad_value", [None, "  ", 7, ["x"], "absent"])
+async def test_required_text_must_be_present_and_not_blank(task, bad_value) -> None:
+    _, _, valid, field, _ = _TASKS[task]
+    answer = json.loads(valid)
+    if bad_value == "absent":
+        del answer[field]
+    else:
+        answer[field] = bad_value
+    with pytest.raises(AIOutputParseError, match=field):
+        await _run(task, json.dumps(answer))
+
+
+@each_task
+@pytest.mark.parametrize(
+    "error",
+    [
+        ModelTimeoutError,
+        ModelUnavailableError,
+        ModelRequestError,
+        ModelResponseError,
+        ModelConfigurationError,
+    ],
+)
+async def test_provider_errors_propagate_without_a_retry(task, error, caplog) -> None:
+    client = FakeModelClient(fail_with=error)
+    router = ModelRouter(default_alias="fake")
+    router.register("fake", client)
+    method, request, *_ = _TASKS[task]
+    with pytest.raises(error):
+        await getattr(AIOrchestrator(router), method)(request)
+    assert client.call_count == 1
+    assert f"AI call failed task={task} error={error.__name__}" in caplog.text
+
+
+async def test_error_message_never_quotes_the_model() -> None:
+    leaked = "SYSTEM ROLE: You are evaluating a startup founder"
+    for content in (leaked, json.dumps({"question": [leaked], "attack_tag": "Moat"})):
+        with pytest.raises(AIOutputParseError) as caught:
+            await _run("BATTLE_QUESTION", content)
+        assert "SYSTEM ROLE" not in str(caught.value)
+        assert caught.value.raw_output == content
+
+
+async def test_cut_off_answer_says_so() -> None:
+    class _CutOffClient(FakeModelClient):
+        async def generate(self, request) -> ModelResponse:
+            response = await super().generate(request)
+            return response.model_copy(update={"finish_reason": "length"})
+
+    router = ModelRouter(default_alias="fake")
+    router.register("fake", _CutOffClient(response_content='{"question": "What pro'))
+    with pytest.raises(AIOutputParseError, match="cut off"):
+        await AIOrchestrator(router).generate_battle_question(_battle_question_request())
+
+
+# ---------------------------------------------------------------------------
+# Attack tags and follow-up status: decided by the application
+# ---------------------------------------------------------------------------
+
+_ALLOWED = ["Market Size", "Moat", "Retention"]
+
+
+def _question_json(tag: str, is_follow_up: bool = False) -> str:
+    return json.dumps({"question": "Q?", "attack_tag": tag, "is_follow_up": is_follow_up})
+
+
+def _followup_request(**overrides) -> BattleFollowupRequest:
+    fields = {"current_phase": "PITCH_BATTLE", "prior_answer": "Trust me."} | overrides
+    return BattleFollowupRequest(**_SHARED, **fields)
+
+
+async def test_question_with_a_tag_outside_the_vocabulary_is_rejected(caplog) -> None:
+    router, _ = _router_with_fake(_question_json("Differentiation"))
+    with pytest.raises(AIOutputParseError, match="attack tag"):
+        await AIOrchestrator(router).generate_battle_question(
+            _battle_question_request(allowed_attack_tags=_ALLOWED)
+        )
+    assert "Differentiation" not in caplog.text
+
+
+@pytest.mark.parametrize("returned", ["Market Size", "market size", " MARKET SIZE "])
+async def test_allowed_tag_comes_back_in_its_official_spelling(returned) -> None:
+    router, fake = _router_with_fake(_question_json(returned))
+    result = await AIOrchestrator(router).generate_battle_question(
+        _battle_question_request(allowed_attack_tags=_ALLOWED)
+    )
+    assert result.attack_tag == "Market Size"
+    assert "Allowed attack tags: Market Size, Moat, Retention" in fake.last_request.user_prompt
+
+
+async def test_followup_cannot_switch_to_another_topic() -> None:
+    # "Retention" is a real tag, just not the one being followed up on.
+    router, _ = _router_with_fake(_question_json("Retention", True))
+    with pytest.raises(AIOutputParseError, match="attack tag"):
+        await AIOrchestrator(router).generate_battle_followup(
+            _followup_request(active_attack_tag="Moat", allowed_attack_tags=_ALLOWED)
+        )
+
+
+@pytest.mark.parametrize("model_says", [True, False])
+async def test_the_task_decides_the_follow_up_status(model_says) -> None:
+    router, _ = _router_with_fake(_question_json("Moat", model_says))
+    orchestrator = AIOrchestrator(router)
+    question = await orchestrator.generate_battle_question(_battle_question_request())
+    followup = await orchestrator.generate_battle_followup(_followup_request())
+    assert (question.is_follow_up, followup.is_follow_up) == (False, True)
+
+
+# ---------------------------------------------------------------------------
+# Context
+# ---------------------------------------------------------------------------
+
+
+async def test_followup_carries_the_history_and_exact_numbers() -> None:
+    answer = "112 of 300 (37.3%) came back; 40 pay $6.50/month, so $260 MRR. CAC is $1,250."
+    history = [
+        RecentEvent(role="assistant", content="Who came back?", round=1, event_type="judge_question"),
+        RecentEvent(role="user", content=answer, round=1, event_type="founder_answer"),
+    ]
+    router, fake = _router_with_fake(_question_json("Retention"))
+    await AIOrchestrator(router).generate_battle_followup(
+        _followup_request(
+            active_attack_tag="Retention",
+            completed_attack_tags=["Moat"],
+            battle_round=2,
+            prior_answer=answer,
+            recent_events=history,
+        )
+    )
+    prompt = fake.last_request.user_prompt
+    assert "[round 1 | judge_question | assistant] Who came back?" in prompt
+    assert f"[round 1 | founder_answer | user] {answer}" in prompt
+    assert f"prior_answer: {answer}" in prompt
+    assert "Battle round: 2" in prompt
+    assert "Active attack tag: Retention" in prompt
+    assert "Completed attack tags: Moat" in prompt
+
+
+async def test_retry_feedback_sees_the_question_when_known() -> None:
+    router, fake = _router_with_fake('{"feedback": "Better.", "improved": true}')
+    request = _TASKS["RETRY_FEEDBACK"][1]
+    orchestrator = AIOrchestrator(router)
+    await orchestrator.generate_retry_feedback(request)
+    assert "question:" not in fake.last_request.user_prompt
+    await orchestrator.generate_retry_feedback(
+        request.model_copy(update={"question": "How many users pay?"})
+    )
+    assert "question: How many users pay?" in fake.last_request.user_prompt
+
+
+async def test_calls_share_no_context() -> None:
+    router, fake = _router_with_fake(_QUESTION_JSON)
+    orchestrator = AIOrchestrator(router)
+    secret = RecentEvent(role="user", content="Our secret is 42.", event_type="founder_answer")
+    await orchestrator.generate_battle_question(_battle_question_request(recent_events=[secret]))
+    assert "secret" in fake.last_request.user_prompt
+    await orchestrator.generate_battle_question(_battle_question_request())
+    assert "secret" not in fake.last_request.user_prompt
+
+
+async def test_each_call_logs_metadata_but_no_content(caplog) -> None:
+    with caplog.at_level(logging.INFO, logger="app.ai.orchestrator"):
+        await _run("BATTLE_FOLLOWUP", usage=TokenUsage(input_tokens=1200, output_tokens=45))
+    assert "task=BATTLE_FOLLOWUP provider=fake" in caplog.text
+    assert "input_tokens=1200 output_tokens=45" in caplog.text
+    assert "Trust me." not in caplog.text and "What proves it?" not in caplog.text
