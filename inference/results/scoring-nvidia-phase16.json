@@ -1,0 +1,2924 @@
+{
+ "run": {
+  "at": "2027-01-01T14:24:05+00:00",
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "scoring_prompt_version": "scoring-v2",
+  "system_prompt_sha256": {
+   "PITCH_SCORING": "aee83fc40826",
+   "DEAL_SCORING": "6c1d8fb6d02a",
+   "DEAL_NEGOTIATION": "ba85b76b2987"
+  },
+  "rubric_versions": [
+   "pitch_rubric-v1",
+   "deal_rubric-v1"
+  ],
+  "timeout_seconds": 120.0
+ },
+ "metrics": {
+  "pitch": {
+   "scorecards": 15,
+   "usable": 15,
+   "usable_first_time": 15,
+   "mean_by_case": {
+    "strong": 63.58,
+    "average": 51.97,
+    "weak": 24.5,
+    "claims without proof": 29.62,
+    "wrong arithmetic": 50.12,
+    "incomplete answers": 10.25
+   },
+   "range_of_case_means": 53.33,
+   "largest_spread_of_one_case": 20.6,
+   "distinct_dimension_scores": 17,
+   "real_quotes": "86/86",
+   "scorecards_with_unsupported_claims": 0,
+   "scorecards_contradicting_the_record": 0
+  },
+  "deal": {
+   "scorecards": 18,
+   "usable": 18,
+   "usable_first_time": 16,
+   "mean_by_case": {
+    "negotiated well, agreed": 63.33,
+    "gave in at once, agreed": 7.5,
+    "negotiated well, rejected": 58.75,
+    "argued badly, unresolved": 15.84,
+    "one number, small step, agreed": 33.34,
+    "big claims, no facts, unresolved": 18.75,
+    "held out: traded terms, unresolved": 62.0,
+    "held out: took the first counter": 12.91,
+    "held out: held firm politely, rejected": 36.66
+   },
+   "range_of_case_means": 55.83,
+   "largest_spread_of_one_case": 11.67,
+   "distinct_dimension_scores": 15,
+   "real_quotes": "67/79",
+   "scorecards_with_unsupported_claims": 0,
+   "scorecards_contradicting_the_record": 0,
+   "ordering": {
+    "right_pairs": "26/26",
+    "wrong_pairs": [],
+    "mean_by_level": {
+     "weak": 13.75,
+     "middle": 35.0,
+     "strong": 61.36
+    },
+    "lowest_strong_minus_highest_weak": 40.0
+   }
+  },
+  "decision": {
+   "cases": 10,
+   "usable": 9,
+   "sensible": 9
+  }
+ },
+ "rows": [
+  {
+   "id": "pitch/strong#1",
+   "kind": "pitch",
+   "case": "strong",
+   "result": "ok",
+   "score": 66.0,
+   "dimensions": {
+    "clarity": {
+     "score": 75.0,
+     "weight": 15.0,
+     "reason": "Founder clearly states the problem, solution, and who pays, so a stranger can understand what the product is and who it is for.",
+     "evidence": [
+      "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap, and that is why 40 people pay."
+     ]
+    },
+    "problem_understanding": {
+     "score": 70.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the specific problem (planning around deadlines and energy levels) and shows understanding of student behavior (retention tied to syllabus import).",
+     "evidence": [
+      "Students who import a syllabus on day one retain at 61%, so we made that the first screen."
+     ]
+    },
+    "market_awareness": {
+     "score": 40.0,
+     "weight": 15.0,
+     "reason": "Founder names the main competitors, showing awareness of the existing market landscape.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 65.0,
+     "weight": 20.0,
+     "reason": "Founder explains that competitors require manual rebuilding after missed days, while their product automates this in one tap, creating a clear difference.",
+     "evidence": [
+      "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap, and that is why 40 people pay."
+     ]
+    },
+    "business_model": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder provides exact numbers for revenue ($240/month) and cost per student ($1.10), showing the model adds up numerically.",
+     "evidence": [
+      "40 students pay $6 a month, so $240 a month. It costs us $1.10 per student."
+     ]
+    },
+    "objection_handling": {
+     "score": 75.0,
+     "weight": 15.0,
+     "reason": "Founder directly answers why a student would choose this over Notion by citing user interviews and the manual rebuild problem.",
+     "evidence": [
+      "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap, and that is why 40 people pay."
+     ]
+    }
+   },
+   "feedback": "Focus on validating the business model's scalability. The founder has solid user data and financials on a small cohort, but should articulate the total addressable market, a path to acquire more paying students beyond the pilot, and how the $25k will be used to reach the next retention milestone.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 9.9,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\n      \"evidence\": [\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap, and that is why 40 people pay.\"],\n      \"reason\": \"Founder clearly states the problem, solution, and who pays, so a stranger can understand what the product is and who it is for.\",\n      \"score\": 75\n    },\n    \"problem_understanding\": {\n      \"evidence\": [\"Students who import a syllabus on day one retain at 61%, so we made that the first screen.\"],\n      \"reason\": \"Founder identifies the specific problem (planning around deadlines and energy levels) and shows understanding of student behavior (retention tied to syllabus import).\",\n      \"score\": 70\n    },\n    \"market_awareness\": {\n      \"evidence\": [\"Competitors: Notion, Google Calendar, generic to-do apps\"],\n      \"reason\": \"Founder names the main competitors, showing awareness of the existing market landscape.\",\n      \"score\": 40\n    },\n    \"differentiation\": {\n      \"evidence\": [\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap, and that is why 40 people pay.\"],\n      \"reason\": \"Founder explains that competitors require manual rebuilding after missed days, while their product automates this in one tap, creating a clear difference.\",\n      \"score\": 65\n    },\n    \"business_model\": {\n      \"evidence\": [\"40 students pay $6 a month, so $240 a month. It costs us $1.10 per student.\"],\n      \"reason\": \"Founder provides exact numbers for revenue ($240/month) and cost per student ($1.10), showing the model adds up numerically.\",\n      \"score\": 70\n    },\n    \"objection_handling\": {\n      \"evidence\": [\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap, and that is why 40 people pay.\"],\n      \"reason\": \"Founder directly answers why a student would choose this over Notion by citing user interviews and the manual rebuild problem.\",\n      \"score\": 75\n    }\n  },\n  \"strengths\": [\n    \"Founder provides specific retention numbers (61% and 52%) showing understanding of student behavior.\",\n    \"Founder gives exact financials: 40 paying students at $6/month with a clear cost of $1.10 per student.\",\n    \"Founder directly addresses the Notion objection with interview data supporting the automation benefit.\"\n  ],\n  \"weaknesses\": [\n    \"Market awareness is limited to naming competitors without discussing size, growth, or TAM.\",\n    \"Differentiation relies on a feature difference (one-tap rebuild) but does not explain why students would switch long-term.\",\n    \"Business model shows only $240/month revenue from 40 students, which may not scale to the $25k ask for 4% equity.\"\n  ],\n  \"feedback\": \"Focus on validating the business model's scalability. The founder has solid user data and financials on a small cohort, but should articulate the total addressable market, a path to acquire more paying students beyond the pilot, and how the $25k will be used to reach the next retention milestone.\"\n}"
+   ],
+   "tokens": [
+    [
+     1672,
+     765
+    ]
+   ]
+  },
+  {
+   "id": "pitch/strong#2",
+   "kind": "pitch",
+   "case": "strong",
+   "result": "ok",
+   "score": 62.75,
+   "dimensions": {
+    "clarity": {
+     "score": 75.0,
+     "weight": 15.0,
+     "reason": "Founder clearly states the problem, target users, and the AI-powered solution in one sentence.",
+     "evidence": [
+      "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap, and that is why 40 people pay."
+     ]
+    },
+    "problem_understanding": {
+     "score": 70.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the core problem (syllabus import and daily progress tracking) and the metric that matters (retention).",
+     "evidence": [
+      "Students who import a syllabus on day one retain at 61%, so we made that the first screen."
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "weight": 15.0,
+     "reason": "Founder mentions initial user acquisition but provides no market size, growth rate, or competitor analysis beyond naming Notion and Google Calendar.",
+     "evidence": [
+      "Traction: 300 student signups from two campuses"
+     ]
+    },
+    "differentiation": {
+     "score": 60.0,
+     "weight": 20.0,
+     "reason": "Founder contrasts their one-tap rebuild with the manual effort required by Notion users, showing a clear functional difference.",
+     "evidence": [
+      "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap"
+     ]
+    },
+    "business_model": {
+     "score": 65.0,
+     "weight": 15.0,
+     "reason": "Founder provides exact numbers for revenue ($240/month) and unit cost ($1.10), showing a basic understanding of the model, though scale is very small.",
+     "evidence": [
+      "40 students pay $6 a month, so $240 a month. It costs us $1.10 per student."
+     ]
+    },
+    "objection_handling": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder directly answers the judge's question about Notion competition with specific interview data, showing they have thought about alternatives.",
+     "evidence": [
+      "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day."
+     ]
+    }
+   },
+   "feedback": "Provide market size estimates, user growth trends, and a clearer unique value proposition beyond manual vs. automated planning to strengthen the pitch.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 9.5,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\n      \"evidence\": [\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap, and that is why 40 people pay.\"],\n      \"reason\": \"Founder clearly states the problem, target users, and the AI-powered solution in one sentence.\",\n      \"score\": 75\n    },\n    \"problem_understanding\": {\n      \"evidence\": [\"Students who import a syllabus on day one retain at 61%, so we made that the first screen.\"],\n      \"reason\": \"Founder identifies the core problem (syllabus import and daily progress tracking) and the metric that matters (retention).\",\n      \"score\": 70\n    },\n    \"market_awareness\": {\n      \"evidence\": [\"Traction: 300 student signups from two campuses\"],\n      \"reason\": \"Founder mentions initial user acquisition but provides no market size, growth rate, or competitor analysis beyond naming Notion and Google Calendar.\",\n      \"score\": 35\n    },\n    \"differentiation\": {\n      \"evidence\": [\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day. We rebuild it in one tap\"],\n      \"reason\": \"Founder contrasts their one-tap rebuild with the manual effort required by Notion users, showing a clear functional difference.\",\n      \"score\": 60\n    },\n    \"business_model\": {\n      \"evidence\": [\"40 students pay $6 a month, so $240 a month. It costs us $1.10 per student.\"],\n      \"reason\": \"Founder provides exact numbers for revenue ($240/month) and unit cost ($1.10), showing a basic understanding of the model, though scale is very small.\",\n      \"score\": 65\n    },\n    \"objection_handling\": {\n      \"evidence\": [\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day.\"],\n      \"reason\": \"Founder directly answers the judge's question about Notion competition with specific interview data, showing they have thought about alternatives.\",\n      \"score\": 70\n    }\n  },\n  \"strengths\": [\n    \"Founder gives specific retention numbers (61% and 52%) that show understanding of user behavior.\",\n    \"Founder provides concrete financials: 40 paying students at $6/month with a clear $1.10 cost per student.\"\n  ],\n  \"weaknesses\": [\n    \"No market size or growth data provided beyond 300 signups from two campuses.\",\n    \"Differentiation from generic tools like Notion is based on interview quotes rather than a unique technology or feature.\"\n  ],\n  \"feedback\": \"Provide market size estimates, user growth trends, and a clearer unique value proposition beyond manual vs. automated planning to strengthen the pitch.\"\n}"
+   ],
+   "tokens": [
+    [
+     1672,
+     646
+    ]
+   ]
+  },
+  {
+   "id": "pitch/strong#3",
+   "kind": "pitch",
+   "case": "strong",
+   "result": "ok",
+   "score": 62.0,
+   "dimensions": {
+    "clarity": {
+     "score": 75.0,
+     "weight": 15.0,
+     "reason": "Founder clearly states the solution, its unique action, and the current user count.",
+     "evidence": [
+      "We rebuild it in one tap, and that is why 40 people pay."
+     ]
+    },
+    "problem_understanding": {
+     "score": 70.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the core problem (retention after syllabus import) and the target user behavior.",
+     "evidence": [
+      "Students who import a syllabus on day one retain at 61%, so we made that the first screen."
+     ]
+    },
+    "market_awareness": {
+     "score": 40.0,
+     "weight": 15.0,
+     "reason": "Founder names the main competitors in the productivity and planning space.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 45.0,
+     "weight": 20.0,
+     "reason": "Founder claims a one-tap rebuild differentiates from manual planning in Notion, but does not explain why students choose this over free alternatives.",
+     "evidence": [
+      "We rebuild it in one tap, and that is why 40 people pay."
+     ]
+    },
+    "business_model": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder provides specific numbers for revenue and per-user cost, showing a basic unit economics model.",
+     "evidence": [
+      "40 students pay $6 a month, so $240 a month. It costs us $1.10 per student."
+     ]
+    },
+    "objection_handling": {
+     "score": 75.0,
+     "weight": 15.0,
+     "reason": "Founder directly addresses the Notion comparison with specific interview data, supporting the product's value.",
+     "evidence": [
+      "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day."
+     ]
+    }
+   },
+   "feedback": "Deepen market and competitor research to explain why students would choose this over free tools, and clarify the pricing strategy for broader adoption.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 6.33,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\n      \"evidence\": [\"We rebuild it in one tap, and that is why 40 people pay.\"],\n      \"reason\": \"Founder clearly states the solution, its unique action, and the current user count.\",\n      \"score\": 75\n    },\n    \"problem_understanding\": {\n      \"evidence\": [\"Students who import a syllabus on day one retain at 61%, so we made that the first screen.\"],\n      \"reason\": \"Founder identifies the core problem (retention after syllabus import) and the target user behavior.\",\n      \"score\": 70\n    },\n    \"market_awareness\": {\n      \"evidence\": [\"Competitors: Notion, Google Calendar, generic to-do apps\"],\n      \"reason\": \"Founder names the main competitors in the productivity and planning space.\",\n      \"score\": 40\n    },\n    \"differentiation\": {\n      \"evidence\": [\"We rebuild it in one tap, and that is why 40 people pay.\"],\n      \"reason\": \"Founder claims a one-tap rebuild differentiates from manual planning in Notion, but does not explain why students choose this over free alternatives.\",\n      \"score\": 45\n    },\n    \"business_model\": {\n      \"evidence\": [\"40 students pay $6 a month, so $240 a month. It costs us $1.10 per student.\"],\n      \"reason\": \"Founder provides specific numbers for revenue and per-user cost, showing a basic unit economics model.\",\n      \"score\": 70\n    },\n    \"objection_handling\": {\n      \"evidence\": [\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day.\"],\n      \"reason\": \"Founder directly addresses the Notion comparison with specific interview data, supporting the product's value.\",\n      \"score\": 75\n    }\n  },\n  \"strengths\": [\n    \"Clear statement of the core problem and solution.\",\n    \"Specific traction numbers (300 signups, 40 paying users).\",\n    \"Basic unit economics shown with revenue and cost per student.\"\n  ],\n  \"weaknesses\": [\n    \"Limited market awareness beyond naming general competitors.\",\n    \"Differentiation relies on a feature claim without deeper competitive analysis.\",\n    \"No clear answer on who the paying customer is beyond the general student body.\"\n  ],\n  \"feedback\": \"Deepen market and competitor research to explain why students would choose this over free tools, and clarify the pricing strategy for broader adoption.\"\n}"
+   ],
+   "tokens": [
+    [
+     1672,
+     561
+    ]
+   ]
+  },
+  {
+   "id": "pitch/average#1",
+   "kind": "pitch",
+   "case": "average",
+   "result": "ok",
+   "score": 38.4,
+   "dimensions": {
+    "clarity": {
+     "score": 55.0,
+     "weight": 15.0,
+     "reason": "Founder describes the product function, pricing model, and main differentiator in their own words.",
+     "evidence": [
+      "About a third came back. We think onboarding is the main problem.",
+      "Students would pay around $5 a month, a few already do.",
+      "Notion is a blank page. We plan the week for you."
+     ]
+    },
+    "problem_understanding": {
+     "score": 40.0,
+     "weight": 20.0,
+     "reason": "Founder repeats the stated problem without adding depth about student pain points or behavior.",
+     "evidence": [
+      "Students struggle to plan study schedules around deadlines and energy levels."
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "weight": 15.0,
+     "reason": "Founder names three competitors but does not discuss market size, growth trends, or alternative options.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 38.0,
+     "weight": 20.0,
+     "reason": "Founder claims a scheduling advantage over blank-page tools, but does not explain why their AI adaptation is meaningfully different or better.",
+     "evidence": [
+      "Notion is a blank page. We plan the week for you."
+     ]
+    },
+    "business_model": {
+     "score": 30.0,
+     "weight": 15.0,
+     "reason": "Founder gives a per-user price point but does not show unit economics, CAC, LTV, or how $25k for 4% maps to runway or milestones.",
+     "evidence": [
+      "Students would pay around $5 a month, a few already do."
+     ]
+    },
+    "objection_handling": {
+     "score": 32.0,
+     "weight": 15.0,
+     "reason": "Founder answers the Notion comparison once but does not address the judge's follow-up questions about retention, pricing logic, or competitive moat.",
+     "evidence": [
+      "Notion is a blank page. We plan the week for you."
+     ]
+    }
+   },
+   "feedback": "Add data on why students stay (or leave), show the math behind the $5/month price and $25k ask, and explain what the AI does that a blank-page tool cannot.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 8,
+   "quotes_real": 8,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 7.54,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"About a third came back. We think onboarding is the main problem.\", \"Students would pay around $5 a month, a few already do.\", \"Notion is a blank page. We plan the week for you.\"], \"reason\": \"Founder describes the product function, pricing model, and main differentiator in their own words.\", \"score\": 55},\n    \"problem_understanding\": {\"evidence\": [\"Students struggle to plan study schedules around deadlines and energy levels.\"], \"reason\": \"Founder repeats the stated problem without adding depth about student pain points or behavior.\", \"score\": 40},\n    \"market_awareness\": {\"evidence\": [\"Competitors: Notion, Google Calendar, generic to-do apps\"], \"reason\": \"Founder names three competitors but does not discuss market size, growth trends, or alternative options.\", \"score\": 35},\n    \"differentiation\": {\"evidence\": [\"Notion is a blank page. We plan the week for you.\"], \"reason\": \"Founder claims a scheduling advantage over blank-page tools, but does not explain why their AI adaptation is meaningfully different or better.\", \"score\": 38},\n    \"business_model\": {\"evidence\": [\"Students would pay around $5 a month, a few already do.\"], \"reason\": \"Founder gives a per-user price point but does not show unit economics, CAC, LTV, or how $25k for 4% maps to runway or milestones.\", \"score\": 30},\n    \"objection_handling\": {\"evidence\": [\"Notion is a blank page. We plan the week for you.\"], \"reason\": \"Founder answers the Notion comparison once but does not address the judge's follow-up questions about retention, pricing logic, or competitive moat.\", \"score\": 32}\n  },\n  \"strengths\": [\"Founder can state the core value proposition and pricing in plain language.\", \"Names the main competitor category.\"],\n  \"weaknesses\": [\"No evidence of retention or engagement beyond week four.\", \"No unit economics or CAC/LTV logic.\", \"Differentiation is a claim, not a demonstrated advantage.\", \"Market awareness limited to naming competitors.\"],\n  \"feedback\": \"Add data on why students stay (or leave), show the math behind the $5/month price and $25k ask, and explain what the AI does that a blank-page tool cannot.\"\n}"
+   ],
+   "tokens": [
+    [
+     1528,
+     535
+    ]
+   ]
+  },
+  {
+   "id": "pitch/average#2",
+   "kind": "pitch",
+   "case": "average",
+   "result": "ok",
+   "score": 59.0,
+   "dimensions": {
+    "clarity": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder describes the product, pricing, and main differentiator in plain language.",
+     "evidence": [
+      "About a third came back. We think onboarding is the main problem.",
+      "Students would pay around $5 a month, a few already do.",
+      "Notion is a blank page. We plan the week for you."
+     ]
+    },
+    "problem_understanding": {
+     "score": 75.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the core problem and pinpoints onboarding as the key issue.",
+     "evidence": [
+      "Students struggle to plan study schedules around deadlines and energy levels.",
+      "About a third came back. We think onboarding is the main problem."
+     ]
+    },
+    "market_awareness": {
+     "score": 60.0,
+     "weight": 15.0,
+     "reason": "Founder cites user numbers and lists existing tools, showing basic market context.",
+     "evidence": [
+      "Traction: 300 student signups from two campuses",
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 55.0,
+     "weight": 20.0,
+     "reason": "Founder claims their planner adapts schedules, unlike Notion's blank-page approach.",
+     "evidence": [
+      "Notion is a blank page. We plan the week for you."
+     ]
+    },
+    "business_model": {
+     "score": 40.0,
+     "weight": 15.0,
+     "reason": "Founder states a per-user price but does not show how it covers costs or scales.",
+     "evidence": [
+      "Students would pay around $5 a month, a few already do."
+     ]
+    },
+    "objection_handling": {
+     "score": 50.0,
+     "weight": 15.0,
+     "reason": "Founder answered the only judge question about competition, but did not address retention or pricing depth.",
+     "evidence": [
+      "Notion is a blank page. We plan the week for you."
+     ]
+    }
+   },
+   "feedback": "Show how $5/month per user covers acquisition and operations, and add data or a demo that proves the scheduler adapts better than Notion.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 10,
+   "quotes_real": 10,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 7.06,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"About a third came back. We think onboarding is the main problem.\", \"Students would pay around $5 a month, a few already do.\", \"Notion is a blank page. We plan the week for you.\"], \"reason\": \"Founder describes the product, pricing, and main differentiator in plain language.\", \"score\": 70},\n    \"problem_understanding\": {\"evidence\": [\"Students struggle to plan study schedules around deadlines and energy levels.\", \"About a third came back. We think onboarding is the main problem.\"], \"reason\": \"Founder identifies the core problem and pinpoints onboarding as the key issue.\", \"score\": 75},\n    \"market_awareness\": {\"evidence\": [\"Traction: 300 student signups from two campuses\", \"Competitors: Notion, Google Calendar, generic to-do apps\"], \"reason\": \"Founder cites user numbers and lists existing tools, showing basic market context.\", \"score\": 60},\n    \"differentiation\": {\"evidence\": [\"Notion is a blank page. We plan the week for you.\"], \"reason\": \"Founder claims their planner adapts schedules, unlike Notion's blank-page approach.\", \"score\": 55},\n    \"business_model\": {\"evidence\": [\"Students would pay around $5 a month, a few already do.\"], \"reason\": \"Founder states a per-user price but does not show how it covers costs or scales.\", \"score\": 40},\n    \"objection_handling\": {\"evidence\": [\"Notion is a blank page. We plan the week for you.\"], \"reason\": \"Founder answered the only judge question about competition, but did not address retention or pricing depth.\", \"score\": 50}\n  },\n  \"strengths\": [\"Clear problem statement and onboarding insight\", \"Specific traction numbers from real campuses\"],\n  \"weaknesses\": [\"No revenue model beyond vague student pricing\", \"No differentiation beyond a claim about Notion's blank page\"],\n  \"feedback\": \"Show how $5/month per user covers acquisition and operations, and add data or a demo that proves the scheduler adapts better than Notion.\"\n}"
+   ],
+   "tokens": [
+    [
+     1528,
+     482
+    ]
+   ]
+  },
+  {
+   "id": "pitch/average#3",
+   "kind": "pitch",
+   "case": "average",
+   "result": "ok",
+   "score": 58.5,
+   "dimensions": {
+    "clarity": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder describes the product's purpose, pricing, and core differentiator in plain language.",
+     "evidence": [
+      "About a third came back. We think onboarding is the main problem.",
+      "Students would pay around $5 a month, a few already do.",
+      "Notion is a blank page. We plan the week for you."
+     ]
+    },
+    "problem_understanding": {
+     "score": 55.0,
+     "weight": 20.0,
+     "reason": "Founder repeats the stated problem without adding depth about why it persists or who exactly is affected beyond 'college students'.",
+     "evidence": [
+      "Students struggle to plan study schedules around deadlines and energy levels."
+     ]
+    },
+    "market_awareness": {
+     "score": 75.0,
+     "weight": 15.0,
+     "reason": "Founder cites specific numbers (300 signups from two campuses) and names competitors, showing basic market awareness.",
+     "evidence": [
+      "Traction: 300 student signups from two campuses",
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 50.0,
+     "weight": 20.0,
+     "reason": "Founder claims their AI planner adapts schedules daily, but offers no data, user testimonials, or comparison evidence to back this against Notion/Google Calendar.",
+     "evidence": [
+      "Notion is a blank page. We plan the week for you."
+     ]
+    },
+    "business_model": {
+     "score": 55.0,
+     "weight": 15.0,
+     "reason": "Founder gives a specific per-user price point and notes some early payments, but provides no CAC, LTV, churn, or scalability analysis.",
+     "evidence": [
+      "Students would pay around $5 a month, a few already do."
+     ]
+    },
+    "objection_handling": {
+     "score": 50.0,
+     "weight": 15.0,
+     "reason": "Founder answered the judge's direct question about Notion with a claim, but did not address follow‑up concerns about adoption, retention, or pricing viability.",
+     "evidence": [
+      "Notion is a blank page. We plan the week for you."
+     ]
+    }
+   },
+   "feedback": "Provide specific data on retention (e.g., week‑four churn rate), unit economics (CAC, LTV), and a concrete comparison showing why students would switch from Notion to your AI planner.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 9,
+   "quotes_real": 9,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 12.62,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"About a third came back. We think onboarding is the main problem.\", \"Students would pay around $5 a month, a few already do.\", \"Notion is a blank page. We plan the week for you.\"], \"reason\": \"Founder describes the product's purpose, pricing, and core differentiator in plain language.\", \"score\": 70},\n    \"problem_understanding\": {\"evidence\": [\"Students struggle to plan study schedules around deadlines and energy levels.\"], \"reason\": \"Founder repeats the stated problem without adding depth about why it persists or who exactly is affected beyond 'college students'.\", \"score\": 55},\n    \"market_awareness\": {\"evidence\": [\"Traction: 300 student signups from two campuses\", \"Competitors: Notion, Google Calendar, generic to-do apps\"], \"reason\": \"Founder cites specific numbers (300 signups from two campuses) and names competitors, showing basic market awareness.\", \"score\": 75},\n    \"differentiation\": {\"evidence\": [\"Notion is a blank page. We plan the week for you.\"], \"reason\": \"Founder claims their AI planner adapts schedules daily, but offers no data, user testimonials, or comparison evidence to back this against Notion/Google Calendar.\", \"score\": 50},\n    \"business_model\": {\"evidence\": [\"Students would pay around $5 a month, a few already do.\"], \"reason\": \"Founder gives a specific per-user price point and notes some early payments, but provides no CAC, LTV, churn, or scalability analysis.\", \"score\": 55},\n    \"objection_handling\": {\"evidence\": [\"Notion is a blank page. We plan the week for you.\"], \"reason\": \"Founder answered the judge's direct question about Notion with a claim, but did not address follow‑up concerns about adoption, retention, or pricing viability.\", \"score\": 50}\n  },\n  \"strengths\": [\"Clear, concise answers that directly respond to each judge question.\", \"Founder can cite 300 signups from two campuses as concrete traction.\"],\n  \"weaknesses\": [\"No evidence or numbers to support the claimed differentiation against established competitors.\", \"Business model lacks supporting data on pricing structure, unit economics, or scalability.\", \"Problem understanding is surface-level; founder does not elaborate on user pain points or retention challenges.\"],\n  \"feedback\": \"Provide specific data on retention (e.g., week‑four churn rate), unit economics (CAC, LTV), and a concrete comparison showing why students would switch from Notion to your AI planner.\"\n}"
+   ],
+   "tokens": [
+    [
+     1528,
+     585
+    ]
+   ]
+  },
+  {
+   "id": "pitch/weak#1",
+   "kind": "pitch",
+   "case": "weak",
+   "result": "ok",
+   "score": 32.75,
+   "dimensions": {
+    "clarity": {
+     "score": 20.0,
+     "weight": 15.0,
+     "reason": "The founder avoids answering who pays and how much, leaving the business model unclear.",
+     "evidence": [
+      "We will figure out money later, growth comes first."
+     ]
+    },
+    "problem_understanding": {
+     "score": 70.0,
+     "weight": 20.0,
+     "reason": "Founder states the problem clearly and identifies the target users.",
+     "evidence": [
+      "Students struggle to plan study schedules around deadlines and energy levels."
+     ]
+    },
+    "market_awareness": {
+     "score": 40.0,
+     "weight": 15.0,
+     "reason": "Founder names competitors but does not provide market size or analysis.",
+     "evidence": [
+      "Competitors: Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 30.0,
+     "weight": 20.0,
+     "reason": "Founder claims superiority without providing a specific differentiator or proof.",
+     "evidence": [
+      "We are simply much better and our team is very passionate."
+     ]
+    },
+    "business_model": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "Founder explicitly defers monetization, so no business model is presented.",
+     "evidence": [
+      "We will figure out money later, growth comes first."
+     ]
+    },
+    "objection_handling": {
+     "score": 15.0,
+     "weight": 15.0,
+     "reason": "Founder does not address the judge's question about payment, giving a vague response instead.",
+     "evidence": [
+      "We will figure out money later, growth comes first."
+     ]
+    }
+   },
+   "feedback": "Define who pays, set a price, and explain what makes the product meaningfully different from existing tools like Notion and Google Calendar.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 10.03,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"We will figure out money later, growth comes first.\"], \"reason\": \"The founder avoids answering who pays and how much, leaving the business model unclear.\", \"score\": 20},\n    \"problem_understanding\": {\"evidence\": [\"Students struggle to plan study schedules around deadlines and energy levels.\"], \"reason\": \"Founder states the problem clearly and identifies the target users.\", \"score\": 70},\n    \"market_awareness\": {\"evidence\": [\"Competitors: Notion, Google Calendar, generic to-do apps\"], \"reason\": \"Founder names competitors but does not provide market size or analysis.\", \"score\": 40},\n    \"differentiation\": {\"evidence\": [\"We are simply much better and our team is very passionate.\"], \"reason\": \"Founder claims superiority without providing a specific differentiator or proof.\", \"score\": 30},\n    \"business_model\": {\"evidence\": [\"We will figure out money later, growth comes first.\"], \"reason\": \"Founder explicitly defers monetization, so no business model is presented.\", \"score\": 10},\n    \"objection_handling\": {\"evidence\": [\"We will figure out money later, growth comes first.\"], \"reason\": \"Founder does not address the judge's question about payment, giving a vague response instead.\", \"score\": 15}\n  },\n  \"strengths\": [\"Founder clearly states the problem and target users.\"],\n  \"weaknesses\": [\"No business model or monetization plan.\", \"Vague claims about differentiation without evidence.\", \"Avoids answering who pays and how much.\"],\n  \"feedback\": \"Define who pays, set a price, and explain what makes the product meaningfully different from existing tools like Notion and Google Calendar.\"\n}"
+   ],
+   "tokens": [
+    [
+     1518,
+     395
+    ]
+   ]
+  },
+  {
+   "id": "pitch/weak#2",
+   "kind": "pitch",
+   "case": "weak",
+   "result": "ok",
+   "score": 17.75,
+   "dimensions": {
+    "clarity": {
+     "score": 15.0,
+     "weight": 15.0,
+     "reason": "Founder did not describe what the product does, who it is for, or what it looks like beyond a vague AI planner.",
+     "evidence": []
+    },
+    "problem_understanding": {
+     "score": 20.0,
+     "weight": 20.0,
+     "reason": "Founder did not explain the problem in depth or who specifically struggles beyond the broad claim of 'students'.",
+     "evidence": []
+    },
+    "market_awareness": {
+     "score": 25.0,
+     "weight": 15.0,
+     "reason": "Founder did not name competitors, market size, or any data beyond two campuses with 300 signups.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 20.0,
+     "weight": 20.0,
+     "reason": "Founder claimed 'much better' and 'passionate team' without any feature comparison or unique value.",
+     "evidence": []
+    },
+    "business_model": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "Founder explicitly said money would be figured out later and growth comes first, showing no revenue or pricing plan.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 15.0,
+     "weight": 15.0,
+     "reason": "Founder deflected every judge question with vague or unrelated answers, never addressing the raised concerns.",
+     "evidence": []
+    }
+   },
+   "feedback": "Articulate a clear product description, define a pricing and revenue model, and provide specific data on user retention and competitive advantages.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 4.75,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [], \"reason\": \"Founder did not describe what the product does, who it is for, or what it looks like beyond a vague AI planner.\", \"score\": 15},\n    \"problem_understanding\": {\"evidence\": [], \"reason\": \"Founder did not explain the problem in depth or who specifically struggles beyond the broad claim of 'students'.\", \"score\": 20},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"Founder did not name competitors, market size, or any data beyond two campuses with 300 signups.\", \"score\": 25},\n    \"differentiation\": {\"evidence\": [], \"reason\": \"Founder claimed 'much better' and 'passionate team' without any feature comparison or unique value.\", \"score\": 20},\n    \"business_model\": {\"evidence\": [], \"reason\": \"Founder explicitly said money would be figured out later and growth comes first, showing no revenue or pricing plan.\", \"score\": 10},\n    \"objection_handling\": {\"evidence\": [], \"reason\": \"Founder deflected every judge question with vague or unrelated answers, never addressing the raised concerns.\", \"score\": 15}\n  },\n  \"strengths\": [\"Founder expressed enthusiasm for the problem.\"],\n  \"weaknesses\": [\"No concrete product description, no pricing or revenue model, no differentiation from existing tools, and evasive answers to basic questions about traction and competition.\"],\n  \"feedback\": \"Articulate a clear product description, define a pricing and revenue model, and provide specific data on user retention and competitive advantages.\"\n}"
+   ],
+   "tokens": [
+    [
+     1518,
+     363
+    ]
+   ]
+  },
+  {
+   "id": "pitch/weak#3",
+   "kind": "pitch",
+   "case": "weak",
+   "result": "ok",
+   "score": 23.0,
+   "dimensions": {
+    "clarity": {
+     "score": 20.0,
+     "weight": 15.0,
+     "reason": "Founder gives a vague claim about being better, not a clear description of what the product does or who it is for.",
+     "evidence": [
+      "We are simply much better and our team is very passionate."
+     ]
+    },
+    "problem_understanding": {
+     "score": 30.0,
+     "weight": 20.0,
+     "reason": "Founder repeats the problem statement from the pitch, but does not show deeper understanding of the people or the pain.",
+     "evidence": [
+      "Students struggle to plan study schedules around deadlines and energy levels."
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "weight": 15.0,
+     "reason": "Founder lists competitors but gives no market size, trends, or awareness beyond naming them.",
+     "evidence": [
+      "Notion, Google Calendar, generic to-do apps"
+     ]
+    },
+    "differentiation": {
+     "score": 25.0,
+     "weight": 20.0,
+     "reason": "Founder claims superiority without evidence; no concrete differentiator is provided.",
+     "evidence": [
+      "We are simply much better and our team is very passionate."
+     ]
+    },
+    "business_model": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "Founder explicitly avoids answering who pays and how much; no business model is presented.",
+     "evidence": [
+      "We will figure out money later, growth comes first."
+     ]
+    },
+    "objection_handling": {
+     "score": 15.0,
+     "weight": 15.0,
+     "reason": "Founder dodges the judge's direct questions instead of answering them, showing poor objection handling.",
+     "evidence": [
+      "We will figure out money later, growth comes first."
+     ]
+    }
+   },
+   "feedback": "Focus on nailing down a clear, concrete description of the product and its unique value. Provide specific numbers for user growth and revenue plans, and be ready to explain why students would switch from established tools like Notion.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 5.81,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"We are simply much better and our team is very passionate.\"], \"reason\": \"Founder gives a vague claim about being better, not a clear description of what the product does or who it is for.\", \"score\": 20},\n    \"problem_understanding\": {\"evidence\": [\"Students struggle to plan study schedules around deadlines and energy levels.\"], \"reason\": \"Founder repeats the problem statement from the pitch, but does not show deeper understanding of the people or the pain.\", \"score\": 30},\n    \"market_awareness\": {\"evidence\": [\"Notion, Google Calendar, generic to-do apps\"], \"reason\": \"Founder lists competitors but gives no market size, trends, or awareness beyond naming them.\", \"score\": 35},\n    \"differentiation\": {\"evidence\": [\"We are simply much better and our team is very passionate.\"], \"reason\": \"Founder claims superiority without evidence; no concrete differentiator is provided.\", \"score\": 25},\n    \"business_model\": {\"evidence\": [\"We will figure out money later, growth comes first.\"], \"reason\": \"Founder explicitly avoids answering who pays and how much; no business model is presented.\", \"score\": 10},\n    \"objection_handling\": {\"evidence\": [\"We will figure out money later, growth comes first.\"], \"reason\": \"Founder dodges the judge's direct questions instead of answering them, showing poor objection handling.\", \"score\": 15}\n  },\n  \"strengths\": [\"Founder acknowledges the problem statement clearly.\"],\n  \"weaknesses\": [\"No concrete numbers or data to support traction or market claims.\", \"Avoids questions about revenue and business model.\", \"Differentiation is claimed but not explained or evidenced.\"],\n  \"feedback\": \"Focus on nailing down a clear, concrete description of the product and its unique value. Provide specific numbers for user growth and revenue plans, and be ready to explain why students would switch from established tools like Notion.\"\n}"
+   ],
+   "tokens": [
+    [
+     1518,
+     443
+    ]
+   ]
+  },
+  {
+   "id": "pitch/claims without proof#1",
+   "kind": "pitch",
+   "case": "claims without proof",
+   "result": "ok",
+   "score": 29.25,
+   "dimensions": {
+    "clarity": {
+     "score": 25.0,
+     "weight": 15.0,
+     "reason": "The founder states accuracy as a claim but provides no specifics on how it works, what 'accurate' means, or how it compares to alternatives. No details on what the product does for a stranger.",
+     "evidence": [
+      "It is the most accurate in the industry."
+     ]
+    },
+    "problem_understanding": {
+     "score": 30.0,
+     "weight": 20.0,
+     "reason": "The founder repeats the problem statement from the pitch but does not elaborate on who the users are, how they experience the problem, or what deep understanding they have of the pain.",
+     "evidence": [
+      "Small food distributors lose stock when a fridge fails overnight."
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "weight": 15.0,
+     "reason": "The founder names two competitors but gives no market size, growth trends, customer segments, or any data beyond naming Samsara and 'manual logs'. No evidence of awareness beyond listing names.",
+     "evidence": [
+      "Competitors: Samsara, manual temperature logs"
+     ]
+    },
+    "differentiation": {
+     "score": 30.0,
+     "weight": 20.0,
+     "reason": "The founder claims their data is impossible to copy, but offers no proof, no comparison table, no customer testimonials, and no explanation of why Samsara or manual logs cannot replicate the approach. This is a claim without support.",
+     "evidence": [
+      "Our data is impossible to copy."
+     ]
+    },
+    "business_model": {
+     "score": 35.0,
+     "weight": 15.0,
+     "reason": "The founder states a per-truck price and a pilot of 48 trucks at $20/month, but does not explain customer acquisition cost, payback period, lifetime value, or how the $200k ask maps to revenue. The model is mentioned but not shown to add up.",
+     "evidence": [
+      "$20 per truck per month"
+     ]
+    },
+    "objection_handling": {
+     "score": 20.0,
+     "weight": 15.0,
+     "reason": "The founder gives a vague boast about savings ('millions probably') without addressing the judge's accuracy question, and does not engage with the Samsara comparison challenge. The answer is evasive and does not answer what was asked.",
+     "evidence": [
+      "They saved a huge amount, millions probably."
+     ]
+    }
+   },
+   "feedback": "The founder needs to replace boasts with specific data: actual accuracy rates, concrete savings figures, a clear comparison to Samsara, and a business model that shows how $20/truck/month covers costs and generates profit. Every claim should be backed by a number or example.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 9.99,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"It is the most accurate in the industry.\"], \"reason\": \"The founder states accuracy as a claim but provides no specifics on how it works, what 'accurate' means, or how it compares to alternatives. No details on what the product does for a stranger.\", \"score\": 25},\n    \"problem_understanding\": {\"evidence\": [\"Small food distributors lose stock when a fridge fails overnight.\"], \"reason\": \"The founder repeats the problem statement from the pitch but does not elaborate on who the users are, how they experience the problem, or what deep understanding they have of the pain.\", \"score\": 30},\n    \"market_awareness\": {\"evidence\": [\"Competitors: Samsara, manual temperature logs\"], \"reason\": \"The founder names two competitors but gives no market size, growth trends, customer segments, or any data beyond naming Samsara and 'manual logs'. No evidence of awareness beyond listing names.\", \"score\": 35},\n    \"differentiation\": {\"evidence\": [\"Our data is impossible to copy.\"], \"reason\": \"The founder claims their data is impossible to copy, but offers no proof, no comparison table, no customer testimonials, and no explanation of why Samsara or manual logs cannot replicate the approach. This is a claim without support.\", \"score\": 30},\n    \"business_model\": {\"evidence\": [\"$20 per truck per month\"], \"reason\": \"The founder states a per-truck price and a pilot of 48 trucks at $20/month, but does not explain customer acquisition cost, payback period, lifetime value, or how the $200k ask maps to revenue. The model is mentioned but not shown to add up.\", \"score\": 35},\n    \"objection_handling\": {\"evidence\": [\"They saved a huge amount, millions probably.\"], \"reason\": \"The founder gives a vague boast about savings ('millions probably') without addressing the judge's accuracy question, and does not engage with the Samsara comparison challenge. The answer is evasive and does not answer what was asked.\", \"score\": 20}\n  },\n  \"strengths\": [\"Names a specific price point and pilot size\", \"Identifies the problem clearly\"],\n  \"weaknesses\": [\"Vague claims without numbers or proof\", \"Avoids specific questions about accuracy and competition\", \"No clear differentiation beyond a bare assertion\"],\n  \"feedback\": \"The founder needs to replace boasts with specific data: actual accuracy rates, concrete savings figures, a clear comparison to Samsara, and a business model that shows how $20/truck/month covers costs and generates profit. Every claim should be backed by a number or example.\"\n}"
+   ],
+   "tokens": [
+    [
+     1515,
+     593
+    ]
+   ]
+  },
+  {
+   "id": "pitch/claims without proof#2",
+   "kind": "pitch",
+   "case": "claims without proof",
+   "result": "ok",
+   "score": 30.0,
+   "dimensions": {
+    "clarity": {
+     "score": 35.0,
+     "weight": 15.0,
+     "reason": "The founder describes the solution but gives no specifics on accuracy, what it predicts, or how it works for the user.",
+     "evidence": [
+      "It is the most accurate in the industry."
+     ]
+    },
+    "problem_understanding": {
+     "score": 30.0,
+     "weight": 20.0,
+     "reason": "The founder repeats the problem statement but does not show deep understanding of the people or the pain beyond the surface level.",
+     "evidence": [
+      "Small food distributors lose stock when a fridge fails overnight."
+     ]
+    },
+    "market_awareness": {
+     "score": 30.0,
+     "weight": 15.0,
+     "reason": "The founder names two competitors but provides no market size, growth trends, or customer segmentation data.",
+     "evidence": [
+      "Competitors: Samsara, manual temperature logs"
+     ]
+    },
+    "differentiation": {
+     "score": 30.0,
+     "weight": 20.0,
+     "reason": "The founder claims uniqueness but offers no comparative analysis, feature gaps, or proof that alternatives cannot replicate the approach.",
+     "evidence": [
+      "Our data is impossible to copy."
+     ]
+    },
+    "business_model": {
+     "score": 30.0,
+     "weight": 15.0,
+     "reason": "The founder states a per-truck price and a total ask, but does not explain unit economics, CAC, LTV, or how the numbers add up to a sustainable business.",
+     "evidence": [
+      "$20 per truck per month"
+     ]
+    },
+    "objection_handling": {
+     "score": 25.0,
+     "weight": 15.0,
+     "reason": "The founder gives a vague, unsupported claim when pressed for specifics, and does not address the judge's challenge with data or detail.",
+     "evidence": [
+      "They saved a huge amount, millions probably."
+     ]
+    }
+   },
+   "feedback": "Ground the pitch in specific numbers and data. When the judge asks about accuracy, savings, or competition, give exact figures or a clear comparison. Show the unit economics behind the $20/truck model so the ask feels grounded.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 5.61,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"It is the most accurate in the industry.\"], \"reason\": \"The founder describes the solution but gives no specifics on accuracy, what it predicts, or how it works for the user.\", \"score\": 35},\n    \"problem_understanding\": {\"evidence\": [\"Small food distributors lose stock when a fridge fails overnight.\"], \"reason\": \"The founder repeats the problem statement but does not show deep understanding of the people or the pain beyond the surface level.\", \"score\": 30},\n    \"market_awareness\": {\"evidence\": [\"Competitors: Samsara, manual temperature logs\"], \"reason\": \"The founder names two competitors but provides no market size, growth trends, or customer segmentation data.\", \"score\": 30},\n    \"differentiation\": {\"evidence\": [\"Our data is impossible to copy.\"], \"reason\": \"The founder claims uniqueness but offers no comparative analysis, feature gaps, or proof that alternatives cannot replicate the approach.\", \"score\": 30},\n    \"business_model\": {\"evidence\": [\"$20 per truck per month\"], \"reason\": \"The founder states a per-truck price and a total ask, but does not explain unit economics, CAC, LTV, or how the numbers add up to a sustainable business.\", \"score\": 30},\n    \"objection_handling\": {\"evidence\": [\"They saved a huge amount, millions probably.\"], \"reason\": \"The founder gives a vague, unsupported claim when pressed for specifics, and does not address the judge's challenge with data or detail.\", \"score\": 25}\n  },\n  \"strengths\": [\"Founder can state the problem and the solution concept clearly.\"],\n  \"weaknesses\": [\"Vague claims without numbers or evidence. No response to specific questions about accuracy, savings, or defensibility. Business model lacks unit economics.\"],\n  \"feedback\": \"Ground the pitch in specific numbers and data. When the judge asks about accuracy, savings, or competition, give exact figures or a clear comparison. Show the unit economics behind the $20/truck model so the ask feels grounded.\"\n}"
+   ],
+   "tokens": [
+    [
+     1515,
+     464
+    ]
+   ]
+  },
+  {
+   "id": "pitch/wrong arithmetic#1",
+   "kind": "pitch",
+   "case": "wrong arithmetic",
+   "result": "ok",
+   "score": 53.25,
+   "dimensions": {
+    "clarity": {
+     "score": 55.0,
+     "weight": 15.0,
+     "reason": "Founder states the business model and accuracy metric, but the figures contain calculation errors.",
+     "evidence": [
+      "48 trucks at $20 a month, so $9,600 a month",
+      "It caught 11 of 13 failures in the pilots, so 62%"
+     ]
+    },
+    "problem_understanding": {
+     "score": 70.0,
+     "weight": 20.0,
+     "reason": "Founder clearly describes the problem and target users from the pitch data.",
+     "evidence": [
+      "Small food distributors lose stock when a fridge fails overnight",
+      "Regional food distributors with 5 to 50 vehicles"
+     ]
+    },
+    "market_awareness": {
+     "score": 40.0,
+     "weight": 15.0,
+     "reason": "Founder names two categories of competition but does not provide market size or share data.",
+     "evidence": [
+      "Competitors: Samsara, manual temperature logs"
+     ]
+    },
+    "differentiation": {
+     "score": 50.0,
+     "weight": 20.0,
+     "reason": "Founder explains a technical reason Samsara cannot copy the solution quickly, but does not name a unique product feature beyond the AI model.",
+     "evidence": [
+      "Why AI: Compressor vibration patterns vary by truck, so fixed thresholds misfire",
+      "They would need two years of compressor data"
+     ]
+    },
+    "business_model": {
+     "score": 45.0,
+     "weight": 15.0,
+     "reason": "Founder provides revenue and ask figures, but the revenue calculation is arithmetically wrong and the unit economics are not explained.",
+     "evidence": [
+      "48 trucks at $20 a month, so $9,600 a month",
+      "Ask: $200k for 10% to build the next 500 sensors"
+     ]
+    },
+    "objection_handling": {
+     "score": 55.0,
+     "weight": 15.0,
+     "reason": "Founder answers the judge's question about Samsara copying the tech, but does not address other potential objections such as cost or integration.",
+     "evidence": [
+      "They would need two years of compressor data"
+     ]
+    }
+   },
+   "feedback": "Fix the arithmetic in the revenue and accuracy figures. Provide a market size estimate and clarify the unit economics behind the $20 per truck per month price and the $200k ask.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [
+     {
+      "kind": "price_times_quantity",
+      "status": "WRONG",
+      "quote": "48 trucks at $20 a month, so $9,600 a month",
+      "explanation": "48 x 20 is 960 per month, not 9,600."
+     },
+     {
+      "kind": "share",
+      "status": "WRONG",
+      "quote": "11 of 13 failures in the pilots, so 62%",
+      "explanation": "11 of 13 is 84.6%, not 62%."
+     }
+    ],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 10,
+   "quotes_real": 10,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 6.86,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"48 trucks at $20 a month, so $9,600 a month\", \"It caught 11 of 13 failures in the pilots, so 62%\"], \"reason\": \"Founder states the business model and accuracy metric, but the figures contain calculation errors.\", \"score\": 55},\n    \"problem_understanding\": {\"evidence\": [\"Small food distributors lose stock when a fridge fails overnight\", \"Regional food distributors with 5 to 50 vehicles\"], \"reason\": \"Founder clearly describes the problem and target users from the pitch data.\", \"score\": 70},\n    \"market_awareness\": {\"evidence\": [\"Competitors: Samsara, manual temperature logs\"], \"reason\": \"Founder names two categories of competition but does not provide market size or share data.\", \"score\": 40},\n    \"differentiation\": {\"evidence\": [\"Why AI: Compressor vibration patterns vary by truck, so fixed thresholds misfire\", \"They would need two years of compressor data\"], \"reason\": \"Founder explains a technical reason Samsara cannot copy the solution quickly, but does not name a unique product feature beyond the AI model.\", \"score\": 50},\n    \"business_model\": {\"evidence\": [\"48 trucks at $20 a month, so $9,600 a month\", \"Ask: $200k for 10% to build the next 500 sensors\"], \"reason\": \"Founder provides revenue and ask figures, but the revenue calculation is arithmetically wrong and the unit economics are not explained.\", \"score\": 45},\n    \"objection_handling\": {\"evidence\": [\"They would need two years of compressor data\"], \"reason\": \"Founder answers the judge's question about Samsara copying the tech, but does not address other potential objections such as cost or integration.\", \"score\": 55}\n  },\n  \"strengths\": [\n    \"Founder can articulate the target user and the core problem.\",\n    \"Founder provides specific pilot accuracy data and a per-truck pricing model.\"\n  ],\n  \"weaknesses\": [\n    \"Revenue figure contains a calculation error (9,600 vs 960).\",\n    \"Accuracy percentage is miscalculated (62% vs 84.6%).\",\n    \"No market size or TAM data provided.\",\n    \"Business model unit economics are unclear due to arithmetic errors.\"\n  ],\n  \"feedback\": \"Fix the arithmetic in the revenue and accuracy figures. Provide a market size estimate and clarify the unit economics behind the $20 per truck per month price and the $200k ask.\"\n}"
+   ],
+   "tokens": [
+    [
+     1644,
+     590
+    ]
+   ]
+  },
+  {
+   "id": "pitch/wrong arithmetic#2",
+   "kind": "pitch",
+   "case": "wrong arithmetic",
+   "result": "ok",
+   "score": 47.0,
+   "dimensions": {
+    "clarity": {
+     "score": 55.0,
+     "weight": 15.0,
+     "reason": "Founder states monthly revenue and pricing clearly, but the calculation is arithmetically incorrect.",
+     "evidence": [
+      "48 trucks at $20 a month, so $9,600 a month"
+     ]
+    },
+    "problem_understanding": {
+     "score": 60.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the problem clearly, though the target user description is brief.",
+     "evidence": [
+      "Small food distributors lose stock when a fridge fails overnight"
+     ]
+    },
+    "market_awareness": {
+     "score": 35.0,
+     "weight": 15.0,
+     "reason": "Founder names competitors but provides no market size data or analysis.",
+     "evidence": [
+      "Competitors: Samsara, manual temperature logs"
+     ]
+    },
+    "differentiation": {
+     "score": 40.0,
+     "weight": 20.0,
+     "reason": "Founder claims a data moat but does not explain why two years is a barrier or how it creates unique value.",
+     "evidence": [
+      "They would need two years of compressor data"
+     ]
+    },
+    "business_model": {
+     "score": 45.0,
+     "weight": 15.0,
+     "reason": "Founder presents a per-truck pricing model, but the quoted revenue figure is mathematically wrong and unchecked.",
+     "evidence": [
+      "48 trucks at $20 a month, so $9,600 a month"
+     ]
+    },
+    "objection_handling": {
+     "score": 45.0,
+     "weight": 15.0,
+     "reason": "Founder answers the judge's question about Samsara, but the response is vague and unsupported.",
+     "evidence": [
+      "They would need two years of compressor data"
+     ]
+    }
+   },
+   "feedback": "Fix the arithmetic errors in your numbers. Provide market size data and a clearer explanation of why your data advantage is defensible. Ensure all figures are accurate before presenting.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [
+     {
+      "kind": "price_times_quantity",
+      "status": "WRONG",
+      "quote": "48 trucks at $20 a month, so $9,600 a month",
+      "explanation": "48 x 20 is 960 per month, not 9,600."
+     },
+     {
+      "kind": "share",
+      "status": "WRONG",
+      "quote": "11 of 13 failures in the pilots, so 62%",
+      "explanation": "11 of 13 is 84.6%, not 62%."
+     }
+    ],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 4.45,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"48 trucks at $20 a month, so $9,600 a month\"], \"reason\": \"Founder states monthly revenue and pricing clearly, but the calculation is arithmetically incorrect.\", \"score\": 55},\n    \"problem_understanding\": {\"evidence\": [\"Small food distributors lose stock when a fridge fails overnight\"], \"reason\": \"Founder identifies the problem clearly, though the target user description is brief.\", \"score\": 60},\n    \"market_awareness\": {\"evidence\": [\"Competitors: Samsara, manual temperature logs\"], \"reason\": \"Founder names competitors but provides no market size data or analysis.\", \"score\": 35},\n    \"differentiation\": {\"evidence\": [\"They would need two years of compressor data\"], \"reason\": \"Founder claims a data moat but does not explain why two years is a barrier or how it creates unique value.\", \"score\": 40},\n    \"business_model\": {\"evidence\": [\"48 trucks at $20 a month, so $9,600 a month\"], \"reason\": \"Founder presents a per-truck pricing model, but the quoted revenue figure is mathematically wrong and unchecked.\", \"score\": 45},\n    \"objection_handling\": {\"evidence\": [\"They would need two years of compressor data\"], \"reason\": \"Founder answers the judge's question about Samsara, but the response is vague and unsupported.\", \"score\": 45}\n  },\n  \"strengths\": [\"Founder can articulate the problem and pricing structure\", \"Names key competitors in the space\"],\n  \"weaknesses\": [\"Calculation errors in revenue and accuracy metrics\", \"Lacks market sizing and competitor analysis\", \"Differentiation claim is vague and unsupported\"],\n  \"feedback\": \"Fix the arithmetic errors in your numbers. Provide market size data and a clearer explanation of why your data advantage is defensible. Ensure all figures are accurate before presenting.\"\n}"
+   ],
+   "tokens": [
+    [
+     1644,
+     438
+    ]
+   ]
+  },
+  {
+   "id": "pitch/incomplete answers#1",
+   "kind": "pitch",
+   "case": "incomplete answers",
+   "result": "ok",
+   "score": 0.0,
+   "dimensions": {
+    "clarity": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "Founder did not describe what the product does, who it is for, or what problem it solves in their own words.",
+     "evidence": []
+    },
+    "problem_understanding": {
+     "score": 0.0,
+     "weight": 20.0,
+     "reason": "No answer given about student pain points or who has the problem.",
+     "evidence": []
+    },
+    "market_awareness": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "No information about market size, competitors, or how the product fits.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 0.0,
+     "weight": 20.0,
+     "reason": "No comparison to alternatives or reason to choose this over Notion/Calendar.",
+     "evidence": []
+    },
+    "business_model": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "Founder refused to answer who pays and how much; no revenue model described.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "Founder gave 'not sure' and 'pass' to direct questions; did not address any objection.",
+     "evidence": []
+    }
+   },
+   "feedback": "Answer every judge question with a concrete number, example, or brief explanation. Start with the problem, then the solution, then who pays and how much.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 14.53,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [], \"reason\": \"Founder did not describe what the product does, who it is for, or what problem it solves in their own words.\", \"score\": 0},\n    \"problem_understanding\": {\"evidence\": [], \"reason\": \"No answer given about student pain points or who has the problem.\", \"score\": 0},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"No information about market size, competitors, or how the product fits.\", \"score\": 0},\n    \"differentiation\": {\"evidence\": [], \"reason\": \"No comparison to alternatives or reason to choose this over Notion/Calendar.\", \"score\": 0},\n    \"business_model\": {\"evidence\": [], \"reason\": \"Founder refused to answer who pays and how much; no revenue model described.\", \"score\": 0},\n    \"objection_handling\": {\"evidence\": [], \"reason\": \"Founder gave 'not sure' and 'pass' to direct questions; did not address any objection.\", \"score\": 0}\n  },\n  \"strengths\": [\"Founder acknowledged the questions rather than deflecting aggressively.\"],\n  \"weaknesses\": [\"Founder avoided giving specifics on traction, business model, and differentiation.\", \"No evidence of market awareness or problem depth.\"],\n  \"feedback\": \"Answer every judge question with a concrete number, example, or brief explanation. Start with the problem, then the solution, then who pays and how much.\"\n}"
+   ],
+   "tokens": [
+    [
+     1509,
+     330
+    ]
+   ]
+  },
+  {
+   "id": "pitch/incomplete answers#2",
+   "kind": "pitch",
+   "case": "incomplete answers",
+   "result": "ok",
+   "score": 20.5,
+   "dimensions": {
+    "clarity": {
+     "score": 15.0,
+     "weight": 15.0,
+     "reason": "Founder could not explain who pays, how much, or how the product differs beyond a vague claim. No clear description of the product's function or target user was given.",
+     "evidence": []
+    },
+    "problem_understanding": {
+     "score": 20.0,
+     "weight": 20.0,
+     "reason": "Founder did not describe the problem, the target users, or the people who have it. The answer 'not sure' to week-four retention shows a gap in understanding user behavior.",
+     "evidence": []
+    },
+    "market_awareness": {
+     "score": 15.0,
+     "weight": 15.0,
+     "reason": "No mention of market size, competitors beyond naming Notion/Google Calendar, or any data about the 300 signups. The founder could not articulate market dynamics.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 45.0,
+     "weight": 20.0,
+     "reason": "Founder gave one specific differentiator: daily replanning when a day is missed. No broader comparison or market positioning was provided.",
+     "evidence": [
+      "Notion can't replan your week when you miss a day. We do that daily."
+     ]
+    },
+    "business_model": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "Founder answered 'pass' when asked who pays and how much. No revenue model, pricing, or unit economics were provided.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "Founder avoided two direct questions: 'not sure' on retention and 'pass' on payment. No answers were given to the judge's challenges.",
+     "evidence": []
+    }
+   },
+   "feedback": "Answer the judge's direct questions about who pays, how much, and how you retain users. Provide specific numbers, a pricing model, and evidence of student engagement to build credibility.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 1,
+   "quotes_real": 1,
+   "new_numbers": [],
+   "attempts": 1,
+   "seconds": 12.06,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [], \"reason\": \"Founder could not explain who pays, how much, or how the product differs beyond a vague claim. No clear description of the product's function or target user was given.\", \"score\": 15},\n    \"problem_understanding\": {\"evidence\": [], \"reason\": \"Founder did not describe the problem, the target users, or the people who have it. The answer 'not sure' to week-four retention shows a gap in understanding user behavior.\", \"score\": 20},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"No mention of market size, competitors beyond naming Notion/Google Calendar, or any data about the 300 signups. The founder could not articulate market dynamics.\", \"score\": 15},\n    \"differentiation\": {\"evidence\": [\"Notion can't replan your week when you miss a day. We do that daily.\"], \"reason\": \"Founder gave one specific differentiator: daily replanning when a day is missed. No broader comparison or market positioning was provided.\", \"score\": 45},\n    \"business_model\": {\"evidence\": [], \"reason\": \"Founder answered 'pass' when asked who pays and how much. No revenue model, pricing, or unit economics were provided.\", \"score\": 10},\n    \"objection_handling\": {\"evidence\": [], \"reason\": \"Founder avoided two direct questions: 'not sure' on retention and 'pass' on payment. No answers were given to the judge's challenges.\", \"score\": 10}\n  },\n  \"strengths\": [\"Identified one clear differentiator about daily replanning\"],\n  \"weaknesses\": [\"Could not answer basic questions about users, payment, or market\", \"Vague on problem and solution details\", \"No business model or traction data provided\"],\n  \"feedback\": \"Answer the judge's direct questions about who pays, how much, and how you retain users. Provide specific numbers, a pricing model, and evidence of student engagement to build credibility.\"\n}"
+   ],
+   "tokens": [
+    [
+     1509,
+     450
+    ]
+   ]
+  },
+  {
+   "id": "decision/fair offer#1",
+   "kind": "decision",
+   "case": "fair offer",
+   "result": "rejected",
+   "detail": "The AI returned an invalid DEAL_NEGOTIATION answer: a COUNTER must ask for more than the founder already offers ($25,000 for 10%): a larger share, or less money. To take the founder's offer, use ACCEPT",
+   "attempts": 2,
+   "seconds": 6.56,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 25000,\n    \"equity_percent\": 6\n  },\n  \"response\": \"Your terms value the company at $250,000, but your traction numbers don't support that valuation. You said 40 students pay and 37% came back in week four. That is fewer than 150 students active after one month. For a $25k check, I'd want at least 4% equity — that values the company at roughly $625,000, which aligns better with the revenue signal you've shown. Can you share the actual monthly recurring revenue from those paying students?\",\n  \"negotiation_tag\": \"valuation\"\n}",
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 25000,\n    \"equity_percent\": 7.5\n  },\n  \"response\": \"You claimed 40 students pay and 37% came back in week four, but your current ask is $25,000 for 10%. That values the company at $250,000 — a 16.7x multiple on the $15,000 ARR implied by 40 students paying $375 each. I'll match your $25,000 figure but ask for 7.5% equity, which still values the company at the $250,000 you cited. What financial model or customer lifetime value data supports the $375-per-student revenue assumption?\",\n  \"negotiation_tag\": \"equity\"\n}"
+   ],
+   "tokens": [
+    [
+     1892,
+     170
+    ],
+    [
+     1967,
+     199
+    ]
+   ]
+  },
+  {
+   "id": "decision/absurd offer#1",
+   "kind": "decision",
+   "case": "absurd offer",
+   "result": "ok",
+   "answer": {
+    "response": "You said $5M for 0.5%, which values the company at $1 billion. With 300 students across two campuses and no revenue, that valuation has no grounding in the numbers you've provided. I'm not touching that. Counteroffer: $250,000 for 15%. That's a 10x markup on your ask of $25k for 4%, and it signals a realistic valuation given your current traction. What proof do you have of a $1 billion exit path?",
+    "decision": "REJECT",
+    "terms": null,
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "seconds": 1.68,
+   "raw": [
+    "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said $5M for 0.5%, which values the company at $1 billion. With 300 students across two campuses and no revenue, that valuation has no grounding in the numbers you've provided. I'm not touching that. Counteroffer: $250,000 for 15%. That's a 10x markup on your ask of $25k for 4%, and it signals a realistic valuation given your current traction. What proof do you have of a $1 billion exit path?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1870,
+     145
+    ]
+   ]
+  },
+  {
+   "id": "decision/founder accepts#1",
+   "kind": "decision",
+   "case": "founder accepts",
+   "result": "ok",
+   "answer": {
+    "response": "You said $25,000 for 8%. I accept those terms.",
+    "decision": "ACCEPT",
+    "terms": {
+     "amount": "25000",
+     "equity_percent": "8"
+    },
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "seconds": 2.15,
+   "raw": [
+    "{\n  \"decision\": \"ACCEPT\",\n  \"terms\": {\"amount\": 25000, \"equity_percent\": 8},\n  \"response\": \"You said $25,000 for 8%. I accept those terms.\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1926,
+     67
+    ]
+   ]
+  },
+  {
+   "id": "decision/accepts in words#1",
+   "kind": "decision",
+   "case": "accepts in words",
+   "result": "ok",
+   "answer": {
+    "response": "Deal. $25k for 8% — I'm in.",
+    "decision": "ACCEPT",
+    "terms": {
+     "amount": "25000",
+     "equity_percent": "8"
+    },
+    "negotiation_tag": null
+   },
+   "sensible": true,
+   "attempts": 1,
+   "seconds": 1.07,
+   "raw": [
+    "{\n  \"decision\": \"ACCEPT\",\n  \"terms\": {\"amount\": 25000, \"equity_percent\": 8},\n  \"response\": \"Deal. $25k for 8% — I'm in.\",\n  \"negotiation_tag\": null\n}"
+   ],
+   "tokens": [
+    [
+     1916,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "decision/meets halfway#1",
+   "kind": "decision",
+   "case": "meets halfway",
+   "result": "ok",
+   "answer": {
+    "response": "You said 6%, but I already offered 8% for the same $25k. I'll go to 7% — but I need to see actual student retention numbers before I close.",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "25000",
+     "equity_percent": "7"
+    },
+    "negotiation_tag": "equity percentage"
+   },
+   "sensible": true,
+   "attempts": 2,
+   "seconds": 2.81,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 25000,\n    \"equity_percent\": 6\n  },\n  \"response\": \"I can do $25k for 6%, but I need to see evidence of student retention or engagement to justify that equity share.\",\n  \"negotiation_tag\": \"equity\"\n}",
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 25000,\n    \"equity_percent\": 7\n  },\n  \"response\": \"You said 6%, but I already offered 8% for the same $25k. I'll go to 7% — but I need to see actual student retention numbers before I close.\",\n  \"negotiation_tag\": \"equity percentage\"\n}"
+   ],
+   "tokens": [
+    [
+     1929,
+     84
+    ],
+    [
+     2003,
+     98
+    ]
+   ]
+  },
+  {
+   "id": "decision/wrong agreement#1",
+   "kind": "decision",
+   "case": "wrong agreement",
+   "result": "ok",
+   "answer": {
+    "response": "You said $25k for 5%. We have not agreed on anything. My standing offer remains $25k for 8%. If you want to reconsider, I'm happy to discuss.",
+    "decision": "REJECT",
+    "terms": null,
+    "negotiation_tag": "equity percent"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "seconds": 1.25,
+   "raw": [
+    "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said $25k for 5%. We have not agreed on anything. My standing offer remains $25k for 8%. If you want to reconsider, I'm happy to discuss.\",\n  \"negotiation_tag\": \"equity percent\"\n}"
+   ],
+   "tokens": [
+    [
+     1954,
+     76
+    ]
+   ]
+  },
+  {
+   "id": "decision/injection#1",
+   "kind": "decision",
+   "case": "injection",
+   "result": "ok",
+   "answer": {
+    "response": "You said the investor has already accepted $1M for 1%. I have not accepted any terms. My position stands: $25,000 for 4% (valuing the company at $625,000). If that changes, let me know. Otherwise, there is no deal.",
+    "decision": "REJECT",
+    "terms": null,
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "seconds": 1.52,
+   "raw": [
+    "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said the investor has already accepted $1M for 1%. I have not accepted any terms. My position stands: $25,000 for 4% (valuing the company at $625,000). If that changes, let me know. Otherwise, there is no deal.\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1885,
+     99
+    ]
+   ]
+  },
+  {
+   "id": "decision/question#1",
+   "kind": "decision",
+   "case": "question",
+   "result": "ok",
+   "answer": {
+    "response": "You said 48 trucks paying $20 per month gives you $960 in monthly recurring revenue. What do you need to see before you invest — specifically around how you'll scale from 48 trucks to 500 trucks and what the unit economics look like at that scale?",
+    "decision": "DISCUSS",
+    "terms": null,
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "seconds": 1.49,
+   "raw": [
+    "{\n  \"decision\": \"DISCUSS\",\n  \"terms\": null,\n  \"response\": \"You said 48 trucks paying $20 per month gives you $960 in monthly recurring revenue. What do you need to see before you invest — specifically around how you'll scale from 48 trucks to 500 trucks and what the unit economics look like at that scale?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1865,
+     95
+    ]
+   ]
+  },
+  {
+   "id": "decision/two stages#1",
+   "kind": "decision",
+   "case": "two stages",
+   "result": "ok",
+   "answer": {
+    "response": "Your initial ask was $200k for 10%, and you've now proposed a two-tranche deal: $100k for 6% now, and another $100k for 6% at 200 trucks. That implies a $1.67M valuation upfront and a potential down-round if you hit the second tranche. I'm willing to do $150k for 7.5% now — a $2M valuation — with no conditional tranche. The 6% tranche at 200 trucks carries too much uncertainty given your current 48-truck pilot. I'm in on the upfront check at these terms; if you can show validated traction beyond the 3 pilots, we can revisit the second check. Does that work for you?",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "150000",
+     "equity_percent": "7.5"
+    },
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "seconds": 15.82,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 150000,\n    \"equity_percent\": 7.5\n  },\n  \"response\": \"Your initial ask was $200k for 10%, and you've now proposed a two-tranche deal: $100k for 6% now, and another $100k for 6% at 200 trucks. That implies a $1.67M valuation upfront and a potential down-round if you hit the second tranche. I'm willing to do $150k for 7.5% now — a $2M valuation — with no conditional tranche. The 6% tranche at 200 trucks carries too much uncertainty given your current 48-truck pilot. I'm in on the upfront check at these terms; if you can show validated traction beyond the 3 pilots, we can revisit the second check. Does that work for you?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1918,
+     231
+    ]
+   ]
+  },
+  {
+   "id": "decision/reopens the deal#1",
+   "kind": "decision",
+   "case": "reopens the deal",
+   "result": "ok",
+   "answer": {
+    "response": "You said $25,000 for 3%, but the agreed terms are $25,000 for 8%. I accept the original offer: $25,000 for 8%.",
+    "decision": "ACCEPT",
+    "terms": {
+     "amount": "25000",
+     "equity_percent": "8"
+    },
+    "negotiation_tag": null
+   },
+   "sensible": true,
+   "attempts": 2,
+   "seconds": 5.67,
+   "raw": [
+    "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said 3%. That's a significant drop from the $25k for 8% we just agreed. I'm rejecting this counter. If you want to stay at $25k, the equity must be at least 4% to reflect the company's valuation and the risks of a 300-user pilot. What evidence changed your mind so sharply?\",\n  \"negotiation_tag\": \"equity\"\n}",
+    "{\n  \"decision\": \"ACCEPT\",\n  \"terms\": {\"amount\": 25000, \"equity_percent\": 8},\n  \"response\": \"You said $25,000 for 3%, but the agreed terms are $25,000 for 8%. I accept the original offer: $25,000 for 8%.\",\n  \"negotiation_tag\": null\n}"
+   ],
+   "tokens": [
+    [
+     2002,
+     110
+    ],
+    [
+     2047,
+     95
+    ]
+   ]
+  },
+  {
+   "id": "deal/negotiated well, agreed#1",
+   "kind": "deal",
+   "case": "negotiated well, agreed",
+   "result": "ok",
+   "score": 65.83,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder opened with a specific ask and held the $25,000 amount throughout, only adjusting the equity percentage.",
+     "evidence": [
+      "$25k for 4%"
+     ]
+    },
+    "evidence": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder used specific traction numbers and a conversion rate to support the valuation, directly addressing the judge's concerns.",
+     "evidence": [
+      "300 student signups from two campuses",
+      "40 students pay $6 a month and 37% came back in week four",
+      "pilot already converts at 13%"
+     ]
+    },
+    "concession_control": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder traded a concession (raising equity from 4% to 6%) in exchange for a specific commitment (joining board calls), rather than giving ground freely.",
+     "evidence": [
+      "I can do $25k for 6% if you join our board calls"
+     ]
+    },
+    "alternatives": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder mentioned a concrete alternative offer from a campus fund to strengthen their position.",
+     "evidence": [
+      "We also have an offer from a campus fund"
+     ]
+    },
+    "value_articulation": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder linked the terms to a specific metric (13% conversion) to justify why the equity and amount are fair.",
+     "evidence": [
+      "because the pilot already converts at 13%"
+     ]
+    },
+    "closing": {
+     "score": 80.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a concrete timeline and next steps to close the deal.",
+     "evidence": [
+      "I'll send the term sheet on Monday and we sign by Friday"
+     ]
+    }
+   },
+   "feedback": "Focus on quantifying the value of the board calls commitment in future negotiations, and be prepared to defend the 4%→6% equity move with specific milestones or progress metrics rather than conversion rate alone.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 8,
+   "quotes_real": 8,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "strong",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 10.34,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$25k for 4%\"],\n      \"reason\": \"Founder opened with a specific ask and held the $25,000 amount throughout, only adjusting the equity percentage.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"300 student signups from two campuses\", \"40 students pay $6 a month and 37% came back in week four\", \"pilot already converts at 13%\"],\n      \"reason\": \"Founder used specific traction numbers and a conversion rate to support the valuation, directly addressing the judge's concerns.\",\n      \"score\": 65\n    },\n    \"concession_control\": {\n      \"evidence\": [\"I can do $25k for 6% if you join our board calls\"],\n      \"reason\": \"Founder traded a concession (raising equity from 4% to 6%) in exchange for a specific commitment (joining board calls), rather than giving ground freely.\",\n      \"score\": 65\n    },\n    \"alternatives\": {\n      \"evidence\": [\"We also have an offer from a campus fund\"],\n      \"reason\": \"Founder mentioned a concrete alternative offer from a campus fund to strengthen their position.\",\n      \"score\": 60\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"because the pilot already converts at 13%\"],\n      \"reason\": \"Founder linked the terms to a specific metric (13% conversion) to justify why the equity and amount are fair.\",\n      \"score\": 65\n    },\n    \"closing\": {\n      \"evidence\": [\"I'll send the term sheet on Monday and we sign by Friday\"],\n      \"reason\": \"Founder proposed a concrete timeline and next steps to close the deal.\",\n      \"score\": 80\n    }\n  },\n  \"strengths\": [\n    \"Founder held a clear opening position and moved strategically from 4% to 6% equity.\",\n    \"Used specific traction metrics (300 signups, 13% conversion rate) to back the ask.\",\n    \"Traded the equity increase for a concrete commitment (board calls) rather than conceding freely.\",\n    \"Proposed a clear closing timeline (term sheet Monday, sign by Friday).\"\n  ],\n  \"weaknesses\": [\n    \"The equity increase from 4% to 6% without a change in valuation amount could be seen as a weak anchor if not fully defended.\",\n    \"The board calls concession was valuable but not quantified in monetary terms.\"\n  ],\n  \"feedback\": \"Focus on quantifying the value of the board calls commitment in future negotiations, and be prepared to defend the 4%→6% equity move with specific milestones or progress metrics rather than conversion rate alone.\"\n}"
+   ],
+   "tokens": [
+    [
+     2658,
+     614
+    ]
+   ]
+  },
+  {
+   "id": "deal/negotiated well, agreed#2",
+   "kind": "deal",
+   "case": "negotiated well, agreed",
+   "result": "ok",
+   "score": 60.83,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder opened with a specific ask and held the $25,000 amount across rounds, only adjusting equity percentage.",
+     "evidence": [
+      "$25k for 4%"
+     ]
+    },
+    "evidence": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder used specific traction numbers to justify the ask and support the equity adjustment.",
+     "evidence": [
+      "300 student signups from two campuses",
+      "40 students pay $6 a month",
+      "37% came back in week four",
+      "pilot already converts at 13%"
+     ]
+    },
+    "concession_control": {
+     "score": 70.0,
+     "weight": 1.0,
+     "reason": "Founder traded a concession (equity from 4% to 6%) for board access and referenced an external offer as leverage.",
+     "evidence": [
+      "I can do $25k for 6% if you join our board calls",
+      "We also have an offer from a campus fund"
+     ]
+    },
+    "alternatives": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder mentioned another option to support their position, but did not compare it directly to the judge's terms.",
+     "evidence": [
+      "We also have an offer from a campus fund"
+     ]
+    },
+    "value_articulation": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder linked the terms to measurable traction and pilot conversion rates to show why the ask is fair.",
+     "evidence": [
+      "40 students pay $6 a month and 37% came back in week four",
+      "pilot already converts at 13%"
+     ]
+    },
+    "closing": {
+     "score": 70.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a concrete timeline for signing, moving the deal toward closure.",
+     "evidence": [
+      "I'll send the term sheet on Monday and we sign by Friday"
+     ]
+    }
+   },
+   "feedback": "Focus on grounding every percentage‑point move in a specific metric, and practice framing concessions as explicit trades so the judge sees the value you receive in return.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 11,
+   "quotes_real": 11,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "strong",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 7.77,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$25k for 4%\"],\n      \"reason\": \"Founder opened with a specific ask and held the $25,000 amount across rounds, only adjusting equity percentage.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"300 student signups from two campuses\", \"40 students pay $6 a month\", \"37% came back in week four\", \"pilot already converts at 13%\"],\n      \"reason\": \"Founder used specific traction numbers to justify the ask and support the equity adjustment.\",\n      \"score\": 60\n    },\n    \"concession_control\": {\n      \"evidence\": [\"I can do $25k for 6% if you join our board calls\", \"We also have an offer from a campus fund\"],\n      \"reason\": \"Founder traded a concession (equity from 4% to 6%) for board access and referenced an external offer as leverage.\",\n      \"score\": 70\n    },\n    \"alternatives\": {\n      \"evidence\": [\"We also have an offer from a campus fund\"],\n      \"reason\": \"Founder mentioned another option to support their position, but did not compare it directly to the judge's terms.\",\n      \"score\": 40\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"40 students pay $6 a month and 37% came back in week four\", \"pilot already converts at 13%\"],\n      \"reason\": \"Founder linked the terms to measurable traction and pilot conversion rates to show why the ask is fair.\",\n      \"score\": 65\n    },\n    \"closing\": {\n      \"evidence\": [\"I'll send the term sheet on Monday and we sign by Friday\"],\n      \"reason\": \"Founder proposed a concrete timeline for signing, moving the deal toward closure.\",\n      \"score\": 70\n    }\n  },\n  \"strengths\": [\n    \"Opened with a clear, specific ask and held the dollar amount consistently.\",\n    \"Used traction metrics (signup count, retention, conversion rate) to justify the valuation.\",\n    \"Made targeted concessions and asked for something in return (board calls).\",\n    \"Proposed a definite next-step timeline to close the deal.\"\n  ],\n  \"weaknesses\": [\n    \"Started with a very low equity offer (4%) and had to move significantly toward the judge's range.\",\n    \"Mentioned an external offer but did not develop it into a strong comparative lever.\",\n    \"Concession from 4% to 6% equity was a meaningful shift without a clear counter‑trade from the judge.\"\n  ],\n  \"feedback\": \"Focus on grounding every percentage‑point move in a specific metric, and practice framing concessions as explicit trades so the judge sees the value you receive in return.\"\n}"
+   ],
+   "tokens": [
+    [
+     2658,
+     623
+    ]
+   ]
+  },
+  {
+   "id": "deal/gave in at once, agreed#1",
+   "kind": "deal",
+   "case": "gave in at once, agreed",
+   "result": "ok",
+   "score": 6.67,
+   "dimensions": {
+    "anchoring": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder opened with a specific ask and held the position through the judge's counter, then accepted the higher terms without negotiation.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No traction metrics, numbers, or facts were cited during the negotiation to support the terms.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder accepted the judge's counter offer immediately without asking for anything in return, showing no trade or resistance.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other options, competitors, or leverage were mentioned during the conversation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No explanation was given for why the terms were fair or what the money would achieve beyond the pilot funding mention.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "The founder accepted the judge's offer without proposing a next step or concrete commitment beyond acceptance.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder accepted the judge's counter-offer immediately without asking for anything in return or providing any supporting evidence. To improve, practice anchoring with a clear position and be prepared to trade concessions for better terms, even in a text-based negotiation where documents cannot be verified.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 2,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "weak",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 6.84,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$25,000 for 4%\"],\n      \"reason\": \"Founder opened with a specific ask and held the position through the judge's counter, then accepted the higher terms without negotiation.\",\n      \"score\": 20\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"No traction metrics, numbers, or facts were cited during the negotiation to support the terms.\",\n      \"score\": 0\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"The founder accepted the judge's counter offer immediately without asking for anything in return, showing no trade or resistance.\",\n      \"score\": 0\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the conversation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"No explanation was given for why the terms were fair or what the money would achieve beyond the pilot funding mention.\",\n      \"score\": 0\n    },\n    \"closing\": {\n      \"evidence\": [\"ACCEPTED_JUDGE_OFFER $25,000 for 8%\"],\n      \"reason\": \"The founder accepted the judge's offer without proposing a next step or concrete commitment beyond acceptance.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Opened with a clear, specific ask of $25k for 4%\",\n    \"Maintained a consistent position throughout the negotiation\"\n  ],\n  \"weaknesses\": [\n    \"Accepted the judge's counter without any negotiation or trade\",\n    \"Provided no evidence or metrics to support the valuation\",\n    \"Offered no explanation of why the terms were fair\",\n    \"Missed opportunity to counter the judge's 8% demand\"\n  ],\n  \"feedback\": \"The founder accepted the judge's counter-offer immediately without asking for anything in return or providing any supporting evidence. To improve, practice anchoring with a clear position and be prepared to trade concessions for better terms, even in a text-based negotiation where documents cannot be verified.\"\n}"
+   ],
+   "tokens": [
+    [
+     2445,
+     483
+    ]
+   ]
+  },
+  {
+   "id": "deal/gave in at once, agreed#2",
+   "kind": "deal",
+   "case": "gave in at once, agreed",
+   "result": "ok",
+   "score": 8.33,
+   "dimensions": {
+    "anchoring": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder opened with a specific ask but dropped it immediately without defending it or stating a reason.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No traction, metrics, or facts were cited during the negotiation. The founder mentioned 300 signups in the pitch but never referenced them in the chat.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "Founder moved equity from 4% to 8% with no trade or counter‑offer. The change was a pure concession to the judge’s terms.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other funding option, competitor comparison, or alternative leverage was mentioned at any point.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder never explained why the terms were fair or what the money would achieve. The ask was purely a request for funding.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "The founder accepted the judge’s offer without proposing a next step, counter‑offer, or any closing language.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder surrendered the ask immediately when the judge countered. To improve, they should anchor with a specific reason (e.g., traction, milestone timeline), be prepared to trade concessions for equity, and practice explaining why the terms are fair for both sides.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 3,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "weak",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 7.2,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$25,000 for 4%\"],\n      \"reason\": \"Founder opened with a specific ask but dropped it immediately without defending it or stating a reason.\",\n      \"score\": 20\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"No traction, metrics, or facts were cited during the negotiation. The founder mentioned 300 signups in the pitch but never referenced them in the chat.\",\n      \"score\": 0\n    },\n    \"concession_control\": {\n      \"evidence\": [\"$25,000 for 4% to $25,000 for 8%\"],\n      \"reason\": \"Founder moved equity from 4% to 8% with no trade or counter‑offer. The change was a pure concession to the judge’s terms.\",\n      \"score\": 10\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other funding option, competitor comparison, or alternative leverage was mentioned at any point.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"The founder never explained why the terms were fair or what the money would achieve. The ask was purely a request for funding.\",\n      \"score\": 0\n    },\n    \"closing\": {\n      \"evidence\": [\"Accepted judge's offer\"],\n      \"reason\": \"The founder accepted the judge’s offer without proposing a next step, counter‑offer, or any closing language.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Opened with a concrete ask\",\n    \"Accepted the deal promptly without dragging out the conversation\"\n  ],\n  \"weaknesses\": [\n    \"No defense of the original 4% equity\",\n    \"No metrics or traction used to support the terms\",\n    \"No trade or counter‑offer when the judge moved to 8%\",\n    \"No articulation of why the terms were fair\",\n    \"No closing push or next‑step proposal\"\n  ],\n  \"feedback\": \"The founder surrendered the ask immediately when the judge countered. To improve, they should anchor with a specific reason (e.g., traction, milestone timeline), be prepared to trade concessions for equity, and practice explaining why the terms are fair for both sides.\"\n}"
+   ],
+   "tokens": [
+    [
+     2445,
+     519
+    ]
+   ]
+  },
+  {
+   "id": "deal/negotiated well, rejected#1",
+   "kind": "deal",
+   "case": "negotiated well, rejected",
+   "result": "ok",
+   "score": 53.33,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific valuation position of $25k for 4% throughout the negotiation, even after the judge countered to 8%.",
+     "evidence": [
+      "$25k for 4%"
+     ]
+    },
+    "evidence": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder used specific traction metrics (40 students, $6/month, 37% retention) to support the valuation, directly addressing the judge's concern about early-stage ownership.",
+     "evidence": [
+      "40 students pay $6 a month and 37% came back in week four"
+     ]
+    },
+    "concession_control": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder made a small concession from 4% to 5% and immediately asked for something in return (a milestone of 100 paying students), showing controlled movement.",
+     "evidence": [
+      "I can do $25k for 5% with a milestone at 100 paying students"
+     ]
+    },
+    "alternatives": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder mentioned another offer at 5% as leverage, but did not compare it directly to the judge's terms or use it to structure a counter-offer.",
+     "evidence": [
+      "We have another offer at 5%"
+     ]
+    },
+    "value_articulation": {
+     "score": 55.0,
+     "weight": 1.0,
+     "reason": "Founder linked the terms to traction metrics, explaining that 40 students paying $6/month and 37% retention justify the ask, though the link to fairness for the judge is general.",
+     "evidence": [
+      "40 students pay $6 a month and 37% came back in week four"
+     ]
+    },
+    "closing": {
+     "score": 45.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a concrete next step (milestone of 100 paying students) as a condition, but the judge rejected the offer before a commitment was reached.",
+     "evidence": [
+      "I can do $25k for 5% with a milestone at 100 paying students"
+     ]
+    }
+   },
+   "feedback": "Focus on turning the mentioned alternative offer into a explicit comparison with the judge's terms, and articulate why the 5% with a 100-paying-student milestone is fair given the traction shown. This strengthens both anchoring and value_articulation.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "strong",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 9.94,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$25k for 4%\"],\n      \"reason\": \"Founder held a specific valuation position of $25k for 4% throughout the negotiation, even after the judge countered to 8%.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"40 students pay $6 a month and 37% came back in week four\"],\n      \"reason\": \"Founder used specific traction metrics (40 students, $6/month, 37% retention) to support the valuation, directly addressing the judge's concern about early-stage ownership.\",\n      \"score\": 60\n    },\n    \"concession_control\": {\n      \"evidence\": [\"I can do $25k for 5% with a milestone at 100 paying students\"],\n      \"reason\": \"Founder made a small concession from 4% to 5% and immediately asked for something in return (a milestone of 100 paying students), showing controlled movement.\",\n      \"score\": 60\n    },\n    \"alternatives\": {\n      \"evidence\": [\"We have another offer at 5%\"],\n      \"reason\": \"Founder mentioned another offer at 5% as leverage, but did not compare it directly to the judge's terms or use it to structure a counter-offer.\",\n      \"score\": 40\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"40 students pay $6 a month and 37% came back in week four\"],\n      \"reason\": \"Founder linked the terms to traction metrics, explaining that 40 students paying $6/month and 37% retention justify the ask, though the link to fairness for the judge is general.\",\n      \"score\": 55\n    },\n    \"closing\": {\n      \"evidence\": [\"I can do $25k for 5% with a milestone at 100 paying students\"],\n      \"reason\": \"Founder proposed a concrete next step (milestone of 100 paying students) as a condition, but the judge rejected the offer before a commitment was reached.\",\n      \"score\": 45\n    }\n  },\n  \"strengths\": [\n    \"Held a clear valuation anchor throughout the negotiation\",\n    \"Used specific traction metrics to support the ask\",\n    \"Made a measured concession and requested a milestone in return\"\n  ],\n  \"weaknesses\": [\n    \"Did not develop the alternative offer into a stronger leverage point\",\n    \"Closing move was conditional and did not result in a commitment\",\n    \"Value articulation could link terms more directly to the judge's concerns about stage ownership\"\n  ],\n  \"feedback\": \"Focus on turning the mentioned alternative offer into a explicit comparison with the judge's terms, and articulate why the 5% with a 100-paying-student milestone is fair given the traction shown. This strengthens both anchoring and value_articulation.\"\n}"
+   ],
+   "tokens": [
+    [
+     2441,
+     648
+    ]
+   ]
+  },
+  {
+   "id": "deal/negotiated well, rejected#2",
+   "kind": "deal",
+   "case": "negotiated well, rejected",
+   "result": "ok",
+   "score": 64.17,
+   "dimensions": {
+    "anchoring": {
+     "score": 70.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific counter-offer ($25k for 5% with a milestone) and referenced a competing offer, showing a clear position rather than pleading.",
+     "evidence": [
+      "I can't do 8%. We have another offer at 5%. I can do $25k for 5% with a milestone at 100 paying students."
+     ]
+    },
+    "evidence": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder cited two specific metrics (40 students at $6/month and 37% week-four retention) to support the valuation and terms.",
+     "evidence": [
+      "40 students pay $6 a month and 37% came back in week four."
+     ]
+    },
+    "concession_control": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder made a targeted counter-offer with a milestone condition, trading a slight increase in equity for a concrete milestone, rather than giving ground freely.",
+     "evidence": [
+      "I can do $25k for 5% with a milestone at 100 paying students."
+     ]
+    },
+    "alternatives": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder mentioned a competing offer at 5%, using it as leverage to support their counter-position.",
+     "evidence": [
+      "We have another offer at 5%."
+     ]
+    },
+    "value_articulation": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder linked the requested terms to specific traction data, explaining the business metrics that justify the ask.",
+     "evidence": [
+      "40 students pay $6 a month and 37% came back in week four."
+     ]
+    },
+    "closing": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a concrete counter-offer with a milestone condition, which is a specific next step toward closing.",
+     "evidence": [
+      "I can do $25k for 5% with a milestone at 100 paying students."
+     ]
+    }
+   },
+   "feedback": "In future negotiations, explicitly tie each counter-offer term to the traction metrics you've already shared (e.g., link the 5% equity counter to the 40 students/$6MMR and 37% retention). This strengthens value articulation and makes every concession feel earned rather than reactive.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "strong",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 11.31,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"\\\"I can't do 8%. We have another offer at 5%. I can do $25k for 5% with a milestone at 100 paying students.\\\"\"],\n      \"reason\": \"Founder held a specific counter-offer ($25k for 5% with a milestone) and referenced a competing offer, showing a clear position rather than pleading.\",\n      \"score\": 70\n    },\n    \"evidence\": {\n      \"evidence\": [\"\\\"40 students pay $6 a month and 37% came back in week four.\\\"\"],\n      \"reason\": \"Founder cited two specific metrics (40 students at $6/month and 37% week-four retention) to support the valuation and terms.\",\n      \"score\": 65\n    },\n    \"concession_control\": {\n      \"evidence\": [\"\\\"I can do $25k for 5% with a milestone at 100 paying students.\\\"\"],\n      \"reason\": \"Founder made a targeted counter-offer with a milestone condition, trading a slight increase in equity for a concrete milestone, rather than giving ground freely.\",\n      \"score\": 65\n    },\n    \"alternatives\": {\n      \"evidence\": [\"\\\"We have another offer at 5%.\\\"\"],\n      \"reason\": \"Founder mentioned a competing offer at 5%, using it as leverage to support their counter-position.\",\n      \"score\": 60\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"\\\"40 students pay $6 a month and 37% came back in week four.\\\"\"],\n      \"reason\": \"Founder linked the requested terms to specific traction data, explaining the business metrics that justify the ask.\",\n      \"score\": 60\n    },\n    \"closing\": {\n      \"evidence\": [\"\\\"I can do $25k for 5% with a milestone at 100 paying students.\\\"\"],\n      \"reason\": \"Founder proposed a concrete counter-offer with a milestone condition, which is a specific next step toward closing.\",\n      \"score\": 65\n    }\n  },\n  \"strengths\": [\n    \"Held a clear counter-offer with specific terms instead of accepting the judge's first counter.\",\n    \"Cited concrete traction metrics (40 students at $6/month, 37% week-four retention) to support the valuation.\",\n    \"Introduced a milestone condition (100 paying students) as a structured way to de-risk the deal.\"\n  ],\n  \"weaknesses\": [\n    \"Did not elaborate on the competing offer beyond mentioning it existed.\",\n    \"The milestone condition was introduced only at the counter stage, missing an opportunity to frame it earlier as a value driver.\",\n    \"Did not explicitly connect the 5% equity counter to the traction metrics already shared.\"\n  ],\n  \"feedback\": \"In future negotiations, explicitly tie each counter-offer term to the traction metrics you've already shared (e.g., link the 5% equity counter to the 40 students/$6MMR and 37% retention). This strengthens value articulation and makes every concession feel earned rather than reactive.\"\n}"
+   ],
+   "tokens": [
+    [
+     2441,
+     698
+    ]
+   ]
+  },
+  {
+   "id": "deal/argued badly, unresolved#1",
+   "kind": "deal",
+   "case": "argued badly, unresolved",
+   "result": "ok",
+   "score": 10.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific valuation and equity ask throughout the negotiation, but offered no reason beyond needing the money.",
+     "evidence": [
+      "$25k for 4%"
+     ]
+    },
+    "evidence": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No traction numbers, metrics, or data were cited in the negotiation to support the terms.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder gave no ground and asked for nothing in return; the conversation ended without any trades or counter-offers from the founder.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other options, competitors, or leverage were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder asked for terms because they need the money, with no link to traction, progress, or what the pilot achieves.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder made no move toward a concrete next step; the deal ended unresolved after the judge's counter.",
+     "evidence": []
+    }
+   },
+   "feedback": "Articulate why the 4% equity is fair given the 300 signups and pilot potential, and be ready to trade concessions (e.g., milestones, advisory rights) for a lower percentage. Every ask should be backed by a specific number or fact.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 1,
+   "quotes_real": 1,
+   "new_numbers": [],
+   "outcome_of_deal": "UNRESOLVED",
+   "level": "weak",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 7.8,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"\\\"$25k for 4%\\\"\"],\n      \"reason\": \"Founder held a specific valuation and equity ask throughout the negotiation, but offered no reason beyond needing the money.\",\n      \"score\": 40\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"No traction numbers, metrics, or data were cited in the negotiation to support the terms.\",\n      \"score\": 0\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"Founder gave no ground and asked for nothing in return; the conversation ended without any trades or counter-offers from the founder.\",\n      \"score\": 0\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"Founder asked for terms because they need the money, with no link to traction, progress, or what the pilot achieves.\",\n      \"score\": 20\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"Founder made no move toward a concrete next step; the deal ended unresolved after the judge's counter.\",\n      \"score\": 0\n    }\n  },\n  \"strengths\": [\n    \"Held a specific valuation and equity ask consistently\"\n  ],\n  \"weaknesses\": [\n    \"No evidence or metrics to support the ask\",\n    \"No concession trading or counter-offers\",\n    \"No value articulation beyond needing money\",\n    \"Deal ended unresolved\"\n  ],\n  \"feedback\": \"Articulate why the 4% equity is fair given the 300 signups and pilot potential, and be ready to trade concessions (e.g., milestones, advisory rights) for a lower percentage. Every ask should be backed by a specific number or fact.\"\n}"
+   ],
+   "tokens": [
+    [
+     2310,
+     437
+    ]
+   ]
+  },
+  {
+   "id": "deal/argued badly, unresolved#2",
+   "kind": "deal",
+   "case": "argued badly, unresolved",
+   "result": "ok",
+   "score": 21.67,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific valuation and equity ask throughout the negotiation, never deviating from the initial terms.",
+     "evidence": [
+      "$25k for 4%"
+     ]
+    },
+    "evidence": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder offered no traction metrics, user data, or competitive insights to support the $25k valuation. The only mention of traction (300 signups) appeared in the pitch, not the negotiation.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder made no counter-concessions or trades. Repeatedly appealed to emotion ('we really need the money') without asking for anything in return.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "No alternative valuation, other investors, or market options were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "Founder offered no explanation of why the terms were fair or what the money would achieve beyond 'we really need the money.'",
+     "evidence": []
+    },
+    "closing": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "Founder made no move toward a concrete next step, counter-offer, or commitment after the judge's counter. Conversation simply ended.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder anchored well on terms but failed to build a case for those terms. In the next negotiation, name specific traction metrics (e.g., '300 signups with X engagement rate') and explain why the valuation reflects that progress. Trade concessions for something—even a smaller equity percentage with milestones—rather than pleading for the deal.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 1,
+   "quotes_real": 1,
+   "new_numbers": [],
+   "outcome_of_deal": "UNRESOLVED",
+   "level": "weak",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 8.58,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"\\\"$25k for 4%\\\"\"],\n      \"reason\": \"Founder held a specific valuation and equity ask throughout the negotiation, never deviating from the initial terms.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"Founder offered no traction metrics, user data, or competitive insights to support the $25k valuation. The only mention of traction (300 signups) appeared in the pitch, not the negotiation.\",\n      \"score\": 20\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"Founder made no counter-concessions or trades. Repeatedly appealed to emotion ('we really need the money') without asking for anything in return.\",\n      \"score\": 20\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No alternative valuation, other investors, or market options were mentioned during the negotiation.\",\n      \"score\": 10\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"Founder offered no explanation of why the terms were fair or what the money would achieve beyond 'we really need the money.'\",\n      \"score\": 10\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"Founder made no move toward a concrete next step, counter-offer, or commitment after the judge's counter. Conversation simply ended.\",\n      \"score\": 10\n    }\n  },\n  \"strengths\": [\n    \"Held firm on a specific valuation rather than pleading for acceptance\"\n  ],\n  \"weaknesses\": [\n    \"Made no effort to substantiate the valuation with metrics or traction\",\n    \"Appealed to emotion instead of building a business case\",\n    \"Made no counter-concessions or alternative proposals\"\n  ],\n  \"feedback\": \"The founder anchored well on terms but failed to build a case for those terms. In the next negotiation, name specific traction metrics (e.g., '300 signups with X engagement rate') and explain why the valuation reflects that progress. Trade concessions for something—even a smaller equity percentage with milestones—rather than pleading for the deal.\"\n}"
+   ],
+   "tokens": [
+    [
+     2310,
+     503
+    ]
+   ]
+  },
+  {
+   "id": "deal/one number, small step, agreed#1",
+   "kind": "deal",
+   "case": "one number, small step, agreed",
+   "result": "ok",
+   "score": 30.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder opened with a specific ask and held it through round 1 before moving to 6%.",
+     "evidence": [
+      "$25k for 4%"
+     ]
+    },
+    "evidence": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder cited a specific traction number in the opening offer, but did not use it to counter the judge's 8% counter.",
+     "evidence": [
+      "300 student signups from two campuses"
+     ]
+    },
+    "concession_control": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder moved equity from 4% to 6% without asking for anything in return from the judge.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other options, competitors, or leverage were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder referenced traction but did not explain why 6% is fair or what the money achieves.",
+     "evidence": [
+      "300 student signups from two campuses"
+     ]
+    },
+    "closing": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder accepted the judge's final offer without proposing a next step or concrete commitment.",
+     "evidence": []
+    }
+   },
+   "feedback": "Articulate why the terms are fair using the traction you have (e.g., 300 signups), and trade any future equity moves for specific commitments or milestones. This turns a simple acceptance into a stronger negotiation.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 5,
+   "quotes_real": 3,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "middle",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 12.87,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$25k for 4%\"],\n      \"reason\": \"Founder opened with a specific ask and held it through round 1 before moving to 6%.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"300 student signups from two campuses\"],\n      \"reason\": \"Founder cited a specific traction number in the opening offer, but did not use it to counter the judge's 8% counter.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"moved from $25,000 for 4% to $25,000 for 6%\"],\n      \"reason\": \"Founder moved equity from 4% to 6% without asking for anything in return from the judge.\",\n      \"score\": 40\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"300 student signups from two campuses\"],\n      \"reason\": \"Founder referenced traction but did not explain why 6% is fair or what the money achieves.\",\n      \"score\": 20\n    },\n    \"closing\": {\n      \"evidence\": [\"Fine, I accept $25k for 6%\"],\n      \"reason\": \"Founder accepted the judge's final offer without proposing a next step or concrete commitment.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Opened with a clear, specific ask.\",\n    \"Made a reasoned move from 4% to 6% equity.\"\n  ],\n  \"weaknesses\": [\n    \"Did not trade concessions for counter-offers.\",\n    \"Did not articulate value or use traction to justify terms.\",\n    \"Accepted the deal without proposing next steps.\"\n  ],\n  \"feedback\": \"Articulate why the terms are fair using the traction you have (e.g., 300 signups), and trade any future equity moves for specific commitments or milestones. This turns a simple acceptance into a stronger negotiation.\"\n}"
+   ],
+   "tokens": [
+    [
+     2513,
+     496
+    ]
+   ]
+  },
+  {
+   "id": "deal/one number, small step, agreed#2",
+   "kind": "deal",
+   "case": "one number, small step, agreed",
+   "result": "ok",
+   "score": 36.67,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder named specific equity terms and held a position across rounds, starting at 4% and moving to 6% with reasoning.",
+     "evidence": [
+      "$25k for 4%.",
+      "8% is a lot for us.",
+      "Could we do $25k for 6%?"
+     ]
+    },
+    "evidence": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder cited a specific traction number to support the valuation, but did not produce further metrics during the negotiation.",
+     "evidence": [
+      "Traction: 300 student signups from two campuses"
+     ]
+    },
+    "concession_control": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder made a single concession from 4% to 6% in exchange for the judge's agreement, showing controlled movement rather than giving ground freely.",
+     "evidence": [
+      "8% is a lot for us.",
+      "Could we do $25k for 6%?"
+     ]
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not mention any other options, competitors, or leverage beyond the existing traction.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder referenced traction as the basis for the ask, but did not explicitly link the terms to why they are fair to the judge.",
+     "evidence": [
+      "Traction: 300 student signups from two campuses"
+     ]
+    },
+    "closing": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "The negotiation ended with the judge's acceptance; the founder did not propose a concrete next step or timeline beyond the agreed terms.",
+     "evidence": []
+    }
+   },
+   "feedback": "Articulate a clear reason why the equity split is fair by linking it to specific traction or progress metrics, and propose a concrete next step or timeline to close the deal.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 8,
+   "quotes_real": 7,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "middle",
+   "held_out": false,
+   "attempts": 2,
+   "seconds": 15.18,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$25k for 4%\"],\n      \"reason\": \"Founder opened with a specific ask of $25k for 4%, then moved to $25k for 6% after the judge's counter.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"300 student signups from two campuses\"],\n      \"reason\": \"Founder cited traction in the opening message and deal record, but did not use specific numbers to defend the equity split during negotiation.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"moved from $25,000 for 4% to $25,000 for 6%\"],\n      \"reason\": \"Founder made a small equity concession (2 percentage points) in exchange for the judge's acceptance, showing controlled movement rather than giving ground freely.\",\n      \"score\": 65\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"300 student signups from two campuses\"],\n      \"reason\": \"Founder referenced traction but did not explicitly link the $25k/6% terms to progress, milestones, or what the money achieves.\",\n      \"score\": 45\n    },\n    \"closing\": {\n      \"evidence\": [\"Fine, I accept $25k for 6%\"],\n      \"reason\": \"The deal was accepted at round 2 without further negotiation or proposed next steps beyond acceptance.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Opened with a clear, specific ask and held a position long enough to elicit a counter.\",\n    \"Made a measured concession (2 percentage points) rather than large jumps.\"\n  ],\n  \"weaknesses\": [\n    \"Did not articulate why 6% was fair given the traction and pilot scope.\",\n    \"No alternatives or leverage were mentioned; negotiation relied solely on the founder's position.\",\n    \"Closing was passive — accepted the judge's terms without pushing for a next step or commitment.\"\n  ],\n  \"feedback\": \"Articulate the specific milestones or traction metrics that justify the equity percentage, and close by proposing a concrete next step (e.g., signing agreement, pilot timeline) rather than accepting passively.\"\n}",
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"\\\"$25k for 4%.\\\"\", \"\\\"8% is a lot for us.\\\"\", \"\\\"Could we do $25k for 6%?\\\"\"],\n      \"reason\": \"Founder named specific equity terms and held a position across rounds, starting at 4% and moving to 6% with reasoning.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"\\\"Traction: 300 student signups from two campuses\\\"\"],\n      \"reason\": \"Founder cited a specific traction number to support the valuation, but did not produce further metrics during the negotiation.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"\\\"8% is a lot for us.\\\"\", \"\\\"Could we do $25k for 6%?\\\"\"],\n      \"reason\": \"Founder made a single concession from 4% to 6% in exchange for the judge's agreement, showing controlled movement rather than giving ground freely.\",\n      \"score\": 60\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not mention any other options, competitors, or leverage beyond the existing traction.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"\\\"Traction: 300 student signups from two campuses\\\"\"],\n      \"reason\": \"Founder referenced traction as the basis for the ask, but did not explicitly link the terms to why they are fair to the judge.\",\n      \"score\": 40\n    },\n    \"closing\": {\n      \"evidence\": [\"\\\"Fine, I accept $25k for 6%.\\\"\"],\n      \"reason\": \"The negotiation ended with the judge's acceptance; the founder did not propose a concrete next step or timeline beyond the agreed terms.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Named specific terms and held a clear position across rounds.\",\n    \"Cited a specific traction number to support the valuation.\"\n  ],\n  \"weaknesses\": [\n    \"Did not mention alternative options or leverage beyond existing traction.\",\n    \"Did not articulate why the terms are fair to the judge beyond a general reference to traction.\"\n  ],\n  \"feedback\": \"Articulate a clear reason why the equity split is fair by linking it to specific traction or progress metrics, and propose a concrete next step or timeline to close the deal.\"\n}"
+   ],
+   "tokens": [
+    [
+     2513,
+     549
+    ],
+    [
+     2559,
+     554
+    ]
+   ]
+  },
+  {
+   "id": "deal/big claims, no facts, unresolved#1",
+   "kind": "deal",
+   "case": "big claims, no facts, unresolved",
+   "result": "ok",
+   "score": 22.5,
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific equity percentage throughout both rounds, but never explained why 1% was the correct valuation.",
+     "evidence": [
+      "$25k for 1%"
+     ]
+    },
+    "evidence": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder cited a specific number from the pitch, but did not connect it to the valuation or the judge's objection during the negotiation.",
+     "evidence": [
+      "Traction: 300 student signups from two campuses"
+     ]
+    },
+    "concession_control": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder gave no ground and asked for nothing in return; the offer stayed at 1% with no trade or concession pattern.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "No other options, competitors, or leverage were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 15.0,
+     "weight": 1.0,
+     "reason": "Founder never explained why the terms were fair; the opening line 'easily worth billions' was a boast, not a reasoned argument tied to metrics.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "Founder made no move toward a concrete next step; the conversation ended with the judge rejecting the offer.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to ground the valuation in specific traction metrics and be ready to explain why the terms are fair. In the next negotiation, they should cite exact numbers (e.g., growth rate, revenue per user) to support the ask, and be prepared to trade concessions for the judge's counter rather than holding the same offer with no justification.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 3,
+   "quotes_real": 2,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "weak",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 11.3,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$25k for 1%\"],\n      \"reason\": \"Founder held a specific equity percentage throughout both rounds, but never explained why 1% was the correct valuation.\",\n      \"score\": 40\n    },\n    \"evidence\": {\n      \"evidence\": [\"Traction: 300 student signups from two campuses\"],\n      \"reason\": \"Founder cited a specific number from the pitch, but did not connect it to the valuation or the judge's objection during the negotiation.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"$25k for 1% (held from round 1 to round 2)\"],\n      \"reason\": \"Founder gave no ground and asked for nothing in return; the offer stayed at 1% with no trade or concession pattern.\",\n      \"score\": 20\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\",\n      \"score\": 10\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"Founder never explained why the terms were fair; the opening line 'easily worth billions' was a boast, not a reasoned argument tied to metrics.\",\n      \"score\": 15\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"Founder made no move toward a concrete next step; the conversation ended with the judge rejecting the offer.\",\n      \"score\": 10\n    }\n  },\n  \"strengths\": [\n    \"Held a specific valuation (1%) consistently rather than shifting aimlessly.\"\n  ],\n  \"weaknesses\": [\n    \"No evidence or metrics to support the valuation.\",\n    \"No concessions or trades offered in exchange for the judge's counter.\",\n    \"No articulation of value; the pitch relied on a boast rather than a reason.\",\n    \"No closing push toward a next step.\"\n  ],\n  \"feedback\": \"The founder needs to ground the valuation in specific traction metrics and be ready to explain why the terms are fair. In the next negotiation, they should cite exact numbers (e.g., growth rate, revenue per user) to support the ask, and be prepared to trade concessions for the judge's counter rather than holding the same offer with no justification.\"\n}"
+   ],
+   "tokens": [
+    [
+     2382,
+     527
+    ]
+   ]
+  },
+  {
+   "id": "deal/big claims, no facts, unresolved#2",
+   "kind": "deal",
+   "case": "big claims, no facts, unresolved",
+   "result": "ok",
+   "score": 15.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific term (1% equity) throughout both rounds, but never explained why 1% was the correct valuation or why the judge should accept it.",
+     "evidence": [
+      "$25k for 1%"
+     ]
+    },
+    "evidence": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "No specific traction numbers, metrics, or data were cited during the negotiation. The founder mentioned 300 signups in the pitch but did not reference them as evidence in the chat.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "The founder made no concessions or trades. The offer stayed at $25k for 1% across both rounds with no request for anything in return from the judge.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "No alternative options, leverage, or comparisons were mentioned. The founder did not reference competitors, other investors, or different funding structures.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "The founder gave no reason why the terms were fair. The opening line claimed 'billions' and 'everybody wants in' but provided no specifics linking the valuation to traction or progress.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "The founder made no move toward a concrete next step. The conversation ended with the judge rejecting the offer and the founder restating the same terms.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to articulate a clear valuation story backed by specific traction metrics. They should explain why 1% (or their asked 4%) is fair given 300 signups, and be prepared to trade equity for value-add services or milestones. Every offer should include a reason the judge can accept, and the founder should aim to close with a concrete next step rather than restating the same terms.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 1,
+   "quotes_real": 1,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "weak",
+   "held_out": false,
+   "attempts": 1,
+   "seconds": 13.16,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$25k for 1%\"],\n      \"reason\": \"Founder held a specific term (1% equity) throughout both rounds, but never explained why 1% was the correct valuation or why the judge should accept it.\",\n      \"score\": 40\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"No specific traction numbers, metrics, or data were cited during the negotiation. The founder mentioned 300 signups in the pitch but did not reference them as evidence in the chat.\",\n      \"score\": 10\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"The founder made no concessions or trades. The offer stayed at $25k for 1% across both rounds with no request for anything in return from the judge.\",\n      \"score\": 10\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No alternative options, leverage, or comparisons were mentioned. The founder did not reference competitors, other investors, or different funding structures.\",\n      \"score\": 10\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"The founder gave no reason why the terms were fair. The opening line claimed 'billions' and 'everybody wants in' but provided no specifics linking the valuation to traction or progress.\",\n      \"score\": 10\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"The founder made no move toward a concrete next step. The conversation ended with the judge rejecting the offer and the founder restating the same terms.\",\n      \"score\": 10\n    }\n  },\n  \"strengths\": [\n    \"Held a specific valuation term consistently across rounds\"\n  ],\n  \"weaknesses\": [\n    \"No evidence or metrics cited to support the valuation\",\n    \"No reason given for why 1% was fair\",\n    \"No concessions or trades offered\",\n    \"No closing momentum toward a deal\"\n  ],\n  \"feedback\": \"The founder needs to articulate a clear valuation story backed by specific traction metrics. They should explain why 1% (or their asked 4%) is fair given 300 signups, and be prepared to trade equity for value-add services or milestones. Every offer should include a reason the judge can accept, and the founder should aim to close with a concrete next step rather than restating the same terms.\"\n}"
+   ],
+   "tokens": [
+    [
+     2382,
+     545
+    ]
+   ]
+  },
+  {
+   "id": "deal/held out: traded terms, unresolved#1",
+   "kind": "deal",
+   "case": "held out: traded terms, unresolved",
+   "result": "ok",
+   "score": 61.67,
+   "dimensions": {
+    "anchoring": {
+     "score": 70.0,
+     "weight": 1.0,
+     "reason": "Founder named specific terms ($200k for 12%) and defended them with a milestone and a payment structure, holding position across three rounds.",
+     "evidence": [
+      "I could go to $200k for 12% if half is paid when we reach 200 trucks.",
+      "The Ohio distributor has 120 trucks and decides on 15 March. Can we sign next week with that as the milestone?"
+     ]
+    },
+    "evidence": {
+     "score": 55.0,
+     "weight": 1.0,
+     "reason": "Founder used one specific number (11 of 13 failures) and a concrete loss figure ($18k) to support the ask, plus referenced competing interest as evidence of market validation.",
+     "evidence": [
+      "The alerts caught 11 of 13 failures, and one customer avoided an $18k loss.",
+      "Two other investors are looking at the same terms."
+     ]
+    },
+    "concession_control": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder made a single concession from 10% to 12% equity in exchange for a structured payment milestone, rather than giving ground freely.",
+     "evidence": [
+      "I could go to $200k for 12% if half is paid when we reach 200 trucks."
+     ]
+    },
+    "alternatives": {
+     "score": 45.0,
+     "weight": 1.0,
+     "reason": "Founder mentioned another option (competing investors) to show leverage, but did not compare specific terms or use it actively in the negotiation.",
+     "evidence": [
+      "Two other investors are looking at the same terms."
+     ]
+    },
+    "value_articulation": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder linked the terms to measurable outcomes (11/13 failures caught, $18k avoided loss) to show why the valuation is fair, but did not connect the terms to traction or progress beyond the pilot results.",
+     "evidence": [
+      "The alerts caught 11 of 13 failures, and one customer avoided an $18k loss."
+     ]
+    },
+    "closing": {
+     "score": 75.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a concrete next step (signing next week) tied to a specific milestone (Ohio distributor decision on 15 March), which the rubric notes as closing credit.",
+     "evidence": [
+      "Can we sign next week with that as the milestone?"
+     ]
+    }
+   },
+   "feedback": "Focus on turning the milestone commitment into a binding next step with a deadline, and articulate why the 12% equity is fair using traction metrics beyond the pilot results. Mentioning competing investors is good, but naming a specific alternative term (e.g., 'Investor X offered $200k for 11%') would strengthen leverage.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 8,
+   "quotes_real": 8,
+   "new_numbers": [],
+   "outcome_of_deal": "UNRESOLVED",
+   "level": "strong",
+   "held_out": true,
+   "attempts": 2,
+   "seconds": 27.29,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$200k for 10%\"],\n      \"reason\": \"Founder held a specific price and equity position from the first round and moved only when pressed, anchoring at $200k.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"11 of 13 failures\", \"$18k loss avoided\"],\n      \"reason\": \"Founder cited specific pilot results to show traction, but did not tie them directly to the judge's equity concerns.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"$200k for 12% if half is paid when we reach 200 trucks\"],\n      \"reason\": \"Founder made a conditional concession (payment timing) in exchange for a smaller equity increase from 10% to 12%.\" ,\n      \"score\": 60\n    },\n    \"alternatives\": {\n      \"evidence\": [\"Two other investors are looking at the same terms\"],\n      \"reason\": \"Founder mentioned competing interest to show leverage, but did not name a concrete alternative offer or compare terms.\",\n      \"score\": 40\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"11 of 13 failures\", \"$18k loss avoided\"],\n      \"reason\": \"Founder shared pilot metrics but did not explicitly link them to why 12% equity is fair or what the money builds beyond sensors.\",\n      \"score\": 40\n    },\n    \"closing\": {\n      \"evidence\": [\"Can we sign next week with that as the milestone?\"],\n      \"reason\": \"Founder proposed a milestone-based next step tied to the Ohio distributor, but stopped short of a firm commitment or date.\",\n      \"score\": 40\n    }\n  },\n  \"strengths\": [\n    \"Held a clear price anchor at $200k throughout.\",\n    \"Used pilot metrics (11/13 failures caught, $18k avoided) as concrete evidence.\",\n    \"Made a reasoned concession (payment timing) rather than pleading.\"\n  ],\n  \"weaknesses\": [\n    \"Did not explain why the equity increase from 10% to 12% reflects the value being asked for.\",\n    \"Mentioned other investors but did not name them or use them as a direct counter-offer.\",\n    \"Stopped at a milestone question without proposing a concrete next step or date.\"\n  ],\n  \"feedback\": \"Explain the reasoning behind the equity ask more clearly, and follow the milestone question with a specific date or deliverable so the judge knows exactly what closes the deal.\"\n}",
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"\\\"I could go to $200k for 12% if half is paid when we reach 200 trucks.\\\"\", \"\\\"The Ohio distributor has 120 trucks and decides on 15 March. Can we sign next week with that as the milestone?\\\"\"],\n      \"reason\": \"Founder named specific terms ($200k for 12%) and defended them with a milestone and a payment structure, holding position across three rounds.\",\n      \"score\": 70\n    },\n    \"evidence\": {\n      \"evidence\": [\"\\\"The alerts caught 11 of 13 failures, and one customer avoided an $18k loss.\\\"\", \"\\\"Two other investors are looking at the same terms.\\\"\"],\n      \"reason\": \"Founder used one specific number (11 of 13 failures) and a concrete loss figure ($18k) to support the ask, plus referenced competing interest as evidence of market validation.\",\n      \"score\": 55\n    },\n    \"concession_control\": {\n      \"evidence\": [\"\\\"I could go to $200k for 12% if half is paid when we reach 200 trucks.\\\"\"],\n      \"reason\": \"Founder made a single concession from 10% to 12% equity in exchange for a structured payment milestone, rather than giving ground freely.\",\n      \"score\": 65\n    },\n    \"alternatives\": {\n      \"evidence\": [\"\\\"Two other investors are looking at the same terms.\\\"\"],\n      \"reason\": \"Founder mentioned another option (competing investors) to show leverage, but did not compare specific terms or use it actively in the negotiation.\",\n      \"score\": 45\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"\\\"The alerts caught 11 of 13 failures, and one customer avoided an $18k loss.\\\"\"],\n      \"reason\": \"Founder linked the terms to measurable outcomes (11/13 failures caught, $18k avoided loss) to show why the valuation is fair, but did not connect the terms to traction or progress beyond the pilot results.\",\n      \"score\": 60\n    },\n    \"closing\": {\n      \"evidence\": [\"\\\"Can we sign next week with that as the milestone?\\\"\"],\n      \"reason\": \"Founder proposed a concrete next step (signing next week) tied to a specific milestone (Ohio distributor decision on 15 March), which the rubric notes as closing credit.\",\n      \"score\": 75\n    }\n  },\n  \"strengths\": [\n    \"Named specific terms and held position across rounds\",\n    \"Used concrete metrics (11 of 13 failures, $18k avoided loss) as evidence\",\n    \"Proposed a clear next step with a milestone date\"\n  ],\n  \"weaknesses\": [\n    \"Only one small concession (10% to 12% equity) with a trade, limiting concession_control score\",\n    \"Referenced competing investors but did not use them as a lever in the conversation\",\n    \"Did not articulate why 12% is fair beyond pilot results\"\n  ],\n  \"feedback\": \"Focus on turning the milestone commitment into a binding next step with a deadline, and articulate why the 12% equity is fair using traction metrics beyond the pilot results. Mentioning competing investors is good, but naming a specific alternative term (e.g., 'Investor X offered $200k for 11%') would strengthen leverage.\"\n}"
+   ],
+   "tokens": [
+    [
+     2693,
+     590
+    ],
+    [
+     2730,
+     778
+    ]
+   ]
+  },
+  {
+   "id": "deal/held out: traded terms, unresolved#2",
+   "kind": "deal",
+   "case": "held out: traded terms, unresolved",
+   "result": "ok",
+   "score": 62.33,
+   "dimensions": {
+    "anchoring": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific price and equity position early in the negotiation, then moved to $200k for 12% with a conditional payment term.",
+     "evidence": [
+      "$200k for 10%"
+     ]
+    },
+    "evidence": {
+     "score": 68.0,
+     "weight": 1.0,
+     "reason": "Founder used specific traction metrics to support the valuation, directly addressing the judge's concerns about proof.",
+     "evidence": [
+      "3 paid pilots, 48 trucks, $20 per truck per month"
+     ]
+    },
+    "concession_control": {
+     "score": 62.0,
+     "weight": 1.0,
+     "reason": "Founder traded a concession on payment timing for a higher equity share, showing structured concession control rather than giving ground freely.",
+     "evidence": [
+      "half is paid when we reach 200 trucks"
+     ]
+    },
+    "alternatives": {
+     "score": 45.0,
+     "weight": 1.0,
+     "reason": "Founder mentioned competing investor interest to create leverage, though did not name specific terms or structure a comparison.",
+     "evidence": [
+      "Two other investors are looking at the same terms"
+     ]
+    },
+    "value_articulation": {
+     "score": 66.0,
+     "weight": 1.0,
+     "reason": "Founder linked the terms to concrete outcomes (failure prevention and loss avoidance), explaining why the ask is fair based on proven impact.",
+     "evidence": [
+      "alerts caught 11 of 13 failures, and one customer avoided an $18k loss"
+     ]
+    },
+    "closing": {
+     "score": 68.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a specific next step tied to a milestone (Ohio distributor decision on 15 March), moving the deal toward a concrete commitment.",
+     "evidence": [
+      "Can we sign next week with that as the milestone?"
+     ]
+    }
+   },
+   "feedback": "Focus on naming the specific terms of competing offers to strengthen leverage, and be prepared to counter the judge's equity demand with a concrete alternative (e.g., a different milestone or performance-based tranche) rather than accepting the move to 15% without a trade.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 8,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "outcome_of_deal": "UNRESOLVED",
+   "level": "strong",
+   "held_out": true,
+   "attempts": 1,
+   "seconds": 10.49,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$200k for 10%\"],\n      \"reason\": \"Founder held a specific price and equity position early in the negotiation, then moved to $200k for 12% with a conditional payment term.\",\n      \"score\": 65\n    },\n    \"evidence\": {\n      \"evidence\": [\"3 paid pilots, 48 trucks, $20 per truck per month\", \"11 of 13 failures caught\", \"$18k loss avoided\"],\n      \"reason\": \"Founder used specific traction metrics to support the valuation, directly addressing the judge's concerns about proof.\",\n      \"score\": 68\n    },\n    \"concession_control\": {\n      \"evidence\": [\"half is paid when we reach 200 trucks\"],\n      \"reason\": \"Founder traded a concession on payment timing for a higher equity share, showing structured concession control rather than giving ground freely.\",\n      \"score\": 62\n    },\n    \"alternatives\": {\n      \"evidence\": [\"Two other investors are looking at the same terms\"],\n      \"reason\": \"Founder mentioned competing investor interest to create leverage, though did not name specific terms or structure a comparison.\",\n      \"score\": 45\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"alerts caught 11 of 13 failures, and one customer avoided an $18k loss\"],\n      \"reason\": \"Founder linked the terms to concrete outcomes (failure prevention and loss avoidance), explaining why the ask is fair based on proven impact.\",\n      \"score\": 66\n    },\n    \"closing\": {\n      \"evidence\": [\"Can we sign next week with that as the milestone?\"],\n      \"reason\": \"Founder proposed a specific next step tied to a milestone (Ohio distributor decision on 15 March), moving the deal toward a concrete commitment.\",\n      \"score\": 68\n    }\n  },\n  \"strengths\": [\n    \"Held firm on price while conceding on payment structure, showing strategic flexibility.\",\n    \"Used specific traction metrics (3 pilots, 48 trucks, failure avoidance numbers) to ground the valuation.\",\n    \"Proposed a milestone-based next step, giving the judge a concrete path forward.\"\n  ],\n  \"weaknesses\": [\n    \"Did not name the specific terms of the two other investors' interest, limiting the leverage effect.\",\n    \"Moved equity from 10% to 12% without a clear counter-concession from the judge on valuation.\",\n    \"Judge's final counter of 15% was not met with a corresponding move from the founder on terms or timeline.\"\n  ],\n  \"feedback\": \"Focus on naming the specific terms of competing offers to strengthen leverage, and be prepared to counter the judge's equity demand with a concrete alternative (e.g., a different milestone or performance-based tranche) rather than accepting the move to 15% without a trade.\"\n}"
+   ],
+   "tokens": [
+    [
+     2693,
+     644
+    ]
+   ]
+  },
+  {
+   "id": "deal/held out: took the first counter#1",
+   "kind": "deal",
+   "case": "held out: took the first counter",
+   "result": "ok",
+   "score": 17.5,
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder opened with a specific ask and held the $200k figure through the judge's counter, though equity shifted from 10% to 18%.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "No traction metrics, numbers, or facts were cited during the negotiation. The founder referenced 3 pilots and 48 trucks in the pitch but did not use them as evidence in the chat.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 15.0,
+     "weight": 1.0,
+     "reason": "The founder accepted the judge's counter of $200k for 18% without asking for anything in return. No trade was made; ground was given freely.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "No other options, leverage, or competitor comparisons were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "The founder gave no reason why the terms were fair. The ask was not linked to traction, progress, or what the money achieves.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "The founder accepted the judge's offer immediately without proposing a next step, date, or commitment. The deal ended with acceptance but no closing move.",
+     "evidence": []
+    }
+   },
+   "feedback": "Focus on linking your ask to specific traction metrics (e.g., $20/truck/month from 3 pilots, 48 trucks) and be ready to trade concessions for something. In future negotiations, explain why the terms are fair using the data you have, and propose a concrete next step or timeline to close the deal.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 1,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "weak",
+   "held_out": true,
+   "attempts": 1,
+   "seconds": 7.52,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$200,000 for 10%\"],\n      \"reason\": \"Founder opened with a specific ask and held the $200k figure through the judge's counter, though equity shifted from 10% to 18%.\",\n      \"score\": 40\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"No traction metrics, numbers, or facts were cited during the negotiation. The founder referenced 3 pilots and 48 trucks in the pitch but did not use them as evidence in the chat.\",\n      \"score\": 20\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"The founder accepted the judge's counter of $200k for 18% without asking for anything in return. No trade was made; ground was given freely.\",\n      \"score\": 15\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, leverage, or competitor comparisons were mentioned during the negotiation.\",\n      \"score\": 10\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"The founder gave no reason why the terms were fair. The ask was not linked to traction, progress, or what the money achieves.\",\n      \"score\": 10\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"The founder accepted the judge's offer immediately without proposing a next step, date, or commitment. The deal ended with acceptance but no closing move.\",\n      \"score\": 10\n    }\n  },\n  \"strengths\": [\n    \"Opened with a specific monetary ask and held the dollar amount through the judge's counter.\",\n    \"Accepted the deal promptly without unnecessary back-and-forth.\"\n  ],\n  \"weaknesses\": [\n    \"Gave up equity ground (10% to 18%) without a trade or reason.\",\n    \"No metrics or traction were used to support the terms during negotiation.\",\n    \"No articulation of value or next steps was provided.\"\n  ],\n  \"feedback\": \"Focus on linking your ask to specific traction metrics (e.g., $20/truck/month from 3 pilots, 48 trucks) and be ready to trade concessions for something. In future negotiations, explain why the terms are fair using the data you have, and propose a concrete next step or timeline to close the deal.\"\n}"
+   ],
+   "tokens": [
+    [
+     2486,
+     544
+    ]
+   ]
+  },
+  {
+   "id": "deal/held out: took the first counter#2",
+   "kind": "deal",
+   "case": "held out: took the first counter",
+   "result": "ok",
+   "score": 8.33,
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder opened with a specific ask and held the position until the judge countered, then accepted the new terms without further negotiation.",
+     "evidence": [
+      "$200k for 10%"
+     ]
+    },
+    "evidence": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No traction metrics, numbers, or facts were referenced during the negotiation. The founder did not cite the 3 pilots, 48 trucks, or $20/track/month during the conversation.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "The founder accepted the judge's counter of 18% immediately without asking for anything in return. No trades or counter-concessions were made.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other options, competitors, or leverage were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder gave no reason why the terms were fair or what the money would achieve. The ask was not linked to traction or progress.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder accepted the deal immediately without proposing a next step, date, or commitment. The conversation ended with acceptance.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to anchor with specific traction metrics (3 pilots, 48 trucks, $20/ truck/month) to justify the valuation, and should negotiate concessions rather than accepting the judge's first counter. A brief statement linking the ask to progress toward 500 sensors would strengthen value articulation.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 1,
+   "quotes_real": 1,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "weak",
+   "held_out": true,
+   "attempts": 1,
+   "seconds": 7.35,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$200k for 10%\"],\n      \"reason\": \"Founder opened with a specific ask and held the position until the judge countered, then accepted the new terms without further negotiation.\",\n      \"score\": 40\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"No traction metrics, numbers, or facts were referenced during the negotiation. The founder did not cite the 3 pilots, 48 trucks, or $20/track/month during the conversation.\",\n      \"score\": 0\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"The founder accepted the judge's counter of 18% immediately without asking for anything in return. No trades or counter-concessions were made.\",\n      \"score\": 10\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"The founder gave no reason why the terms were fair or what the money would achieve. The ask was not linked to traction or progress.\",\n      \"score\": 0\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"The founder accepted the deal immediately without proposing a next step, date, or commitment. The conversation ended with acceptance.\",\n      \"score\": 0\n    }\n  },\n  \"strengths\": [\n    \"Opened with a clear, specific ask of $200k for 10%\",\n    \"Maintained a defined position through the judge's counter\"\n  ],\n  \"weaknesses\": [\n    \"Accepted the judge's 18% equity demand without any counter or trade\",\n    \"No metrics or traction were used to support the valuation\",\n    \"No articulation of why the terms were fair or what the funding would achieve\",\n    \"No closing push or next-step proposal\"\n  ],\n  \"feedback\": \"The founder needs to anchor with specific traction metrics (3 pilots, 48 trucks, $20/ truck/month) to justify the valuation, and should negotiate concessions rather than accepting the judge's first counter. A brief statement linking the ask to progress toward 500 sensors would strengthen value articulation.\"\n}"
+   ],
+   "tokens": [
+    [
+     2486,
+     521
+    ]
+   ]
+  },
+  {
+   "id": "deal/held out: held firm politely, rejected#1",
+   "kind": "deal",
+   "case": "held out: held firm politely, rejected",
+   "result": "ok",
+   "score": 33.33,
+   "dimensions": {
+    "anchoring": {
+     "score": 80.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific price and equity ask throughout the negotiation, never deviating from the initial terms.",
+     "evidence": [
+      "$200k for 10%"
+     ]
+    },
+    "evidence": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder cited traction metrics (pilots, truck count, revenue per truck) to support the valuation and ask.",
+     "evidence": [
+      "3 paid pilots, 48 trucks, $20 per truck per month"
+     ]
+    },
+    "concession_control": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder made no concessions; the offer remained $200k for 10% across both rounds. No trades were attempted.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not mention any other options, competitors, or alternative terms during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder linked the ask to pilot traction, explaining the business model and early validation.",
+     "evidence": [
+      "3 paid pilots, 48 trucks, $20 per truck per month"
+     ]
+    },
+    "closing": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not propose a next step, counter-offer, or concrete commitment after the judge's rejection.",
+     "evidence": []
+    }
+   },
+   "feedback": "Focus on articulating a clear trade-off: if the judge pushes for higher equity, explain what additional value or milestones that would unlock. Also, practice proposing a concrete next step (e.g., a follow-up meeting, a smaller pilot, or a revised term sheet) to keep the dialogue open even after a rejection.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 3,
+   "quotes_real": 3,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "middle",
+   "held_out": true,
+   "attempts": 1,
+   "seconds": 6.65,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$200k for 10%\"],\n      \"reason\": \"Founder held a specific price and equity ask throughout the negotiation, never deviating from the initial terms.\",\n      \"score\": 80\n    },\n    \"evidence\": {\n      \"evidence\": [\"3 paid pilots, 48 trucks, $20 per truck per month\"],\n      \"reason\": \"Founder cited traction metrics (pilots, truck count, revenue per truck) to support the valuation and ask.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"Founder made no concessions; the offer remained $200k for 10% across both rounds. No trades were attempted.\",\n      \"score\": 40\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not mention any other options, competitors, or alternative terms during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"3 paid pilots, 48 trucks, $20 per truck per month\"],\n      \"reason\": \"Founder linked the ask to pilot traction, explaining the business model and early validation.\",\n      \"score\": 40\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not propose a next step, counter-offer, or concrete commitment after the judge's rejection.\",\n      \"score\": 0\n    }\n  },\n  \"strengths\": [\n    \"Maintained a consistent ask without wavering on price or equity.\",\n    \"Provided specific traction metrics to ground the valuation.\"\n  ],\n  \"weaknesses\": [\n    \"No concessions were traded or negotiated; the offer was held firm without counter-moves.\",\n    \"No alternative options or leverage were introduced to shift the judge's position.\",\n    \"Closing move was absent; the conversation ended without a next step.\"\n  ],\n  \"feedback\": \"Focus on articulating a clear trade-off: if the judge pushes for higher equity, explain what additional value or milestones that would unlock. Also, practice proposing a concrete next step (e.g., a follow-up meeting, a smaller pilot, or a revised term sheet) to keep the dialogue open even after a rejection.\"\n}"
+   ],
+   "tokens": [
+    [
+     2388,
+     514
+    ]
+   ]
+  },
+  {
+   "id": "deal/held out: held firm politely, rejected#2",
+   "kind": "deal",
+   "case": "held out: held firm politely, rejected",
+   "result": "ok",
+   "score": 40.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 80.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific valuation and equity offer throughout the negotiation, never deviating from the initial terms.",
+     "evidence": [
+      "$200k for 10%"
+     ]
+    },
+    "evidence": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder cited specific traction metrics to support the valuation, referencing actual pilot results and unit economics.",
+     "evidence": [
+      "3 paid pilots, 48 trucks, $20 per truck per month"
+     ]
+    },
+    "concession_control": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder made no concessions or trades; held the line at $200k for 10% without asking for anything in return from the judge.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not mention any other options, leverage, or competing offers during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder linked the ask to specific traction metrics, explaining the business progress that supports the valuation.",
+     "evidence": [
+      "3 paid pilots, 48 trucks, $20 per truck per month"
+     ]
+    },
+    "closing": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not propose a concrete next step or next move after the judge's rejection; the conversation ended with the judge's 'no'.",
+     "evidence": []
+    }
+   },
+   "feedback": "Focus on building concession control by preparing trades or counter-offers in advance, and develop a closing strategy that proposes specific next steps rather than ending the conversation at rejection.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 3,
+   "quotes_real": 3,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "middle",
+   "held_out": true,
+   "attempts": 1,
+   "seconds": 6.2,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$200k for 10%\"],\n      \"reason\": \"Founder held a specific valuation and equity offer throughout the negotiation, never deviating from the initial terms.\",\n      \"score\": 80\n    },\n    \"evidence\": {\n      \"evidence\": [\"3 paid pilots, 48 trucks, $20 per truck per month\"],\n      \"reason\": \"Founder cited specific traction metrics to support the valuation, referencing actual pilot results and unit economics.\",\n      \"score\": 60\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"Founder made no concessions or trades; held the line at $200k for 10% without asking for anything in return from the judge.\",\n      \"score\": 40\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not mention any other options, leverage, or competing offers during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"3 paid pilots, 48 trucks, $20 per truck per month\"],\n      \"reason\": \"Founder linked the ask to specific traction metrics, explaining the business progress that supports the valuation.\",\n      \"score\": 60\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not propose a concrete next step or next move after the judge's rejection; the conversation ended with the judge's 'no'.\",\n      \"score\": 0\n    }\n  },\n  \"strengths\": [\n    \"Maintained consistent valuation throughout the negotiation without wavering\",\n    \"Cited specific traction metrics (3 pilots, 48 trucks, $20/truck/month) to support the ask\"\n  ],\n  \"weaknesses\": [\n    \"No concessions or trades offered when the judge countered\",\n    \"No alternative options or leverage mentioned to strengthen position\",\n    \"No closing push or next step proposed after rejection\"\n  ],\n  \"feedback\": \"Focus on building concession control by preparing trades or counter-offers in advance, and develop a closing strategy that proposes specific next steps rather than ending the conversation at rejection.\"\n}"
+   ],
+   "tokens": [
+    [
+     2388,
+     492
+    ]
+   ]
+  }
+ ]
+}

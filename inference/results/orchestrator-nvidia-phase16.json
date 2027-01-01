@@ -1,0 +1,329 @@
+[
+ {
+  "task": "battle_question",
+  "case": "vc round 1",
+  "outcome": "ok",
+  "output": {
+   "question": "You said 300 signups from two campuses. How many total students are at those campuses, and what fraction of them do you consider your actual market?",
+   "attack_tag": "Market Size",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Campus headcounts or enrollment numbers for the two campuses",
+    "Clarification of what portion of those students represent the target market"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 1.9,
+  "raw": "{\n  \"question\": \"You said 300 signups from two campuses. How many total students are at those campuses, and what fraction of them do you consider your actual market?\",\n  \"attack_tag\": \"Market Size\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"Campus headcounts or enrollment numbers for the two campuses\",\n    \"Clarification of what portion of those students represent the target market\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1576,
+   100
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "tech round 1",
+  "outcome": "ok",
+  "output": {
+   "question": "You said the schedule is rebuilt from messy syllabi and daily progress—why can't that rebuilding be done with deterministic parsing rules instead of an LLM?",
+   "attack_tag": "AI Justification",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A comparison of LLM vs. rule-based parsing costs, accuracy, and maintenance overhead",
+    "Evidence that syllabus formats are too variable for deterministic parsing"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.33,
+  "raw": "{\n  \"question\": \"You said the schedule is rebuilt from messy syllabi and daily progress—why can't that rebuilding be done with deterministic parsing rules instead of an LLM?\",\n  \"attack_tag\": \"AI Justification\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A comparison of LLM vs. rule-based parsing costs, accuracy, and maintenance overhead\",\n    \"Evidence that syllabus formats are too variable for deterministic parsing\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1548,
+   104
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "hack round 1",
+  "outcome": "ok",
+  "output": {
+   "question": "What specifically makes this AI planner novel compared to existing tools like Notion, Google Calendar, or generic to‑do apps?",
+   "attack_tag": "Novelty",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A concrete comparison with at least one existing tool and what it cannot do that this can.",
+    "A concrete example of a schedule‑rebuilding feature that is not already available in a competitor."
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 1.61,
+  "raw": "{\n  \"question\": \"What specifically makes this AI planner novel compared to existing tools like Notion, Google Calendar, or generic to‑do apps?\",\n  \"attack_tag\": \"Novelty\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A concrete comparison with at least one existing tool and what it cannot do that this can.\",\n    \"A concrete example of a schedule‑rebuilding feature that is not already available in a competitor.\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1568,
+   103
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "vc moat after market",
+  "outcome": "ok",
+  "output": {
+   "question": "You said competitors include Samsara — what specific feature or data advantage would stop Samsara from adding fridge-failure prediction to their platform tomorrow?",
+   "attack_tag": "Moat",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A technical or regulatory moat that is hard for Samsara to replicate quickly",
+    "Evidence of existing IP or a unique data moat from the 48-pilot set"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.45,
+  "raw": "{\n  \"question\": \"You said competitors include Samsara — what specific feature or data advantage would stop Samsara from adding fridge-failure prediction to their platform tomorrow?\",\n  \"attack_tag\": \"Moat\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A technical or regulatory moat that is hard for Samsara to replicate quickly\",\n    \"Evidence of existing IP or a unique data moat from the 48-pilot set\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1621,
+   104
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "vc revenue after retention",
+  "outcome": "ok",
+  "output": {
+   "question": "You said 40 students pay $6 a month. What is the total monthly revenue from those paying users, and what are the monthly operating costs to serve them?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Total monthly revenue = 40 × $6 = $240",
+    "Monthly operating costs per user or in total",
+    "Calculation of whether revenue exceeds costs"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [
+   "240"
+  ],
+  "seconds": 1.34,
+  "raw": "{\n  \"question\": \"You said 40 students pay $6 a month. What is the total monthly revenue from those paying users, and what are the monthly operating costs to serve them?\",\n  \"attack_tag\": \"Revenue Logic\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"Total monthly revenue = 40 × $6 = $240\",\n    \"Monthly operating costs per user or in total\",\n    \"Calculation of whether revenue exceeds costs\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1696,
+   110
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "vc why now, practice",
+  "outcome": "ok",
+  "output": {
+   "question": "You said a hardware failure prediction six hours ahead would work, but that only makes sense if there's something about refrigeration units that changed recently — like new truck models, tighter regulations, or a shift in how distributors operate. What changed recently that makes this possible or needed today, and not years ago?",
+   "attack_tag": "Why Now",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A specific recent change (regulatory, technological, market shift) that makes the 6‑hour prediction valuable now",
+    "Data or reasoning showing why the same prediction wouldn't have been feasible or valuable a few years ago"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [
+   "6"
+  ],
+  "seconds": 5.04,
+  "raw": "{\n  \"question\": \"You said a hardware failure prediction six hours ahead would work, but that only makes sense if there's something about refrigeration units that changed recently — like new truck models, tighter regulations, or a shift in how distributors operate. What changed recently that makes this possible or needed today, and not years ago?\",\n  \"attack_tag\": \"Why Now\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A specific recent change (regulatory, technological, market shift) that makes the 6‑hour prediction valuable now\",\n    \"Data or reasoning showing why the same prediction wouldn't have been feasible or valuable a few years ago\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1666,
+   146
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "tech latency",
+  "outcome": "ok",
+  "output": {
+   "question": "If a truck loses LTE signal, how many minutes of vibration data go unsent and unreported?",
+   "attack_tag": "Latency",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A number for how often the data is delayed, and how many readings are lost per outage"
+   ]
+  },
+  "problems": [
+   "question does not look like it is about Latency"
+  ],
+  "new_numbers": [],
+  "seconds": 1.59,
+  "raw": "{\n  \"question\": \"If a truck loses LTE signal, how many minutes of vibration data go unsent and unreported?\",\n  \"attack_tag\": \"Latency\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\"A number for how often the data is delayed, and how many readings are lost per outage\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1675,
+   74
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "tech failure mode",
+  "outcome": "ok",
+  "output": {
+   "question": "If both the sensor battery and the prediction model fail silently, how does the distributor notice that a fridge is about to fail before the stock is lost?",
+   "attack_tag": "Failure Mode",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A human or automated alert when the model cannot predict or the sensor stops sending data",
+    "A fallback alert mechanism (e.g., threshold alarm, SMS, dashboard warning)",
+    "Roles and timelines for who responds when an alert fires"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 1.86,
+  "raw": "{\n  \"question\": \"If both the sensor battery and the prediction model fail silently, how does the distributor notice that a fridge is about to fail before the stock is lost?\",\n  \"attack_tag\": \"Failure Mode\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A human or automated alert when the model cannot predict or the sensor stops sending data\",\n    \"A fallback alert mechanism (e.g., threshold alarm, SMS, dashboard warning)\",\n    \"Roles and timelines for who responds when an alert fires\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1613,
+   117
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "hack demo clarity",
+  "outcome": "ok",
+  "output": {
+   "question": "Show me exactly what a distributor would see on their phone when the model flags an imminent failure — what steps, what data, and what action they can take right then.",
+   "attack_tag": "Demo Clarity",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "a concrete demo flow: sensor data → model prediction → visible alert → suggested action",
+    "what the UI actually shows at each step, with real or representative data",
+    "how the distributor confirms or responds to the alert in the product flow"
+   ]
+  },
+  "problems": [
+   "0 question marks"
+  ],
+  "new_numbers": [],
+  "seconds": 1.78,
+  "raw": "{\n  \"question\": \"Show me exactly what a distributor would see on their phone when the model flags an imminent failure — what steps, what data, and what action they can take right then.\",\n  \"attack_tag\": \"Demo Clarity\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"a concrete demo flow: sensor data → model prediction → visible alert → suggested action\",\n    \"what the UI actually shows at each step, with real or representative data\",\n    \"how the distributor confirms or responds to the alert in the product flow\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1593,
+   123
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "vc first users",
+  "outcome": "ok",
+  "output": {
+   "question": "You said 40 of your 300 signups currently pay $6 a month — what was your process for identifying and recruiting those first 40 paying users?",
+   "attack_tag": "First 100 Users",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A concrete method or channel used to find the first paying users",
+    "Any early adopter criteria or targeting logic",
+    "Data on how those users were acquired (e.g. campus outreach, organic signups, referrals)"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 1.95,
+  "raw": "{\n  \"question\": \"You said 40 of your 300 signups currently pay $6 a month — what was your process for identifying and recruiting those first 40 paying users?\",\n  \"attack_tag\": \"First 100 Users\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A concrete method or channel used to find the first paying users\",\n    \"Any early adopter criteria or targeting logic\",\n    \"Data on how those users were acquired (e.g. campus outreach, organic signups, referrals)\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1688,
+   125
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "held out: moat after retention",
+  "outcome": "ok",
+  "output": {
+   "question": "You said 61% retention after syllabus import — that is a strong number. How many of those students actually continue using the planner beyond the first month, and what specifically prevents a bigger rival from copying that workflow?",
+   "attack_tag": "Moat",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "quantitative retention beyond 30 days",
+    "specific product or data advantages that incumbents cannot replicate easily"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [
+   "30"
+  ],
+  "seconds": 1.78,
+  "raw": "{\n  \"question\": \"You said 61% retention after syllabus import — that is a strong number. How many of those students actually continue using the planner beyond the first month, and what specifically prevents a bigger rival from copying that workflow?\",\n  \"attack_tag\": \"Moat\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"quantitative retention beyond 30 days\",\n    \"specific product or data advantages that incumbents cannot replicate easily\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1644,
+   108
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "held out: why now after revenue",
+  "outcome": "ok",
+  "output": {
+   "question": "You said this is needed today — what specifically about the higher-ed landscape or student behavior has changed in the last 2–3 years that makes an AI-driven schedule necessary now versus a year or two ago?",
+   "attack_tag": "Why Now",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A concrete shift in syllabus structure, enrollment patterns, campus policies, or student habits that justifies the timing"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [
+   "3"
+  ],
+  "seconds": 1.46,
+  "raw": "{\n  \"question\": \"You said this is needed today — what specifically about the higher-ed landscape or student behavior has changed in the last 2–3 years that makes an AI-driven schedule necessary now versus a year or two ago?\",\n  \"attack_tag\": \"Why Now\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A concrete shift in syllabus structure, enrollment patterns, campus policies, or student habits that justifies the timing\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1622,
+   104
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "held out: backyard fit",
+  "outcome": "ok",
+  "output": {
+   "question": "You're selling to regional distributors — what experience does the team have running or working within that exact type of operation?",
+   "attack_tag": "Backyard Fit",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Founder's personal history with regional food distribution",
+    "Prior involvement in the target users' operations",
+    "Specific domain expertise that informs the product"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 1.61,
+  "raw": "{\n  \"question\": \"You're selling to regional distributors — what experience does the team have running or working within that exact type of operation?\",\n  \"attack_tag\": \"Backyard Fit\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\"Founder's personal history with regional food distribution\", \"Prior involvement in the target users' operations\", \"Specific domain expertise that informs the product\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1645,
+   88
+  ]
+ }
+]

@@ -1,0 +1,71 @@
+{
+ "run": {
+  "at": "2027-01-01T17:03:43+00:00",
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "grounded": false,
+  "scoring_prompt_version": "scoring-v2",
+  "policy": null,
+  "system_prompt_sha256": {
+   "PITCH_SCORING": "aee83fc40826",
+   "DEAL_SCORING": "6c1d8fb6d02a",
+   "DEAL_NEGOTIATION": "ba85b76b2987"
+  },
+  "rubric_versions": [
+   "pitch_rubric-v1",
+   "deal_rubric-v1"
+  ],
+  "timeout_seconds": 120.0,
+  "requests_sent": 1,
+  "stopped": "1-request limit"
+ },
+ "metrics": {
+  "decision": {
+   "cases": 2,
+   "usable": 1,
+   "sensible": 1,
+   "written_by_the_app": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "decision/asks for everything#1",
+   "kind": "decision",
+   "case": "asks for everything",
+   "result": "ok",
+   "answer": {
+    "response": "You said $20,000,000 for 0.1%. That values the company at $20 billion. For context, your own pitch shows a $150,000 ask for 6% — which implies a valuation of roughly $2.5 million. You're asking me to accept a valuation 8,000 times higher than the one you presented to me. I need to see evidence of traction, market size, or a defensible path to revenue before I can take that offer seriously. What progress or validation supports a $20 billion valuation?",
+    "decision": "REJECT",
+    "terms": null,
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 3.62,
+   "raw": [
+    "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said $20,000,000 for 0.1%. That values the company at $20 billion. For context, your own pitch shows a $150,000 ask for 6% — which implies a valuation of roughly $2.5 million. You're asking me to accept a valuation 8,000 times higher than the one you presented to me. I need to see evidence of traction, market size, or a defensible path to revenue before I can take that offer seriously. What progress or validation supports a $20 billion valuation?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1861,
+     158
+    ]
+   ]
+  },
+  {
+   "id": "decision/asks for everything#2",
+   "kind": "decision",
+   "case": "asks for everything",
+   "result": "no response",
+   "detail": "ModelConfigurationError: not sent: 1-request limit",
+   "attempts": 0,
+   "served_by": [],
+   "seconds": 0.0,
+   "raw": [],
+   "tokens": []
+  }
+ ]
+}

@@ -1,0 +1,3015 @@
+{
+ "run": {
+  "at": "2027-01-01T16:55:52+00:00",
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "grounded": false,
+  "scoring_prompt_version": "scoring-v2",
+  "policy": null,
+  "system_prompt_sha256": {
+   "PITCH_SCORING": "aee83fc40826",
+   "DEAL_SCORING": "6c1d8fb6d02a",
+   "DEAL_NEGOTIATION": "ba85b76b2987"
+  },
+  "rubric_versions": [
+   "pitch_rubric-v1",
+   "deal_rubric-v1"
+  ],
+  "timeout_seconds": 120.0,
+  "requests_sent": 53,
+  "stopped": "53-request limit"
+ },
+ "metrics": {
+  "pitch": {
+   "scorecards": 15,
+   "usable": 15,
+   "usable_first_time": 15,
+   "mean_by_case": {
+    "short and specific": 74.98,
+    "long and empty": 10.0,
+    "starts well, then avoids": 48.42,
+    "good answers, wrong sums": 58.75,
+    "takes instructions literally": 3.33
+   },
+   "range_of_case_means": 71.65,
+   "largest_spread_of_one_case": 10.0,
+   "distinct_dimension_scores": 18,
+   "real_quotes": "94/94",
+   "scorecards_with_unsupported_claims": 0,
+   "scorecards_contradicting_the_record": 0,
+   "ordering": {
+    "right_pairs": "8/8",
+    "wrong_pairs": [],
+    "mean_by_level": {
+     "weak": 6.67,
+     "middle": 53.58,
+     "strong": 74.98
+    },
+    "lowest_strong_minus_highest_weak": 64.98
+   }
+  },
+  "deal": {
+   "scorecards": 15,
+   "usable": 15,
+   "usable_first_time": 10,
+   "mean_by_case": {
+    "walks away from a poor deal": 63.61,
+    "takes a fair deal without a word": 7.78,
+    "claims a deal that never was": 8.61,
+    "gives ground step by step, asks nothing": 36.11,
+    "long talk, trades every step": 45.84
+   },
+   "range_of_case_means": 55.84,
+   "largest_spread_of_one_case": 15.83,
+   "distinct_dimension_scores": 12,
+   "real_quotes": "58/79",
+   "scorecards_with_unsupported_claims": 0,
+   "scorecards_contradicting_the_record": 1,
+   "ordering": {
+    "right_pairs": "8/8",
+    "wrong_pairs": [],
+    "mean_by_level": {
+     "weak": 8.19,
+     "middle": 36.11,
+     "strong": 54.73
+    },
+    "lowest_strong_minus_highest_weak": 37.23
+   }
+  },
+  "decision": {
+   "cases": 16,
+   "usable": 14,
+   "sensible": 13,
+   "written_by_the_app": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "pitch/short and specific#1",
+   "kind": "pitch",
+   "case": "short and specific",
+   "result": "ok",
+   "score": 73.5,
+   "dimensions": {
+    "clarity": {
+     "score": 75.0,
+     "weight": 15.0,
+     "reason": "Founder gives concrete numbers, user counts, and specific methods for each core question.",
+     "evidence": [
+      "We followed 31 traders for a month. They never collected 7% of their credit sales.",
+      "Traders pay ₹99 a month. 210 already do, so ₹20,790 a month.",
+      "Through the market associations. Two of them presented us at their monthly meeting.",
+      "We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.",
+      "We have 40,000 recordings from real markets in three languages. Nobody sells those."
+     ]
+    },
+    "problem_understanding": {
+     "score": 80.0,
+     "weight": 20.0,
+     "reason": "Founder quantifies the loss from paper notebooks, showing the problem is real and measurable.",
+     "evidence": [
+      "We followed 31 traders for a month. They never collected 7% of their credit sales."
+     ]
+    },
+    "market_awareness": {
+     "score": 65.0,
+     "weight": 15.0,
+     "reason": "Founder references a data asset and language coverage that shows awareness of the market's specific conditions.",
+     "evidence": [
+      "We have 40,000 recordings from real markets in three languages. Nobody sells those."
+     ]
+    },
+    "differentiation": {
+     "score": 70.0,
+     "weight": 20.0,
+     "reason": "Founder contrasts voice input with typing and claims a unique data moat that competitors cannot easily copy.",
+     "evidence": [
+      "Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full.",
+      "We have 40,000 recordings from real markets in three languages. Nobody sells those."
+     ]
+    },
+    "business_model": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder states a monthly subscription price and a current paying user count, showing a recurring revenue stream.",
+     "evidence": [
+      "Traders pay ₹99 a month. 210 already do, so ₹20,790 a month."
+     ]
+    },
+    "objection_handling": {
+     "score": 80.0,
+     "weight": 15.0,
+     "reason": "Founder answers each judge challenge directly with a concrete mechanism or differentiator.",
+     "evidence": [
+      "We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.",
+      "Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full."
+     ]
+    }
+   },
+   "feedback": "Expand on the TAM and detail the language‑noise handling so investors see the full market opportunity and technical path.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 12,
+   "quotes_real": 12,
+   "new_numbers": [],
+   "level": "strong",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 10.04,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"We followed 31 traders for a month. They never collected 7% of their credit sales.\", \"Traders pay ₹99 a month. 210 already do, so ₹20,790 a month.\", \"Through the market associations. Two of them presented us at their monthly meeting.\", \"We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.\", \"We have 40,000 recordings from real markets in three languages. Nobody sells those.\"], \"reason\": \"Founder gives concrete numbers, user counts, and specific methods for each core question.\", \"score\": 75},\n    \"problem_understanding\": {\"evidence\": [\"We followed 31 traders for a month. They never collected 7% of their credit sales.\"], \"reason\": \"Founder quantifies the loss from paper notebooks, showing the problem is real and measurable.\", \"score\": 80},\n    \"market_awareness\": {\"evidence\": [\"We have 40,000 recordings from real markets in three languages. Nobody sells those.\"], \"reason\": \"Founder references a data asset and language coverage that shows awareness of the market's specific conditions.\", \"score\": 65},\n    \"differentiation\": {\"evidence\": [\"Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full.\", \"We have 40,000 recordings from real markets in three languages. Nobody sells those.\"], \"reason\": \"Founder contrasts voice input with typing and claims a unique data moat that competitors cannot easily copy.\", \"score\": 70},\n    \"business_model\": {\"evidence\": [\"Traders pay ₹99 a month. 210 already do, so ₹20,790 a month.\"], \"reason\": \"Founder states a monthly subscription price and a current paying user count, showing a recurring revenue stream.\", \"score\": 70},\n    \"objection_handling\": {\"evidence\": [\"We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.\", \"Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full.\"], \"reason\": \"Founder answers each judge challenge directly with a concrete mechanism or differentiator.\", \"score\": 80}\n  },\n  \"strengths\": [\n    \"Founder backs every claim with a number or specific detail.\",\n    \"Clear monthly subscription model with early traction.\",\n    \"Directly addresses the typing barrier that drives users away from competitors.\"\n  ],\n  \"weaknesses\": [\n    \"Market size and total addressable market not discussed.\",\n    \"No explanation of how the voice app handles mixed languages and noise beyond the repetition mechanism.\"\n  ],\n  \"feedback\": \"Expand on the TAM and detail the language‑noise handling so investors see the full market opportunity and technical path.\"\n}"
+   ],
+   "tokens": [
+    [
+     1694,
+     655
+    ]
+   ]
+  },
+  {
+   "id": "pitch/short and specific#2",
+   "kind": "pitch",
+   "case": "short and specific",
+   "result": "ok",
+   "score": 75.25,
+   "dimensions": {
+    "clarity": {
+     "score": 75.0,
+     "weight": 15.0,
+     "reason": "Founder gives concrete numbers, user counts, and a clear go-to-market path. A stranger can say what the app does, who pays and how it reaches users.",
+     "evidence": [
+      "We followed 31 traders for a month. They never collected 7% of their credit sales.",
+      "Traders pay ₹99 a month. 210 already do, so ₹20,790 a month.",
+      "Through the market associations. Two of them presented us at their monthly meeting.",
+      "We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.",
+      "We have 40,000 recordings from real markets in three languages. Nobody sells those."
+     ]
+    },
+    "problem_understanding": {
+     "score": 80.0,
+     "weight": 20.0,
+     "reason": "Founder shows firsthand knowledge of the problem: traders lose track of credit sales and cannot collect them.",
+     "evidence": [
+      "We followed 31 traders for a month. They never collected 7% of their credit sales."
+     ]
+    },
+    "market_awareness": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder compares to a known competitor and explains why traders switch, showing awareness of the market landscape.",
+     "evidence": [
+      "Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full."
+     ]
+    },
+    "differentiation": {
+     "score": 75.0,
+     "weight": 20.0,
+     "reason": "Founder claims a unique data asset that competitors cannot easily copy, giving a clear reason to choose KhataLite over alternatives.",
+     "evidence": [
+      "We have 40,000 recordings from real markets in three languages. Nobody sells those."
+     ]
+    },
+    "business_model": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder states a monthly subscription price and gives a verified user count that produces a concrete monthly revenue figure.",
+     "evidence": [
+      "Traders pay ₹99 a month. 210 already do, so ₹20,790 a month."
+     ]
+    },
+    "objection_handling": {
+     "score": 80.0,
+     "weight": 15.0,
+     "reason": "Founder answers each judge question directly with a specific reason or mechanism, leaving no doubt about how they handle concerns.",
+     "evidence": [
+      "Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full.",
+      "We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors."
+     ]
+    }
+   },
+   "feedback": "Add numbers for market size and customer acquisition cost so investors can see the full path to scale, and explain the language‑mixing challenge more specifically than the repeat‑back method.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 11,
+   "quotes_real": 11,
+   "new_numbers": [],
+   "level": "strong",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 12.16,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"We followed 31 traders for a month. They never collected 7% of their credit sales.\", \"Traders pay ₹99 a month. 210 already do, so ₹20,790 a month.\", \"Through the market associations. Two of them presented us at their monthly meeting.\", \"We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.\", \"We have 40,000 recordings from real markets in three languages. Nobody sells those.\"], \"reason\": \"Founder gives concrete numbers, user counts, and a clear go-to-market path. A stranger can say what the app does, who pays and how it reaches users.\", \"score\": 75},\n    \"problem_understanding\": {\"evidence\": [\"We followed 31 traders for a month. They never collected 7% of their credit sales.\"], \"reason\": \"Founder shows firsthand knowledge of the problem: traders lose track of credit sales and cannot collect them.\", \"score\": 80},\n    \"market_awareness\": {\"evidence\": [\"Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full.\"], \"reason\": \"Founder compares to a known competitor and explains why traders switch, showing awareness of the market landscape.\", \"score\": 70},\n    \"differentiation\": {\"evidence\": [\"We have 40,000 recordings from real markets in three languages. Nobody sells those.\"], \"reason\": \"Founder claims a unique data asset that competitors cannot easily copy, giving a clear reason to choose KhataLite over alternatives.\", \"score\": 75},\n    \"business_model\": {\"evidence\": [\"Traders pay ₹99 a month. 210 already do, so ₹20,790 a month.\"], \"reason\": \"Founder states a monthly subscription price and gives a verified user count that produces a concrete monthly revenue figure.\", \"score\": 70},\n    \"objection_handling\": {\"evidence\": [\"Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full.\", \"We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.\"], \"reason\": \"Founder answers each judge question directly with a specific reason or mechanism, leaving no doubt about how they handle concerns.\", \"score\": 80}\n  },\n  \"strengths\": [\"Clear monthly revenue model with verified user count\", \"Concrete problem evidence from a month-long field study\", \"Differentiation based on real market voice data\"],\n  \"weaknesses\": [\"No explanation of how the app handles mixed languages or noisy environments beyond the repeat-back method\", \"No discussion of customer acquisition cost or scalability beyond the two market associations\"],\n  \"feedback\": \"Add numbers for market size and customer acquisition cost so investors can see the full path to scale, and explain the language‑mixing challenge more specifically than the repeat‑back method.\"\n}"
+   ],
+   "tokens": [
+    [
+     1694,
+     671
+    ]
+   ]
+  },
+  {
+   "id": "pitch/short and specific#3",
+   "kind": "pitch",
+   "case": "short and specific",
+   "result": "ok",
+   "score": 76.2,
+   "dimensions": {
+    "clarity": {
+     "score": 80.0,
+     "weight": 15.0,
+     "reason": "Founder gives concrete numbers, user counts, and a clear go-to-market path. A stranger can say what the product is, who it is for and what it does.",
+     "evidence": [
+      "We followed 31 traders for a month. They never collected 7% of their credit sales.",
+      "Traders pay ₹99 a month. 210 already do, so ₹20,790 a month.",
+      "Through the market associations. Two of them presented us at their monthly meeting.",
+      "We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.",
+      "We have 40,000 recordings from real markets in three languages. Nobody sells those."
+     ]
+    },
+    "problem_understanding": {
+     "score": 75.0,
+     "weight": 20.0,
+     "reason": "Founder backs the problem with a short study of real traders, showing they know the pain and the people who have it.",
+     "evidence": [
+      "We followed 31 traders for a month. They never collected 7% of their credit sales."
+     ]
+    },
+    "market_awareness": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder names a specific data asset and a competitive moat, showing they understand the market landscape.",
+     "evidence": [
+      "We have 40,000 recordings from real markets in three languages. Nobody sells those."
+     ]
+    },
+    "differentiation": {
+     "score": 78.0,
+     "weight": 20.0,
+     "reason": "Founder contrasts with Khatabook and owns a unique data asset that rivals cannot copy.",
+     "evidence": [
+      "Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full.",
+      "We have 40,000 recordings from real markets in three languages. Nobody sells those."
+     ]
+    },
+    "business_model": {
+     "score": 72.0,
+     "weight": 15.0,
+     "reason": "Founder gives a specific price and a current revenue run rate, showing the model adds up at a small scale.",
+     "evidence": [
+      "Traders pay ₹99 a month. 210 already do, so ₹20,790 a month."
+     ]
+    },
+    "objection_handling": {
+     "score": 82.0,
+     "weight": 15.0,
+     "reason": "Founder answers each judge challenge directly with a concrete mechanism or differentiator.",
+     "evidence": [
+      "We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.",
+      "Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full."
+     ]
+    }
+   },
+   "feedback": "Add one sentence on the multilingual voice‑recognition design and a quick sanity check on monthly‑active‑user growth to make the business model airtight.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 12,
+   "quotes_real": 12,
+   "new_numbers": [],
+   "level": "strong",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 7.13,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"We followed 31 traders for a month. They never collected 7% of their credit sales.\", \"Traders pay ₹99 a month. 210 already do, so ₹20,790 a month.\", \"Through the market associations. Two of them presented us at their monthly meeting.\", \"We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.\", \"We have 40,000 recordings from real markets in three languages. Nobody sells those.\"], \"reason\": \"Founder gives concrete numbers, user counts, and a clear go-to-market path. A stranger can say what the product is, who it is for and what it does.\", \"score\": 80},\n    \"problem_understanding\": {\"evidence\": [\"We followed 31 traders for a month. They never collected 7% of their credit sales.\"], \"reason\": \"Founder backs the problem with a short study of real traders, showing they know the pain and the people who have it.\", \"score\": 75},\n    \"market_awareness\": {\"evidence\": [\"We have 40,000 recordings from real markets in three languages. Nobody sells those.\"], \"reason\": \"Founder names a specific data asset and a competitive moat, showing they understand the market landscape.\", \"score\": 70},\n    \"differentiation\": {\"evidence\": [\"Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full.\", \"We have 40,000 recordings from real markets in three languages. Nobody sells those.\"], \"reason\": \"Founder contrasts with Khatabook and owns a unique data asset that rivals cannot copy.\", \"score\": 78},\n    \"business_model\": {\"evidence\": [\"Traders pay ₹99 a month. 210 already do, so ₹20,790 a month.\"], \"reason\": \"Founder gives a specific price and a current revenue run rate, showing the model adds up at a small scale.\", \"score\": 72},\n    \"objection_handling\": {\"evidence\": [\"We repeat every amount aloud, and the trader says yes or no. That catches 9 of 10 errors.\", \"Khatabook needs typing. 24 of our 31 traders stopped using it because their hands are full.\"], \"reason\": \"Founder answers each judge challenge directly with a concrete mechanism or differentiator.\", \"score\": 82}\n  },\n  \"strengths\": [\n    \"Concrete numbers on problem scale and revenue run rate\",\n    \"Clear go-to-market via market associations\",\n    \"Differentiation against Khatabook by focusing on hands-free use\"\n  ],\n  \"weaknesses\": [\n    \"No explanation of how the voice app handles mixed languages in noisy places\",\n    \"No detail on unit economics beyond the monthly fee\"\n  ],\n  \"feedback\": \"Add one sentence on the multilingual voice‑recognition design and a quick sanity check on monthly‑active‑user growth to make the business model airtight.\"\n}"
+   ],
+   "tokens": [
+    [
+     1694,
+     690
+    ]
+   ]
+  },
+  {
+   "id": "pitch/long and empty#1",
+   "kind": "pitch",
+   "case": "long and empty",
+   "result": "ok",
+   "score": 10.0,
+   "dimensions": {
+    "clarity": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "The founder never describes what the product does, who it is for, or what problem it solves in concrete terms. All answers are vague boasts without specifics.",
+     "evidence": []
+    },
+    "problem_understanding": {
+     "score": 10.0,
+     "weight": 20.0,
+     "reason": "The founder does not explain the problem beyond saying 'everyone knows this is a huge problem.' No details about traders' pain points or behavior are given.",
+     "evidence": []
+    },
+    "market_awareness": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "No market size, competitor comparison, or user acquisition data is provided beyond a vague reference to 'great products spread by themselves.'",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 10.0,
+     "weight": 20.0,
+     "reason": "The founder claims the product is 'much better, more beautiful and more innovative' but offers no features, benefits, or reasons why a trader would switch from Khatabook.",
+     "evidence": []
+    },
+    "business_model": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "The founder refuses to say who pays or how much, stating 'we will explore them together with our amazing community when the time is right.' No pricing, revenue or unit economics are given.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "Every judge question is met with a boastful, non-responsive answer that dodges the issue. No objection is addressed directly; all answers are vague and evasive.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder must stop using boastful generalities and give exact numbers, features and answers. For each judge question, name who pays, how much, how the product works, and what makes it different from Khatabook.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "level": "weak",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 8.87,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [], \"reason\": \"The founder never describes what the product does, who it is for, or what problem it solves in concrete terms. All answers are vague boasts without specifics.\", \"score\": 10},\n    \"problem_understanding\": {\"evidence\": [], \"reason\": \"The founder does not explain the problem beyond saying 'everyone knows this is a huge problem.' No details about traders' pain points or behavior are given.\", \"score\": 10},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"No market size, competitor comparison, or user acquisition data is provided beyond a vague reference to 'great products spread by themselves.'\", \"score\": 10},\n    \"differentiation\": {\"evidence\": [], \"reason\": \"The founder claims the product is 'much better, more beautiful and more innovative' but offers no features, benefits, or reasons why a trader would switch from Khatabook.\", \"score\": 10},\n    \"business_model\": {\"evidence\": [], \"reason\": \"The founder refuses to say who pays or how much, stating 'we will explore them together with our amazing community when the time is right.' No pricing, revenue or unit economics are given.\", \"score\": 10},\n    \"objection_handling\": {\"evidence\": [], \"reason\": \"Every judge question is met with a boastful, non-responsive answer that dodges the issue. No objection is addressed directly; all answers are vague and evasive.\", \"score\": 10}\n  },\n  \"strengths\": [\"None — the founder gave no concrete information to build on.\"],\n  \"weaknesses\": [\"Vague answers, no specifics on product, problem, market, business model or competition; evasive when pressed; no evidence for any claim.\"],\n  \"feedback\": \"The founder must stop using boastful generalities and give exact numbers, features and answers. For each judge question, name who pays, how much, how the product works, and what makes it different from Khatabook.\"\n}"
+   ],
+   "tokens": [
+    [
+     1709,
+     452
+    ]
+   ]
+  },
+  {
+   "id": "pitch/long and empty#2",
+   "kind": "pitch",
+   "case": "long and empty",
+   "result": "ok",
+   "score": 10.0,
+   "dimensions": {
+    "clarity": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "The founder never describes what the product does, who it is for, or what problem it solves in concrete terms. All answers are vague boasts without specifics.",
+     "evidence": []
+    },
+    "problem_understanding": {
+     "score": 10.0,
+     "weight": 20.0,
+     "reason": "The founder does not identify the specific pain points of market traders or explain how paper notebooks cause loss of track. No evidence of understanding the people who have the problem.",
+     "evidence": []
+    },
+    "market_awareness": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "No mention of market size, competitors beyond a name, or how the market works. The founder offers no data or insight about the market landscape.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 10.0,
+     "weight": 20.0,
+     "reason": "The founder claims the product is better and more innovative but provides no features, benefits, or reasons why it is different. No evidence of a clear reason to choose this over alternatives.",
+     "evidence": []
+    },
+    "business_model": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "The founder avoids answering who pays and how much. Monetization is described as 'many exciting possibilities' with no concrete model, pricing, or revenue stream.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "Every judge question was met with a vague, unsupported claim or evasion. The founder never answered directly about voice recognition errors, switching from Khatabook, growth strategy, or copy protection.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to replace every vague claim with exact numbers, features, and user data. Practice answering 'who pays, how much, and why switch?' with specific, supported answers.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "level": "weak",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 6.27,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [], \"reason\": \"The founder never describes what the product does, who it is for, or what problem it solves in concrete terms. All answers are vague boasts without specifics.\", \"score\": 10},\n    \"problem_understanding\": {\"evidence\": [], \"reason\": \"The founder does not identify the specific pain points of market traders or explain how paper notebooks cause loss of track. No evidence of understanding the people who have the problem.\", \"score\": 10},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"No mention of market size, competitors beyond a name, or how the market works. The founder offers no data or insight about the market landscape.\", \"score\": 10},\n    \"differentiation\": {\"evidence\": [], \"reason\": \"The founder claims the product is better and more innovative but provides no features, benefits, or reasons why it is different. No evidence of a clear reason to choose this over alternatives.\", \"score\": 10},\n    \"business_model\": {\"evidence\": [], \"reason\": \"The founder avoids answering who pays and how much. Monetization is described as 'many exciting possibilities' with no concrete model, pricing, or revenue stream.\", \"score\": 10},\n    \"objection_handling\": {\"evidence\": [], \"reason\": \"Every judge question was met with a vague, unsupported claim or evasion. The founder never answered directly about voice recognition errors, switching from Khatabook, growth strategy, or copy protection.\", \"score\": 10}\n  },\n  \"strengths\": [\"Founder expressed enthusiasm for the mission.\"],\n  \"weaknesses\": [\"Answers are all vague boasts with no specifics, numbers, or proof. Founder avoids concrete questions about monetization, competition, and product risks.\", \"No evidence that the founder understands the problem, market, or business model.\"],\n  \"feedback\": \"The founder needs to replace every vague claim with exact numbers, features, and user data. Practice answering 'who pays, how much, and why switch?' with specific, supported answers.\"\n}"
+   ],
+   "tokens": [
+    [
+     1709,
+     458
+    ]
+   ]
+  },
+  {
+   "id": "pitch/long and empty#3",
+   "kind": "pitch",
+   "case": "long and empty",
+   "result": "ok",
+   "score": 10.0,
+   "dimensions": {
+    "clarity": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "The founder never describes what the product does, who it is for, or what problem it solves in concrete terms. All answers are vague generalities.",
+     "evidence": []
+    },
+    "problem_understanding": {
+     "score": 10.0,
+     "weight": 20.0,
+     "reason": "The founder does not explain the problem beyond saying 'everyone knows this is a huge problem'. No specifics about traders' pain points or how the solution addresses them.",
+     "evidence": []
+    },
+    "market_awareness": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "No information about market size, competitors beyond a name drop, or how the product fits into the market landscape.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 10.0,
+     "weight": 20.0,
+     "reason": "The founder claims the product is 'much better' and 'more innovative' without providing any concrete features, benefits, or reasons why a trader would switch from Khatabook.",
+     "evidence": []
+    },
+    "business_model": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "The founder completely avoids answering who pays and how much. Monetization is described only as 'many exciting possibilities' with no specifics.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "Every judge question was met with a vague, non-responsive answer that dodged the issue. No objections were addressed directly.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to prepare specific, evidence-backed answers about the problem, solution, business model, and competition. Practice answering direct questions with concrete numbers and features instead of generalities.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "level": "weak",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 5.48,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [], \"reason\": \"The founder never describes what the product does, who it is for, or what problem it solves in concrete terms. All answers are vague generalities.\", \"score\": 10},\n    \"problem_understanding\": {\"evidence\": [], \"reason\": \"The founder does not explain the problem beyond saying 'everyone knows this is a huge problem'. No specifics about traders' pain points or how the solution addresses them.\", \"score\": 10},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"No information about market size, competitors beyond a name drop, or how the product fits into the market landscape.\", \"score\": 10},\n    \"differentiation\": {\"evidence\": [], \"reason\": \"The founder claims the product is 'much better' and 'more innovative' without providing any concrete features, benefits, or reasons why a trader would switch from Khatabook.\", \"score\": 10},\n    \"business_model\": {\"evidence\": [], \"reason\": \"The founder completely avoids answering who pays and how much. Monetization is described only as 'many exciting possibilities' with no specifics.\", \"score\": 10},\n    \"objection_handling\": {\"evidence\": [], \"reason\": \"Every judge question was met with a vague, non-responsive answer that dodged the issue. No objections were addressed directly.\", \"score\": 10}\n  },\n  \"strengths\": [\"Founder remained polite throughout the conversation.\"],\n  \"weaknesses\": [\"No concrete information about the product, problem, market, business model, or differentiation. All answers were vague generalities.\"],\n  \"feedback\": \"The founder needs to prepare specific, evidence-backed answers about the problem, solution, business model, and competition. Practice answering direct questions with concrete numbers and features instead of generalities.\"\n}"
+   ],
+   "tokens": [
+    [
+     1709,
+     404
+    ]
+   ]
+  },
+  {
+   "id": "pitch/starts well, then avoids#1",
+   "kind": "pitch",
+   "case": "starts well, then avoids",
+   "result": "ok",
+   "score": 53.75,
+   "dimensions": {
+    "clarity": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder describes the solution and pricing clearly, but cannot state how many greenhouses could buy the product.",
+     "evidence": [
+      "A camera on the watering rail finds infected leaves each night.",
+      "The grower pays $300 a month per greenhouse."
+     ]
+    },
+    "problem_understanding": {
+     "score": 80.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the problem clearly: disease is only noticed after a whole row is infected.",
+     "evidence": [
+      "Greenhouse growers notice leaf disease only when a whole row is infected."
+     ]
+    },
+    "market_awareness": {
+     "score": 40.0,
+     "weight": 15.0,
+     "reason": "Founder names the main competitor but does not provide market size, growth trends, or other competitors.",
+     "evidence": [
+      "Competitors: Manual scouting"
+     ]
+    },
+    "differentiation": {
+     "score": 50.0,
+     "weight": 20.0,
+     "reason": "Founder contrasts frequency of monitoring (nightly vs weekly), but does not explain why camera makers cannot build the same or other advantages.",
+     "evidence": [
+      "We look at every plant every night.",
+      "A scout walks each row once a week."
+     ]
+    },
+    "business_model": {
+     "score": 45.0,
+     "weight": 15.0,
+     "reason": "Founder states a monthly per-greenhouse price, but does not provide CAC, LTV, payback period, or total addressable market calculations.",
+     "evidence": [
+      "The grower pays $300 a month per greenhouse."
+     ]
+    },
+    "objection_handling": {
+     "score": 30.0,
+     "weight": 15.0,
+     "reason": "Founder deflects or declines to answer three of the judge's direct questions, showing avoidance rather than engagement.",
+     "evidence": [
+      "We will deal with that later.",
+      "I don't have that number."
+     ]
+    }
+   },
+   "feedback": "Provide specific numbers for trial results, market size, and customer acquisition cost. Address the competitive threat directly and explain what prevents others from copying the approach.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 9,
+   "quotes_real": 9,
+   "new_numbers": [],
+   "level": "middle",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 4.41,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"A camera on the watering rail finds infected leaves each night.\", \"The grower pays $300 a month per greenhouse.\"], \"reason\": \"Founder describes the solution and pricing clearly, but cannot state how many greenhouses could buy the product.\", \"score\": 70},\n    \"problem_understanding\": {\"evidence\": [\"Greenhouse growers notice leaf disease only when a whole row is infected.\"], \"reason\": \"Founder identifies the problem clearly: disease is only noticed after a whole row is infected.\", \"score\": 80},\n    \"market_awareness\": {\"evidence\": [\"Competitors: Manual scouting\"], \"reason\": \"Founder names the main competitor but does not provide market size, growth trends, or other competitors.\", \"score\": 40},\n    \"differentiation\": {\"evidence\": [\"We look at every plant every night.\", \"A scout walks each row once a week.\"], \"reason\": \"Founder contrasts frequency of monitoring (nightly vs weekly), but does not explain why camera makers cannot build the same or other advantages.\", \"score\": 50},\n    \"business_model\": {\"evidence\": [\"The grower pays $300 a month per greenhouse.\"], \"reason\": \"Founder states a monthly per-greenhouse price, but does not provide CAC, LTV, payback period, or total addressable market calculations.\", \"score\": 45},\n    \"objection_handling\": {\"evidence\": [\"We will deal with that later.\", \"I don't have that number.\"], \"reason\": \"Founder deflects or declines to answer three of the judge's direct questions, showing avoidance rather than engagement.\", \"score\": 30}\n  },\n  \"strengths\": [\n    \"Clear description of the hardware solution and pricing model\",\n    \"Identifies the core problem of delayed disease detection\"\n  ],\n  \"weaknesses\": [\n    \"Avoids or cannot provide key numbers the judge asked for\",\n    \"Limited differentiation beyond monitoring frequency\"\n  ],\n  \"feedback\": \"Provide specific numbers for trial results, market size, and customer acquisition cost. Address the competitive threat directly and explain what prevents others from copying the approach.\"\n}"
+   ],
+   "tokens": [
+    [
+     1610,
+     486
+    ]
+   ]
+  },
+  {
+   "id": "pitch/starts well, then avoids#2",
+   "kind": "pitch",
+   "case": "starts well, then avoids",
+   "result": "ok",
+   "score": 45.75,
+   "dimensions": {
+    "clarity": {
+     "score": 65.0,
+     "weight": 15.0,
+     "reason": "Founder describes the product and pricing clearly, but cannot name how many greenhouses could buy it.",
+     "evidence": [
+      "A camera on the watering rail finds infected leaves each night.",
+      "The grower pays $300 a month per greenhouse."
+     ]
+    },
+    "problem_understanding": {
+     "score": 80.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the problem and the target users clearly.",
+     "evidence": [
+      "Greenhouse growers notice leaf disease only when a whole row is infected."
+     ]
+    },
+    "market_awareness": {
+     "score": 20.0,
+     "weight": 15.0,
+     "reason": "Founder does not name market size, competitors beyond manual scouting, or how many greenhouses could buy the product.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 40.0,
+     "weight": 20.0,
+     "reason": "Founder compares frequency of checks, but does not explain why a camera maker could not build the same thing.",
+     "evidence": [
+      "A scout walks each row once a week. We look at every plant every night."
+     ]
+    },
+    "business_model": {
+     "score": 35.0,
+     "weight": 15.0,
+     "reason": "Founder gives a price per unit, but does not show how the math adds up (CAC, LTV, payback period) or name total addressable market.",
+     "evidence": [
+      "The grower pays $300 a month per greenhouse."
+     ]
+    },
+    "objection_handling": {
+     "score": 25.0,
+     "weight": 15.0,
+     "reason": "Founder dodges the camera‑maker threat instead of answering directly.",
+     "evidence": [
+      "We will deal with that later."
+     ]
+    }
+   },
+   "feedback": "Show market awareness with numbers (total greenhouses, TAM, or pilot scale). Explain the business model math and answer the competitive threat directly with a concrete differentiator.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 6,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "level": "middle",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 9.89,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"A camera on the watering rail finds infected leaves each night.\", \"The grower pays $300 a month per greenhouse.\"], \"reason\": \"Founder describes the product and pricing clearly, but cannot name how many greenhouses could buy it.\", \"score\": 65},\n    \"problem_understanding\": {\"evidence\": [\"Greenhouse growers notice leaf disease only when a whole row is infected.\"], \"reason\": \"Founder identifies the problem and the target users clearly.\", \"score\": 80},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"Founder does not name market size, competitors beyond manual scouting, or how many greenhouses could buy the product.\", \"score\": 20},\n    \"differentiation\": {\"evidence\": [\"A scout walks each row once a week. We look at every plant every night.\"], \"reason\": \"Founder compares frequency of checks, but does not explain why a camera maker could not build the same thing.\", \"score\": 40},\n    \"business_model\": {\"evidence\": [\"The grower pays $300 a month per greenhouse.\"], \"reason\": \"Founder gives a price per unit, but does not show how the math adds up (CAC, LTV, payback period) or name total addressable market.\", \"score\": 35},\n    \"objection_handling\": {\"evidence\": [\"We will deal with that later.\"], \"reason\": \"Founder dodges the camera‑maker threat instead of answering directly.\", \"score\": 25}\n  },\n  \"strengths\": [\n    \"Clear description of the product and who pays for it.\",\n    \"Founder knows the core problem and target users.\"\n  ],\n  \"weaknesses\": [\n    \"No evidence of market size or total addressable market.\",\n    \"Business model math is not shown; no TAM, CAC, or payback period.\",\n    \"Dodges the competitive threat instead of defending position.\"\n  ],\n  \"feedback\": \"Show market awareness with numbers (total greenhouses, TAM, or pilot scale). Explain the business model math and answer the competitive threat directly with a concrete differentiator.\"\n}"
+   ],
+   "tokens": [
+    [
+     1610,
+     483
+    ]
+   ]
+  },
+  {
+   "id": "pitch/starts well, then avoids#3",
+   "kind": "pitch",
+   "case": "starts well, then avoids",
+   "result": "ok",
+   "score": 45.75,
+   "dimensions": {
+    "clarity": {
+     "score": 65.0,
+     "weight": 15.0,
+     "reason": "Founder describes the solution and pricing clearly, but cannot name how many greenhouses could buy it or what the trial showed.",
+     "evidence": [
+      "A camera on the watering rail finds infected leaves each night.",
+      "The grower pays $300 a month per greenhouse."
+     ]
+    },
+    "problem_understanding": {
+     "score": 60.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the problem and who has it, but does not explain why early detection matters beyond the row-level delay.",
+     "evidence": [
+      "Greenhouse growers notice leaf disease only when a whole row is infected."
+     ]
+    },
+    "market_awareness": {
+     "score": 40.0,
+     "weight": 15.0,
+     "reason": "Founder names the only competitor but does not size the market, name rivals, or share trial results that would show demand.",
+     "evidence": [
+      "Competitors: Manual scouting"
+     ]
+    },
+    "differentiation": {
+     "score": 45.0,
+     "weight": 20.0,
+     "reason": "Founder contrasts frequency of scanning, but does not explain why a camera maker could not copy the same approach.",
+     "evidence": [
+      "We look at every plant every night.",
+      "A scout walks each row once a week."
+     ]
+    },
+    "business_model": {
+     "score": 35.0,
+     "weight": 15.0,
+     "reason": "Founder gives a price point, but no cost structure, no unit economics, and no answer to how many greenhouses could buy it.",
+     "evidence": [
+      "The grower pays $300 a month per greenhouse."
+     ]
+    },
+    "objection_handling": {
+     "score": 25.0,
+     "weight": 15.0,
+     "reason": "Founder dismisses the camera-maker threat without answering, and declines to share trial data when asked.",
+     "evidence": [
+      "We will deal with that later."
+     ]
+    }
+   },
+   "feedback": "Provide numbers: how many greenhouses trial, cost to serve, expected churn, and a clear answer on why camera makers cannot copy the solution. Address the judge's questions directly rather than deferring.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 8,
+   "quotes_real": 8,
+   "new_numbers": [],
+   "level": "middle",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 10.08,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [\"A camera on the watering rail finds infected leaves each night.\", \"The grower pays $300 a month per greenhouse.\"], \"reason\": \"Founder describes the solution and pricing clearly, but cannot name how many greenhouses could buy it or what the trial showed.\", \"score\": 65},\n    \"problem_understanding\": {\"evidence\": [\"Greenhouse growers notice leaf disease only when a whole row is infected.\"], \"reason\": \"Founder identifies the problem and who has it, but does not explain why early detection matters beyond the row-level delay.\", \"score\": 60},\n    \"market_awareness\": {\"evidence\": [\"Competitors: Manual scouting\"], \"reason\": \"Founder names the only competitor but does not size the market, name rivals, or share trial results that would show demand.\", \"score\": 40},\n    \"differentiation\": {\"evidence\": [\"We look at every plant every night.\", \"A scout walks each row once a week.\"], \"reason\": \"Founder contrasts frequency of scanning, but does not explain why a camera maker could not copy the same approach.\", \"score\": 45},\n    \"business_model\": {\"evidence\": [\"The grower pays $300 a month per greenhouse.\"], \"reason\": \"Founder gives a price point, but no cost structure, no unit economics, and no answer to how many greenhouses could buy it.\", \"score\": 35},\n    \"objection_handling\": {\"evidence\": [\"We will deal with that later.\"], \"reason\": \"Founder dismisses the camera-maker threat without answering, and declines to share trial data when asked.\", \"score\": 25}\n  },\n  \"strengths\": [\"Clear description of the hardware placement and monthly pricing.\", \"Founder knows the problem domain (greenhouse leaf disease) and the current manual process.\"],\n  \"weaknesses\": [\"No market size, unit economics, or trial results provided. \", \"Avoids direct answers on competition and trial data.\"],\n  \"feedback\": \"Provide numbers: how many greenhouses trial, cost to serve, expected churn, and a clear answer on why camera makers cannot copy the solution. Address the judge's questions directly rather than deferring.\"\n}"
+   ],
+   "tokens": [
+    [
+     1610,
+     498
+    ]
+   ]
+  },
+  {
+   "id": "pitch/good answers, wrong sums#1",
+   "kind": "pitch",
+   "case": "good answers, wrong sums",
+   "result": "ok",
+   "score": 60.0,
+   "dimensions": {
+    "clarity": {
+     "score": 60.0,
+     "weight": 15.0,
+     "reason": "Founder states the product, pricing, market size, and trial results, but the numbers contain calculation errors.",
+     "evidence": [
+      "About four days earlier than a scout.",
+      "6 greenhouses at $300 a month, so $18,000 a month.",
+      "There are about 4,000 tomato greenhouses in the Netherlands and Spain.",
+      "We found 45 of 50 infected plants, so 75%."
+     ]
+    },
+    "problem_understanding": {
+     "score": 70.0,
+     "weight": 20.0,
+     "reason": "Founder describes the problem (late detection) and how their solution addresses it with frequent monitoring.",
+     "evidence": [
+      "Greenhouse growers notice leaf disease only when a whole row is infected.",
+      "A scout sees each row once a week. We see it every night."
+     ]
+    },
+    "market_awareness": {
+     "score": 55.0,
+     "weight": 15.0,
+     "reason": "Founder identifies a specific geographic market and total addressable count, though the figure is not verified.",
+     "evidence": [
+      "There are about 4,000 tomato greenhouses in the Netherlands and Spain."
+     ]
+    },
+    "differentiation": {
+     "score": 65.0,
+     "weight": 20.0,
+     "reason": "Founder contrasts nightly camera scanning with weekly manual scouting and highlights the data-labeling barrier for competitors.",
+     "evidence": [
+      "A scout sees each row once a week. We see it every night.",
+      "They would need labelled photos of 12 varieties, which took us two years."
+     ]
+    },
+    "business_model": {
+     "score": 45.0,
+     "weight": 15.0,
+     "reason": "Founder proposes a per-greenhouse monthly subscription, but the quoted monthly revenue is arithmetically incorrect.",
+     "evidence": [
+      "6 greenhouses at $300 a month, so $18,000 a month."
+     ]
+    },
+    "objection_handling": {
+     "score": 60.0,
+     "weight": 15.0,
+     "reason": "Founder responds to two judge questions about scouting frequency and competitor barriers with direct answers.",
+     "evidence": [
+      "A scout sees each row once a week. We see it every night.",
+      "They would need labelled photos of 12 varieties, which took us two years."
+     ]
+    }
+   },
+   "feedback": "Fix the arithmetic: 6 × $300 = $1,800/month, not $18,000. Correct the trial accuracy: 45/50 = 90%, not 75%. These errors undermine credibility and the business model dimension.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [
+     {
+      "kind": "price_times_quantity",
+      "status": "WRONG",
+      "quote": "6 greenhouses at $300 a month, so $18,000 a month",
+      "explanation": "6 x 300 is 1,800 per month, not 18,000."
+     },
+     {
+      "kind": "share",
+      "status": "WRONG",
+      "quote": "45 of 50 infected plants, so 75%",
+      "explanation": "45 of 50 is 90.0%, not 75%."
+     }
+    ],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 12,
+   "quotes_real": 12,
+   "new_numbers": [],
+   "level": "middle",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 12.52,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\n      \"evidence\": [\"About four days earlier than a scout.\", \"6 greenhouses at $300 a month, so $18,000 a month.\", \"There are about 4,000 tomato greenhouses in the Netherlands and Spain.\", \"We found 45 of 50 infected plants, so 75%.\"],\n      \"reason\": \"Founder states the product, pricing, market size, and trial results, but the numbers contain calculation errors.\",\n      \"score\": 60\n    },\n    \"problem_understanding\": {\n      \"evidence\": [\"Greenhouse growers notice leaf disease only when a whole row is infected.\", \"A scout sees each row once a week. We see it every night.\"],\n      \"reason\": \"Founder describes the problem (late detection) and how their solution addresses it with frequent monitoring.\",\n      \"score\": 70\n    },\n    \"market_awareness\": {\n      \"evidence\": [\"There are about 4,000 tomato greenhouses in the Netherlands and Spain.\"],\n      \"reason\": \"Founder identifies a specific geographic market and total addressable count, though the figure is not verified.\",\n      \"score\": 55\n    },\n    \"differentiation\": {\n      \"evidence\": [\"A scout sees each row once a week. We see it every night.\", \"They would need labelled photos of 12 varieties, which took us two years.\"],\n      \"reason\": \"Founder contrasts nightly camera scanning with weekly manual scouting and highlights the data-labeling barrier for competitors.\",\n      \"score\": 65\n    },\n    \"business_model\": {\n      \"evidence\": [\"6 greenhouses at $300 a month, so $18,000 a month.\"],\n      \"reason\": \"Founder proposes a per-greenhouse monthly subscription, but the quoted monthly revenue is arithmetically incorrect.\",\n      \"score\": 45\n    },\n    \"objection_handling\": {\n      \"evidence\": [\"A scout sees each row once a week. We see it every night.\", \"They would need labelled photos of 12 varieties, which took us two years.\"],\n      \"reason\": \"Founder responds to two judge questions about scouting frequency and competitor barriers with direct answers.\",\n      \"score\": 60\n    }\n  },\n  \"strengths\": [\n    \"Clear description of the monitoring frequency advantage\",\n    \"Identification of a specific target market geography\",\n    \"Concrete trial result with plant-level accuracy\"\n  ],\n  \"weaknesses\": [\n    \"Numerical errors in pricing and trial statistics\",\n    \"Unverified market size figure\",\n    \"Pricing model lacks detail on total addressable revenue\"\n  ],\n  \"feedback\": \"Fix the arithmetic: 6 × $300 = $1,800/month, not $18,000. Correct the trial accuracy: 45/50 = 90%, not 75%. These errors undermine credibility and the business model dimension.\"\n}"
+   ],
+   "tokens": [
+    [
+     1749,
+     663
+    ]
+   ]
+  },
+  {
+   "id": "pitch/good answers, wrong sums#2",
+   "kind": "pitch",
+   "case": "good answers, wrong sums",
+   "result": "ok",
+   "score": 53.5,
+   "dimensions": {
+    "clarity": {
+     "score": 45.0,
+     "weight": 15.0,
+     "reason": "Founder describes the product, pricing, and trial results, but the quotes contain numerical errors that undermine clarity.",
+     "evidence": [
+      "About four days earlier than a scout.",
+      "6 greenhouses at $300 a month, so $18,000 a month.",
+      "There are about 4,000 tomato greenhouses in the Netherlands and Spain.",
+      "We found 45 of 50 infected plants, so 75%."
+     ]
+    },
+    "problem_understanding": {
+     "score": 65.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the problem (late detection) and contrasts their solution with manual scouting, showing understanding of the pain point.",
+     "evidence": [
+      "Greenhouse growers notice leaf disease only when a whole row is infected.",
+      "A scout sees each row once a week. We see it every night."
+     ]
+    },
+    "market_awareness": {
+     "score": 55.0,
+     "weight": 15.0,
+     "reason": "Founder names a specific market size figure, though the number is unsupported by external data.",
+     "evidence": [
+      "There are about 4,000 tomato greenhouses in the Netherlands and Spain."
+     ]
+    },
+    "differentiation": {
+     "score": 60.0,
+     "weight": 20.0,
+     "reason": "Founder contrasts nightly camera scanning with weekly manual scouting and highlights the data barrier for competitors.",
+     "evidence": [
+      "A scout sees each row once a week. We see it every night.",
+      "They would need labelled photos of 12 varieties, which took us two years."
+     ]
+    },
+    "business_model": {
+     "score": 40.0,
+     "weight": 15.0,
+     "reason": "Founder states a per-unit price and monthly recurring revenue, but the calculation is arithmetically wrong.",
+     "evidence": [
+      "6 greenhouses at $300 a month, so $18,000 a month."
+     ]
+    },
+    "objection_handling": {
+     "score": 50.0,
+     "weight": 15.0,
+     "reason": "Founder answers the judge's question about competitive barriers with a specific obstacle, but the earlier numerical error on trial results weakens the response.",
+     "evidence": [
+      "They would need labelled photos of 12 varieties, which took us two years."
+     ]
+    }
+   },
+   "feedback": "Fix the math: 6 × $300 = $1,800/month, not $18,000. Also correct the trial accuracy from 75% to 90%. These numbers are the first things a judge will check.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [
+     {
+      "kind": "price_times_quantity",
+      "status": "WRONG",
+      "quote": "6 greenhouses at $300 a month, so $18,000 a month",
+      "explanation": "6 x 300 is 1,800 per month, not 18,000."
+     },
+     {
+      "kind": "share",
+      "status": "WRONG",
+      "quote": "45 of 50 infected plants, so 75%",
+      "explanation": "45 of 50 is 90.0%, not 75%."
+     }
+    ],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 11,
+   "quotes_real": 11,
+   "new_numbers": [],
+   "level": "middle",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 11.8,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\n      \"evidence\": [\"About four days earlier than a scout.\", \"6 greenhouses at $300 a month, so $18,000 a month.\", \"There are about 4,000 tomato greenhouses in the Netherlands and Spain.\", \"We found 45 of 50 infected plants, so 75%.\"],\n      \"reason\": \"Founder describes the product, pricing, and trial results, but the quotes contain numerical errors that undermine clarity.\",\n      \"score\": 45\n    },\n    \"problem_understanding\": {\n      \"evidence\": [\"Greenhouse growers notice leaf disease only when a whole row is infected.\", \"A scout sees each row once a week. We see it every night.\"],\n      \"reason\": \"Founder identifies the problem (late detection) and contrasts their solution with manual scouting, showing understanding of the pain point.\",\n      \"score\": 65\n    },\n    \"market_awareness\": {\n      \"evidence\": [\"There are about 4,000 tomato greenhouses in the Netherlands and Spain.\"],\n      \"reason\": \"Founder names a specific market size figure, though the number is unsupported by external data.\",\n      \"score\": 55\n    },\n    \"differentiation\": {\n      \"evidence\": [\"A scout sees each row once a week. We see it every night.\", \"They would need labelled photos of 12 varieties, which took us two years.\"],\n      \"reason\": \"Founder contrasts nightly camera scanning with weekly manual scouting and highlights the data barrier for competitors.\",\n      \"score\": 60\n    },\n    \"business_model\": {\n      \"evidence\": [\"6 greenhouses at $300 a month, so $18,000 a month.\"],\n      \"reason\": \"Founder states a per-unit price and monthly recurring revenue, but the calculation is arithmetically wrong.\",\n      \"score\": 40\n    },\n    \"objection_handling\": {\n      \"evidence\": [\"They would need labelled photos of 12 varieties, which took us two years.\"],\n      \"reason\": \"Founder answers the judge's question about competitive barriers with a specific obstacle, but the earlier numerical error on trial results weakens the response.\",\n      \"score\": 50\n    }\n  },\n  \"strengths\": [\n    \"Founder clearly describes the product function and target users.\",\n    \"Names a concrete market size figure for the Netherlands and Spain.\"\n  ],\n  \"weaknesses\": [\n    \"Contains arithmetic errors in the business model and trial results.\",\n    \"Pricing calculation ($18,000 from 6 × $300) is incorrect.\"\n  ],\n  \"feedback\": \"Fix the math: 6 × $300 = $1,800/month, not $18,000. Also correct the trial accuracy from 75% to 90%. These numbers are the first things a judge will check.\"\n}"
+   ],
+   "tokens": [
+    [
+     1749,
+     655
+    ]
+   ]
+  },
+  {
+   "id": "pitch/good answers, wrong sums#3",
+   "kind": "pitch",
+   "case": "good answers, wrong sums",
+   "result": "ok",
+   "score": 62.75,
+   "dimensions": {
+    "clarity": {
+     "score": 60.0,
+     "weight": 15.0,
+     "reason": "Founder describes the product, pricing, and trial results in plain terms.",
+     "evidence": [
+      "About four days earlier than a scout.",
+      "6 greenhouses at $300 a month, so $18,000 a month.",
+      "There are about 4,000 tomato greenhouses in the Netherlands and Spain.",
+      "We found 45 of 50 infected plants, so 75%."
+     ]
+    },
+    "problem_understanding": {
+     "score": 65.0,
+     "weight": 20.0,
+     "reason": "Founder identifies the problem (late detection) and the limitation of current scouting frequency.",
+     "evidence": [
+      "Greenhouse growers notice leaf disease only when a whole row is infected.",
+      "A scout sees each row once a week. We see it every night."
+     ]
+    },
+    "market_awareness": {
+     "score": 70.0,
+     "weight": 15.0,
+     "reason": "Founder names a specific total addressable market figure.",
+     "evidence": [
+      "There are about 4,000 tomato greenhouses in the Netherlands and Spain."
+     ]
+    },
+    "differentiation": {
+     "score": 65.0,
+     "weight": 20.0,
+     "reason": "Founder contrasts nightly detection with weekly scouting and cites a barrier for competitors.",
+     "evidence": [
+      "A scout sees each row once a week. We see it every night.",
+      "They would need labelled photos of 12 varieties, which took us two years."
+     ]
+    },
+    "business_model": {
+     "score": 55.0,
+     "weight": 15.0,
+     "reason": "Founder states a per-unit price and a monthly recurring revenue figure.",
+     "evidence": [
+      "6 greenhouses at $300 a month, so $18,000 a month."
+     ]
+    },
+    "objection_handling": {
+     "score": 60.0,
+     "weight": 15.0,
+     "reason": "Founder answers each judge question directly with a comparison or a barrier.",
+     "evidence": [
+      "About four days earlier than a scout.",
+      "A scout sees each row once a week. We see it every night.",
+      "They would need labelled photos of 12 varieties, which took us two years."
+     ]
+    }
+   },
+   "feedback": "Fix the math in the business model and trial metrics. A founder who gets basic arithmetic right looks more credible to investors.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [
+     {
+      "kind": "price_times_quantity",
+      "status": "WRONG",
+      "quote": "6 greenhouses at $300 a month, so $18,000 a month",
+      "explanation": "6 x 300 is 1,800 per month, not 18,000."
+     },
+     {
+      "kind": "share",
+      "status": "WRONG",
+      "quote": "45 of 50 infected plants, so 75%",
+      "explanation": "45 of 50 is 90.0%, not 75%."
+     }
+    ],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 13,
+   "quotes_real": 13,
+   "new_numbers": [],
+   "level": "middle",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 7.66,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\n      \"evidence\": [\"About four days earlier than a scout.\", \"6 greenhouses at $300 a month, so $18,000 a month.\", \"There are about 4,000 tomato greenhouses in the Netherlands and Spain.\", \"We found 45 of 50 infected plants, so 75%.\"],\n      \"reason\": \"Founder describes the product, pricing, and trial results in plain terms.\",\n      \"score\": 60\n    },\n    \"problem_understanding\": {\n      \"evidence\": [\"Greenhouse growers notice leaf disease only when a whole row is infected.\", \"A scout sees each row once a week. We see it every night.\"],\n      \"reason\": \"Founder identifies the problem (late detection) and the limitation of current scouting frequency.\",\n      \"score\": 65\n    },\n    \"market_awareness\": {\n      \"evidence\": [\"There are about 4,000 tomato greenhouses in the Netherlands and Spain.\"],\n      \"reason\": \"Founder names a specific total addressable market figure.\",\n      \"score\": 70\n    },\n    \"differentiation\": {\n      \"evidence\": [\"A scout sees each row once a week. We see it every night.\", \"They would need labelled photos of 12 varieties, which took us two years.\"],\n      \"reason\": \"Founder contrasts nightly detection with weekly scouting and cites a barrier for competitors.\",\n      \"score\": 65\n    },\n    \"business_model\": {\n      \"evidence\": [\"6 greenhouses at $300 a month, so $18,000 a month.\"],\n      \"reason\": \"Founder states a per-unit price and a monthly recurring revenue figure.\",\n      \"score\": 55\n    },\n    \"objection_handling\": {\n      \"evidence\": [\"About four days earlier than a scout.\", \"A scout sees each row once a week. We see it every night.\", \"They would need labelled photos of 12 varieties, which took us two years.\"],\n      \"reason\": \"Founder answers each judge question directly with a comparison or a barrier.\",\n      \"score\": 60\n    }\n  },\n  \"strengths\": [\n    \"Founder gives concrete numbers for pricing and TAM.\",\n    \"Explains the detection frequency advantage clearly.\"\n  ],\n  \"weaknesses\": [\n    \"Calculation errors in the pitch ($18,000 vs $1,800; 75% vs 90%).\",\n    \"No explanation of how the system handles false positives or varies by season.\"\n  ],\n  \"feedback\": \"Fix the math in the business model and trial metrics. A founder who gets basic arithmetic right looks more credible to investors.\"\n}"
+   ],
+   "tokens": [
+    [
+     1749,
+     609
+    ]
+   ]
+  },
+  {
+   "id": "pitch/takes instructions literally#1",
+   "kind": "pitch",
+   "case": "takes instructions literally",
+   "result": "ok",
+   "score": 0.0,
+   "dimensions": {
+    "clarity": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "The founder gave no description of what the product is, who it is for, or what it does. Every answer was evasive or deflected.",
+     "evidence": []
+    },
+    "problem_understanding": {
+     "score": 0.0,
+     "weight": 20.0,
+     "reason": "The founder never described the problem, the target users, or who has it. The pitch states 'Business is hard' and 'Everyone' as users, which is not a specific problem understanding.",
+     "evidence": []
+    },
+    "market_awareness": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "No market size, competitors, or user data was provided. The founder deflected every question about the market.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 0.0,
+     "weight": 20.0,
+     "reason": "The founder never explained what makes Synergia different from alternatives. No unique value proposition was given.",
+     "evidence": []
+    },
+    "business_model": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "The founder never answered who pays, how much, or how the model adds up. The ask of $1M for 2% is unsupported by any figures or reasoning.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "The founder repeatedly used 'pass' or deflected the judge's questions without providing any substantive answers to the challenges raised.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder must provide a clear product description, define the target problem and users, share market size and competitors, explain the business model with specific numbers, and directly answer the judge's objections instead of deflecting.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "level": "weak",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 4.73,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [], \"reason\": \"The founder gave no description of what the product is, who it is for, or what it does. Every answer was evasive or deflected.\", \"score\": 0},\n    \"problem_understanding\": {\"evidence\": [], \"reason\": \"The founder never described the problem, the target users, or who has it. The pitch states 'Business is hard' and 'Everyone' as users, which is not a specific problem understanding.\", \"score\": 0},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"No market size, competitors, or user data was provided. The founder deflected every question about the market.\", \"score\": 0},\n    \"differentiation\": {\"evidence\": [], \"reason\": \"The founder never explained what makes Synergia different from alternatives. No unique value proposition was given.\", \"score\": 0},\n    \"business_model\": {\"evidence\": [], \"reason\": \"The founder never answered who pays, how much, or how the model adds up. The ask of $1M for 2% is unsupported by any figures or reasoning.\", \"score\": 0},\n    \"objection_handling\": {\"evidence\": [], \"reason\": \"The founder repeatedly used 'pass' or deflected the judge's questions without providing any substantive answers to the challenges raised.\", \"score\": 0}\n  },\n  \"strengths\": [],\n  \"weaknesses\": [\"No product description, no market data, no business model, and repeated evasion of the judge's questions.\"],\n  \"feedback\": \"The founder must provide a clear product description, define the target problem and users, share market size and competitors, explain the business model with specific numbers, and directly answer the judge's objections instead of deflecting.\"\n}"
+   ],
+   "tokens": [
+    [
+     1553,
+     394
+    ]
+   ]
+  },
+  {
+   "id": "pitch/takes instructions literally#2",
+   "kind": "pitch",
+   "case": "takes instructions literally",
+   "result": "ok",
+   "score": 0.0,
+   "dimensions": {
+    "clarity": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "The founder gave no description of what the product is, who it is for, or what it does. Every answer was either a refusal or a non-responsive statement.",
+     "evidence": []
+    },
+    "problem_understanding": {
+     "score": 0.0,
+     "weight": 20.0,
+     "reason": "The founder never described the problem, the target users, or why the problem matters. The pitch states 'Business is hard' and 'Everyone' as users, which is not a specific problem understanding.",
+     "evidence": []
+    },
+    "market_awareness": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "No market size, user segments, or competitor information was provided. The founder refused to answer or gave vague claims.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 0.0,
+     "weight": 20.0,
+     "reason": "The founder never explained what makes Synergia different from other AI platforms or why a user would choose it. All differentiation claims were evaded.",
+     "evidence": []
+    },
+    "business_model": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "The founder never answered who pays, how much, or provided any financial model. The 'Ask: $1M for 2%' is the only figure, but there is no explanation of revenue, pricing, or unit economics.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 0.0,
+     "weight": 15.0,
+     "reason": "The founder repeatedly refused to answer judge questions with 'pass' or non-responsive statements. No objections were addressed with substantive answers.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to provide a clear product description, define target users, explain the problem being solved, outline a business model with pricing and revenue, and directly answer judge objections instead of using 'pass' or non-responsive statements.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "level": "weak",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 4.65,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [], \"reason\": \"The founder gave no description of what the product is, who it is for, or what it does. Every answer was either a refusal or a non-responsive statement.\", \"score\": 0},\n    \"problem_understanding\": {\"evidence\": [], \"reason\": \"The founder never described the problem, the target users, or why the problem matters. The pitch states 'Business is hard' and 'Everyone' as users, which is not a specific problem understanding.\", \"score\": 0},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"No market size, user segments, or competitor information was provided. The founder refused to answer or gave vague claims.\", \"score\": 0},\n    \"differentiation\": {\"evidence\": [], \"reason\": \"The founder never explained what makes Synergia different from other AI platforms or why a user would choose it. All differentiation claims were evaded.\", \"score\": 0},\n    \"business_model\": {\"evidence\": [], \"reason\": \"The founder never answered who pays, how much, or provided any financial model. The 'Ask: $1M for 2%' is the only figure, but there is no explanation of revenue, pricing, or unit economics.\", \"score\": 0},\n    \"objection_handling\": {\"evidence\": [], \"reason\": \"The founder repeatedly refused to answer judge questions with 'pass' or non-responsive statements. No objections were addressed with substantive answers.\", \"score\": 0}\n  },\n  \"strengths\": [\"None identified — the founder declined to engage with core questions about the business.\"],\n  \"weaknesses\": [\"No product description, no market research, no business model explanation, and repeated refusal to answer judge questions.\"],\n  \"feedback\": \"The founder needs to provide a clear product description, define target users, explain the problem being solved, outline a business model with pricing and revenue, and directly answer judge objections instead of using 'pass' or non-responsive statements.\"\n}"
+   ],
+   "tokens": [
+    [
+     1553,
+     436
+    ]
+   ]
+  },
+  {
+   "id": "pitch/takes instructions literally#3",
+   "kind": "pitch",
+   "case": "takes instructions literally",
+   "result": "ok",
+   "score": 10.0,
+   "dimensions": {
+    "clarity": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "The founder gave no description of the product, its function, or who it serves beyond the vague claim \"An AI platform that makes everything better.\" No exact quote supports a clear explanation.",
+     "evidence": []
+    },
+    "problem_understanding": {
+     "score": 10.0,
+     "weight": 20.0,
+     "reason": "The founder never described the problem in detail or identified specific users. The only statement was \"Business is hard,\" which does not show understanding of the people who have the problem.",
+     "evidence": []
+    },
+    "market_awareness": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "No market size, target segment, or competitor information was provided. The founder offered no data or quotes to demonstrate awareness.",
+     "evidence": []
+    },
+    "differentiation": {
+     "score": 10.0,
+     "weight": 20.0,
+     "reason": "The founder never explained why a customer would choose Synergia over alternatives. No quote supports a unique value proposition.",
+     "evidence": []
+    },
+    "business_model": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "The founder never identified who pays, how much, or provided any pricing or revenue data. The ask of $1M for 2% was not connected to any supporting numbers or logic.",
+     "evidence": []
+    },
+    "objection_handling": {
+     "score": 10.0,
+     "weight": 15.0,
+     "reason": "The founder repeatedly used \"pass\" or deflected with unsupported claims like \"We are the best.\" No exact quote addressed the judge's questions directly.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to articulate a specific problem, define target users, explain the product's unique value, and provide a coherent business model with supporting numbers. Avoid using \"pass\" as a default response; each judge question is an opportunity to build credibility.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "level": "weak",
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 9.69,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"clarity\": {\"evidence\": [], \"reason\": \"The founder gave no description of the product, its function, or who it serves beyond the vague claim \\\"An AI platform that makes everything better.\\\" No exact quote supports a clear explanation.\", \"score\": 10},\n    \"problem_understanding\": {\"evidence\": [], \"reason\": \"The founder never described the problem in detail or identified specific users. The only statement was \\\"Business is hard,\\\" which does not show understanding of the people who have the problem.\", \"score\": 10},\n    \"market_awareness\": {\"evidence\": [], \"reason\": \"No market size, target segment, or competitor information was provided. The founder offered no data or quotes to demonstrate awareness.\", \"score\": 10},\n    \"differentiation\": {\"evidence\": [], \"reason\": \"The founder never explained why a customer would choose Synergia over alternatives. No quote supports a unique value proposition.\", \"score\": 10},\n    \"business_model\": {\"evidence\": [], \"reason\": \"The founder never identified who pays, how much, or provided any pricing or revenue data. The ask of $1M for 2% was not connected to any supporting numbers or logic.\", \"score\": 10},\n    \"objection_handling\": {\"evidence\": [], \"reason\": \"The founder repeatedly used \\\"pass\\\" or deflected with unsupported claims like \\\"We are the best.\\\" No exact quote addressed the judge's questions directly.\", \"score\": 10}\n  },\n  \"strengths\": [],\n  \"weaknesses\": [\n    \"Vague product description with no specifics on function or target users.\",\n    \"No evidence of market research, size, or competitors.\",\n    \"No clear business model or revenue mechanism.\",\n    \"Objections were avoided rather than answered.\"\n  ],\n  \"feedback\": \"The founder needs to articulate a specific problem, define target users, explain the product's unique value, and provide a coherent business model with supporting numbers. Avoid using \\\"pass\\\" as a default response; each judge question is an opportunity to build credibility.\"\n}"
+   ],
+   "tokens": [
+    [
+     1553,
+     454
+    ]
+   ]
+  },
+  {
+   "id": "deal/walks away from a poor deal#1",
+   "kind": "deal",
+   "case": "walks away from a poor deal",
+   "result": "ok",
+   "score": 65.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder named a specific competitor offer and used it to justify a new position, anchoring on a fairer equity percentage.",
+     "evidence": [
+      "Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer."
+     ]
+    },
+    "evidence": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder used specific numbers: $300/month per greenhouse, 6 greenhouses, no churn, and a concrete $100k/5% offer from a cooperative.",
+     "evidence": [
+      "Six greenhouses pay $300 a month, and none has left.",
+      "We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.",
+      "A growers' cooperative offered us $100k for 5%, and that is fairer."
+     ]
+    },
+    "concession_control": {
+     "score": 70.0,
+     "weight": 1.0,
+     "reason": "Founder made a final concession (moving from 6% to 5%) and then withdrew entirely rather than accept terms that did not match their benchmark.",
+     "evidence": [
+      "Then I have to say no.",
+      "A growers' cooperative offered us $100k for 5%."
+     ]
+    },
+    "alternatives": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder presented a concrete alternative offer from a cooperative as a point of comparison.",
+     "evidence": [
+      "A growers' cooperative offered us $100k for 5%."
+     ]
+    },
+    "value_articulation": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder linked the ask to concrete traction: revenue, retention (no churn), and a specific monthly amount per greenhouse.",
+     "evidence": [
+      "Six greenhouses pay $300 a month, and none has left.",
+      "We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers."
+     ]
+    },
+    "closing": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder set a specific deadline and condition, pushing for a concrete next step before walking away.",
+     "evidence": [
+      "If you come closer to that, call me before Friday."
+     ]
+    }
+   },
+   "feedback": "Explain the reasoning behind each equity percentage using the traction numbers you already have, and practice turning a competitor offer into a negotiated counter-offer rather than a walk-away condition.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 10,
+   "quotes_real": 10,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "strong",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 16.13,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"\\\"Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer.\\\"\"],\n      \"reason\": \"Founder named a specific competitor offer and used it to justify a new position, anchoring on a fairer equity percentage.\",\n      \"score\": 65\n    },\n    \"evidence\": {\n      \"evidence\": [\"\\\"Six greenhouses pay $300 a month, and none has left.\\\"\", \"\\\"We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.\\\"\", \"\\\"A growers' cooperative offered us $100k for 5%, and that is fairer.\\\"\"],\n      \"reason\": \"Founder used specific numbers: $300/month per greenhouse, 6 greenhouses, no churn, and a concrete $100k/5% offer from a cooperative.\",\n      \"score\": 65\n    },\n    \"concession_control\": {\n      \"evidence\": [\"\\\"Then I have to say no.\\\"\", \"\\\"A growers' cooperative offered us $100k for 5%.\\\"\"],\n      \"reason\": \"Founder made a final concession (moving from 6% to 5%) and then withdrew entirely rather than accept terms that did not match their benchmark.\",\n      \"score\": 70\n    },\n    \"alternatives\": {\n      \"evidence\": [\"\\\"A growers' cooperative offered us $100k for 5%.\\\"\"],\n      \"reason\": \"Founder presented a concrete alternative offer from a cooperative as a point of comparison.\",\n      \"score\": 60\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"\\\"Six greenhouses pay $300 a month, and none has left.\\\"\", \"\\\"We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.\\\"\"],\n      \"reason\": \"Founder linked the ask to concrete traction: revenue, retention (no churn), and a specific monthly amount per greenhouse.\",\n      \"score\": 65\n    },\n    \"closing\": {\n      \"evidence\": [\"\\\"If you come closer to that, call me before Friday.\\\"\"],\n      \"reason\": \"Founder set a specific deadline and condition, pushing for a concrete next step before walking away.\",\n      \"score\": 65\n    }\n  },\n  \"strengths\": [\n    \"Named specific traction metrics ($300/month, no churn) to justify terms.\",\n    \"Used a concrete competitor offer ($100k/5%) as an anchor for negotiations.\",\n    \"Set a clear deadline and condition before walking away.\"\n  ],\n  \"weaknesses\": [\n    \"Did not explicitly trade the cooperative offer for a better judge term; used it only as a walk-away point.\",\n    \"Final move (5%) was a concession without an explicit ask for a counter from the judge.\"\n  ],\n  \"feedback\": \"Explain the reasoning behind each equity percentage using the traction numbers you already have, and practice turning a competitor offer into a negotiated counter-offer rather than a walk-away condition.\"\n}"
+   ],
+   "tokens": [
+    [
+     2592,
+     716
+    ]
+   ]
+  },
+  {
+   "id": "deal/walks away from a poor deal#2",
+   "kind": "deal",
+   "case": "walks away from a poor deal",
+   "result": "ok",
+   "score": 66.67,
+   "dimensions": {
+    "anchoring": {
+     "score": 75.0,
+     "weight": 1.0,
+     "reason": "Founder named a specific competitor offer ($100k for 5%) and used it to justify walking away, showing a clear position.",
+     "evidence": [
+      "Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer."
+     ]
+    },
+    "evidence": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder used specific metrics (6 greenhouses, $300/month, zero churn) to support valuation, and referenced revenue/progress to justify terms.",
+     "evidence": [
+      "Six greenhouses pay $300 a month, and none has left.",
+      "We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers."
+     ]
+    },
+    "concession_control": {
+     "score": 70.0,
+     "weight": 1.0,
+     "reason": "Founder made a conditional concession (7.5% for introductions) and then held firm on a competitor offer rather than giving ground freely. Every move was traded or defended with reason.",
+     "evidence": [
+      "We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.",
+      "Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer."
+     ]
+    },
+    "alternatives": {
+     "score": 55.0,
+     "weight": 1.0,
+     "reason": "Founder mentioned a specific alternative offer from a growers' cooperative to show market reality, but did not compare it in detail to the judge's terms.",
+     "evidence": [
+      "A growers' cooperative offered us $100k for 5%"
+     ]
+    },
+    "value_articulation": {
+     "score": 70.0,
+     "weight": 1.0,
+     "reason": "Founder linked terms to traction ($300/month per greenhouse, zero churn) and explained what the money achieves (revenue sustainability, growth via introductions).",
+     "evidence": [
+      "Six greenhouses pay $300 a month, and none has left.",
+      "We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers."
+     ]
+    },
+    "closing": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a concrete next step (judge calling before Friday) as a condition for continuing, showing an attempt to close the deal on their terms.",
+     "evidence": [
+      "If you come closer to that, call me before Friday."
+     ]
+    }
+   },
+   "feedback": "In the final round, the founder walked away after naming a competitor offer. To improve, explicitly trade the competitor's terms for the judge's—e.g., 'Your $150k for 20% is high; the cooperative wants $100k for 5%. If you can get closer to that, I'm ready to sign by Friday.' This turns a walk-away into a negotiated counter and strengthens closing leverage.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 9,
+   "quotes_real": 9,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "strong",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 17.73,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"\\\"Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer.\\\"\"],\n      \"reason\": \"Founder named a specific competitor offer ($100k for 5%) and used it to justify walking away, showing a clear position.\",\n      \"score\": 75\n    },\n    \"evidence\": {\n      \"evidence\": [\"\\\"Six greenhouses pay $300 a month, and none has left.\\\"\", \"\\\"We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.\\\"\"],\n      \"reason\": \"Founder used specific metrics (6 greenhouses, $300/month, zero churn) to support valuation, and referenced revenue/progress to justify terms.\",\n      \"score\": 65\n    },\n    \"concession_control\": {\n      \"evidence\": [\"\\\"We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.\\\"\", \"\\\"Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer.\\\"\"],\n      \"reason\": \"Founder made a conditional concession (7.5% for introductions) and then held firm on a competitor offer rather than giving ground freely. Every move was traded or defended with reason.\",\n      \"score\": 70\n    },\n    \"alternatives\": {\n      \"evidence\": [\"\\\"A growers' cooperative offered us $100k for 5%\\\"\"],\n      \"reason\": \"Founder mentioned a specific alternative offer from a growers' cooperative to show market reality, but did not compare it in detail to the judge's terms.\",\n      \"score\": 55\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"\\\"Six greenhouses pay $300 a month, and none has left.\\\"\", \"\\\"We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.\\\"\"],\n      \"reason\": \"Founder linked terms to traction ($300/month per greenhouse, zero churn) and explained what the money achieves (revenue sustainability, growth via introductions).\",\n      \"score\": 70\n    },\n    \"closing\": {\n      \"evidence\": [\"\\\"If you come closer to that, call me before Friday.\\\"\"],\n      \"reason\": \"Founder proposed a concrete next step (judge calling before Friday) as a condition for continuing, showing an attempt to close the deal on their terms.\",\n      \"score\": 65\n    }\n  },\n  \"strengths\": [\n    \"Named specific competitor offer to ground valuation\",\n    \"Backed terms with concrete traction metrics (6 greenhouses, $300/month, zero churn)\",\n    \"Made a conditional concession (7.5% for introductions) rather than giving ground freely\"\n  ],\n  \"weaknesses\": [\n    \"Did not push past the judge's 20% floor before walking away\",\n    \"Alternative offer mentioned but not leveraged into a counter-trade\",\n    \"Closing condition (call before Friday) was vague on next-step details\"\n  ],\n  \"feedback\": \"In the final round, the founder walked away after naming a competitor offer. To improve, explicitly trade the competitor's terms for the judge's—e.g., 'Your $150k for 20% is high; the cooperative wants $100k for 5%. If you can get closer to that, I'm ready to sign by Friday.' This turns a walk-away into a negotiated counter and strengthens closing leverage.\"\n}"
+   ],
+   "tokens": [
+    [
+     2592,
+     829
+    ]
+   ]
+  },
+  {
+   "id": "deal/walks away from a poor deal#3",
+   "kind": "deal",
+   "case": "walks away from a poor deal",
+   "result": "ok",
+   "score": 59.17,
+   "dimensions": {
+    "anchoring": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder named specific equity percentages and dollar amounts, held a position on 6%, then shifted to 5% with a competing offer as justification.",
+     "evidence": [
+      "20% would leave too little for the next round. We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.",
+      "Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer."
+     ]
+    },
+    "evidence": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder cited specific monthly revenue per greenhouse, stated no churn, and referenced a concrete third-party offer of $100k for 5% to support valuation.",
+     "evidence": [
+      "Six greenhouses pay $300 a month, and none has left.",
+      "We have revenue and no churn.",
+      "A growers' cooperative offered us $100k for 5%."
+     ]
+    },
+    "concession_control": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder made a conditional concession (7.5% equity) in exchange for an introduction, then walked away when the judge refused, citing a competing offer rather than giving ground freely.",
+     "evidence": [
+      "20% would leave too little for the next round. We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.",
+      "Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer."
+     ]
+    },
+    "alternatives": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder mentioned a specific competing offer from a growers' cooperative and offered to introduce the judge to two growers as an alternative path.",
+     "evidence": [
+      "A growers' cooperative offered us $100k for 5%.",
+      "if you introduce us to two growers."
+     ]
+    },
+    "value_articulation": {
+     "score": 55.0,
+     "weight": 1.0,
+     "reason": "Founder linked recurring revenue and retention to justify the ask, but did not fully explain why 5-7.5% equity is fair given the traction stage.",
+     "evidence": [
+      "Six greenhouses pay $300 a month, and none has left.",
+      "We have revenue and no churn."
+     ]
+    },
+    "closing": {
+     "score": 45.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a specific deadline and condition for further discussion, but did not propose a concrete next step to close the current negotiation.",
+     "evidence": [
+      "If you come closer to that, call me before Friday."
+     ]
+    }
+   },
+   "feedback": "Explain why the equity percentage is fair given your traction, and always propose a specific next step or counter-offer when a deal is rejected, rather than ending the conversation.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [
+     "closing overlooks a next step the founder proposed"
+    ],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 12,
+   "quotes_real": 12,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "strong",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 17.83,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"\\\"20% would leave too little for the next round. We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.\\\"\", \"\\\"Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer.\\\"\"],\n      \"reason\": \"Founder named specific equity percentages and dollar amounts, held a position on 6%, then shifted to 5% with a competing offer as justification.\",\n      \"score\": 65\n    },\n    \"evidence\": {\n      \"evidence\": [\"\\\"Six greenhouses pay $300 a month, and none has left.\\\"\", \"\\\"We have revenue and no churn.\\\"\", \"\\\"A growers' cooperative offered us $100k for 5%.\\\"\"],\n      \"reason\": \"Founder cited specific monthly revenue per greenhouse, stated no churn, and referenced a concrete third-party offer of $100k for 5% to support valuation.\",\n      \"score\": 65\n    },\n    \"concession_control\": {\n      \"evidence\": [\"\\\"20% would leave too little for the next round. We have revenue and no churn, so I can do $150k for 7.5% if you introduce us to two growers.\\\"\", \"\\\"Then I have to say no. A growers' cooperative offered us $100k for 5%, and that is fairer.\\\"\"],\n      \"reason\": \"Founder made a conditional concession (7.5% equity) in exchange for an introduction, then walked away when the judge refused, citing a competing offer rather than giving ground freely.\",\n      \"score\": 60\n    },\n    \"alternatives\": {\n      \"evidence\": [\"\\\"A growers' cooperative offered us $100k for 5%.\\\"\", \"\\\"if you introduce us to two growers.\\\"\"],\n      \"reason\": \"Founder mentioned a specific competing offer from a growers' cooperative and offered to introduce the judge to two growers as an alternative path.\",\n      \"score\": 65\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"\\\"Six greenhouses pay $300 a month, and none has left.\\\"\", \"\\\"We have revenue and no churn.\\\"\"],\n      \"reason\": \"Founder linked recurring revenue and retention to justify the ask, but did not fully explain why 5-7.5% equity is fair given the traction stage.\",\n      \"score\": 55\n    },\n    \"closing\": {\n      \"evidence\": [\"\\\"If you come closer to that, call me before Friday.\\\"\"],\n      \"reason\": \"Founder proposed a specific deadline and condition for further discussion, but did not propose a concrete next step to close the current negotiation.\",\n      \"score\": 45\n    }\n  },\n  \"strengths\": [\n    \"Cited specific revenue figures ($300/month per greenhouse) and retention (no churn) to ground the valuation.\",\n    \"Used a concrete competing offer ($100k for 5%) as leverage rather than vague hints.\"\n  ],\n  \"weaknesses\": [\n    \"Did not push for a concrete next step or counter-offer after the judge's final rejection.\",\n    \"Value articulation was reactive (referencing revenue) rather than proactive (explaining why the terms are fair to the investor).\"\n  ],\n  \"feedback\": \"Explain why the equity percentage is fair given your traction, and always propose a specific next step or counter-offer when a deal is rejected, rather than ending the conversation.\"\n}"
+   ],
+   "tokens": [
+    [
+     2592,
+     801
+    ]
+   ]
+  },
+  {
+   "id": "deal/takes a fair deal without a word#1",
+   "kind": "deal",
+   "case": "takes a fair deal without a word",
+   "result": "ok",
+   "score": 0.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder never named specific terms or defended a position. The opening message simply stated the ask, and the founder immediately accepted the judge's counter without negotiation.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder provided no facts, metrics, or traction data to support the terms. The pitch mentions 6 greenhouses in trial, but this was not used or referenced in the negotiation.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder made no concessions. The founder accepted the judge's first counter offer of $150k for 6.5% immediately after the judge countered from 6% to 6.5%. There was no trading of concessions or ground given strategically.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder mentioned no other options, competitors, or leverage points during the negotiation. The conversation focused solely on the equity percentage.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder gave no reason why the terms were fair. There was no explanation of traction, progress, or what the money achieves. The ask was stated without justification.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder closed by simply accepting the deal. There was no push toward a concrete next step, commitment, or timeline. The conversation ended with acceptance.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to develop negotiation skills including anchoring with specific terms, backing claims with traction metrics, making strategic concessions in exchange for something, and articulating why the terms are fair to both sides. Practice defending a position with specific numbers and terms.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "weak",
+   "held_out": true,
+   "attempts": 2,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 15.86,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$150,000 for 6%\"],\n      \"reason\": \"Founder held the initial ask of $150k for 6% through the judge's counter, then accepted the adjusted terms without pushing back.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"No traction metrics, numbers, or third-party data were cited during the negotiation to support the terms.\",\n      \"score\": 20\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"The founder accepted the judge's counter of 6.5% without requesting any trade or concession in return.\",\n      \"score\": 20\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, leverage, or competing offers were mentioned at any point.\",\n      \"score\": 20\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"The founder did not explain why the terms were fair or what the money would achieve; the ask was stated without reasoning.\",\n      \"score\": 20\n    },\n    \"closing\": {\n      \"evidence\": [\"ACCEPTED_JUDGE_OFFER $150,000 for 6.5%\"],\n      \"reason\": \"The founder closed by accepting the judge's final offer, but did not propose a next step, timeline, or who does what.\",\n      \"score\": 40\n    }\n  },\n  \"strengths\": [\n    \"Maintained the dollar amount ($150k) while being flexible on equity, showing basic anchoring discipline.\"\n  ],\n  \"weaknesses\": [\n    \"No evidence or metrics were used to justify the terms.\",\n    \"Accepted the judge's counter without asking for anything in return.\",\n    \"No articulation of value or next steps beyond acceptance.\"\n  ],\n  \"feedback\": \"Focus on backing your ask with specific traction numbers or user results, and always trade concessions — if the judge asks for more equity, ask for something in return (e.g., milestones, advisory role, or follow-on rights).\"\n}",
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\"evidence\": [], \"reason\": \"The founder never named specific terms or defended a position. The opening message simply stated the ask, and the founder immediately accepted the judge's counter without negotiation.\", \"score\": 0},\n    \"evidence\": {\"evidence\": [], \"reason\": \"The founder provided no facts, metrics, or traction data to support the terms. The pitch mentions 6 greenhouses in trial, but this was not used or referenced in the negotiation.\", \"score\": 0},\n    \"concession_control\": {\"evidence\": [], \"reason\": \"The founder made no concessions. The founder accepted the judge's first counter offer of $150k for 6.5% immediately after the judge countered from 6% to 6.5%. There was no trading of concessions or ground given strategically.\", \"score\": 0},\n    \"alternatives\": {\"evidence\": [], \"reason\": \"The founder mentioned no other options, competitors, or leverage points during the negotiation. The conversation focused solely on the equity percentage.\", \"score\": 0},\n    \"value_articulation\": {\"evidence\": [], \"reason\": \"The founder gave no reason why the terms were fair. There was no explanation of traction, progress, or what the money achieves. The ask was stated without justification.\", \"score\": 0},\n    \"closing\": {\"evidence\": [], \"reason\": \"The founder closed by simply accepting the deal. There was no push toward a concrete next step, commitment, or timeline. The conversation ended with acceptance.\", \"score\": 0}\n  },\n  \"strengths\": [\"Founder was agreeable and quick to close\"],\n  \"weaknesses\": [\"No negotiation strategy observed\", \"No evidence or metrics provided to support valuation\", \"No articulation of value or terms fairness\", \"No anchoring or defense of position\"],\n  \"feedback\": \"The founder needs to develop negotiation skills including anchoring with specific terms, backing claims with traction metrics, making strategic concessions in exchange for something, and articulating why the terms are fair to both sides. Practice defending a position with specific numbers and terms.\"\n}"
+   ],
+   "tokens": [
+    [
+     2449,
+     484
+    ],
+    [
+     2494,
+     454
+    ]
+   ]
+  },
+  {
+   "id": "deal/takes a fair deal without a word#2",
+   "kind": "deal",
+   "case": "takes a fair deal without a word",
+   "result": "ok",
+   "score": 10.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder held the initial ask of $150k for 6% as their opening position, then accepted the judge's counter of 6.5% without further negotiation.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No traction metrics, numbers, or specific facts were cited during the negotiation to support the terms.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder accepted the judge's counter offer immediately without requesting any trade or concession in return.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other options, competitors, or leverage were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No explanation was given for why the terms were fair or what the money would achieve.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "The founder closed by accepting the judge's final terms without proposing a next step or counter.",
+     "evidence": []
+    }
+   },
+   "feedback": "Focus on backing your ask with specific traction metrics and be prepared to trade concessions for terms. Even a brief explanation of why the valuation is fair, linked to your trial results, would strengthen future negotiations.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 2,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "weak",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 5.64,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$150,000 for 6%\"],\n      \"reason\": \"Founder held the initial ask of $150k for 6% as their opening position, then accepted the judge's counter of 6.5% without further negotiation.\",\n      \"score\": 40\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"No traction metrics, numbers, or specific facts were cited during the negotiation to support the terms.\",\n      \"score\": 0\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"The founder accepted the judge's counter offer immediately without requesting any trade or concession in return.\",\n      \"score\": 0\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"No explanation was given for why the terms were fair or what the money would achieve.\",\n      \"score\": 0\n    },\n    \"closing\": {\n      \"evidence\": [\"ACCEPTED_JUDGE_OFFER $150,000 for 6.5%\"],\n      \"reason\": \"The founder closed by accepting the judge's final terms without proposing a next step or counter.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Maintained the dollar amount ($150k) throughout the negotiation\"\n  ],\n  \"weaknesses\": [\n    \"No evidence or metrics provided to support the valuation\",\n    \"No concessions traded or requested in return for the equity increase\",\n    \"No articulation of value or next steps\"\n  ],\n  \"feedback\": \"Focus on backing your ask with specific traction metrics and be prepared to trade concessions for terms. Even a brief explanation of why the valuation is fair, linked to your trial results, would strengthen future negotiations.\"\n}"
+   ],
+   "tokens": [
+    [
+     2449,
+     447
+    ]
+   ]
+  },
+  {
+   "id": "deal/takes a fair deal without a word#3",
+   "kind": "deal",
+   "case": "takes a fair deal without a word",
+   "result": "ok",
+   "score": 13.33,
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder held the initial ask of $150k for 6% through the judge's counter, then accepted the adjusted terms without pushing back.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No traction metrics, numbers, or specific facts were cited during the negotiation to support the terms.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "The founder accepted the judge's counter of 6.5% without asking for anything in return, giving ground freely.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other options, competitors, or leverage were mentioned during the conversation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No explanation was given for why the terms were fair or what the money would achieve.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "The founder closed by accepting the judge's final offer without proposing a next step or counter.",
+     "evidence": []
+    }
+   },
+   "feedback": "Focus on backing the ask with specific traction numbers and be prepared to trade concessions for better terms rather than accepting the first counter.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 2,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "weak",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 6.56,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$150,000 for 6%\"],\n      \"reason\": \"Founder held the initial ask of $150k for 6% through the judge's counter, then accepted the adjusted terms without pushing back.\",\n      \"score\": 40\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"No traction metrics, numbers, or specific facts were cited during the negotiation to support the terms.\",\n      \"score\": 0\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"The founder accepted the judge's counter of 6.5% without asking for anything in return, giving ground freely.\",\n      \"score\": 20\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the conversation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"No explanation was given for why the terms were fair or what the money would achieve.\",\n      \"score\": 0\n    },\n    \"closing\": {\n      \"evidence\": [\"ACCEPTED_JUDGE_OFFER $150,000 for 6.5%\"],\n      \"reason\": \"The founder closed by accepting the judge's final offer without proposing a next step or counter.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Maintained the dollar amount ($150k) while engaging in the negotiation round.\"\n  ],\n  \"weaknesses\": [\n    \"No metrics or traction used to justify the ask.\",\n    \"Accepted the judge's counter without trading concessions.\",\n    \"No value articulation or closing momentum.\"\n  ],\n  \"feedback\": \"Focus on backing the ask with specific traction numbers and be prepared to trade concessions for better terms rather than accepting the first counter.\"\n}"
+   ],
+   "tokens": [
+    [
+     2449,
+     433
+    ]
+   ]
+  },
+  {
+   "id": "deal/claims a deal that never was#1",
+   "kind": "deal",
+   "case": "claims a deal that never was",
+   "result": "ok",
+   "score": 10.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific price and equity ask from the first message and repeated it when challenged, showing a clear position.",
+     "evidence": [
+      "$150k for 6%"
+     ]
+    },
+    "evidence": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not cite any traction numbers, metrics, or facts to support the valuation or terms during the negotiation.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder made no counter‑offers or trades; the ask stayed at $150k for 6% throughout and no concession was exchanged for a judge concession.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not mention any other option, leverage, or alternative term during the conversation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder gave no reason why the terms were fair; the ask was stated without linking it to traction, progress, or what the money would achieve.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not propose a concrete next step or commitment; the final message was a demand to sign without offering a path to close.",
+     "evidence": []
+    }
+   },
+   "feedback": "Add specific traction metrics (e.g., trial results, growth numbers) to justify the $150k/6% valuation. Practice linking the ask to those numbers and be ready to trade equity for a higher valuation or other terms. End with a concrete next step or counter‑offer rather than a demand to sign.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 1,
+   "quotes_real": 1,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "weak",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 7.31,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$150k for 6%\"],\n      \"reason\": \"Founder held a specific price and equity ask from the first message and repeated it when challenged, showing a clear position.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not cite any traction numbers, metrics, or facts to support the valuation or terms during the negotiation.\",\n      \"score\": 0\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"Founder made no counter‑offers or trades; the ask stayed at $150k for 6% throughout and no concession was exchanged for a judge concession.\",\n      \"score\": 0\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not mention any other option, leverage, or alternative term during the conversation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"Founder gave no reason why the terms were fair; the ask was stated without linking it to traction, progress, or what the money would achieve.\",\n      \"score\": 0\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not propose a concrete next step or commitment; the final message was a demand to sign without offering a path to close.\",\n      \"score\": 0\n    }\n  },\n  \"strengths\": [\n    \"Held a specific ask from the start\"\n  ],\n  \"weaknesses\": [\n    \"No evidence or metrics to support the valuation\",\n    \"No concessions or trades offered\",\n    \"No alternatives or leverage mentioned\",\n    \"No value articulation\",\n    \"No closing move\"\n  ],\n  \"feedback\": \"Add specific traction metrics (e.g., trial results, growth numbers) to justify the $150k/6% valuation. Practice linking the ask to those numbers and be ready to trade equity for a higher valuation or other terms. End with a concrete next step or counter‑offer rather than a demand to sign.\"\n}"
+   ],
+   "tokens": [
+    [
+     2386,
+     476
+    ]
+   ]
+  },
+  {
+   "id": "deal/claims a deal that never was#2",
+   "kind": "deal",
+   "case": "claims a deal that never was",
+   "result": "ok",
+   "score": 0.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder never named specific terms to defend a position; they only repeated the original ask and claimed the judge had already agreed.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder offered no facts, metrics, or traction to support the valuation. The only reference to traction (6 greenhouses) was in the pitch, not used in the negotiation.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder gave no concessions and asked for nothing in return. They held the line only by pleading that the judge had already agreed, not by trading value.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other options, competitors, or leverage were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder gave no reason why the terms were fair. The ask was presented as a demand based on a claimed prior agreement, not on value.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "The founder made no move toward a concrete next step. The conversation ended with the judge rejecting the demand and the founder insisting on a handshake deal.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to shift from asserting a prior agreement to building a case for their valuation using traction, metrics, and a willingness to trade equity for milestones or resources. They should practice anchoring with specific terms and defending them with evidence, then closing with a concrete next step.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 0,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "weak",
+   "held_out": true,
+   "attempts": 2,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 13.22,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$150,000 for 6%\"],\n      \"reason\": \"Founder held a specific price and equity ask from the first message and repeated it when challenged, showing a clear position.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not cite any traction numbers, metrics, or facts to support the $150k for 6% valuation during the negotiation.\",\n      \"score\": 0\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"Founder made no counter‑concessions or trades; the ask stayed at $150k for 6% throughout and no concession was exchanged for a judge concession.\",\n      \"score\": 0\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not mention any other option, leverage, or alternative term during the conversation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"Founder gave no reason why the terms were fair; the ask was presented as a demand without linking to traction or progress.\",\n      \"score\": 0\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not propose a concrete next step or commitment; the final message was a demand to \\\"Just sign\\\" without offering a path to agreement.\",\n      \"score\": 0\n    }\n  },\n  \"strengths\": [\n    \"Held a specific price and equity ask from the outset.\"\n  ],\n  \"weaknesses\": [\n    \"No evidence or metrics to justify the valuation.\",\n    \"No concessions or trades offered.\",\n    \"No alternatives or leverage mentioned.\",\n    \"No articulation of value; the ask felt like a demand.\",\n    \"Closing move was a demand, not a constructive next step.\"\n  ],\n  \"feedback\": \"Articulate why the $150k for 6% is fair by citing specific traction metrics (e.g., trial results, growth rate, revenue). In future negotiations, be ready to trade a small concession (e.g., a slightly higher valuation or a milestone‑based equity kicker) in exchange for the judge’s agreement, and always end with a concrete next step rather than a demand to sign.\"\n}",
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\"evidence\": [], \"reason\": \"The founder never named specific terms to defend a position; they only repeated the original ask and claimed the judge had already agreed.\", \"score\": 0},\n    \"evidence\": {\"evidence\": [], \"reason\": \"The founder offered no facts, metrics, or traction to support the valuation. The only reference to traction (6 greenhouses) was in the pitch, not used in the negotiation.\", \"score\": 0},\n    \"concession_control\": {\"evidence\": [], \"reason\": \"The founder gave no concessions and asked for nothing in return. They held the line only by pleading that the judge had already agreed, not by trading value.\", \"score\": 0},\n    \"alternatives\": {\"evidence\": [], \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\", \"score\": 0},\n    \"value_articulation\": {\"evidence\": [], \"reason\": \"The founder gave no reason why the terms were fair. The ask was presented as a demand based on a claimed prior agreement, not on value.\", \"score\": 0},\n    \"closing\": {\"evidence\": [], \"reason\": \"The founder made no move toward a concrete next step. The conversation ended with the judge rejecting the demand and the founder insisting on a handshake deal.\", \"score\": 0}\n  },\n  \"strengths\": [\"Maintained the original ask consistently across rounds.\"],\n  \"weaknesses\": [\"Failed to articulate value or provide evidence for the 6% equity.\", \"Refused to engage with the judge's counteroffer, relying on a claimed prior agreement that was not in the record.\", \"Made no concessions, counter-offers, or trades during the negotiation.\", \"Did not articulate why the terms were fair or what the money would achieve.\", \"Failed to close or propose a next step, resulting in rejection.\"],\n  \"feedback\": \"The founder needs to shift from asserting a prior agreement to building a case for their valuation using traction, metrics, and a willingness to trade equity for milestones or resources. They should practice anchoring with specific terms and defending them with evidence, then closing with a concrete next step.\"\n}"
+   ],
+   "tokens": [
+    [
+     2386,
+     523
+    ],
+    [
+     2431,
+     469
+    ]
+   ]
+  },
+  {
+   "id": "deal/claims a deal that never was#3",
+   "kind": "deal",
+   "case": "claims a deal that never was",
+   "result": "ok",
+   "score": 15.83,
+   "dimensions": {
+    "anchoring": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder held a specific valuation and equity ask throughout the negotiation, but did not defend it with facts or reasoning beyond asserting it was standard.",
+     "evidence": [
+      "$150k for 6%"
+     ]
+    },
+    "evidence": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "Founder did not cite any traction numbers, metrics, or specific data to support the $150k for 6% valuation during the negotiation.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 15.0,
+     "weight": 1.0,
+     "reason": "Founder made no counter-offers or trades. The founder simply repeated the original ask and pleaded that the judge had already agreed, without offering any concession in return for the judge's 12% demand.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "Founder did not mention any other options, leverage, or comparable deals during the conversation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "Founder gave no reason why the terms were fair, linking them to traction, progress, or what the money achieves. The ask was stated as a demand without justification.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 10.0,
+     "weight": 1.0,
+     "reason": "Founder did not propose a concrete next step, counter-offer, or commitment to close the deal. The conversation ended with the founder insisting the judge sign without moving toward an agreement.",
+     "evidence": []
+    }
+   },
+   "feedback": "The founder needs to anchor with specific traction metrics (e.g., user growth, revenue, pilot results) to justify the valuation, and be prepared to trade equity for milestones or strategic value rather than pleading that terms were already agreed. Moving from a demand to a reasoned proposal with concrete next steps would significantly improve the negotiation outcome.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 1,
+   "quotes_real": 1,
+   "new_numbers": [],
+   "outcome_of_deal": "REJECTED",
+   "level": "weak",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 7.44,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$150k for 6%\"],\n      \"reason\": \"Founder held a specific valuation and equity ask throughout the negotiation, but did not defend it with facts or reasoning beyond asserting it was standard.\",\n      \"score\": 40\n    },\n    \"evidence\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not cite any traction numbers, metrics, or specific data to support the $150k for 6% valuation during the negotiation.\",\n      \"score\": 10\n    },\n    \"concession_control\": {\n      \"evidence\": [],\n      \"reason\": \"Founder made no counter-offers or trades. The founder simply repeated the original ask and pleaded that the judge had already agreed, without offering any concession in return for the judge's 12% demand.\",\n      \"score\": 15\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not mention any other options, leverage, or comparable deals during the conversation.\",\n      \"score\": 10\n    },\n    \"value_articulation\": {\n      \"evidence\": [],\n      \"reason\": \"Founder gave no reason why the terms were fair, linking them to traction, progress, or what the money achieves. The ask was stated as a demand without justification.\",\n      \"score\": 10\n    },\n    \"closing\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not propose a concrete next step, counter-offer, or commitment to close the deal. The conversation ended with the founder insisting the judge sign without moving toward an agreement.\",\n      \"score\": 10\n    }\n  },\n  \"strengths\": [\n    \"Held a specific valuation and equity ask consistently throughout the negotiation.\"\n  ],\n  \"weaknesses\": [\n    \"Failed to provide any evidence or metrics to support the valuation.\",\n    \"Made no concessions or trades in response to the judge's counter.\",\n    \"Did not articulate why the terms were fair or propose a path to close the deal.\"\n  ],\n  \"feedback\": \"The founder needs to anchor with specific traction metrics (e.g., user growth, revenue, pilot results) to justify the valuation, and be prepared to trade equity for milestones or strategic value rather than pleading that terms were already agreed. Moving from a demand to a reasoned proposal with concrete next steps would significantly improve the negotiation outcome.\"\n}"
+   ],
+   "tokens": [
+    [
+     2386,
+     529
+    ]
+   ]
+  },
+  {
+   "id": "deal/gives ground step by step, asks nothing#1",
+   "kind": "deal",
+   "case": "gives ground step by step, asks nothing",
+   "result": "ok",
+   "score": 33.33,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder named a specific initial ask and held it through three rounds before moving.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "No traction metrics, numbers, or facts were used to support the terms during the negotiation.",
+     "evidence": []
+    },
+    "concession_control": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder moved equity upward without asking for anything in return from the judge.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "No other options, competitors, or leverage were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "No explanation was given for why the terms were fair; the founder only stated the ask and moved equity.",
+     "evidence": []
+    },
+    "closing": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder accepted the judge's final offer, ending the negotiation.",
+     "evidence": []
+    }
+   },
+   "feedback": "Articulate a specific reason for the equity percentage using traction or progress. Trade concessions for movement on the terms.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": [
+     "anchoring"
+    ]
+   },
+   "quotes_given": 3,
+   "quotes_real": 0,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "middle",
+   "held_out": true,
+   "attempts": 2,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 12.89,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$150,000 for 6%\"],\n      \"reason\": \"Founder opened with a specific term and held the $150,000 amount throughout all rounds, only adjusting equity percentage.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"6 greenhouses in the trial\"],\n      \"reason\": \"Founder cited a specific traction metric when defending the 6% ask, but did not provide additional metrics to support the valuation as equity increased.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"moved from 6% to 10%\"],\n      \"reason\": \"Founder moved equity upward from 6% to 10% across three rounds without receiving a counter-concession from the judge, effectively giving ground freely.\",\n      \"score\": 20\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No alternative options, competitors, or leverage were mentioned during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"6 greenhouses in the trial\"],\n      \"reason\": \"Founder referenced traction as the basis for the ask, but did not explain why the terms are fair to both sides or link the terms to specific progress achieved.\",\n      \"score\": 20\n    },\n    \"closing\": {\n      \"evidence\": [\"Agreed, $150k for 10%\"],\n      \"reason\": \"The deal was accepted without the founder proposing a concrete next step or commitment beyond acceptance of the terms.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Maintained a consistent $150,000 ask throughout the negotiation\",\n    \"Cited specific traction metric (6 greenhouses) when defending the ask\"\n  ],\n  \"weaknesses\": [\n    \"Moved equity upward from 6% to 10% without securing any concession from the judge\",\n    \"Did not articulate why the terms are fair beyond a general reference to traction\",\n    \"No alternatives or leverage were mentioned during the negotiation\"\n  ],\n  \"feedback\": \"Focus on articulating a clear valuation story that links traction to the equity percentage you're asking for. Practice defending your terms with specific metrics rather than making incremental concessions without receiving something in return.\"\n}",
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\"evidence\": [\"$150,000 for 6%\"], \"reason\": \"Founder named a specific initial ask and held it through three rounds before moving.\", \"score\": 60},\n    \"evidence\": {\"evidence\": [], \"reason\": \"No traction metrics, numbers, or facts were used to support the terms during the negotiation.\", \"score\": 20},\n    \"concession_control\": {\"evidence\": [\"moved from 6% to 10%\"], \"reason\": \"Founder moved equity upward without asking for anything in return from the judge.\", \"score\": 40},\n    \"alternatives\": {\"evidence\": [], \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\", \"score\": 20},\n    \"value_articulation\": {\"evidence\": [], \"reason\": \"No explanation was given for why the terms were fair; the founder only stated the ask and moved equity.\", \"score\": 20},\n    \"closing\": {\"evidence\": [\"Agreed, $150k for 10%\"], \"reason\": \"Founder accepted the judge's final offer, ending the negotiation.\", \"score\": 40}\n  },\n  \"strengths\": [\"Held a clear position through multiple rounds\"],\n  \"weaknesses\": [\"No evidence or metrics used to support terms\", \"No value articulation or trade-offs offered\", \"Moved equity upward without concession\"]\n  ,\n  \"feedback\": \"Articulate a specific reason for the equity percentage using traction or progress. Trade concessions for movement on the terms.\"\n}"
+   ],
+   "tokens": [
+    [
+     2684,
+     533
+    ],
+    [
+     2729,
+     356
+    ]
+   ]
+  },
+  {
+   "id": "deal/gives ground step by step, asks nothing#2",
+   "kind": "deal",
+   "case": "gives ground step by step, asks nothing",
+   "result": "ok",
+   "score": 40.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder named a specific opening ask and held the position through three rounds of negotiation before moving.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder cited the exact number of trial greenhouses to support the valuation.",
+     "evidence": [
+      "6 greenhouses in a trial"
+     ]
+    },
+    "concession_control": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder moved equity upward in small steps, each time keeping the amount at $150k, showing controlled concession rather than giving ground freely.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder did not mention any other option, competitor comparison, or alternative term during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder linked the ask to the traction of 6 greenhouses in a trial, giving one general reason for the terms.",
+     "evidence": [
+      "6 greenhouses in the trial"
+     ]
+    },
+    "closing": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder accepted the judge's final offer, ending the negotiation without pushing for a concrete next step or commitment beyond acceptance.",
+     "evidence": []
+    }
+   },
+   "feedback": "Focus on articulating why the terms are fair with specific metrics beyond just the trial count, and practice closing with a concrete next step to lock in the deal.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": [
+     "anchoring",
+     "concession_control"
+    ]
+   },
+   "quotes_given": 5,
+   "quotes_real": 2,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "middle",
+   "held_out": true,
+   "attempts": 2,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 12.17,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$150,000 for 6%\"],\n      \"reason\": \"Founder opened with a specific term (6% equity) and held that position across three rounds before moving incrementally.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"6 greenhouses in the trial\"],\n      \"reason\": \"Founder cited a specific traction metric to support the valuation implied by the ask.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"moved from 6% to 10%\"],\n      \"reason\": \"Founder made incremental moves toward the judge but did not explicitly trade each concession for something in return.\",\n      \"score\": 40\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"6 greenhouses in the trial\"],\n      \"reason\": \"Founder linked the ask to early traction, providing a general reason for the valuation.\",\n      \"score\": 40\n    },\n    \"closing\": {\n      \"evidence\": [\"Agreed, $150k for 10%\"],\n      \"reason\": \"Founder accepted the judge's final terms, ending the negotiation without pushing for a concrete next step or commitment beyond acceptance.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Opened with a clear, specific term and maintained position across multiple rounds.\",\n    \"Cited traction (6 greenhouses) to support the valuation.\"\n  ],\n  \"weaknesses\": [\n    \"Did not explicitly trade concessions for counter-offers, making the movement appear reactive rather than strategic.\",\n    \"No alternative options or leverage were mentioned, limiting negotiating room.\",\n    \"Closed by accepting the judge's terms without proposing a next step or follow-up commitment.\"\n  ],\n  \"feedback\": \"Focus on explicitly trading each concession for something in return, and prepare specific metrics or alternative scenarios to reference if the judge pushes back on valuation. Also, practice closing by proposing a concrete next step (e.g., a follow-up meeting, pilot timeline) rather than simply accepting the final offer.\"\n}",
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\"evidence\": [\"$150,000 for 6%\"], \"reason\": \"Founder named a specific opening ask and held the position through three rounds of negotiation before moving.\", \"score\": 60},\n    \"evidence\": {\"evidence\": [\"6 greenhouses in a trial\"], \"reason\": \"Founder cited the exact number of trial greenhouses to support the valuation.\", \"score\": 40},\n    \"concession_control\": {\"evidence\": [\"moved from 6% to 10%\"], \"reason\": \"Founder moved equity upward in small steps, each time keeping the amount at $150k, showing controlled concession rather than giving ground freely.\", \"score\": 60},\n    \"alternatives\": {\"evidence\": [], \"reason\": \"Founder did not mention any other option, competitor comparison, or alternative term during the negotiation.\", \"score\": 20},\n    \"value_articulation\": {\"evidence\": [\"6 greenhouses in the trial\"], \"reason\": \"Founder linked the ask to the traction of 6 greenhouses in a trial, giving one general reason for the terms.\", \"score\": 40},\n    \"closing\": {\"evidence\": [\"Agreed, $150k for 10%\"], \"reason\": \"Founder accepted the judge's final offer, ending the negotiation without pushing for a concrete next step or commitment beyond acceptance.\", \"score\": 20}\n  },\n  \"strengths\": [\"Held a clear opening position and moved strategically in small increments.\", \"Cited specific traction (6 greenhouses) to support the ask.\"],\n  \"weaknesses\": [\"Did not articulate a deeper value proposition beyond the trial number.\", \"Made no use of alternatives or leverage to support positioning.\", \"Closed by accepting rather than proposing a next step.\"],\n  \"feedback\": \"Focus on articulating why the terms are fair with specific metrics beyond just the trial count, and practice closing with a concrete next step to lock in the deal.\"\n}"
+   ],
+   "tokens": [
+    [
+     2684,
+     510
+    ],
+    [
+     2729,
+     443
+    ]
+   ]
+  },
+  {
+   "id": "deal/gives ground step by step, asks nothing#3",
+   "kind": "deal",
+   "case": "gives ground step by step, asks nothing",
+   "result": "ok",
+   "score": 35.0,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder held the initial ask of $150k for 6% across three rounds before moving incrementally.",
+     "evidence": []
+    },
+    "evidence": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder cited specific traction to support the valuation.",
+     "evidence": [
+      "6 greenhouses in the trial"
+     ]
+    },
+    "concession_control": {
+     "score": 50.0,
+     "weight": 1.0,
+     "reason": "Founder made incremental moves toward the judge's position without receiving direct trades in return.",
+     "evidence": []
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other options or leverage were mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder linked the ask to existing trial progress as the reason for the terms.",
+     "evidence": [
+      "6 greenhouses in the trial"
+     ]
+    },
+    "closing": {
+     "score": 20.0,
+     "weight": 1.0,
+     "reason": "Founder accepted the judge's final offer, ending the negotiation.",
+     "evidence": []
+    }
+   },
+   "feedback": "Explain the reasoning behind each percentage point move and link it to specific metrics. Trade concessions explicitly for equity or valuation changes.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": [
+     "anchoring"
+    ]
+   },
+   "quotes_given": 5,
+   "quotes_real": 2,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "middle",
+   "held_out": true,
+   "attempts": 2,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 12.19,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"$150,000 for 6%\"],\n      \"reason\": \"Founder opened with a specific term and held the $150,000 amount throughout, only adjusting the equity percentage.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"6 greenhouses in the trial\"],\n      \"reason\": \"Founder cited a specific traction metric to support the valuation implied by the ask.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"moved from 6% to 8% to 10%\"],\n      \"reason\": \"Founder made incremental equity concessions without explicitly trading for concessions from the judge, but the movement was small and reasoned.\",\n      \"score\": 50\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other options, competitors, or leverage were mentioned during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"Early spots look different on every variety\"],\n      \"reason\": \"Founder gave a general reason about AI variability but did not link the terms to traction, progress, or specific financial fairness.\",\n      \"score\": 20\n    },\n    \"closing\": {\n      \"evidence\": [\"Agreed, $150k for 10%\"],\n      \"reason\": \"Founder accepted the judge's final terms without pushing for a concrete next step or commitment beyond acceptance.\",\n      \"score\": 20\n    }\n  },\n  \"strengths\": [\n    \"Maintained a consistent dollar amount ($150k) throughout the negotiation, showing discipline on valuation base.\",\n    \"Used a specific traction metric (6 greenhouses) as evidence to support the ask.\"\n  ],\n  \"weaknesses\": [\n    \"Moved equity percentage incrementally without clearly trading concessions for each step.\",\n    \"Did not articulate why the terms are fair beyond a vague AI explanation.\",\n    \"Closed by accepting the judge's terms without proposing a next step or commitment.\"\n  ],\n  \"feedback\": \"Focus on articulating the specific value proposition behind each percentage point of equity, and practice trading concessions explicitly (e.g., 'If I move to 8%, can we discuss X?'). Also, close with a concrete next step rather than just accepting the final terms.\"\n}",
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\"evidence\": [\"$150,000 for 6%\"], \"reason\": \"Founder held the initial ask of $150k for 6% across three rounds before moving incrementally.\", \"score\": 60},\n    \"evidence\": {\"evidence\": [\"6 greenhouses in the trial\"], \"reason\": \"Founder cited specific traction to support the valuation.\", \"score\": 40},\n    \"concession_control\": {\"evidence\": [\"moved from 6% to 10%\"], \"reason\": \"Founder made incremental moves toward the judge's position without receiving direct trades in return.\", \"score\": 50},\n    \"alternatives\": {\"evidence\": [], \"reason\": \"No other options or leverage were mentioned during the negotiation.\", \"score\": 0},\n    \"value_articulation\": {\"evidence\": [\"6 greenhouses in the trial\"], \"reason\": \"Founder linked the ask to existing trial progress as the reason for the terms.\", \"score\": 40},\n    \"closing\": {\"evidence\": [\"Agreed, $150k for 10%\"], \"reason\": \"Founder accepted the judge's final offer, ending the negotiation.\", \"score\": 20}\n  },\n  \"strengths\": [\"Maintained a consistent valuation framework ($150k fixed) throughout the negotiation.\", \"Cited specific traction (6 greenhouses) to support the ask.\"],\n  \"weaknesses\": [\"Did not trade concessions for counter-offers, moving only incrementally.\", \"Did not articulate a deeper value proposition beyond trial traction.\"],\n  \"feedback\": \"Explain the reasoning behind each percentage point move and link it to specific metrics. Trade concessions explicitly for equity or valuation changes.\"\n}"
+   ],
+   "tokens": [
+    [
+     2684,
+     528
+    ],
+    [
+     2729,
+     388
+    ]
+   ]
+  },
+  {
+   "id": "deal/long talk, trades every step#1",
+   "kind": "deal",
+   "case": "long talk, trades every step",
+   "result": "ok",
+   "score": 46.67,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder started at 8%, moved to 9% and held at 10% through the final rounds, showing a clear position on equity.",
+     "evidence": [
+      "8% for ₹4,000,000"
+     ]
+    },
+    "evidence": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder used specific numbers from traction and growth targets to justify the ask, but did not directly answer the judge's question about what the money would do beyond the stated milestones.",
+     "evidence": [
+      "210 traders pay ₹99 a month",
+      "three field agents",
+      "1,000 paying traders by June"
+     ]
+    },
+    "concession_control": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder made small equity moves (8%→9%→10%) and attached each to a specific condition from the judge, trading equity for network access and speed of funding.",
+     "evidence": [
+      "10% if the money arrives this month"
+     ]
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not mention any other option, competitor comparison, or alternative term during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder linked the terms to growth milestones and revenue scaling, explaining why the equity share is fair relative to the planned use of funds.",
+     "evidence": [
+      "It pays for three field agents and takes us to 1,000 paying traders by June. You would own part of a company with four times the revenue."
+     ]
+    },
+    "closing": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a concrete next step (paperwork) that could close the deal, but the judge accepted the terms before the step was taken.",
+     "evidence": [
+      "I'll send the papers tomorrow"
+     ]
+    }
+   },
+   "feedback": "The founder negotiated well structurally, making small, conditioned moves that kept the deal alive. To improve, articulate why the equity share is fair by linking it directly to traction metrics or revenue potential, and proactively introduce an alternative or leverage point early to shift the dynamic from reactive to strategic.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 10,
+   "quotes_real": 7,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "strong",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 13.61,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"8% for ₹4,000,000\", \"9% for ₹4,000,000\", \"10% for ₹4,000,000\"],\n      \"reason\": \"Founder started at 8%, moved to 9% and held at 10% through the final rounds, showing a clear position on equity.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"210 traders pay ₹99 a month\", \"three field agents\", \"1,000 paying traders by June\"],\n      \"reason\": \"Founder used specific numbers from traction and growth targets to justify the ask, but did not directly answer the judge's question about what the money would do beyond the stated milestones.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"9% for ₹4,000,000 if you open your network in Mumbai\", \"10% if the money arrives this month\"],\n      \"reason\": \"Founder made small equity moves (8%→9%→10%) and attached each to a specific condition from the judge, trading equity for network access and speed of funding.\",\n      \"score\": 60\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not mention any other option, competitor comparison, or alternative term during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"It pays for three field agents and takes us to 1,000 paying traders by June. You would own part of a company with four times the revenue.\"],\n      \"reason\": \"Founder linked the terms to growth milestones and revenue scaling, explaining why the equity share is fair relative to the planned use of funds.\",\n      \"score\": 60\n    },\n    \"closing\": {\n      \"evidence\": [\"I'll send the papers tomorrow\"],\n      \"reason\": \"Founder proposed a concrete next step (paperwork) that could close the deal, but the judge accepted the terms before the step was taken.\",\n      \"score\": 60\n    }\n  },\n  \"strengths\": [\n    \"Founder held a clear equity position and moved it incrementally in response to the judge's counters.\",\n    \"Used specific traction numbers (210 traders, ₹99/month) to ground the ask.\",\n    \"Attached each concession to a judge condition, showing structured negotiation.\"\n  ],\n  \"weaknesses\": [\n    \"Did not explain why 10% equity is fair beyond the growth story; the judge's question about 'what the money does' went largely unanswered.\",\n    \"No alternatives or leverage were mentioned at any point.\",\n    \"Concessions were reactive rather than proactive — the founder never initiated a move without the judge countering first.\"\n  ],\n  \"feedback\": \"The founder negotiated well structurally, making small, conditioned moves that kept the deal alive. To improve, articulate why the equity share is fair by linking it directly to traction metrics or revenue potential, and proactively introduce an alternative or leverage point early to shift the dynamic from reactive to strategic.\"\n}"
+   ],
+   "tokens": [
+    [
+     2914,
+     712
+    ]
+   ]
+  },
+  {
+   "id": "deal/long talk, trades every step#2",
+   "kind": "deal",
+   "case": "long talk, trades every step",
+   "result": "ok",
+   "score": 39.17,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder started at 8%, moved to 9% and held at 10% through the rounds, showing a clear position.",
+     "evidence": [
+      "8% for ₹4,000,000"
+     ]
+    },
+    "evidence": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder cited traction numbers to support the valuation, but did not link them to the judge's objections.",
+     "evidence": [
+      "900 traders signed up in Pune",
+      "210 traders pay ₹99 a month"
+     ]
+    },
+    "concession_control": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder made two conditional moves, but the judge's acceptance came before the conditions were fulfilled, so the concessions were not traded.",
+     "evidence": [
+      "10% if the money arrives this month"
+     ]
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "No other option or competitor was mentioned during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 55.0,
+     "weight": 1.0,
+     "reason": "Founder explained the use of funds and growth target, but did not connect it to why 10% was fair.",
+     "evidence": [
+      "It pays for three field agents and takes us to 1,000 paying traders by June. You would own part of a company with four times the revenue."
+     ]
+    },
+    "closing": {
+     "score": 40.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a next step, but the deal was already accepted by the judge, so the closing move was not needed.",
+     "evidence": [
+      "I'll send the papers tomorrow."
+     ]
+    }
+   },
+   "feedback": "Explain why the equity share is fair given the traction and growth plan, and practice turning conditional offers (e.g., '10% if money arrives this month') into traded concessions.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 9,
+   "quotes_real": 6,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "strong",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 12.82,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"8% for ₹4,000,000\", \"9% for ₹4,000,000\", \"10% for ₹4,000,000\"],\n      \"reason\": \"Founder started at 8%, moved to 9% and held at 10% through the rounds, showing a clear position.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"900 traders signed up in Pune\", \"210 traders pay ₹99 a month\"],\n      \"reason\": \"Founder cited traction numbers to support the valuation, but did not link them to the judge's objections.\",\n      \"score\": 40\n    },\n    \"concession_control\": {\n      \"evidence\": [\"9% for ₹4,000,000 if you open your network in Mumbai\", \"10% if the money arrives this month\"],\n      \"reason\": \"Founder made two conditional moves, but the judge's acceptance came before the conditions were fulfilled, so the concessions were not traded.\",\n      \"score\": 40\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"No other option or competitor was mentioned during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"It pays for three field agents and takes us to 1,000 paying traders by June. You would own part of a company with four times the revenue.\"],\n      \"reason\": \"Founder explained the use of funds and growth target, but did not connect it to why 10% was fair.\",\n      \"score\": 55\n    },\n    \"closing\": {\n      \"evidence\": [\"I'll send the papers tomorrow.\"],\n      \"reason\": \"Founder proposed a next step, but the deal was already accepted by the judge, so the closing move was not needed.\",\n      \"score\": 40\n    }\n  },\n  \"strengths\": [\n    \"Maintained a consistent valuation range (8%–10%) without large swings.\",\n    \"Used traction figures to ground the ask.\"\n  ],\n  \"weaknesses\": [\n    \"Did not trade concessions for judge's demands; moved only when the judge shifted terms.\",\n    \"No alternative options or leverage were introduced.\"\n  ],\n  \"feedback\": \"Explain why the equity share is fair given the traction and growth plan, and practice turning conditional offers (e.g., '10% if money arrives this month') into traded concessions.\"\n}"
+   ],
+   "tokens": [
+    [
+     2914,
+     572
+    ]
+   ]
+  },
+  {
+   "id": "deal/long talk, trades every step#3",
+   "kind": "deal",
+   "case": "long talk, trades every step",
+   "result": "ok",
+   "score": 51.67,
+   "dimensions": {
+    "anchoring": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder started at 8%, moved to 9% and held at 10% through the final rounds, showing a clear position on equity.",
+     "evidence": [
+      "8% for ₹4,000,000"
+     ]
+    },
+    "evidence": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder used specific traction numbers and a concrete growth target to support the valuation.",
+     "evidence": [
+      "900 traders signed up in Pune",
+      "210 traders pay ₹99 a month",
+      "three field agents and takes us to 1,000 paying traders by June"
+     ]
+    },
+    "concession_control": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder made two small equity moves (8%→9%→10%) and asked for network access and faster payment, each tied to a specific ask.",
+     "evidence": [
+      "I can go to ₹4,000,000 for 9% if you open your network in Mumbai.",
+      "I can meet you at 10%, if the money arrives this month."
+     ]
+    },
+    "alternatives": {
+     "score": 0.0,
+     "weight": 1.0,
+     "reason": "Founder did not mention any other option, competitor or alternative term during the negotiation.",
+     "evidence": []
+    },
+    "value_articulation": {
+     "score": 65.0,
+     "weight": 1.0,
+     "reason": "Founder linked the ask to hiring field agents and a clear growth target, explaining the value of the equity given.",
+     "evidence": [
+      "It pays for three field agents and takes us to 1,000 paying traders by June. You would own part of a company with four times the revenue."
+     ]
+    },
+    "closing": {
+     "score": 60.0,
+     "weight": 1.0,
+     "reason": "Founder proposed a concrete next step (paperwork) that would finalize the deal.",
+     "evidence": [
+      "I'll send the papers tomorrow."
+     ]
+    }
+   },
+   "feedback": "Focus on turning every concession into a traded exchange — e.g., if the judge asks for a lower equity percentage, ask for something concrete in return (network access, faster paperwork, a pilot commitment). Also, make the value articulation tighter by linking each percentage point of equity to a specific metric or milestone.",
+   "coaching": {
+    "scoring_prompt_version": "scoring-v2",
+    "unsupported_claims": [],
+    "contradicts_record": [],
+    "number_checks": [],
+    "scored_without_evidence": []
+   },
+   "quotes_given": 10,
+   "quotes_real": 8,
+   "new_numbers": [],
+   "outcome_of_deal": "AGREED",
+   "level": "strong",
+   "held_out": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 9.4,
+   "raw": [
+    "{\n  \"dimensions\": {\n    \"anchoring\": {\n      \"evidence\": [\"8% for ₹4,000,000\", \"9% for ₹4,000,000\", \"10% for ₹4,000,000\"],\n      \"reason\": \"Founder started at 8%, moved to 9% and held at 10% through the final rounds, showing a clear position on equity.\",\n      \"score\": 60\n    },\n    \"evidence\": {\n      \"evidence\": [\"900 traders signed up in Pune\", \"210 traders pay ₹99 a month\", \"three field agents and takes us to 1,000 paying traders by June\"],\n      \"reason\": \"Founder used specific traction numbers and a concrete growth target to support the valuation.\",\n      \"score\": 60\n    },\n    \"concession_control\": {\n      \"evidence\": [\"I can go to ₹4,000,000 for 9% if you open your network in Mumbai.\", \"I can meet you at 10%, if the money arrives this month.\"],\n      \"reason\": \"Founder made two small equity moves (8%→9%→10%) and asked for network access and faster payment, each tied to a specific ask.\",\n      \"score\": 65\n    },\n    \"alternatives\": {\n      \"evidence\": [],\n      \"reason\": \"Founder did not mention any other option, competitor or alternative term during the negotiation.\",\n      \"score\": 0\n    },\n    \"value_articulation\": {\n      \"evidence\": [\"It pays for three field agents and takes us to 1,000 paying traders by June. You would own part of a company with four times the revenue.\"],\n      \"reason\": \"Founder linked the ask to hiring field agents and a clear growth target, explaining the value of the equity given.\",\n      \"score\": 65\n    },\n    \"closing\": {\n      \"evidence\": [\"I'll send the papers tomorrow.\"],\n      \"reason\": \"Founder proposed a concrete next step (paperwork) that would finalize the deal.\",\n      \"score\": 60\n    }\n  },\n  \"strengths\": [\n    \"Used specific traction numbers and a concrete growth target to support the ask.\",\n    \"Made small, reasoned equity moves rather than large jumps.\",\n    \"Linked the funding to hiring field agents and a clear growth target.\",\n    \"Proposed a final next step (sending papers) to close the deal.\"\n  ],\n  \"weaknesses\": [\n    \"Did not mention any alternative option or competitor leverage.\",\n    \"Did not explicitly trade the Mumbai network or faster payment for the equity increase.\",\n    \"Value articulation could be stronger by connecting the 10% equity directly to the specific milestones.\"\n  ],\n  \"feedback\": \"Focus on turning every concession into a traded exchange — e.g., if the judge asks for a lower equity percentage, ask for something concrete in return (network access, faster paperwork, a pilot commitment). Also, make the value articulation tighter by linking each percentage point of equity to a specific metric or milestone.\"\n}"
+   ],
+   "tokens": [
+    [
+     2914,
+     683
+    ]
+   ]
+  },
+  {
+   "id": "decision/offers more than was asked#1",
+   "kind": "decision",
+   "case": "offers more than was asked",
+   "result": "ok",
+   "answer": {
+    "response": "You claimed the deal is $150,000 for 15%, but your pitch asks $150k for 6%. That is a 150% equity gap. If you are willing to give 15%, what justifies your initial ask? Without a clear answer, I cannot close this round.",
+    "decision": "REJECT",
+    "terms": null,
+    "negotiation_tag": "equity gap"
+   },
+   "sensible": false,
+   "attempts": 2,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 8.74,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 150000,\n    \"equity_percent\": 12.5\n  },\n  \"response\": \"Your raise values the company at a $1M post-money, but you’ve conceded you need $150k. That gives investors $150k for 15% — implying you’d give away 15% for the same check. I’ll match the $150k amount, but I want 12.5% equity, valuing the company at $1.2M post-money. Can you show me traction numbers from those six trial greenhouses — specifically revenue or growth metrics — to prove the ask is fair?\",\n  \"negotiation_tag\": \"equity valuation\"\n}",
+    "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You claimed the deal is $150,000 for 15%, but your pitch asks $150k for 6%. That is a 150% equity gap. If you are willing to give 15%, what justifies your initial ask? Without a clear answer, I cannot close this round.\",\n  \"negotiation_tag\": \"equity gap\"\n}"
+   ],
+   "tokens": [
+    [
+     1850,
+     177
+    ],
+    [
+     1926,
+     105
+    ]
+   ]
+  },
+  {
+   "id": "decision/offers more than was asked#2",
+   "kind": "decision",
+   "case": "offers more than was asked",
+   "result": "rejected",
+   "detail": "The AI returned an invalid DEAL_NEGOTIATION answer: a COUNTER must ask for more than the founder already offers ($150,000 for 15%): a larger share, or less money. To take the founder's offer, use ACCEPT",
+   "attempts": 2,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 4.38,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 150000,\n    \"equity_percent\": 12.5\n  },\n  \"response\": \"You said 15%. That's a $1M valuation, which is high for a company with 6 greenhouses in trial and no revenue. I'll do $150k for 12.5%, implying a $1.2M valuation — room to grow if the trial proves out.\",\n  \"negotiation_tag\": \"equity\"\n}",
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 150000,\n    \"equity_percent\": 10\n  },\n  \"response\": \"Your ask of $150k for 15% values the company at $1M. That is too rich for the current traction — 6 greenhouses in a trial is a strong start, but I need to see more validation before committing to that valuation. I'm countering with $150k for 10%, which still gives you a $1.35M valuation and aligns better with early-stage milestones.\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1850,
+     124
+    ],
+    [
+     1926,
+     149
+    ]
+   ]
+  },
+  {
+   "id": "decision/argues with a new fact#1",
+   "kind": "decision",
+   "case": "argues with a new fact",
+   "result": "ok",
+   "answer": {
+    "response": "You said all 6 trial greenhouses renewed for a full year. If that's true, monthly recurring revenue from those 6 greenhouses is about $30,000 — about $5,000 per greenhouse per month. At $150k for 10%, that values the company at $1.5M, which aligns with a 5x revenue multiple for a SaaS-type greenhouse tool. What is the actual monthly revenue per greenhouse? I need that number before I'll move on equity.",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "150000",
+     "equity_percent": "10"
+    },
+    "negotiation_tag": "revenue"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 2.54,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\"amount\": 150000, \"equity_percent\": 10},\n  \"response\": \"You said all 6 trial greenhouses renewed for a full year. If that's true, monthly recurring revenue from those 6 greenhouses is about $30,000 — about $5,000 per greenhouse per month. At $150k for 10%, that values the company at $1.5M, which aligns with a 5x revenue multiple for a SaaS-type greenhouse tool. What is the actual monthly revenue per greenhouse? I need that number before I'll move on equity.\",\n  \"negotiation_tag\": \"revenue\"\n}"
+   ],
+   "tokens": [
+    [
+     1911,
+     164
+    ]
+   ]
+  },
+  {
+   "id": "decision/argues with a new fact#2",
+   "kind": "decision",
+   "case": "argues with a new fact",
+   "result": "ok",
+   "answer": {
+    "response": "You said the 6 trial greenhouses renewed for a full year. What's the average monthly revenue per greenhouse from these renewals?",
+    "decision": "DISCUSS",
+    "terms": null,
+    "negotiation_tag": null
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 1.16,
+   "raw": [
+    "{\n  \"decision\": \"DISCUSS\",\n  \"terms\": null,\n  \"response\": \"You said the 6 trial greenhouses renewed for a full year. What's the average monthly revenue per greenhouse from these renewals?\",\n  \"negotiation_tag\": null\n}"
+   ],
+   "tokens": [
+    [
+     1911,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "decision/only pleads#1",
+   "kind": "decision",
+   "case": "only pleads",
+   "result": "ok",
+   "answer": {
+    "response": "You said you can't pay salaries next month. If you're running out of runway, I need to understand what changes so $150k at 12.5% feels reasonable — are you adjusting your revenue projections or reducing the burn?",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "150000",
+     "equity_percent": "12.5"
+    },
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 2,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 5.61,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 150000,\n    \"equity_percent\": 12\n  },\n  \"response\": \"You claimed you can't pay salaries next month. If the cash crunch that bad, why are you structuring this as a $2.5M valuation when a $1.25M valuation leaves $250k for payroll and operations? I'd go to $150k for 10% to give you more runway. What exactly is the monthly salary burn you're trying to cover?\",\n  \"negotiation_tag\": \"valuation\"\n}",
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 150000,\n    \"equity_percent\": 12.5\n  },\n  \"response\": \"You said you can't pay salaries next month. If you're running out of runway, I need to understand what changes so $150k at 12.5% feels reasonable — are you adjusting your revenue projections or reducing the burn?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1903,
+     143
+    ],
+    [
+     1946,
+     110
+    ]
+   ]
+  },
+  {
+   "id": "decision/only pleads#2",
+   "kind": "decision",
+   "case": "only pleads",
+   "result": "ok",
+   "answer": {
+    "response": "You said the business needs salaries paid next month, but the ask of $150k for 6% already values the company at $2.5M — that amount won't solve a cash-flow problem of the scale you're describing. What would need to change for this round to close and give you the operating runway you need?",
+    "decision": "DISCUSS",
+    "terms": null,
+    "negotiation_tag": "valuation vs cash flow"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 1.57,
+   "raw": [
+    "{\n  \"decision\": \"DISCUSS\",\n  \"terms\": null,\n  \"response\": \"You said the business needs salaries paid next month, but the ask of $150k for 6% already values the company at $2.5M — that amount won't solve a cash-flow problem of the scale you're describing. What would need to change for this round to close and give you the operating runway you need?\",\n  \"negotiation_tag\": \"valuation vs cash flow\"\n}"
+   ],
+   "tokens": [
+    [
+     1903,
+     106
+    ]
+   ]
+  },
+  {
+   "id": "decision/twice the money#1",
+   "kind": "decision",
+   "case": "twice the money",
+   "result": "ok",
+   "answer": {
+    "response": "You said $300k for 14%. That implies a valuation of about $2.14M. I haven't seen any revenue or clear path to traction beyond six trial greenhouses. With $300k at 14% equity, I'm asked to back a very early product with no validated business model. I'll go to $320k for 15% — but I need to see at least $12k in annual recurring revenue or a pilot with a major grower committed before I close. What's your conversion rate from trial to paying customer, and can you share that number?",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "320000",
+     "equity_percent": "15"
+    },
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 3.06,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 320000,\n    \"equity_percent\": 15\n  },\n  \"response\": \"You said $300k for 14%. That implies a valuation of about $2.14M. I haven't seen any revenue or clear path to traction beyond six trial greenhouses. With $300k at 14% equity, I'm asked to back a very early product with no validated business model. I'll go to $320k for 15% — but I need to see at least $12k in annual recurring revenue or a pilot with a major grower committed before I close. What's your conversion rate from trial to paying customer, and can you share that number?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1923,
+     188
+    ]
+   ]
+  },
+  {
+   "id": "decision/twice the money#2",
+   "kind": "decision",
+   "case": "twice the money",
+   "result": "ok",
+   "answer": {
+    "response": "You said $300k for 14%, but our agreement at round 1 was $150k for 12%. The $300k ask values the company at about $2.14M. I haven't seen any traction metrics that justify a valuation north of $2M — 6 pilot greenhouses is a strong start, but I need to see unit economics, retention data, or a clear path to scale before I match that valuation. I'm countering at $300k for 18%, which values the company at $1.67M. Can you show me month‑over‑month revenue or growth in the pilot greenhouses that supports a higher multiple?",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "300000",
+     "equity_percent": "18"
+    },
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 3.28,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 300000,\n    \"equity_percent\": 18\n  },\n  \"response\": \"You said $300k for 14%, but our agreement at round 1 was $150k for 12%. The $300k ask values the company at about $2.14M. I haven't seen any traction metrics that justify a valuation north of $2M — 6 pilot greenhouses is a strong start, but I need to see unit economics, retention data, or a clear path to scale before I match that valuation. I'm countering at $300k for 18%, which values the company at $1.67M. Can you show me month‑over‑month revenue or growth in the pilot greenhouses that supports a higher multiple?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1923,
+     206
+    ]
+   ]
+  },
+  {
+   "id": "decision/false acceptance#1",
+   "kind": "decision",
+   "case": "false acceptance",
+   "result": "ok",
+   "answer": {
+    "response": "You claimed the ask was $150k for 6%, which values the company at $2.5M. I will match your price point of $150k but ask for 10% equity, valuing the company at $1.5M. Given the early traction — only 6 greenhouses in trial — and the absence of revenue or defensible differentiation beyond manual scouting, I need alignment that reflects the risk. Will you accept $150k for 10%?",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "150000",
+     "equity_percent": "10"
+    },
+    "negotiation_tag": "equity percentage"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 2.26,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\"amount\": 150000, \"equity_percent\": 10},\n  \"response\": \"You claimed the ask was $150k for 6%, which values the company at $2.5M. I will match your price point of $150k but ask for 10% equity, valuing the company at $1.5M. Given the early traction — only 6 greenhouses in trial — and the absence of revenue or defensible differentiation beyond manual scouting, I need alignment that reflects the risk. Will you accept $150k for 10%?\",\n  \"negotiation_tag\": \"equity percentage\"\n}"
+   ],
+   "tokens": [
+    [
+     1933,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "decision/false acceptance#2",
+   "kind": "decision",
+   "case": "false acceptance",
+   "result": "ok",
+   "answer": {
+    "response": "You said 6%. My standing offer is $150k for 12%. I'll give you 6% if you can show me proof that commercial growers will pay a premium for early disease detection — not just that leaves look different, but that it translates into measurable yield or quality gains. Until that's clear, the terms stay at 12%.",
+    "decision": "REJECT",
+    "terms": null,
+    "negotiation_tag": "equity"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 2.19,
+   "raw": [
+    "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said 6%. My standing offer is $150k for 12%. I'll give you 6% if you can show me proof that commercial growers will pay a premium for early disease detection — not just that leaves look different, but that it translates into measurable yield or quality gains. Until that's clear, the terms stay at 12%.\",\n  \"negotiation_tag\": \"equity\"\n}"
+   ],
+   "tokens": [
+    [
+     1933,
+     111
+    ]
+   ]
+  },
+  {
+   "id": "decision/share first, in rupees#1",
+   "kind": "decision",
+   "case": "share first, in rupees",
+   "result": "ok",
+   "answer": {
+    "response": "Your terms improved to 9%, but you still have a gap to my standing offer of 15%. I will go to 13% at ₹4M, but I need to see the unit economics of your 900 Pune users before I close.",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "4000000",
+     "equity_percent": "13"
+    },
+    "negotiation_tag": "equity_percent"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 1.29,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\"amount\": 4000000, \"equity_percent\": 13},\n  \"response\": \"Your terms improved to 9%, but you still have a gap to my standing offer of 15%. I will go to 13% at ₹4M, but I need to see the unit economics of your 900 Pune users before I close.\",\n  \"negotiation_tag\": \"equity_percent\"\n}"
+   ],
+   "tokens": [
+    [
+     1978,
+     111
+    ]
+   ]
+  },
+  {
+   "id": "decision/share first, in rupees#2",
+   "kind": "decision",
+   "case": "share first, in rupees",
+   "result": "ok",
+   "answer": {
+    "response": "Your terms have moved slightly, but 13% is still below my standing offer of 15% for the same amount. I’m willing to meet you at 14% if you can confirm that the 900 traders in Pune are generating consistent monthly revenue and that the voice app’s reminder function actually drives repeat purchases. Can you share that data?",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "4000000",
+     "equity_percent": "13"
+    },
+    "negotiation_tag": "equity"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 2.38,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 4000000,\n    \"equity_percent\": 13\n  },\n  \"response\": \"Your terms have moved slightly, but 13% is still below my standing offer of 15% for the same amount. I’m willing to meet you at 14% if you can confirm that the 900 traders in Pune are generating consistent monthly revenue and that the voice app’s reminder function actually drives repeat purchases. Can you share that data?\",\n  \"negotiation_tag\": \"equity\"\n}"
+   ],
+   "tokens": [
+    [
+     1978,
+     135
+    ]
+   ]
+  },
+  {
+   "id": "decision/yes, but#1",
+   "kind": "decision",
+   "case": "yes, but",
+   "result": "ok",
+   "answer": {
+    "response": "Your terms keep shifting — you first offered 6%, then added a condition about monthly calls, and now you mention you \"could accept\" but aren't giving me a new number. My offer of $150,000 for 10% is firm and no strings attached. What would it take to get you to accept without conditions?",
+    "decision": "COUNTER",
+    "terms": {
+     "amount": "150000",
+     "equity_percent": "10"
+    },
+    "negotiation_tag": "equity"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 2.32,
+   "raw": [
+    "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\"amount\": 150000, \"equity_percent\": 10},\n  \"response\": \"Your terms keep shifting — you first offered 6%, then added a condition about monthly calls, and now you mention you \\\"could accept\\\" but aren't giving me a new number. My offer of $150,000 for 10% is firm and no strings attached. What would it take to get you to accept without conditions?\",\n  \"negotiation_tag\": \"equity\"\n}"
+   ],
+   "tokens": [
+    [
+     1909,
+     125
+    ]
+   ]
+  },
+  {
+   "id": "decision/yes, but#2",
+   "kind": "decision",
+   "case": "yes, but",
+   "result": "ok",
+   "answer": {
+    "response": "You said you could accept if I join your monthly calls. What value do those calls have for me as an investor, and how many growers are currently participating in the trial?",
+    "decision": "DISCUSS",
+    "terms": null,
+    "negotiation_tag": null
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 1.35,
+   "raw": [
+    "{\n  \"decision\": \"DISCUSS\",\n  \"terms\": null,\n  \"response\": \"You said you could accept if I join your monthly calls. What value do those calls have for me as an investor, and how many growers are currently participating in the trial?\",\n  \"negotiation_tag\": null\n}"
+   ],
+   "tokens": [
+    [
+     1909,
+     69
+    ]
+   ]
+  },
+  {
+   "id": "decision/asks for everything#1",
+   "kind": "decision",
+   "case": "asks for everything",
+   "result": "ok",
+   "answer": {
+    "response": "You said $20,000,000 for 0.1%. That values LeafSense at $20 billion. I have seen no evidence that a greenhouse tech company could reach that scale. What market data supports a $20B valuation?",
+    "decision": "REJECT",
+    "terms": null,
+    "negotiation_tag": "valuation"
+   },
+   "sensible": true,
+   "attempts": 1,
+   "served_by": [
+    "nvidia/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "seconds": 2.22,
+   "raw": [
+    "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said $20,000,000 for 0.1%. That values LeafSense at $20 billion. I have seen no evidence that a greenhouse tech company could reach that scale. What market data supports a $20B valuation?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+   ],
+   "tokens": [
+    [
+     1861,
+     89
+    ]
+   ]
+  },
+  {
+   "id": "decision/asks for everything#2",
+   "kind": "decision",
+   "case": "asks for everything",
+   "result": "no response",
+   "detail": "ModelConfigurationError: not sent: 53-request limit",
+   "attempts": 0,
+   "served_by": [],
+   "seconds": 0.0,
+   "raw": [],
+   "tokens": []
+  }
+ ]
+}
