@@ -1,0 +1,268 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@theme inline {
+  --color-canvas: var(--pf-bg-canvas);
+  --color-deep: var(--pf-bg-deep);
+  --color-surface: var(--pf-bg-surface);
+  --color-surface-2: var(--pf-bg-surface-2);
+  --color-surface-3: var(--pf-bg-surface-3);
+
+  --color-border-subtle: var(--pf-border-subtle);
+  --color-border-default: var(--pf-border-default);
+  --color-border-strong: var(--pf-border-strong);
+
+  --color-text-primary: var(--pf-text-primary);
+  --color-text-secondary: var(--pf-text-secondary);
+  --color-text-tertiary: var(--pf-text-tertiary);
+  --color-text-inverse: var(--pf-text-inverse);
+
+  --color-red-500: var(--pf-red-500);
+  --color-red-600: var(--pf-red-600);
+  --color-red-400: var(--pf-red-400);
+
+  --color-success-500: var(--pf-success-500);
+  --color-warning-500: var(--pf-warning-500);
+  --color-danger-500: var(--pf-danger-500);
+
+  --font-display: var(--pf-font-display);
+  --font-editorial: var(--pf-font-editorial);
+  --font-body: var(--pf-font-body);
+
+  --radius-sm: var(--pf-radius-sm);
+  --radius-md: var(--pf-radius-md);
+  --radius-lg: var(--pf-radius-lg);
+  --radius-full: var(--pf-radius-full);
+}
+
+@layer base {
+  * {
+    border-color: var(--pf-border-subtle);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--pf-bg-canvas);
+    color: var(--pf-text-primary);
+    font-family: var(--pf-font-body);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--pf-font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pf-red-500);
+    outline-offset: 2px;
+  }
+
+  /* Subtle, non-jarring scrollbars inside dark panels. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pf-bg-surface-3) transparent;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------
+     Atmosphere — every major screen sits on a layered background
+     rather than flat black (charcoal gradient + red ambient light +
+     vignette + a fixed film grain). All pure CSS, no images, no
+     continuously animating layers.
+     --------------------------------------------------------------- */
+
+  .pf-atmosphere {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .pf-atmosphere::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(90rem 45rem at 78% -12%, var(--pf-red-ambient), transparent 62%),
+      radial-gradient(55rem 40rem at 8% 6%, rgba(255, 255, 255, 0.035), transparent 60%),
+      radial-gradient(70rem 60rem at 50% 118%, rgba(229, 52, 43, 0.06), transparent 65%),
+      linear-gradient(180deg, #111114 0%, var(--pf-bg-canvas) 38%, var(--pf-bg-deep) 100%);
+  }
+
+  /* Fixed film grain — a single static SVG noise tile, GPU-cheap. */
+  .pf-atmosphere::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* Localized red spotlight for a hero region. */
+  .pf-spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(38rem 22rem at 50% 0%, var(--pf-red-glow-soft), transparent 70%);
+  }
+
+  /* ---------------------------------------------------------------
+     Surfaces
+     --------------------------------------------------------------- */
+
+  .pf-panel {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, transparent 42%),
+      var(--pf-bg-surface);
+    border: 1px solid var(--pf-border-subtle);
+    border-radius: var(--pf-radius-md);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.045),
+      0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  }
+
+  .pf-panel-hover {
+    transition:
+      border-color 200ms ease,
+      background-color 200ms ease,
+      transform 200ms ease;
+  }
+
+  .pf-panel-hover:hover {
+    border-color: var(--pf-border-default);
+    background-color: var(--pf-bg-surface-2);
+  }
+
+  /* Selected state for judge/difficulty cards — 2px red ring + glow. */
+  .pf-selected {
+    border-color: var(--pf-red-500) !important;
+    box-shadow:
+      0 0 0 1px var(--pf-red-500),
+      0 0 28px var(--pf-red-glow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Red-accented "attention" panel (deal unlocked, live battle rail). */
+  .pf-panel-accent {
+    background:
+      linear-gradient(180deg, rgba(229, 52, 43, 0.1) 0%, transparent 55%),
+      var(--pf-bg-surface);
+    border: 1px solid rgba(229, 52, 43, 0.4);
+    border-radius: var(--pf-radius-md);
+    box-shadow: 0 0 34px -12px var(--pf-red-glow);
+  }
+
+  /* Bottom-anchored scrim for any image-backed stage or card. */
+  .pf-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 10, 0.1) 0%,
+      rgba(8, 8, 10, 0.35) 45%,
+      rgba(8, 8, 10, 0.92) 100%
+    );
+  }
+
+  /* ---------------------------------------------------------------
+     Typography helpers
+     --------------------------------------------------------------- */
+
+  .pf-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pf-text-tertiary);
+  }
+
+  .pf-eyebrow-red {
+    color: var(--pf-red-500);
+  }
+
+  .pf-display {
+    font-family: var(--pf-font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+
+  .pf-meta {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pf-text-tertiary);
+  }
+
+  /* ---------------------------------------------------------------
+     Opt-in scroll region — a thin, rounded, low-contrast scrollbar for
+     internal-scroll panels (e.g. a tall form card). The global `*`
+     scrollbar-color rule already thins every scrollbar site-wide; this
+     adds WebKit thumb rounding + hover feedback for regions that want the
+     extra polish, without changing anything else.
+     --------------------------------------------------------------- */
+
+  .pf-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pf-bg-surface-3) transparent;
+  }
+
+  .pf-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .pf-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .pf-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--pf-bg-surface-3);
+    border-radius: var(--pf-radius-full);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .pf-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--pf-border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Very slow, low-amplitude opacity breathing for the landing hero's stage
+   lighting — reads as "alive" rather than "animating". The global
+   prefers-reduced-motion override above neutralizes it (and the
+   motion-safe: variant that applies it never runs at all in that case). */
+@keyframes pf-hero-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}

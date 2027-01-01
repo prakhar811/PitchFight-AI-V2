@@ -1,0 +1,82 @@
+/* PitchFight V2 design tokens — single source of truth.
+   Mirrors docs/Design/FRONTEND_V2_DESIGN_SYSTEM.md, tuned against the
+   layout references in docs/Design/layout reference/. */
+
+:root {
+  /* Surfaces — never pure #000; the references are warm charcoal with
+     visible tonal separation between canvas, panel and raised panel. */
+  --pf-bg-canvas: #0b0b0d;
+  --pf-bg-deep: #070708;
+  --pf-bg-surface: #141416;
+  --pf-bg-surface-2: #1b1b1f;
+  --pf-bg-surface-3: #232327;
+  --pf-bg-overlay: rgba(6, 6, 8, 0.72);
+
+  /* Borders */
+  --pf-border-subtle: rgba(255, 255, 255, 0.07);
+  --pf-border-default: rgba(255, 255, 255, 0.13);
+  --pf-border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Text */
+  --pf-text-primary: #f3f1ec;
+  --pf-text-secondary: #a6a6ad;
+  --pf-text-tertiary: #6e6e76;
+  --pf-text-inverse: #0a0a0c;
+
+  /* Brand red */
+  --pf-red-500: #e5342b;
+  --pf-red-600: #c6281f;
+  --pf-red-400: #f0554c;
+  --pf-red-glow: rgba(229, 52, 43, 0.35);
+  --pf-red-glow-soft: rgba(229, 52, 43, 0.14);
+  --pf-red-ambient: rgba(229, 52, 43, 0.1);
+
+  /* Semantic — success/warning only; danger reuses brand red */
+  --pf-success-500: #34d399;
+  --pf-success-glow: rgba(52, 211, 153, 0.25);
+  --pf-warning-500: #f5a623;
+  --pf-warning-glow: rgba(245, 166, 35, 0.22);
+  --pf-danger-500: #e5342b;
+
+  /* Score bars — the references render these in brand red across the
+     board, with semantic colors reserved for labels/badges. */
+  --pf-score-bar: #e5342b;
+  --pf-score-low: #e5342b;
+  --pf-score-mid: #f5a623;
+  --pf-score-high: #34d399;
+
+  /* Typography */
+  --pf-font-display: 'Archivo', 'Arial Narrow', sans-serif;
+  --pf-font-editorial: 'Instrument Serif', Georgia, serif;
+  --pf-font-body: 'Inter', sans-serif;
+
+  --pf-text-display: clamp(3rem, 6vw, 5.5rem);
+  --pf-text-h1: clamp(2.25rem, 3.6vw, 3.5rem);
+  --pf-text-h2: clamp(1.5rem, 2vw, 2rem);
+  --pf-text-h3: 1.25rem;
+  --pf-text-body-lg: 1.125rem;
+  --pf-text-body: 1rem;
+  --pf-text-sm: 0.875rem;
+  --pf-text-xs: 0.75rem;
+
+  /* Spacing (4px base) */
+  --pf-space-1: 4px;
+  --pf-space-2: 8px;
+  --pf-space-3: 12px;
+  --pf-space-4: 16px;
+  --pf-space-5: 24px;
+  --pf-space-6: 24px;
+  --pf-space-7: 32px;
+  --pf-space-8: 48px;
+  --pf-space-9: 96px;
+
+  /* Layout */
+  --pf-max-width: 1440px;
+  --pf-sidebar-width: 264px;
+
+  /* Radius */
+  --pf-radius-sm: 6px;
+  --pf-radius-md: 10px;
+  --pf-radius-lg: 16px;
+  --pf-radius-full: 999px;
+}

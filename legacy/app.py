@@ -31,7 +31,8 @@ from core import model_router
 
 APP_VERSION = "0.1.0"
 PITCHFIGHT_PORT = int(os.getenv("PITCHFIGHT_PORT", "7860"))
-FRONTEND_DIR = Path(__file__).parent / "frontend"
+# The V1 UI lives in frontend/legacy-v1/; frontend/ itself is the V2 React app.
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend" / "legacy-v1"
 
 app = Server()
 
