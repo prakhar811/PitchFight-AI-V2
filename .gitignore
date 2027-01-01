@@ -25,6 +25,7 @@ htmlcov/
 # Virtual environments
 venv/
 .venv/
+.venv-v1/
 env/
 ENV/
 
@@ -66,6 +67,14 @@ temp/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Full-size design references (41 MB), kept locally. The app uses the small
+# WebP versions in frontend/public/assets/.
+docs/Design/characters/
+docs/Design/layout reference/
+
+# Local request body for trying the model server by hand
+/request.json
 
 # README screenshots — hosted on GitHub (HF git rejects binary PNG pushes)
 assets/*.png

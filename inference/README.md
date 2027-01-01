@@ -72,6 +72,29 @@ modal app stop pitchfight-qwen-inference
 
 In PowerShell, set it first: `$env:INFERENCE_PROFILE = "qwen"`.
 
+## Use it from the backend
+
+In `.env`:
+
+```env
+MODEL_DEFAULT_ALIAS=nemotron
+MODEL_NEMOTRON_BASE_URL=https://<server-url>
+MODEL_NEMOTRON_NAME=pitchfight-nemotron
+MODAL_KEY=wk-...
+MODAL_SECRET=ws-...
+MODEL_REQUEST_TIMEOUT=30
+```
+
+Set `MODEL_DEFAULT_ALIAS=nvidia` for NVIDIA's hosted API, or `fake` for canned answers. No code changes either way. To check a provider through the backend's own model layer:
+
+```bash
+cd backend
+python -m scripts.test_real_model nemotron   # starts the GPU
+python -m scripts.test_real_model nvidia
+```
+
+The GPU takes about 5 minutes to start. Until it is ready, Modal rejects every request immediately and the API returns HTTP 503, so a longer timeout does not help. Any request triggers the start: send one 5 to 10 minutes before a demo, then another to confirm.
+
 ## Streaming
 
 Send `"stream": true` to `/v1/chat/completions` and vLLM answers with Server-Sent Events. Always send `"chat_template_kwargs": {"enable_thinking": false}` too: with thinking on, short answers come back empty.

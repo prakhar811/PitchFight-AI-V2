@@ -14,9 +14,17 @@ ModelClient
 Provider
 ```
 
-Application code never writes `if provider == "nvidia": ... elif provider == "openai": ...`. It asks `ModelRouter` for a client by logical alias (e.g. `"default"`), then calls `client.generate(request)`. Which real provider sits behind that alias is a configuration detail, not a code branch.
+Application code never writes `if provider == "nvidia": ... elif provider == "openai": ...`. It asks `ModelRouter` for a client by logical alias (e.g. `"fake"`), then calls `client.generate(request)`. Which real provider sits behind that alias is a configuration detail, not a code branch.
 
-Today the only registered provider is `FakeModelClient` — deterministic, no network, no GPU. A later phase adds a real provider (NVIDIA Nemotron via vLLM/Modal). Nothing above this layer — `PromptBuilder`, `SimulationService`, business logic — has to change when that happens.
+Three aliases exist, registered in `get_model_router()` (`backend/app/api/deps.py`). `MODEL_DEFAULT_ALIAS` picks the one in use:
+
+| Alias | Client | Model runs on | Registered when |
+|---|---|---|---|
+| `fake` | `FakeModelClient` | nowhere: canned answers | always |
+| `nemotron` | `VLLMModelClient` | our Modal GPU, through vLLM | `MODEL_NEMOTRON_BASE_URL`, `MODAL_KEY` and `MODAL_SECRET` are set |
+| `nvidia` | `NvidiaModelClient` | NVIDIA's hosted API | `NVIDIA_API_KEY` is set |
+
+vLLM and NVIDIA use the same OpenAI-compatible format, so both clients share `providers/openai_compatible.py`. Each adds only its own authentication and names. Nothing above this layer (`PromptBuilder`, `SimulationService`, scoring) knows which one is active.
 
 ## ModelClient
 
@@ -66,7 +74,7 @@ client = router.get_client()        # uses default_alias
 client = router.get_client("fake")  # explicit alias
 ```
 
-Registration is explicit — no scanning `app/ai/providers/` for classes. An unknown alias raises `ModelConfigurationError`. Registering the same alias twice raises unless you pass `replace=True` — that's a deliberate act, not an accident. The router only resolves aliases to clients; it doesn't build prompts, touch Mongo/Redis, retry failed calls, or fall back to another provider on failure. Retry and fallback policy belongs to a future orchestration layer, once there's more than one real provider to decide between.
+Registration is explicit — no scanning `app/ai/providers/` for classes. An unknown alias raises `ModelConfigurationError`. Registering the same alias twice raises unless you pass `replace=True` — that's a deliberate act, not an accident. The router only resolves aliases to clients; it doesn't build prompts, touch Mongo/Redis, retry failed calls, or fall back to another provider on failure. No layer retries or falls back today; see [PHASE_16_RELIABILITY.md](./PHASE_16_RELIABILITY.md).
 
 ## ModelRequest
 
@@ -87,7 +95,7 @@ Provider-neutral — no OpenAI message IDs, no Anthropic blocks, no Nemotron cha
 | Field | Meaning |
 |---|---|
 | `content` | The model's raw text output |
-| `provider`, `model` | e.g. `"fake"` / `"fake-model-v1"`, later `"vllm"` / `"nvidia/NVIDIA-Nemotron-..."` — enables logging, benchmarking, tracing without callers knowing implementation details |
+| `provider`, `model` | e.g. `"fake"` / `"fake-model-v1"`, or `"nvidia"` / `"nvidia/nemotron-3.5-lightning-30b-a3b"` — enables logging, benchmarking, tracing without callers knowing implementation details |
 | `usage` | `TokenUsage(input_tokens, output_tokens, total_tokens)` — any field is `None` if a provider doesn't report it. Never fabricated |
 | `latency_ms`, `request_id` | Observability hooks |
 | `raw_metadata` | Optional diagnostics escape hatch — never the primary way callers read output |
@@ -96,6 +104,10 @@ Provider-neutral — no OpenAI message IDs, no Anthropic blocks, no Nemotron cha
 
 Why: tests and offline development need to exercise the whole prompt → request → response path without a GPU, network access, or provider credentials.
 
+By default it answers each `PromptTask` with fixed JSON that passes that task's output schema, using the attack tag the prompt asked for. That is enough to play a whole simulation locally with `MODEL_DEFAULT_ALIAS=fake`. When you add a task or a required output field, add it to the fake answers too; `test_fake_model_client.py` fails until you do.
+
+Tests can fix the answer instead:
+
 ```python
 client = FakeModelClient(response_content='{"question": "Why now?"}')
 response = await client.generate(request)
@@ -103,8 +115,6 @@ response = await client.generate(request)
 
 It records `last_request` and `call_count` for assertions, can simulate latency (`simulated_latency_seconds`), and can simulate a failure by raising any model-layer error you configure (`fail_with=ModelTimeoutError`, `ModelUnavailableError`, etc.) — one parameter, not three separate boolean flags.
 
-## Why This Matters
+## Adding a provider
 
-**Today:** `ModelRouter` → `FakeModelClient` → canned response. `MODEL_DEFAULT_ALIAS=fake` in settings, no external credentials anywhere.
-
-**Later (Phase 12):** register a real provider client (NVIDIA Nemotron via vLLM/Modal) under an alias, point `MODEL_DEFAULT_ALIAS` at it. `PromptBuilder`, `SimulationService`, and everything downstream of `ModelRequest`/`ModelResponse` doesn't change — only which `ModelClient` is behind the alias does.
+If it speaks the OpenAI format, subclass `OpenAICompatibleModelClient`, build its `AsyncOpenAI` client, and register an alias in `get_model_router()`. Otherwise implement `ModelClient` directly and translate its errors to the types in `model_errors.py`.

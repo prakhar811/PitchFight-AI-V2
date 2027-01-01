@@ -4,91 +4,66 @@ Your first tough pitch should not be in front of a real judge.
 
 PitchFight AI is an AI founder pressure arena: student builders practice startup pitches, survive judge-style questions, enter a deal round, and leave with a scorecard that shows what to fix.
 
-This repository is the **V2 rebuild**. This phase is structure and scaffolding only. Product features, databases, authentication, and inference are not implemented yet.
+## Status
 
-The original V1 project remains in a separate repository. A copy of that implementation lives under `legacy/` as migration reference. **V2 code must not import from `legacy/`.**
+Phases 0 to 13 are complete: database, authentication, simulation engine, prompts, model serving and the AI orchestrator.
 
-## Current status
+The repository also holds a working **implementation baseline** for later phases: scoring, the simulation API, reliability work and the React frontend. It is tested, but those phases are not officially finished. Known gaps and the phase that owns each one are in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
-The API boots and serves a health check:
+## Layout
 
-```bash
-uvicorn app.main:app --app-dir backend
-```
+| Folder | Contents |
+|---|---|
+| `backend/` | FastAPI application |
+| `frontend/` | React application. `frontend/legacy-v1/` is the old V1 UI, for reference |
+| `inference/` | Self-hosted model serving (Modal and vLLM) |
+| `infra/` | Notes on the local databases |
+| `docs/` | Architecture, design and evaluation notes |
+| `legacy/` | V1 implementation, for reference. **V2 code must not import from it** |
 
-```text
-GET /api/v1/health
-```
+Requests flow through `Route → Service → Repository / AI Orchestrator → Database / Model`.
 
-```json
-{
-  "status": "ok",
-  "service": "pitchfight-api"
-}
-```
+## Run it locally
 
-Python version: **3.11** (see `.python-version`).
+You need Python 3.11, Node.js 24.15 or newer, and Docker Desktop. Commands are for PowerShell, from the repository root.
 
-## Architecture
-
-V2 is a **modular monolith**:
-
-```text
-Route → Service → Repository / AI Orchestrator → Database / Model Server
-```
-
-Those layers are scaffolded as packages. Business logic is not implemented in this phase.
-
-## Repository layout
-
-```text
-.
-├── backend/          FastAPI application (V2)
-├── frontend/         Existing V1 custom UI (unchanged in this phase)
-├── inference/        Self-hosted model serving (Modal + vLLM)
-├── infra/            Future Docker Compose (PostgreSQL, MongoDB, Redis)
-├── docs/             Architecture notes and V1 field notes
-├── legacy/           V1 implementation, migration reference only
-└── scripts/
-```
-
-## Local setup (scaffold)
-
-```bash
+```powershell
+# Once
 python -m venv .venv
-# Windows
 .\.venv\Scripts\Activate.ps1
 pip install -r backend/requirements-dev.txt
-copy .env.example .env
-```
-
-Run the API:
-
-```bash
-uvicorn app.main:app --app-dir backend --reload
-```
-
-Run the health test:
-
-```bash
+Copy-Item .env.example .env        # then set JWT_SECRET_KEY
+docker compose up -d
 cd backend
-pytest tests/test_health.py
+alembic upgrade head
+python -m app.database.seed_judge_personas
+cd ../frontend
+npm ci
 ```
 
-## Frontend
+```powershell
+# Each time, in two terminals
+cd backend;  uvicorn app.main:app --reload
+cd frontend; npm run dev
+```
 
-The current frontend is the V1 HTML/CSS/JS UI. It is intentionally unchanged. React migration is scheduled later in the V2 rebuild.
+Open http://localhost:5173. `.env` needs `CORS_ALLOWED_ORIGINS=http://localhost:5173`, which `.env.example` already has.
 
-## What is not in this phase
+`MODEL_DEFAULT_ALIAS` chooses the model: `fake` (canned answers, the default), `nvidia` (hosted API) or `nemotron` (our own **paid** GPU). See the [model abstraction guide](docs/architecture/MODEL_ABSTRACTION_GUIDE.md).
 
-- PostgreSQL / MongoDB / Redis connections
-- JWT authentication
-- Simulation and scoring logic
-- AI orchestration, prompts, and model routing
-- Modal, vLLM, and model downloading
-- Docker Compose
-- Frontend React migration
+## Test it
 
-## Next planned phase
+```powershell
+cd backend;   python -m pytest; python -m mypy app     # needs the databases
+cd inference; python -m pytest
+cd frontend;  npm run lint; npm run typecheck; npm run test; npm run build
+```
 
-Local Infrastructure — PostgreSQL + MongoDB + Redis via Docker Compose
+The browser tests are described in the [frontend README](frontend/README.md). No test calls a real model.
+
+## Documentation
+
+- [AI orchestrator](docs/architecture/AI_ORCHESTRATOR_GUIDE.md), [prompts](docs/architecture/PROMPT_SYSTEM_GUIDE.md), [model abstraction](docs/architecture/MODEL_ABSTRACTION_GUIDE.md), [reliability](docs/architecture/PHASE_16_RELIABILITY.md)
+- [Model evaluation](docs/MODEL_EVALUATION.md) and [benchmarks](docs/MODEL_BENCHMARKS.md)
+- [Model serving](inference/README.md) and [local databases](infra/README.md)
+- [Frontend](docs/Design/PHASE_17_COMPLETE.md)

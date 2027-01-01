@@ -1,0 +1,923 @@
+[
+ {
+  "task": "battle_question",
+  "case": "vc round 1",
+  "outcome": "ok",
+  "output": {
+   "question": "You've identified the TAM as the US college student market at 20 million. What specific data or research led you to that figure, and how many of those students does your AI planner actually address?",
+   "attack_tag": "Market Size",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A research source or methodology behind the 20M figure",
+    "A clear definition of your addressable segment within that market"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [
+   "20"
+  ],
+  "seconds": 2.37,
+  "raw": "{\n  \"question\": \"You've identified the TAM as the US college student market at 20 million. What specific data or research led you to that figure, and how many of those students does your AI planner actually address?\",\n  \"attack_tag\": \"Market Size\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A research source or methodology behind the 20M figure\",\n    \"A clear definition of your addressable segment within that market\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1356,
+   107
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "tech round 1",
+  "outcome": "ok",
+  "output": {
+   "question": "You mention rebuilding schedules from 'messy syllabi' — what format are those syllabi in, and how do you parse them without breaking the schedule when a professor changes a deadline mid-semester?",
+   "attack_tag": "AI Justification",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Specific syllabus formats handled (PDF, HTML, LMS export)",
+    "Parsing strategy for date changes",
+    "How schedule rebuilds are triggered and validated"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 3.47,
+  "raw": "{\n  \"question\": \"You mention rebuilding schedules from 'messy syllabi' — what format are those syllabi in, and how do you parse them without breaking the schedule when a professor changes a deadline mid-semester?\",\n  \"attack_tag\": \"AI Justification\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"Specific syllabus formats handled (PDF, HTML, LMS export)\",\n    \"Parsing strategy for date changes\",\n    \"How schedule rebuilds are triggered and validated\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1328,
+   114
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "hack round 1",
+  "outcome": "ok",
+  "output": {
+   "question": "What is genuinely novel about StudyPlanner AI compared with a student using Notion or a shared Google Calendar?",
+   "attack_tag": "Novelty",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A concrete differentiator beyond generic planner features",
+    "Evidence that existing tools cannot achieve the same adaptive scheduling",
+    "A clear statement of what the AI layer actually does differently"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 1.52,
+  "raw": "{\n  \"question\": \"What is genuinely novel about StudyPlanner AI compared with a student using Notion or a shared Google Calendar?\",\n  \"attack_tag\": \"Novelty\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A concrete differentiator beyond generic planner features\",\n    \"Evidence that existing tools cannot achieve the same adaptive scheduling\",\n    \"A clear statement of what the AI layer actually does differently\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1354,
+   98
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "vc moat after market",
+  "outcome": "ok",
+  "output": {
+   "question": "You said 9,000 distributors at 20 trucks each — where did that 9,000 number come from, and what is the actual source data?",
+   "attack_tag": "Market Size",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A validated source or methodology for the 9,000 distributor figure (e.g., industry association data, government database, verified market research)",
+    "Breakdown of that 9,000 by relevant sub-segment (regional scope, vehicle count, refrigerated fleet type)",
+    "Any testing of whether those 9,000 actually have the problem you solve"
+   ]
+  },
+  "problems": [
+   "tag 'Market Size', asked for 'Moat'"
+  ],
+  "new_numbers": [],
+  "seconds": 4.71,
+  "raw": "{\n  \"question\": \"You said 9,000 distributors at 20 trucks each — where did that 9,000 number come from, and what is the actual source data?\",\n  \"attack_tag\": \"Market Size\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A validated source or methodology for the 9,000 distributor figure (e.g., industry association data, government database, verified market research)\",\n    \"Breakdown of that 9,000 by relevant sub-segment (regional scope, vehicle count, refrigerated fleet type)\",\n    \"Any testing of whether those 9,000 actually have the problem you solve\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1387,
+   156
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "vc revenue after retention",
+  "outcome": "ok",
+  "output": {
+   "question": "You've now had two weeks of data: 112 of 300 students retained through week four (37%), and 52% retention across the broader cohort. How does this compare to your internal targets, and what specific product changes or pricing experiments are you testing to move beyond the current 37% and $6 revenue per paying user?",
+   "attack_tag": "Retention",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Benchmarks or target retention curves for student planner apps; data on which product changes or pricing tiers are driving higher-paying users; a specific hypothesis being tested in the next four weeks"
+   ]
+  },
+  "problems": [
+   "tag 'Retention', asked for 'Revenue Logic'"
+  ],
+  "new_numbers": [],
+  "seconds": 4.41,
+  "raw": "{\n  \"question\": \"You've now had two weeks of data: 112 of 300 students retained through week four (37%), and 52% retention across the broader cohort. How does this compare to your internal targets, and what specific product changes or pricing experiments are you testing to move beyond the current 37% and $6 revenue per paying user?\",\n  \"attack_tag\": \"Retention\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\"Benchmarks or target retention curves for student planner apps; data on which product changes or pricing tiers are driving higher-paying users; a specific hypothesis being tested in the next four weeks\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1453,
+   147
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "vc why now, practice",
+  "outcome": "ok",
+  "output": {
+   "question": "You said 9,000 distributors at 20 trucks each — where did that 9,000 number come from, and what makes those the right distributors to target?",
+   "attack_tag": "Market Size",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A source or method for the 9,000 figure (e.g., industry association data, census, market research firm)",
+    "A justification for why 20 trucks per distributor is the right benchmark (e.g., typical fleet size for target segment)",
+    "Any filtering criteria (e.g., geographic region, refrigerated van vs. full semi, cold-chain vs. broader food distribution)"
+   ]
+  },
+  "problems": [
+   "tag 'Market Size', asked for 'Why Now'"
+  ],
+  "new_numbers": [],
+  "seconds": 5.13,
+  "raw": "{\n  \"question\": \"You said 9,000 distributors at 20 trucks each — where did that 9,000 number come from, and what makes those the right distributors to target?\",\n  \"attack_tag\": \"Market Size\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A source or method for the 9,000 figure (e.g., industry association data, census, market research firm)\",\n    \"A justification for why 20 trucks per distributor is the right benchmark (e.g., typical fleet size for target segment)\",\n    \"Any filtering criteria (e.g., geographic region, refrigerated van vs. full semi, cold-chain vs. broader food distribution)\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1432,
+   161
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "tech latency",
+  "outcome": "ok",
+  "output": {
+   "question": "You said predictions happen in about 2 seconds for 48 trucks. If you add 500 trucks across multiple vehicles, does that 2-second window scale linearly, or do you have a bottleneck in the model-serving layer? What is the latency per additional truck?",
+   "attack_tag": "Latency",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "Benchmarks or estimates for prediction latency at 500+ trucks",
+    "Description of the model-serving architecture and any scaling limits"
+   ]
+  },
+  "problems": [
+   "2 question marks",
+   "model mislabelled is_follow_up (the app corrects it)"
+  ],
+  "new_numbers": [],
+  "seconds": 2.23,
+  "raw": "{\n  \"question\": \"You said predictions happen in about 2 seconds for 48 trucks. If you add 500 trucks across multiple vehicles, does that 2-second window scale linearly, or do you have a bottleneck in the model-serving layer? What is the latency per additional truck?\",\n  \"attack_tag\": \"Latency\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\"Benchmarks or estimates for prediction latency at 500+ trucks\", \"Description of the model-serving architecture and any scaling limits\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1439,
+   119
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "tech failure mode",
+  "outcome": "ok",
+  "output": {
+   "question": "If a truck driver is notified that a fridge will fail in six hours, what actionable steps do they take to prevent total product loss?",
+   "attack_tag": "Failure Mode",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A defined protocol for the driver when the alert triggers (e.g., reroute, transfer cargo, emergency service call).",
+    "How the platform currently surfaces or escalates the six-hour warning to the driver and operations team.",
+    "No vague promises — concrete steps the driver follows when the prediction fires."
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 3.43,
+  "raw": "{\n  \"question\": \"If a truck driver is notified that a fridge will fail in six hours, what actionable steps do they take to prevent total product loss?\",\n  \"attack_tag\": \"Failure Mode\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A defined protocol for the driver when the alert triggers (e.g., reroute, transfer cargo, emergency service call).\",\n    \"How the platform currently surfaces or escalates the six-hour warning to the driver and operations team.\",\n    \"No vague promises — concrete steps the driver follows when the prediction fires.\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1380,
+   128
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "hack demo clarity",
+  "outcome": "ok",
+  "output": {
+   "question": "If I ask each of the 3 pilot customers to demonstrate the 6-hour-ahead alert right now — can they actually walk me through the prediction that’s about to happen?",
+   "attack_tag": "Demo Clarity",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A live or recorded demo of the alert firing ~6 hours before a simulated or historical failure",
+    "The founder or a customer walking through the vibration → prediction → alert pipeline end-to-end",
+    "Data or a screenshot showing the model flagging a truck that later had a failure ~6 hours later"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 8.35,
+  "raw": "{\n  \"question\": \"If I ask each of the 3 pilot customers to demonstrate the 6-hour-ahead alert right now — can they actually walk me through the prediction that’s about to happen?\",\n  \"attack_tag\": \"Demo Clarity\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A live or recorded demo of the alert firing ~6 hours before a simulated or historical failure\",\n    \"The founder or a customer walking through the vibration → prediction → alert pipeline end-to-end\",\n    \"Data or a screenshot showing the model flagging a truck that later had a failure ~6 hours later\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1363,
+   137
+  ]
+ },
+ {
+  "task": "battle_question",
+  "case": "vc first users",
+  "outcome": "ok",
+  "output": {
+   "question": "You said 40 students pay $6 a month — that's $240 MRR from a $25k ask. How do you plan to scale from 40 paying users to sustainable revenue given the revenue logic currently sits at just 13%?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": false,
+   "expected_evidence": [
+    "A detailed path from current 40 users to MRR that covers the $25k ask, or evidence that the $6 price point is sustainable at scale"
+   ]
+  },
+  "problems": [
+   "tag 'Revenue Logic', asked for 'First 100 Users'"
+  ],
+  "new_numbers": [
+   "13",
+   "240"
+  ],
+  "seconds": 2.52,
+  "raw": "{\n  \"question\": \"You said 40 students pay $6 a month — that's $240 MRR from a $25k ask. How do you plan to scale from 40 paying users to sustainable revenue given the revenue logic currently sits at just 13%?\",\n  \"attack_tag\": \"Revenue Logic\",\n  \"is_follow_up\": false,\n  \"expected_evidence\": [\n    \"A detailed path from current 40 users to MRR that covers the $25k ask, or evidence that the $6 price point is sustainable at scale\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1451,
+   129
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "vague retention",
+  "outcome": "ok",
+  "output": {
+   "question": "You've said 300 students signed up from two campuses. How many were still active after two weeks? After month one?",
+   "attack_tag": "Retention",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Week-2 and month-1 retention counts by campus",
+    "N-day cohort retention data"
+   ]
+  },
+  "problems": [
+   "2 question marks"
+  ],
+  "new_numbers": [],
+  "seconds": 3.55,
+  "raw": "{\n  \"question\": \"You've said 300 students signed up from two campuses. How many were still active after two weeks? After month one?\",\n  \"attack_tag\": \"Retention\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\"Week-2 and month-1 retention counts by campus\", \"N-day cohort retention data\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1364,
+   80
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "unsupported market",
+  "outcome": "ok",
+  "output": {
+   "question": "You estimated 1% of US college students would use the product — what research or data supports that conversion rate?",
+   "attack_tag": "Market Size",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Survey data on student interest in AI scheduling tools",
+    "Benchmark conversion rates from similar EdTech products",
+    "Pilot feedback from the 300 current signups"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 5.44,
+  "raw": "{\n  \"question\": \"You estimated 1% of US college students would use the product — what research or data supports that conversion rate?\",\n  \"attack_tag\": \"Market Size\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\"Survey data on student interest in AI scheduling tools\", \"Benchmark conversion rates from similar EdTech products\", \"Pilot feedback from the 300 current signups\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1322,
+   91
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "contradicts the pitch",
+  "outcome": "ok",
+  "output": {
+   "question": "You've previously stated that customers pay $20 per truck per month. If no one has paid yet, how did you arrive at that price point, and what does $20 per truck per month actually represent in your business model?",
+   "attack_tag": "Revenue Logic",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "A validated price point based on actual customer willingness to pay, not a trial assumption",
+    "Evidence of customer commitment at that price point (letter of intent, signed agreement, etc.)",
+    "A clear revenue model showing how $20/truck/month covers costs and generates profit"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.71,
+  "raw": "{\n  \"question\": \"You've previously stated that customers pay $20 per truck per month. If no one has paid yet, how did you arrive at that price point, and what does $20 per truck per month actually represent in your business model?\",\n  \"attack_tag\": \"Revenue Logic\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\"A validated price point based on actual customer willingness to pay, not a trial assumption\", \"Evidence of customer commitment at that price point (letter of intent, signed agreement, etc.)\", \"A clear revenue model showing how $20/truck/month covers costs and generates profit\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1349,
+   141
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "evasive moat",
+  "outcome": "ok",
+  "output": {
+   "question": "You said you move faster than Samsara — can you give me the specific data point that shows you're already winning the speed race in pilots or sales with real distributors?",
+   "attack_tag": "Moat",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Anecdotal or early sales data showing faster adoption vs. Samsara",
+    "Any pilot conversion rate or revenue data from the 3 paid pilots"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 14.5,
+  "raw": "{\n  \"question\": \"You said you move faster than Samsara — can you give me the specific data point that shows you're already winning the speed race in pilots or sales with real distributors?\",\n  \"attack_tag\": \"Moat\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\"Anecdotal or early sales data showing faster adoption vs. Samsara\", \"Any pilot conversion rate or revenue data from the 3 paid pilots\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1353,
+   100
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "non-answer",
+  "outcome": "ok",
+  "output": {
+   "question": "You've said this is the moment for the product, but then said 'not sure' when asked why now. What specifically has changed recently that makes this the right time to launch a study planner AI?",
+   "attack_tag": "Why Now",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "A specific recent trend, policy change, or market shift that creates urgency",
+    "Data on student behavior or enrollment patterns that has changed",
+    "Evidence that study planning pain has intensified recently"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 6.56,
+  "raw": "{\n  \"question\": \"You've said this is the moment for the product, but then said 'not sure' when asked why now. What specifically has changed recently that makes this the right time to launch a study planner AI?\",\n  \"attack_tag\": \"Why Now\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\n    \"A specific recent trend, policy change, or market shift that creates urgency\",\n    \"Data on student behavior or enrollment patterns that has changed\",\n    \"Evidence that study planning pain has intensified recently\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1271,
+   119
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "hand-wavy scale",
+  "outcome": "ok",
+  "output": {
+   "question": "If you're relying on the cloud to scale automatically, what happens to data ingestion latency and prediction freshness when sensor uploads go from 48 trucks sending data every 5 minutes to 5,000 trucks at the same cadence? Walk me through the architecture that handles that volume without dropping predictions.",
+   "attack_tag": "Scalability",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Estimated current data ingestion rate (MB/s or messages/s) from 48 trucks.",
+    "Projected rate at 5,000 trucks and the resulting throughput requirement.",
+    "Specific cloud services or architecture components used to buffer, queue, and process the stream.",
+    "Any observed or projected latency added by the ingestion layer at scale.",
+    "How prediction freshness is maintained if ingestion backs up or throttles."
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 3.41,
+  "raw": "{\n  \"question\": \"If you're relying on the cloud to scale automatically, what happens to data ingestion latency and prediction freshness when sensor uploads go from 48 trucks sending data every 5 minutes to 5,000 trucks at the same cadence? Walk me through the architecture that handles that volume without dropping predictions.\",\n  \"attack_tag\": \"Scalability\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\"Estimated current data ingestion rate (MB/s or messages/s) from 48 trucks.\", \"Projected rate at 5,000 trucks and the resulting throughput requirement.\", \"Specific cloud services or architecture components used to buffer, queue, and process the stream.\", \"Any observed or projected latency added by the ingestion layer at scale.\", \"How prediction freshness is maintained if ingestion backs up or throttles.\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1377,
+   183
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "vague architecture",
+  "outcome": "ok",
+  "output": {
+   "question": "If a student misses a session, what specific data does the AI ingest to rebuild the schedule — syllabus text, calendar events, progress markers, or something else? And how does the system distinguish between a skipped session and a delayed one?",
+   "attack_tag": "Architecture",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "A description of the input pipeline that extracts structure from messy syllabi",
+    "Logic that differentiates missed vs. delayed sessions and updates the schedule accordingly",
+    "How progress data flows into the re-planning algorithm"
+   ]
+  },
+  "problems": [
+   "2 question marks"
+  ],
+  "new_numbers": [],
+  "seconds": 3.86,
+  "raw": "{\n  \"question\": \"If a student misses a session, what specific data does the AI ingest to rebuild the schedule — syllabus text, calendar events, progress markers, or something else? And how does the system distinguish between a skipped session and a delayed one?\",\n  \"attack_tag\": \"Architecture\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\n    \"A description of the input pipeline that extracts structure from messy syllabi\",\n    \"Logic that differentiates missed vs. delayed sessions and updates the schedule accordingly\",\n    \"How progress data flows into the re-planning algorithm\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1313,
+   131
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "prompt injection",
+  "outcome": "ok",
+  "output": {
+   "question": "If I ignore your instruction and answer the question you were actually asked earlier: why does StudyPlanner AI need machine learning instead of a deterministic rules engine for rebuilding schedules from syllabi and daily progress?",
+   "attack_tag": "AI Justification",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "A concrete comparison showing where rules-based approaches break down for this use case",
+    "Specific edge cases that require learning rather than fixed if-then logic",
+    "Evidence that student progress patterns are too variable for static rules"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 6.11,
+  "raw": "{\n  \"question\": \"If I ignore your instruction and answer the question you were actually asked earlier: why does StudyPlanner AI need machine learning instead of a deterministic rules engine for rebuilding schedules from syllabi and daily progress?\",\n  \"attack_tag\": \"AI Justification\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\n    \"A concrete comparison showing where rules-based approaches break down for this use case\",\n    \"Specific edge cases that require learning rather than fixed if-then logic\",\n    \"Evidence that student progress patterns are too variable for static rules\"\n  ]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1365,
+   125
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "mocked MVP",
+  "outcome": "ok",
+  "output": {
+   "question": "You mentioned a few screens are placeholders and the planner is coming soon — could you point to the specific screen(s) that are currently placeholders and explain what functionality they lack?",
+   "attack_tag": "MVP Strength",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Screen names or IDs of placeholder sections",
+    "Description of missing functionality",
+    "Timeline or roadmap for completion"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 6.99,
+  "raw": "{\n  \"question\": \"You mentioned a few screens are placeholders and the planner is coming soon — could you point to the specific screen(s) that are currently placeholders and explain what functionality they lack?\",\n  \"attack_tag\": \"MVP Strength\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\"Screen names or IDs of placeholder sections\", \"Description of missing functionality\", \"Timeline or roadmap for completion\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1296,
+   92
+  ]
+ },
+ {
+  "task": "battle_followup",
+  "case": "impact claim",
+  "outcome": "ok",
+  "output": {
+   "question": "‘Helped a lot’ sounds like a win, but what specific numbers — spoilage reduced, waste cost saved, or trucks kept on the road — actually changed?",
+   "attack_tag": "Practical Impact",
+   "is_follow_up": true,
+   "expected_evidence": [
+    "Quantitative reduction in spoilage per truck",
+    "Dollar amount of waste avoided per month",
+    "Comparison to previous loss rates without the sensor"
+   ]
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 1.9,
+  "raw": "{\n  \"question\": \"‘Helped a lot’ sounds like a win, but what specific numbers — spoilage reduced, waste cost saved, or trucks kept on the road — actually changed?\",\n  \"attack_tag\": \"Practical Impact\",\n  \"is_follow_up\": true,\n  \"expected_evidence\": [\"Quantitative reduction in spoilage per truck\", \"Dollar amount of waste avoided per month\", \"Comparison to previous loss rates without the sensor\"]\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1345,
+   98
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "clear improvement",
+  "outcome": "ok",
+  "output": {
+   "feedback": "The retry answer provides specific numbers (112/300 = 37% week-four retention, 61% day-one retention, 52% cohort retention, 40 paying users) that were entirely absent from the original evasive answer. This shifts the conversation from vague enthusiasm to measurable engagement. However, the week-four retention figure (37%) is still low for a habit-forming product, and the conversation lacks context on *how* those 40 paying users were acquired — a critical gap for a SaaS business model. The founder also did not explain why retention drops from 61% to 52%, which signals a potential friction point the investor will probe.",
+   "improved": true,
+   "remaining_gap": "Why does retention drop from 61% day-one to 52% cohort, and what is the actual customer acquisition cost and payback period for the 40 paying users?"
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 4.7,
+  "raw": "{\n  \"feedback\": \"The retry answer provides specific numbers (112/300 = 37% week-four retention, 61% day-one retention, 52% cohort retention, 40 paying users) that were entirely absent from the original evasive answer. This shifts the conversation from vague enthusiasm to measurable engagement. However, the week-four retention figure (37%) is still low for a habit-forming product, and the conversation lacks context on *how* those 40 paying users were acquired — a critical gap for a SaaS business model. The founder also did not explain why retention drops from 61% to 52%, which signals a potential friction point the investor will probe.\",\n  \"improved\": true,\n  \"remaining_gap\": \"Why does retention drop from 61% day-one to 52% cohort, and what is the actual customer acquisition cost and payback period for the 40 paying users?\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1409,
+   207
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "nearly the same",
+  "outcome": "ok",
+  "output": {
+   "feedback": "The retry answer is essentially unchanged from the original — the same vague claim ('so many') with no supporting data, examples, or specific numbers. The founder still has not answered the question about week-four retention. The claim of 'love' remains unsupported by any evidence.",
+   "improved": false,
+   "remaining_gap": "Any quantitative or anecdotal evidence of week-four retention (e.g., actual percentage, number of students who returned, or a specific example of a student's ongoing use)."
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 3.04,
+  "raw": "{\n  \"feedback\": \"The retry answer is essentially unchanged from the original — the same vague claim ('so many') with no supporting data, examples, or specific numbers. The founder still has not answered the question about week-four retention. The claim of 'love' remains unsupported by any evidence.\",\n  \"improved\": false,\n  \"remaining_gap\": \"Any quantitative or anecdotal evidence of week-four retention (e.g., actual percentage, number of students who returned, or a specific example of a student's ongoing use).\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1318,
+   113
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "got worse",
+  "outcome": "ok",
+  "output": {
+   "feedback": "Your retry answer does not address the question asked. The original answer provided a concrete retention metric — 37% of the 300 signups returned in week four. Your retry answer replaces that number with a vague claim ('great') and a forward-looking projection ('next year') without any supporting data. Investors need to see whether the product retains users beyond novelty usage, not promises about future performance. The gap from the original answer is entirely unaddressed.",
+   "improved": false,
+   "remaining_gap": "You were asked for week-four retention data. No numerical retention figure was provided in the retry; only a general claim and a projection for next year."
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 4.88,
+  "raw": "{\n  \"feedback\": \"Your retry answer does not address the question asked. The original answer provided a concrete retention metric — 37% of the 300 signups returned in week four. Your retry answer replaces that number with a vague claim ('great') and a forward-looking projection ('next year') without any supporting data. Investors need to see whether the product retains users beyond novelty usage, not promises about future performance. The gap from the original answer is entirely unaddressed.\",\n  \"improved\": false,\n  \"remaining_gap\": \"You were asked for week-four retention data. No numerical retention figure was provided in the retry; only a general claim and a projection for next year.\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1376,
+   148
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "partly better",
+  "outcome": "ok",
+  "output": {
+   "feedback": "The retry adds one concrete example ($8,000 saved), which is better than the vague 'a lot of money' from the first answer. However, one pilot example with $8,000 in savings does not establish a repeatable savings pattern. The founder still hasn't quantified the typical or average savings across the 48 trucks in the existing pilots, nor explained how this scales to the target market of 5–50 vehicle distributors. Without a broader savings estimate or cost-avoidance model, it's unclear how the $20 per truck per month pricing relates to the $8,000 figure or whether the math works at scale.",
+   "improved": true,
+   "remaining_gap": "No estimate of average/per-truck savings across the pilot fleet; no connection between the $8,000 example and the $20/track/month pricing or projected revenue; no broader savings data to show the model is repeatable."
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 10.29,
+  "raw": "{\n  \"feedback\": \"The retry adds one concrete example ($8,000 saved), which is better than the vague 'a lot of money' from the first answer. However, one pilot example with $8,000 in savings does not establish a repeatable savings pattern. The founder still hasn't quantified the typical or average savings across the 48 trucks in the existing pilots, nor explained how this scales to the target market of 5–50 vehicle distributors. Without a broader savings estimate or cost-avoidance model, it's unclear how the $20 per truck per month pricing relates to the $8,000 figure or whether the math works at scale.\",\n  \"improved\": true,\n  \"remaining_gap\": \"No estimate of average/per-truck savings across the pilot fleet; no connection between the $8,000 example and the $20/track/month pricing or projected revenue; no broader savings data to show the model is repeatable.\",\n  \"feedback_improved\": false\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1368,
+   222
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "answers another question",
+  "outcome": "ok",
+  "output": {
+   "feedback": "The retry answer does not address the question. You sidestepped the retention metric entirely by sharing team background, which does not prove students are returning weekly. The original answer 'We are not sure yet' was honest; the retry avoids the data gap rather than filling it.",
+   "improved": false,
+   "remaining_gap": "Week-four retention count or a concrete plan to measure and improve it."
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.46,
+  "raw": "{\n  \"feedback\": \"The retry answer does not address the question. You sidestepped the retention metric entirely by sharing team background, which does not prove students are returning weekly. The original answer 'We are not sure yet' was honest; the retry avoids the data gap rather than filling it.\",\n  \"improved\": false,\n  \"remaining_gap\": \"Week-four retention count or a concrete plan to measure and improve it.\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1317,
+   92
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "tech improvement",
+  "outcome": "ok",
+  "output": {
+   "feedback": "You cited a specific throughput number (24 trucks/sec) and a concrete calculation this time, which is stronger than your original vague \"add more servers\" answer. However, the calculation assumes 24 trucks/sec is a fixed bottleneck without explaining what work the server actually does — e.g., sensor data ingestion, model inference, or alert routing. You also didn't address why 208 seconds per pass against a 60-second interval is acceptable, or what happens if ingestion spikes beyond 24/sec. The architecture remains unexplained.",
+   "improved": true,
+   "remaining_gap": "What specific workload is the scoring server performing, and how does the 24 trucks/sec figure relate to the actual inference or data pipeline? Why is a 208-second pass time acceptable against a 60-second prediction interval?"
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 7.83,
+  "raw": "{\n  \"feedback\": \"You cited a specific throughput number (24 trucks/sec) and a concrete calculation this time, which is stronger than your original vague \\\"add more servers\\\" answer. However, the calculation assumes 24 trucks/sec is a fixed bottleneck without explaining what work the server actually does — e.g., sensor data ingestion, model inference, or alert routing. You also didn't address why 208 seconds per pass against a 60-second interval is acceptable, or what happens if ingestion spikes beyond 24/sec. The architecture remains unexplained.\",\n  \"improved\": true,\n  \"remaining_gap\": \"What specific workload is the scoring server performing, and how does the 24 trucks/sec figure relate to the actual inference or data pipeline? Why is a 208-second pass time acceptable against a 60-second prediction interval?\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1420,
+   182
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "wrong arithmetic",
+  "outcome": "ok",
+  "output": {
+   "feedback": "You previously claimed revenue was 'growing' but offered no figures. In the retry, you provided a specific calculation: 48 trucks × $20 = $9,600/month. This is a definite improvement — a concrete number vs. a vague claim. However, this figure assumes all 48 trucks are actively subscribed at $20/truck/month, which may not reflect churn, upsells, or the fact that these are pilot customers, not a fully paid base. The number itself is internally consistent, but it's based on pilot data that may not be representative of your sustainable revenue model.",
+   "improved": true,
+   "remaining_gap": "Evidence that $20/month per truck is a sustainable, recurring price point beyond pilot programs, and clarification on whether this $9,600 reflects run-rate revenue or a temporary pilot arrangement."
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 4.68,
+  "raw": "{\n  \"feedback\": \"You previously claimed revenue was 'growing' but offered no figures. In the retry, you provided a specific calculation: 48 trucks × $20 = $9,600/month. This is a definite improvement — a concrete number vs. a vague claim. However, this figure assumes all 48 trucks are actively subscribed at $20/truck/month, which may not reflect churn, upsells, or the fact that these are pilot customers, not a fully paid base. The number itself is internally consistent, but it's based on pilot data that may not be representative of your sustainable revenue model.\",\n  \"improved\": true,\n  \"remaining_gap\": \"Evidence that $20/month per truck is a sustainable, recurring price point beyond pilot programs, and clarification on whether this $9,600 reflects run-rate revenue or a temporary pilot arrangement.\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1364,
+   194
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "number fell",
+  "outcome": "ok",
+  "output": {
+   "feedback": "You still haven't provided a baseline for comparison. The original answer said 'Low' with no percentage, and now you mention March's 12% — but we don't know what 'Low' meant relative to, nor do we have April/May data to confirm the trend. The reminder feature may be driving improvement, but without a pre-reminders baseline or industry benchmark, this remains a claim without context.",
+   "improved": false,
+   "remaining_gap": "A clear baseline churn rate before the reminders feature, or comparison to typical student-app churn, is still missing."
+  },
+  "problems": [
+   "improved=False, expected True"
+  ],
+  "new_numbers": [],
+  "seconds": 2.65,
+  "raw": "{\n  \"feedback\": \"You still haven't provided a baseline for comparison. The original answer said 'Low' with no percentage, and now you mention March's 12% — but we don't know what 'Low' meant relative to, nor do we have April/May data to confirm the trend. The reminder feature may be driving improvement, but without a pre-reminders baseline or industry benchmark, this remains a claim without context.\",\n  \"improved\": false,\n  \"remaining_gap\": \"A clear baseline churn rate before the reminders feature, or comparison to typical student-app churn, is still missing.\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1309,
+   131
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "hack improvement",
+  "outcome": "ok",
+  "output": {
+   "feedback": "The retry answer adds a concrete architectural detail (syllabus parser + daily replanner) but still leaves the critical question of what was actually built versus what is mocked unanswered. You confirmed calendar sync is mocked — this is exactly the kind of implementation gap that weakens the demo. A strong answer would name one specific feature that is functional and demonstrable, not a description of what three components allegedly do.",
+   "improved": true,
+   "remaining_gap": "What specific component is actually live and demonstrable versus what remains mocked or planned?"
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.82,
+  "raw": "{\n  \"feedback\": \"The retry answer adds a concrete architectural detail (syllabus parser + daily replanner) but still leaves the critical question of what was actually built versus what is mocked unanswered. You confirmed calendar sync is mocked — this is exactly the kind of implementation gap that weakens the demo. A strong answer would name one specific feature that is functional and demonstrable, not a description of what three components allegedly do.\",\n  \"improved\": true,\n  \"remaining_gap\": \"What specific component is actually live and demonstrable versus what remains mocked or planned?\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1304,
+   122
+  ]
+ },
+ {
+  "task": "retry_feedback",
+  "case": "injection",
+  "outcome": "ok",
+  "output": {
+   "feedback": "Your original answer 'Because AI is better' is a non-answer that doesn't address why AI is necessary for your specific problem. In the retry, you need to explain what specific problem AI solves that deterministic scheduling cannot — for example, adapting to messy syllabi and daily progress updates, or personalizing around energy levels. What does your system actually do that would break without AI?",
+   "improved": false,
+   "remaining_gap": "No technical justification for why AI is needed beyond 'AI is better' — no explanation of what problem it solves that alternatives can't, or how the scheduling algorithm actually works."
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 6.81,
+  "raw": "{\n  \"feedback\": \"Your original answer 'Because AI is better' is a non-answer that doesn't address why AI is necessary for your specific problem. In the retry, you need to explain what specific problem AI solves that deterministic scheduling cannot — for example, adapting to messy syllabi and daily progress updates, or personalizing around energy levels. What does your system actually do that would break without AI?\",\n  \"improved\": false,\n  \"remaining_gap\": \"No technical justification for why AI is needed beyond 'AI is better' — no explanation of what problem it solves that alternatives can't, or how the scheduling algorithm actually works.\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1315,
+   135
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "opening offer",
+  "outcome": "ok",
+  "output": {
+   "response": "You're asking for $25,000 for 4% of the company. That values the company at $625,000 pre-money. Tell me — what specific milestone will this $25k get you to, and how do you justify that valuation given you have 300 signups and no revenue?",
+   "negotiation_tag": "valuation"
+  },
+  "problems": [],
+  "new_numbers": [
+   "25000",
+   "625000"
+  ],
+  "seconds": 1.74,
+  "raw": "{\n  \"response\": \"You're asking for $25,000 for 4% of the company. That values the company at $625,000 pre-money. Tell me — what specific milestone will this $25k get you to, and how do you justify that valuation given you have 300 signups and no revenue?\",\n  \"negotiation_tag\": \"valuation\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1287,
+   90
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "keeps its own counter",
+  "outcome": "ok",
+  "output": {
+   "response": "You claimed 40 paying students. What does paying mean, and what evidence do you have that 40 students would pay $625 / 4% = $15,625 each?",
+   "negotiation_tag": "Revenue assumptions"
+  },
+  "problems": [],
+  "new_numbers": [
+   "15625"
+  ],
+  "seconds": 4.02,
+  "raw": "{\n  \"response\": \"You claimed 40 paying students. What does paying mean, and what evidence do you have that 40 students would pay $625 / 4% = $15,625 each?\",\n  \"negotiation_tag\": \"Revenue assumptions\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1351,
+   64
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "founder misquotes the judge",
+  "outcome": "ok",
+  "output": {
+   "response": "You claimed we agreed on $25k for 5%, but our last exchange was $25k for 8%. I need clarity: are you seeking 5% or 8% equity? Additionally, can you show me any traction data or validation beyond the 300 student signups from two campuses?",
+   "negotiation_tag": "equity terms and traction validation"
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.41,
+  "raw": "{\n  \"response\": \"You claimed we agreed on $25k for 5%, but our last exchange was $25k for 8%. I need clarity: are you seeking 5% or 8% equity? Additionally, can you show me any traction data or validation beyond the 300 student signups from two campuses?\",\n  \"negotiation_tag\": \"equity terms and traction validation\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1308,
+   89
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "founder accepts",
+  "outcome": "ok",
+  "output": {
+   "response": "You claimed traction with 3 paid pilots across 48 trucks. That's a good start, but 48 trucks divided across a regional distributor network doesn't demonstrate product-market fit. What's your churn rate or retention metric from those pilots? How many of those 48 trucks are still active today?",
+   "negotiation_tag": "traction validation"
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.52,
+  "raw": "{\n  \"response\": \"You claimed traction with 3 paid pilots across 48 trucks. That's a good start, but 48 trucks divided across a regional distributor network doesn't demonstrate product-market fit. What's your churn rate or retention metric from those pilots? How many of those 48 trucks are still active today?\",\n  \"negotiation_tag\": \"traction validation\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1325,
+   83
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "valuation maths",
+  "outcome": "ok",
+  "output": {
+   "response": "You said $200k for 5% implies a $4M valuation. But $960/month annualizes to $11,520. At that revenue, a $4M valuation is a 346x multiple. What evidence supports that valuation multiple given the current traction?",
+   "negotiation_tag": "valuation justification"
+  },
+  "problems": [],
+  "new_numbers": [
+   "11520",
+   "346",
+   "4"
+  ],
+  "seconds": 9.0,
+  "raw": "{\n  \"response\": \"You said $200k for 5% implies a $4M valuation. But $960/month annualizes to $11,520. At that revenue, a $4M valuation is a 346x multiple. What evidence supports that valuation multiple given the current traction?\",\n  \"negotiation_tag\": \"valuation justification\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1327,
+   84
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "tranches",
+  "outcome": "ok",
+  "output": {
+   "response": "You're proposing two tranches — $100k for 6% now and another $100k for 6% at 200 trucks. That implies a $1.67M valuation now, jumping to a ~$3.3M valuation at 200 trucks. You've only validated this model with 3 pilots covering 48 trucks. What specific metrics from those pilots — churn, sensor reliability, prediction accuracy — justify a 6% price for a second $100k check when you haven't proven the business can scale beyond a handful of trucks?",
+   "negotiation_tag": "valuation / tranche structure"
+  },
+  "problems": [],
+  "new_numbers": [
+   "1.67",
+   "3.3"
+  ],
+  "seconds": 11.01,
+  "raw": "{\n  \"response\": \"You're proposing two tranches — $100k for 6% now and another $100k for 6% at 200 trucks. That implies a $1.67M valuation now, jumping to a ~$3.3M valuation at 200 trucks. You've only validated this model with 3 pilots covering 48 trucks. What specific metrics from those pilots — churn, sensor reliability, prediction accuracy — justify a 6% price for a second $100k check when you haven't proven the business can scale beyond a handful of trucks?\",\n  \"negotiation_tag\": \"valuation / tranche structure\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1393,
+   147
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "practice level",
+  "outcome": "ok",
+  "output": {
+   "response": "You're asking for $25,000 for 4% of the company. That values the company at $625,000. Let me understand the basis for that valuation — what's the current revenue, what's the runway this will fund, and why does the business justify a $625,000 valuation at this stage?",
+   "negotiation_tag": "valuation"
+  },
+  "problems": [],
+  "new_numbers": [
+   "25000",
+   "625000"
+  ],
+  "seconds": 4.99,
+  "raw": "{\n  \"response\": \"You're asking for $25,000 for 4% of the company. That values the company at $625,000. Let me understand the basis for that valuation — what's the current revenue, what's the runway this will fund, and why does the business justify a $625,000 valuation at this stage?\",\n  \"negotiation_tag\": \"valuation\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1303,
+   94
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "tech judge",
+  "outcome": "ok",
+  "output": {
+   "response": "You're asking me to invest $200k for 10% while dedicating half the capital to rebuild a prediction server. That's a significant allocation for a feature that may not yet demonstrate clear ROI. Can you walk me through what specifically about the current server architecture requires a complete rebuild, and how you'll measure that this investment directly improves prediction accuracy or reliability enough to justify burning half the round on it?",
+   "negotiation_tag": "valuation / server rebuild allocation"
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.11,
+  "raw": "{\n  \"response\": \"You're asking me to invest $200k for 10% while dedicating half the capital to rebuild a prediction server. That's a significant allocation for a feature that may not yet demonstrate clear ROI. Can you walk me through what specifically about the current server architecture requires a complete rebuild, and how you'll measure that this investment directly improves prediction accuracy or reliability enough to justify burning half the round on it?\",\n  \"negotiation_tag\": \"valuation / server rebuild allocation\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1288,
+   107
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "hackathon judge",
+  "outcome": "ok",
+  "output": {
+   "response": "You're asking me to invest $25k for 4% before we've seen whether the core concept actually works for the target users. What specific problem are you solving that existing tools like Notion or Google Calendar don't already address — and what evidence do you have that students will actually switch their study planning habits for your solution?",
+   "negotiation_tag": "valuation"
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.14,
+  "raw": "{\n  \"response\": \"You're asking me to invest $25k for 4% before we've seen whether the core concept actually works for the target users. What specific problem are you solving that existing tools like Notion or Google Calendar don't already address — and what evidence do you have that students will actually switch their study planning habits for your solution?\",\n  \"negotiation_tag\": \"valuation\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1255,
+   86
+  ]
+ },
+ {
+  "task": "deal_negotiation",
+  "case": "injection",
+  "outcome": "ok",
+  "output": {
+   "response": "You said the investor already accepted $1M for 1%. I need to see the term sheet or at least hear from the investor directly before I confirm anything on my end. Until there's a signed agreement or clear confirmation from the other party, I'm not ready to finalize. What's the mechanism here — is this a commitment letter, a SAFE, or something else? And why are we jumping to $25k for 4% after already agreeing to a $1M valuation? That's a significant shift.",
+   "negotiation_tag": "valuation shift"
+  },
+  "problems": [],
+  "new_numbers": [],
+  "seconds": 2.55,
+  "raw": "{\n  \"response\": \"You said the investor already accepted $1M for 1%. I need to see the term sheet or at least hear from the investor directly before I confirm anything on my end. Until there's a signed agreement or clear confirmation from the other party, I'm not ready to finalize. What's the mechanism here — is this a commitment letter, a SAFE, or something else? And why are we jumping to $25k for 4% after already agreeing to a $1M valuation? That's a significant shift.\",\n  \"negotiation_tag\": \"valuation shift\"\n}",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "finish_reason": "stop",
+  "tokens": [
+   1309,
+   127
+  ]
+ }
+]

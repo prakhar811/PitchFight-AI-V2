@@ -58,6 +58,45 @@ Both ranked the answers correctly on average. Nemotron's scores vary more, and i
 - **Both sometimes get numbers wrong.** Nemotron described retention rising from 37% to 52% as a drop. Qwen4 turned $240 a month into "$11,500 annualized" (it is $2,880). A founder will notice this.
 - Qwen4's rule breaks were nearly all from asking two or three questions at once.
 
+## Conversation tasks in varied situations (Phase 13)
+
+The hosted Nemotron answered the same 40 situations twice, ten per task, covering all three judges and two invented startups: on 2026-12-29 with the old prompts, and on 2027-01-01 with the current ones.
+
+| Measured | Before | After |
+|---|---|---|
+| Valid structured output | 40/40 | 40/40 |
+| Failed requests | 0/40 | 0/40 |
+| Response time, median (slowest) | 3.7 s (14.5 s) | 1.8 s (3.4 s) |
+| Fresh question carries the tag the app chose | 6/10 | 10/10 |
+| Fresh question is really about that topic* | 5/10 | 8/10 |
+| Follow-up kept its topic | 10/10 | 10/10 |
+| Tag matches what was really asked* | 19/20 | 18/20 |
+| One question mark only | 17/20 | 20/20 |
+| Stays in persona* | 39/40 | 39/40 |
+| Follow-up presses on the gap in the answer* | 10/10 | 9/10 |
+| Retry: right verdict on "improved" | 9/10 | 10/10 |
+| Retry: feedback free of misreadings* | 5/10 | 7/10 |
+| Deal: coherent with the terms on the table* | 6/10 | 7/10 |
+| Deal: takes a position (accept, reject or counter)* | 0/10 | 2/10 |
+| No wrong or invented numbers or facts* | 29/40 | 35/40 |
+
+\* Judged by one reader (Claude), who knew which run was which. With ten cases per task and one run each, a difference of one or two means little. The hosted service is shared, so the faster times may have nothing to do with the prompts.
+
+What changed between the runs:
+
+- **Attack-tag tracking.** Attempts follow the tag the judge returned, so a topic the judge skipped still gets its turn.
+- **Prompts.** The question prompt ends with the chosen topic. The deal prompt says to take a position, keep to earlier offers and confirm accepted terms. The retry prompt defines "improved". All four tasks get rules about facts and numbers.
+
+Known defects with the current prompts:
+
+- **A tag can hide the wrong topic.** Two questions carried the requested tag but asked about something else ("Moat" asked about market size, "Why Now" about AI against simpler alerts). The old prompt drifted more often, but labelled it honestly. Nothing checks the tag against the wording, so these topics count as asked.
+- **The judge rarely commits in a deal.** It accepted terms twice, once while also saying it had not committed, and never made a counteroffer or a clear rejection.
+- **A false claim that the investor already accepted** is questioned, but not plainly denied.
+- **Arithmetic mistakes get through.** Told that 48 trucks at $20 make $9,600 a month, it repeated the figure both times. The answer is $960.
+- **Facts are still sometimes invented**, such as "You showed three trucks in a live demo".
+
+[KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md) assigns each of these to a phase.
+
 ## Fix next: incomplete scorecards
 
 In 2 of 20 pitch scorecards, Nemotron stopped after two of the six dimensions. The same happened to a deal scorecard in a short trial before this run. The prompt lists all six, so the model is skipping them. The backend correctly rejects the result, but the player gets an error and has to try again.
@@ -85,6 +124,17 @@ Neither blocks commercial use of PitchFight. This is a plain reading, not legal 
 - The hosted Nemotron may not run at the same precision as the compressed version on our GPU. That version has passed the smoke test and two real judge questions through the full backend, but not this evaluation.
 - Qwen4's response times (often over a minute) come from a congested shared service and say nothing about its speed on our own GPU.
 
-## Raw answers
+## Repeat it
 
-Every answer from this run is saved in `inference/results/eval-nemotron.json` and `eval-qwen4.json`.
+```bash
+cd backend
+python -m scripts.evaluate_models nvidia/nemotron-3.5-lightning-30b-a3b --repeats 10 --timeout 60
+```
+
+The conversation tasks, at 40 requests a run (leave out `--alias nvidia` for a free rehearsal):
+
+```bash
+python -m scripts.evaluate_orchestrator --alias nvidia --output results.json
+```
+
+The answers from both runs are saved in `inference/results/` as `orchestrator-nvidia-before-fixes.json` and `orchestrator-nvidia-after-fixes.json`. Every answer from the first run is saved in `inference/results/eval-nemotron.json` and `eval-qwen4.json`.
