@@ -3,6 +3,13 @@ import { useAuthStore } from '../stores/authStore'
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
 
+// Sending a request again with the same key never does its work twice.
+// Not crypto.randomUUID(), which browsers only offer over https or localhost.
+export function newIdempotencyKey(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
+}
+
 // FastAPI's own error body is either {detail: "string"} or, for 422
 // validation errors, {detail: [{loc, msg, type}, ...]} — normalize both
 // into a single readable string rather than showing raw JSON.
@@ -21,10 +28,16 @@ function extractMessage(payload: unknown): string | null {
 
 async function request<T>(
   path: string,
-  options: { method?: string; body?: unknown; auth?: boolean } = {},
+  options: {
+    method?: string
+    body?: unknown
+    auth?: boolean
+    idempotencyKey?: string
+  } = {},
 ): Promise<T> {
-  const { method = 'GET', body, auth = true } = options
+  const { method = 'GET', body, auth = true, idempotencyKey } = options
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey
 
   if (auth) {
     const token = useAuthStore.getState().token
@@ -59,7 +72,7 @@ async function request<T>(
       useAuthStore.getState().clear()
     }
     const apiError: ApiError = {
-      kind: classifyStatus(response.status),
+      kind: classifyStatus(response.status, (payload as { code?: unknown } | null)?.code),
       status: response.status,
       message: extractMessage(payload) ?? response.statusText ?? 'Something went wrong.',
       detail: payload,
@@ -73,8 +86,11 @@ async function request<T>(
 export const apiClient = {
   get: <T>(path: string, options?: { auth?: boolean }) =>
     request<T>(path, { method: 'GET', auth: options?.auth }),
-  post: <T>(path: string, body?: unknown, options?: { auth?: boolean }) =>
-    request<T>(path, { method: 'POST', body, auth: options?.auth }),
+  post: <T>(
+    path: string,
+    body?: unknown,
+    options?: { auth?: boolean; idempotencyKey?: string },
+  ) => request<T>(path, { method: 'POST', body, ...options }),
   patch: <T>(path: string, body?: unknown, options?: { auth?: boolean }) =>
     request<T>(path, { method: 'PATCH', body, auth: options?.auth }),
 }

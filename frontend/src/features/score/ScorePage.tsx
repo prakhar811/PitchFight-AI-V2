@@ -36,6 +36,8 @@ export function ScorePage() {
   const personaType = (guard.simulation.persona_type ?? 'skeptical_vc') as JudgePersonaType
   const judgeName = JUDGE_DISPLAY_NAME[personaType] ?? 'The Judge'
   const dealAvailable = guard.simulation.deal_status === 'AVAILABLE'
+  // Only on scorecards graded from cited evidence.
+  const dealNeeds = pitch.coaching?.deal_eligibility?.needed ?? []
 
   const dimensionEntries = Object.entries(pitch.dimensions)
   const strongest = dimensionEntries.reduce((best, entry) =>
@@ -186,7 +188,9 @@ export function ScorePage() {
             <p className="mt-0.5 text-sm text-text-secondary">
               {dealAvailable
                 ? 'Your pitch qualifies for an optional investor negotiation.'
-                : 'Wrap up to generate your final report.'}
+                : dealNeeds.length > 0
+                  ? `To open the Deal Room next time, you need ${dealNeeds.join(' and ')}.`
+                  : 'Wrap up to generate your final report.'}
             </p>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { classifyStatus, isApiError } from './apiError'
+import { canSendAgain, classifyStatus, isApiError } from './apiError'
 
 describe('classifyStatus', () => {
   it.each([
@@ -7,11 +7,18 @@ describe('classifyStatus', () => {
     [404, 'not_found'],
     [409, 'conflict'],
     [422, 'validation'],
+    [429, 'rate_limited'],
     [503, 'unavailable'],
     [504, 'timeout'],
     [418, 'unknown'],
   ] as const)('%i -> %s', (status, kind) => {
     expect(classifyStatus(status)).toBe(kind)
+  })
+
+  it('tells a running request from a real conflict, so it can be sent again', () => {
+    const error = { kind: classifyStatus(409, 'operation_in_progress'), status: 409, message: '' }
+    expect(error.kind).toBe('in_progress')
+    expect(canSendAgain(error)).toBe(true)
   })
 })
 

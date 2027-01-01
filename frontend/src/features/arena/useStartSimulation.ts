@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { apiClient } from '../../lib/apiClient'
+import { apiClient, newIdempotencyKey } from '../../lib/apiClient'
 import { queryKeys } from '../../lib/queryKeys'
 import type { StartSimulationRequest, StartSimulationResponse } from '../../types/api'
 
@@ -8,9 +9,12 @@ import type { StartSimulationRequest, StartSimulationResponse } from '../../type
 // features/simulation/api.ts for the keys the Arena reads).
 export function useStartSimulation() {
   const queryClient = useQueryClient()
+  // One battle per visit to the page: trying again after a timeout returns the
+  // battle that may have started, and coming back later starts a new one.
+  const [idempotencyKey] = useState(newIdempotencyKey)
   return useMutation({
     mutationFn: (payload: StartSimulationRequest) =>
-      apiClient.post<StartSimulationResponse>('/simulations', payload),
+      apiClient.post<StartSimulationResponse>('/simulations', payload, { idempotencyKey }),
     onSuccess: (data) => {
       queryClient.setQueryData(queryKeys.simulations.state(data.simulation.id), data.simulation)
       queryClient.setQueryData(

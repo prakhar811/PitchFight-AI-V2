@@ -8,6 +8,8 @@ export type ApiErrorKind =
   | 'unauthorized' // 401 — caller should redirect to /auth
   | 'not_found' // 404
   | 'conflict' // 409
+  | 'in_progress' // 409 — the same action is still running
+  | 'rate_limited' // 429
   | 'validation' // 422
   | 'unavailable' // 503 — cold start / provider warming up
   | 'timeout' // 504 — model call took too long
@@ -26,11 +28,14 @@ const STATUS_TO_KIND: Record<number, ApiErrorKind> = {
   404: 'not_found',
   409: 'conflict',
   422: 'validation',
+  429: 'rate_limited',
   503: 'unavailable',
   504: 'timeout',
 }
 
-export function classifyStatus(status: number): ApiErrorKind {
+// `code` is in the body of some errors and says more than the status.
+export function classifyStatus(status: number, code?: unknown): ApiErrorKind {
+  if (code === 'operation_in_progress') return 'in_progress'
   return STATUS_TO_KIND[status] ?? 'unknown'
 }
 

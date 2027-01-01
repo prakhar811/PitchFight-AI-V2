@@ -76,9 +76,9 @@ test('full deterministic battle flow', async ({ page }) => {
 
   await page.getByRole('link', { name: /^pitch history$/i }).click()
   await expect(page).toHaveURL(/\/history$/)
-  await expect(page.getByText('StudyPlanner AI')).toBeVisible()
+  await expect(page.getByText('StudyPlanner AI', { exact: true })).toBeVisible()
 
-  await page.getByText('StudyPlanner AI').click()
+  await page.getByText('StudyPlanner AI', { exact: true }).click()
   await expect(page).toHaveURL(/\/history\/[0-9a-f-]+$/)
   await expect(page.getByText('Final score')).toBeVisible()
 })

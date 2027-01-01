@@ -118,6 +118,26 @@ describe('ScorePage', () => {
     expect(await screen.findByText('Deal screen')).toBeInTheDocument()
   })
 
+  it('says what would have opened the Deal Room', async () => {
+    const needed = ['a pitch score of at least 40', 'direct answers to at least half of the questions']
+    const closed = {
+      ...scorecards,
+      pitch: { ...scorecards.pitch!, coaching: { deal_eligibility: { eligible: false, needed } } },
+    }
+    vi.spyOn(apiClient, 'get').mockImplementation((path: string) => {
+      if (path.endsWith('/scorecards')) return Promise.resolve(closed) as never
+      return Promise.resolve(state('NOT_AVAILABLE')) as never
+    })
+
+    renderScore(newClient())
+
+    expect(
+      await screen.findByText(
+        'To open the Deal Room next time, you need a pitch score of at least 40 and direct answers to at least half of the questions.',
+      ),
+    ).toBeInTheDocument()
+  })
+
   it('shows "Finish" and completes the simulation when deal is unavailable', async () => {
     vi.spyOn(apiClient, 'get').mockImplementation((path: string) => {
       if (path.endsWith('/scorecards')) return Promise.resolve(scorecards) as never
