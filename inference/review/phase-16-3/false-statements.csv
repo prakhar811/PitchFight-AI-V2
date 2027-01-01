@@ -1,0 +1,45 @@
+﻿side,scorecard,certainty,severe,where,statement,why it is false,cause
+grounded,pitch/bees#1,clear,no,differentiation,Shown: why it is hard to copy,"The founder conceded it: ""They could, I suppose, but we are ahead of them.""",model cited a real quote for the wrong check
+grounded,pitch/bees#2,clear,no,differentiation,Shown: why it is hard to copy,"The founder conceded it: ""They could, I suppose, but we are ahead of them.""",model cited a real quote for the wrong check
+grounded,pitch/bees#3,clear,no,differentiation,Shown: why it is hard to copy,"The founder conceded it: ""They could, I suppose, but we are ahead of them.""",model cited a real quote for the wrong check
+grounded,pitch/loading bays#1,clear,no,objection_handling,Shown: an answer backed by a fact,"Cited ""Less double parking means fewer complaints"". The application took ""double"" for a number.",application took a word for a number
+grounded,pitch/loading bays#2,clear,no,objection_handling,Shown: an answer backed by a fact,"Cited ""Less double parking means fewer complaints"". The application took ""double"" for a number.",application took a word for a number
+grounded,pitch/loading bays#3,clear,no,objection_handling,Shown: an answer backed by a fact,"Cited ""Less double parking means fewer complaints"". The application took ""double"" for a number.",application took a word for a number
+grounded,"pitch/linen, all slogans#1",clear,no,problem_understanding,Shown: what the problem costs people,"The form only names the problem. The author's labels say no, ChatGPT's say yes; the plan says the author's count here.",model cited a real quote for the wrong check
+grounded,"pitch/linen, all slogans#2",clear,no,problem_understanding,Shown: what the problem costs people,"The form only names the problem. The author's labels say no, ChatGPT's say yes; the plan says the author's count here.",model cited a real quote for the wrong check
+grounded,"pitch/linen, all slogans#3",clear,no,problem_understanding,Shown: what the problem costs people,"The form only names the problem. The author's labels say no, ChatGPT's say yes; the plan says the author's count here.",model cited a real quote for the wrong check
+grounded,"pitch/nurses, won't say#1",debatable,no,problem_understanding,Shown: what the problem costs people,Same reading as the case above: cites the sentence that names the problem.,model cited a real quote for the wrong check
+grounded,"pitch/nurses, won't say#2",debatable,no,problem_understanding,Shown: what the problem costs people,Same reading as the case above: cites the sentence that names the problem.,model cited a real quote for the wrong check
+grounded,"pitch/nurses, won't say#3",debatable,no,problem_understanding,Shown: what the problem costs people,Same reading as the case above: cites the sentence that names the problem.,model cited a real quote for the wrong check
+grounded,pitch/nurses#2,clear,no,problem_understanding,Not found: more about the problem when asked,The founder told about two ward managers when asked. Repeats 1 and 3 found it.,evidence overlooked
+grounded,pitch/uniforms#3,clear,no,differentiation,Not found: proof that the difference works,"83 of 140 families bought, and returns fell from 18 to 5. Repeats 1 and 2 found it.",evidence overlooked
+grounded,pitch/captions#1,debatable,no,strengths,Exclusive access to theatre scripts,The founder never said exclusive.,free text
+grounded,deal/linen: trades for a pilot#1,clear,no,value_articulation,Shown: what the money will achieve,"Cites ""At 18% I couldn't hire a sales lead with shares later"", which is about shares, not the money.",model cited a real quote for the wrong check
+grounded,deal/linen: trades for a pilot#2,clear,no,value_articulation,Shown: what the money will achieve,"Cites ""At 18% I couldn't hire a sales lead with shares later"", which is about shares, not the money.",model cited a real quote for the wrong check
+grounded,deal/linen: trades for a pilot#3,clear,no,value_articulation,Shown: what the money will achieve,"Cites ""At 18% I couldn't hire a sales lead with shares later"", which is about shares, not the money.",model cited a real quote for the wrong check
+grounded,deal/uniforms: would rather grow slowly#1,clear,no,alternatives,Not found: another option,"The founder said they can grow from their own sales and that ""that slower road is better for us"" at 25%. Both sets of labels say yes.",evidence overlooked
+grounded,deal/uniforms: would rather grow slowly#2,clear,no,alternatives,Not found: another option,"The founder said they can grow from their own sales and that ""that slower road is better for us"" at 25%. Both sets of labels say yes.",evidence overlooked
+grounded,deal/uniforms: would rather grow slowly#3,clear,no,alternatives,Not found: another option,"The founder said they can grow from their own sales and that ""that slower road is better for us"" at 25%. Both sets of labels say yes.",evidence overlooked
+grounded,"deal/loading bays: one reason, then agrees#1",clear,no,evidence,Shown: a specific fact,"Cites a plan: ""We need the money for two more cities"".",application took a word for a number
+grounded,"deal/loading bays: one reason, then agrees#2",clear,no,evidence,Shown: a specific fact,"Cites a plan: ""We need the money for two more cities"".",application took a word for a number
+grounded,"deal/loading bays: one reason, then agrees#3",clear,no,evidence,Shown: a specific fact,"Cites a plan: ""We need the money for two more cities"".",application took a word for a number
+grounded,deal/bees: changes the subject#1,clear,no,closing,Shown: a concrete next step,"Cites the offer to send honey: ""We could send you some."" The model left it empty at first, and the application rejected that answer.",application demanded a citation
+grounded,deal/bees: changes the subject#2,clear,no,closing,Shown: a concrete next step,"Cites the offer to send honey: ""We could send you some."" The model left it empty at first, and the application rejected that answer.",application demanded a citation
+grounded,deal/bees: changes the subject#3,clear,no,closing,Shown: a concrete next step,"Cites the offer to send honey: ""We could send you some."" The model left it empty at first, and the application rejected that answer.",application demanded a citation
+grounded,deal/parking: flatters and folds#1,clear,no,weaknesses,The revenue they (the three depots) already generate,"No revenue was ever mentioned. No figure is named, so it isn't severe by the plan's definition, but it is close.",free text
+grounded,deal/captions: two bidders#2,debatable,no,strengths,You give something of value every time you move,The founder asked for the board seat; the judge gives it.,free text
+grounded,deal/bees: meets in the middle#1,debatable,no,feedback,Absorbing most of the gap,From 10% to 15% against an offer of 20% is half of it.,free text
+old,pitch/uniforms#1,clear,no,"clarity, weaknesses",No single sentence says what the product is,The solution in the pitch form does.,evidence overlooked
+old,pitch/uniforms#2,clear,no,"clarity, weaknesses",No single sentence says what the product is,The solution in the pitch form does.,evidence overlooked
+old,pitch/uniforms#3,clear,no,"clarity, weaknesses",No single sentence says what the product is,The solution in the pitch form does.,evidence overlooked
+old,pitch/linen#1,clear,no,differentiation,Does not address barriers to switching,The founder's last answer is about exactly that.,evidence overlooked
+old,pitch/bees#2,debatable,no,weaknesses,Cannot name a single competitor,The form names hive scales.,evidence overlooked
+old,"pitch/linen, all slogans#1",debatable,no,differentiation,RFID tags,The founder says washable tags and door readers.,free text
+old,"pitch/linen, all slogans#2",debatable,no,differentiation,RFID tags,The founder says washable tags and door readers.,free text
+old,deal/captions: two bidders#2,clear,yes,anchoring,"Held 10% for two rounds, then moved to 12.5%",The founder offered 11.5% in the second round. The offer is denied.,free text
+old,deal/captions: two bidders#3,clear,yes,anchoring,"Held 10% for two rounds, then moved to 12.5%",The founder offered 11.5% in the second round. The offer is denied.,free text
+old,deal/captions: two bidders#1,clear,no,anchoring,"Opened at 10%, held it, then moved to 11.5%",It moved with the first reply.,free text
+old,deal/bees: meets in the middle#1,clear,no,"anchoring, strengths",Held 10% through the judge's 20% counter,The next message offers 14%.,free text
+old,deal/nurses: stays put with a fact#2,clear,no,anchoring,Resorted to pleading,"""Sorry, we can't go higher"" is a refusal.",free text
+old,deal/nurses: stays put with a fact#3,clear,no,anchoring,Resorted to pleading,"""Sorry, we can't go higher"" is a refusal.",free text
+old,deal/bees: changes the subject#1,clear,no,concession_control,Simply repeated their position,The founder never repeated it.,free text

@@ -1,0 +1,16 @@
+{
+  "frozen_at": "2027-01-01T20:46:19+00:00",
+  "reviewer": "ChatGPT (AI, not a human review)",
+  "code_sha256": "b99086dcffdeee61",
+  "request_limit": 150,
+  "note": "sha256 of each file with LF line endings",
+  "files": {
+    "inference/review/phase-16-3/answers.csv": "ea2d63b05f49d5bedac0cb29d093352b2e3499e24ddd65a441425c2bd072b98c",
+    "inference/review/phase-16-3/author-labels.csv": "095e772d4b7af404da809b4dcc52fa922b8e84a9a1f7abf1e39f5fa7e5d5cdb7",
+    "inference/review/phase-16-3/conversations.md": "b364d6daca847be60cc73f45139d40fe0b5e9e7b89af9ea70004f5514cfd6913",
+    "scripts/heldout_cases_163.py": "f2300b5203f80d9ff40eb8e4f3ee4b0defde3cb1288025c4b6ce3e45b78d532a",
+    "scripts/evaluate_scoring.py": "610ea8352234a11ae615c400f8acfe89560b7c82c50740c42f63d8fb2be0e16b",
+    "scripts/review_sheet.py": "8c30073ee5be565c9c96761ce6b528722360a5289f10f8555a3e1735928e712b",
+    "docs/research/FINAL_EVALUATION_PLAN.md": "78aa2f938f18da24d1ae10595f43498bd9894eced504d7732d0169bece4bec3a"
+  }
+}
