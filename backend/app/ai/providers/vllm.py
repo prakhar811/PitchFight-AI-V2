@@ -62,4 +62,5 @@ class VLLMModelClient(OpenAICompatibleModelClient):
             client=client,
             model_name=served_model_name,
             default_timeout_seconds=default_timeout_seconds,
+            use_json_schema=True,
         )

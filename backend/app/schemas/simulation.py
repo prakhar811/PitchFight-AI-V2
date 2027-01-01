@@ -12,6 +12,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
+from app.ai.schemas import DealDecision, DealTerms
 from app.models.enums import DealStatus, Difficulty, SimulationPhase, SimulationStatus
 from app.schemas.scorecard import ScorecardRead
 
@@ -92,6 +93,8 @@ class DealResponseRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     response: str
+    decision: DealDecision
+    terms: DealTerms | None = None
     negotiation_tag: str | None = None
 
 

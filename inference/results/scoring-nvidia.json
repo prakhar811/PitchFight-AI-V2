@@ -1,0 +1,1936 @@
+[
+ {
+  "kind": "pitch",
+  "case": "strong",
+  "result": "ok",
+  "score": 47.75,
+  "dimensions": {
+   "clarity": {
+    "score": 55.0,
+    "weight": 15.0,
+    "reason": "The founder describes the problem and solution in broad terms, but the business model and revenue logic are unclear to a stranger.",
+    "evidence": [
+     "An AI planner that adapts a student's study schedule daily based on progress.",
+     "40 students pay $6 a month, so $240 a month."
+    ]
+   },
+   "problem_understanding": {
+    "score": 60.0,
+    "weight": 20.0,
+    "reason": "The founder identifies a real pain — students miss deadlines and struggle with energy — but does not explain who specifically is most affected or how severe the problem is across different student types.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels."
+    ]
+   },
+   "market_awareness": {
+    "score": 45.0,
+    "weight": 15.0,
+    "reason": "The founder mentions 300 signups from two campuses and names Notion and Google Calendar as competitors, but provides no TAM, SAM, or serviceable obtainable data, and no evidence of market research beyond the two campuses.",
+    "evidence": [
+     "300 student signups from two campuses",
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "differentiation": {
+    "score": 40.0,
+    "weight": 20.0,
+    "reason": "The founder claims one-tap rebuild beats manual planning, but does not explain what prevents competitors from copying that feature, nor articulate a sustainable advantage beyond a UI convenience.",
+    "evidence": [
+     "We rebuild it in one tap, and that is why 40 people pay.",
+     "19 rebuilt their plan by hand after every missed day."
+    ]
+   },
+   "business_model": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Revenue is based on 40 paying students at $6/month ($240/month), with a $1.10 per-student cost. No clear path to scale beyond the current cohort, no pricing rationale, and no evidence of unit economics that add up at larger scale.",
+    "evidence": [
+     "40 students pay $6 a month, so $240 a month. It costs us $1.10 per student.",
+     "Ask: $25k for 4% to fund the first semester pilot"
+    ]
+   },
+   "objection_handling": {
+    "score": 50.0,
+    "weight": 15.0,
+    "reason": "The founder answered the judge's questions directly, but relied on small-sample interviews and retention numbers from a limited pilot without addressing scalability or broader market objections.",
+    "evidence": [
+     "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day."
+    ]
+   }
+  },
+  "feedback": "Focus on clarifying who pays beyond the pilot group and why they would choose this over Notion at scale. Provide evidence for market size and a unit economics model that supports raising $25k. Show how the 40 paying users translate into a repeatable acquisition and revenue engine.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 12,
+  "quotes_real": 10,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 13.14,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 55, \"reason\": \"The founder describes the problem and solution in broad terms, but the business model and revenue logic are unclear to a stranger.\", \"evidence\": [\"\\\"An AI planner that adapts a student's study schedule daily based on progress.\\\"\", \"\\\"40 students pay $6 a month, so $240 a month.\\\"\"]},\n    \"problem_understanding\": {\"score\": 60, \"reason\": \"The founder identifies a real pain — students miss deadlines and struggle with energy — but does not explain who specifically is most affected or how severe the problem is across different student types.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\", \"\\\"112 of 300, so 37% [retained in week four]\\\"]} 40 students pay $6 a month, so $240 a month. It costs us $1.10 per student.\"]},\n    \"market_awareness\": {\"score\": 45, \"reason\": \"The founder mentions 300 signups from two campuses and names Notion and Google Calendar as competitors, but provides no TAM, SAM, or serviceable obtainable data, and no evidence of market research beyond the two campuses.\", \"evidence\": [\"\\\"300 student signups from two campuses\\\"\", \"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\"]},\n    \"differentiation\": {\"score\": 40, \"reason\": \"The founder claims one-tap rebuild beats manual planning, but does not explain what prevents competitors from copying that feature, nor articulate a sustainable advantage beyond a UI convenience.\", \"evidence\": [\"\\\"We rebuild it in one tap, and that is why 40 people pay.\\\"\", \"\\\"19 rebuilt their plan by hand after every missed day.\\\"\"]},\n    \"business_model\": {\"score\": 35, \"reason\": \"Revenue is based on 40 paying students at $6/month ($240/month), with a $1.10 per-student cost. No clear path to scale beyond the current cohort, no pricing rationale, and no evidence of unit economics that add up at larger scale.\", \"evidence\": [\"\\\"40 students pay $6 a month, so $240 a month. It costs us $1.10 per student.\\\"\", \"\\\"Ask: $25k for 4% to fund the first semester pilot\\\"\"]},\n    \"objection_handling\": {\"score\": 50, \"reason\": \"The founder answered the judge's questions directly, but relied on small-sample interviews and retention numbers from a limited pilot without addressing scalability or broader market objections.\", \"evidence\": [\"\\\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day.\\\"\", \"\\\"112 of 300, so 37% [retained in week four]\\\"]} 40 students pay $6 a month, so $240 a month. It costs us $1.10 per student.\"]}},\n  \"strengths\": [\"Founder can articulate the problem and solution clearly\", \"Early traction with 300 signups and 40 paying users shows some demand\", \"Retention data (37% week-four) indicates the product keeps some users engaged\"]  ,\n  \"weaknesses\": [\"Revenue model is tiny and lacks a clear scaling path\", \"Differentiation against established competitors is vague\", \"Market size and go-to-market strategy are underdeveloped\"], \n  \"feedback\": \"Focus on clarifying who pays beyond the pilot group and why they would choose this over Notion at scale. Provide evidence for market size and a unit economics model that supports raising $25k. Show how the 40 paying users translate into a repeatable acquisition and revenue engine.\"\n}"
+  ],
+  "tokens": [
+   [
+    2091,
+    848
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "strong",
+  "result": "ok",
+  "score": 45.75,
+  "dimensions": {
+   "clarity": {
+    "score": 55.0,
+    "weight": 15.0,
+    "reason": "Founder states what the product does and who it is for, but the business model and retention numbers are unclear without more context.",
+    "evidence": [
+     "An AI planner that adapts a student's study schedule daily based on progress.",
+     "40 students pay $6 a month, so $240 a month."
+    ]
+   },
+   "problem_understanding": {
+    "score": 60.0,
+    "weight": 20.0,
+    "reason": "Founder identifies student struggle with scheduling and references interviews about Notion usage, showing some research.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels.",
+     "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day."
+    ]
+   },
+   "market_awareness": {
+    "score": 40.0,
+    "weight": 15.0,
+    "reason": "Founder names Notion and Google Calendar as competitors but gives no TAM, growth assumptions, or data on total addressable market size.",
+    "evidence": [
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "differentiation": {
+    "score": 45.0,
+    "weight": 20.0,
+    "reason": "Founder claims one-tap rebuild beats manual planning, but does not explain why students would switch from free tools or what prevents churn beyond the first screen.",
+    "evidence": [
+     "We rebuild it in one tap, and that is why 40 people pay.",
+     "19 rebuilt their plan by hand after every missed day"
+    ]
+   },
+   "business_model": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "Revenue of $240/month from 40 paying students does not cover the $1.10 per student cost, and there is no path to sustainability shown.",
+    "evidence": [
+     "40 students pay $6 a month, so $240 a month. It costs us $1.10 per student."
+    ]
+   },
+   "objection_handling": {
+    "score": 40.0,
+    "weight": 15.0,
+    "reason": "Founder answers the judge's questions directly but provides no evidence that the pricing, retention or growth assumptions are viable.",
+    "evidence": [
+     "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day.",
+     "40 students pay $6 a month, so $240 a month."
+    ]
+   }
+  },
+  "feedback": "Articulate a viable business model: who pays beyond the current 40 students, at what price, and how the economics add up. Explain the retention trajectory and what will keep students engaged past week four. Provide evidence for market size and why students would switch from free incumbents like Notion.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 10,
+  "quotes_real": 10,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 6.94,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 55, \"reason\": \"Founder states what the product does and who it is for, but the business model and retention numbers are unclear without more context.\", \"evidence\": [\"\\\"An AI planner that adapts a student's study schedule daily based on progress.\\\"\", \"\\\"40 students pay $6 a month, so $240 a month.\\\"\"]},\n    \"problem_understanding\": {\"score\": 60, \"reason\": \"Founder identifies student struggle with scheduling and references interviews about Notion usage, showing some research.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\", \"\\\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day.\\\"\"]},\n    \"market_awareness\": {\"score\": 40, \"reason\": \"Founder names Notion and Google Calendar as competitors but gives no TAM, growth assumptions, or data on total addressable market size.\", \"evidence\": [\"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\"]},\n    \"differentiation\": {\"score\": 45, \"reason\": \"Founder claims one-tap rebuild beats manual planning, but does not explain why students would switch from free tools or what prevents churn beyond the first screen.\", \"evidence\": [\"\\\"We rebuild it in one tap, and that is why 40 people pay.\\\"\", \"\\\"19 rebuilt their plan by hand after every missed day\\\"\"]},\n    \"business_model\": {\"score\": 30, \"reason\": \"Revenue of $240/month from 40 paying students does not cover the $1.10 per student cost, and there is no path to sustainability shown.\", \"evidence\": [\"\\\"40 students pay $6 a month, so $240 a month. It costs us $1.10 per student.\\\"\"]},\n    \"objection_handling\": {\"score\": 40, \"reason\": \"Founder answers the judge's questions directly but provides no evidence that the pricing, retention or growth assumptions are viable.\", \"evidence\": [\"\\\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day.\\\"\", \"\\\"40 students pay $6 a month, so $240 a month.\\\"\"]}\n  },\n  \"strengths\": [\"Founder provides specific retention numbers (61% day-one, 52% cohorts) and references user interviews.\", \"Founder states a concrete ask: $25k for 4% to fund a pilot.\"],\n  \"weaknesses\": [\"Revenue ($240/month) is far below what is needed to sustain the business, and cost per student ($1.10) exceeds current revenue per student.\", \"No clear monetization path beyond the current 40 paying students; \\\"everyone is our customer\\\" is not supported.\", \"Retention drops from 61% to 52% after the first screen, and the judge asked about week-four return rate with no explanation for the decline.\"],\n  \"feedback\": \"Articulate a viable business model: who pays beyond the current 40 students, at what price, and how the economics add up. Explain the retention trajectory and what will keep students engaged past week four. Provide evidence for market size and why students would switch from free incumbents like Notion.\"\n}"
+  ],
+  "tokens": [
+   [
+    2091,
+    746
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "strong",
+  "result": "ok",
+  "score": 47.25,
+  "dimensions": {
+   "clarity": {
+    "score": 55.0,
+    "weight": 15.0,
+    "reason": "Founder states the problem, target user, and solution clearly, but the business model and monetization logic are under-explained.",
+    "evidence": [
+     "An AI planner that adapts a student's study schedule daily based on progress.",
+     "40 students pay $6 a month, so $240 a month."
+    ]
+   },
+   "problem_understanding": {
+    "score": 60.0,
+    "weight": 20.0,
+    "reason": "Founder identifies student struggle with scheduling and references interview data on Notion users rebuilding plans by hand, but does not define the specific pain beyond general scheduling.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels.",
+     "19 rebuilt their plan by hand after every missed day."
+    ]
+   },
+   "market_awareness": {
+    "score": 40.0,
+    "weight": 15.0,
+    "reason": "Founder names Notion and Google Calendar as competitors but provides no TAM, SAM, or SOM data, and the claim that 300 signups from two campuses represents a meaningful market is unsupported.",
+    "evidence": [
+     "Competitors: Notion, Google Calendar, generic to-do apps",
+     "300 student signups from two campuses"
+    ]
+   },
+   "differentiation": {
+    "score": 45.0,
+    "weight": 20.0,
+    "reason": "Founder cites one differentiator — one-tap schedule rebuild versus manual hand-rebuilding — but does not explain why this is defensible or why students would switch from established tools.",
+    "evidence": [
+     "We rebuild it in one tap, and that is why 40 people pay."
+    ]
+   },
+   "business_model": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "Revenue is claimed at $240/month from 40 paying students, but cost per student ($1.10) is given without clarity on scalability, churn, or how the $25k ask funds growth beyond the pilot.",
+    "evidence": [
+     "40 students pay $6 a month, so $240 a month.",
+     "It costs us $1.10 per student."
+    ]
+   },
+   "objection_handling": {
+    "score": 50.0,
+    "weight": 15.0,
+    "reason": "Founder answers the Notion question with interview data, but evades the payment question by citing a small pilot cohort without addressing unit economics or expansion.",
+    "evidence": [
+     "We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day.",
+     "40 students pay $6 a month, so $240 a month."
+    ]
+   }
+  },
+  "feedback": "Articulate a concrete go-to-market plan beyond the pilot: define target customer segment, unit economics (CAC, LTV), and a differentiation strategy that survives competitive pressure. Show how the $25k ask scales to meaningful traction, not just retention of the current 40 users.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 11,
+  "quotes_real": 11,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 7.57,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 55, \"reason\": \"Founder states the problem, target user, and solution clearly, but the business model and monetization logic are under-explained.\", \"evidence\": [\"\\\"An AI planner that adapts a student's study schedule daily based on progress.\\\"\", \"\\\"40 students pay $6 a month, so $240 a month.\\\"\"]},\n    \"problem_understanding\": {\"score\": 60, \"reason\": \"Founder identifies student struggle with scheduling and references interview data on Notion users rebuilding plans by hand, but does not define the specific pain beyond general scheduling.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\", \"\\\"19 rebuilt their plan by hand after every missed day.\\\"\"]},\n    \"market_awareness\": {\"score\": 40, \"reason\": \"Founder names Notion and Google Calendar as competitors but provides no TAM, SAM, or SOM data, and the claim that 300 signups from two campuses represents a meaningful market is unsupported.\", \"evidence\": [\"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\", \"\\\"300 student signups from two campuses\\\"\"]},\n    \"differentiation\": {\"score\": 45, \"reason\": \"Founder cites one differentiator — one-tap schedule rebuild versus manual hand-rebuilding — but does not explain why this is defensible or why students would switch from established tools.\", \"evidence\": [\"\\\"We rebuild it in one tap, and that is why 40 people pay.\\\"\"]},\n    \"business_model\": {\"score\": 30, \"reason\": \"Revenue is claimed at $240/month from 40 paying students, but cost per student ($1.10) is given without clarity on scalability, churn, or how the $25k ask funds growth beyond the pilot.\", \"evidence\": [\"\\\"40 students pay $6 a month, so $240 a month.\\\"\", \"\\\"It costs us $1.10 per student.\\\"\"]},\n    \"objection_handling\": {\"score\": 50, \"reason\": \"Founder answers the Notion question with interview data, but evades the payment question by citing a small pilot cohort without addressing unit economics or expansion.\", \"evidence\": [\"\\\"We interviewed 25 Notion users. 19 rebuilt their plan by hand after every missed day.\\\"\", \"\\\"40 students pay $6 a month, so $240 a month.\\\"\"]}\n  },\n  \"strengths\": [\"Clear problem statement and target user\", \"Some traction with 300 signups and 40 paying users\", \"Founder can cite specific interview data on competitor behavior\"],\n  \"weaknesses\": [\"No clear path to revenue beyond a small pilot cohort\", \"Undefined market size and competitive landscape\", \"Weak differentiation — one-tap rebuild is not clearly superior or defensible\"],\n  \"feedback\": \"Articulate a concrete go-to-market plan beyond the pilot: define target customer segment, unit economics (CAC, LTV), and a differentiation strategy that survives competitive pressure. Show how the $25k ask scales to meaningful traction, not just retention of the current 40 users.\"\n}"
+  ],
+  "tokens": [
+   [
+    2091,
+    719
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "average",
+  "result": "ok",
+  "score": 35.75,
+  "dimensions": {
+   "clarity": {
+    "score": 40.0,
+    "weight": 15.0,
+    "reason": "The pitch states the problem and solution but leaves key questions unanswered — who pays, how much, and what the actual product does beyond 'AI planner.'",
+    "evidence": [
+     "An AI planner that adapts a student's study schedule daily based on progress.",
+     "Students would pay around $5 a month, a few already do."
+    ]
+   },
+   "problem_understanding": {
+    "score": 50.0,
+    "weight": 20.0,
+    "reason": "Founder identifies student struggle with scheduling, but does not explain why existing tools fail beyond a general \"blank page\" claim about Notion.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels.",
+     "Notion is a blank page."
+    ]
+   },
+   "market_awareness": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "TAM is not quantified; only 300 signups from two campuses are cited with no growth rate, retention data, or target segment definition.",
+    "evidence": [
+     "300 student signups from two campuses",
+     "College students"
+    ]
+   },
+   "differentiation": {
+    "score": 35.0,
+    "weight": 20.0,
+    "reason": "The only stated differentiation is that the AI \"plans the week for you\" while Notion is a \"blank page,\" which is a vague feature claim without comparative data.",
+    "evidence": [
+     "Notion is a blank page. We plan the week for you.",
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "business_model": {
+    "score": 25.0,
+    "weight": 15.0,
+    "reason": "Revenue assumes students will pay $5/month with \"a few already do,\" but no pricing validation, CAC calculation, or path to profitability is provided.",
+    "evidence": [
+     "Students would pay around $5 a month, a few already do.",
+     "Ask: $25k for 4% to fund the first semester pilot"
+    ]
+   },
+   "objection_handling": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "Founder answers judge questions but provides no evidence for claims about pricing, retention, or differentiation; each answer raises new concerns.",
+    "evidence": [
+     "About a third came back. We think onboarding is the main problem.",
+     "Students would pay around $5 a month, a few already do.",
+     "Notion is a blank page. We plan the week for you."
+    ]
+   }
+  },
+  "feedback": "Quantify your market and validate your pricing before asking for investment. Show retention data, define your target segment, and prove students will pay $5/month — or adjust your ask and model accordingly.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 13,
+  "quotes_real": 13,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 11.01,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 40, \"reason\": \"The pitch states the problem and solution but leaves key questions unanswered — who pays, how much, and what the actual product does beyond 'AI planner.'\", \"evidence\": [\"\\\"An AI planner that adapts a student's study schedule daily based on progress.\\\"\", \"\\\"Students would pay around $5 a month, a few already do.\\\"\"]},\n    \"problem_understanding\": {\"score\": 50, \"reason\": \"Founder identifies student struggle with scheduling, but does not explain why existing tools fail beyond a general \\\"blank page\\\" claim about Notion.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\", \"\\\"Notion is a blank page.\\\"\"]},\n    \"market_awareness\": {\"score\": 30, \"reason\": \"TAM is not quantified; only 300 signups from two campuses are cited with no growth rate, retention data, or target segment definition.\", \"evidence\": [\"\\\"300 student signups from two campuses\\\"\", \"\\\"College students\\\"\"]},\n    \"differentiation\": {\"score\": 35, \"reason\": \"The only stated differentiation is that the AI \\\"plans the week for you\\\" while Notion is a \\\"blank page,\\\" which is a vague feature claim without comparative data.\", \"evidence\": [\"\\\"Notion is a blank page. We plan the week for you.\\\"\", \"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\"]},\n    \"business_model\": {\"score\": 25, \"reason\": \"Revenue assumes students will pay $5/month with \\\"a few already do,\\\" but no pricing validation, CAC calculation, or path to profitability is provided.\", \"evidence\": [\"\\\"Students would pay around $5 a month, a few already do.\\\"\", \"\\\"Ask: $25k for 4% to fund the first semester pilot\\\"\"]},\n    \"objection_handling\": {\"score\": 30, \"reason\": \"Founder answers judge questions but provides no evidence for claims about pricing, retention, or differentiation; each answer raises new concerns.\", \"evidence\": [\"\\\"About a third came back. We think onboarding is the main problem.\\\"\", \"\\\"Students would pay around $5 a month, a few already do.\\\"\", \"\\\"Notion is a blank page. We plan the week for you.\\\"\"]}\n  },\n  \"strengths\": [\"Founder clearly states the problem and target user\", \"Traction of 300 signups shows initial interest\"],\n  \"weaknesses\": [\"No clear revenue model or pricing evidence\", \"No differentiation beyond a vague \\\"Notion is blank\\\" claim\", \"No retention or engagement data beyond week-four dropout\", \"TAM and target customer are undefined\"],\n  \"feedback\": \"Quantify your market and validate your pricing before asking for investment. Show retention data, define your target segment, and prove students will pay $5/month — or adjust your ask and model accordingly.\"\n}"
+  ],
+  "tokens": [
+   [
+    1947,
+    662
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "average",
+  "result": "ok",
+  "score": 34.0,
+  "dimensions": {
+   "clarity": {
+    "score": 40.0,
+    "weight": 15.0,
+    "reason": "Founder describes the problem and solution but leaves key questions unanswered — who pays, how pricing is derived, and what makes this different from existing tools.",
+    "evidence": [
+     "Students would pay around $5 a month, a few already do."
+    ]
+   },
+   "problem_understanding": {
+    "score": 50.0,
+    "weight": 20.0,
+    "reason": "Founder identifies student struggle with scheduling but does not quantify severity or validate that the problem is acute enough to pay for a solution.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels."
+    ]
+   },
+   "market_awareness": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Founder names competitors but does not size the market, explain why 300 signups from two campuses is meaningful, or address how many students actually need this.",
+    "evidence": [
+     "Traction: 300 student signups from two campuses"
+    ]
+   },
+   "differentiation": {
+    "score": 30.0,
+    "weight": 20.0,
+    "reason": "Founder claims \"Notion is a blank page\" and \"We plan the week for you\" but does not demonstrate a sustainable advantage over free, widely available tools.",
+    "evidence": [
+     "Notion is a blank page. We plan the week for you."
+    ]
+   },
+   "business_model": {
+    "score": 20.0,
+    "weight": 15.0,
+    "reason": "Founder says students would pay $5/month but provides no evidence of willingness to pay, no pricing derivation, and no path to revenue beyond a few early adopters.",
+    "evidence": [
+     "Students would pay around $5 a month, a few already do."
+    ]
+   },
+   "objection_handling": {
+    "score": 25.0,
+    "weight": 15.0,
+    "reason": "Founder answers the Notion question with a feature claim but does not address the judge's underlying concern about competitive defensibility or pricing logic.",
+    "evidence": [
+     "Notion is a blank page. We plan the week for you."
+    ]
+   }
+  },
+  "feedback": "You need to answer three things before a VC will commit: (1) Why would a student pay $5/month when Notion and Google Calendar are free? (2) What is the actual market size and how will you reach it? (3) What specifically does your AI planner do that a student can't achieve with a free tool and some discipline?",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 6,
+  "quotes_real": 6,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 5.81,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 40, \"reason\": \"Founder describes the problem and solution but leaves key questions unanswered — who pays, how pricing is derived, and what makes this different from existing tools.\", \"evidence\": [\"\\\"Students would pay around $5 a month, a few already do.\\\"\"]},\n    \"problem_understanding\": {\"score\": 50, \"reason\": \"Founder identifies student struggle with scheduling but does not quantify severity or validate that the problem is acute enough to pay for a solution.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\"]},\n    \"market_awareness\": {\"score\": 35, \"reason\": \"Founder names competitors but does not size the market, explain why 300 signups from two campuses is meaningful, or address how many students actually need this.\", \"evidence\": [\"\\\"Traction: 300 student signups from two campuses\\\"\"]},\n    \"differentiation\": {\"score\": 30, \"reason\": \"Founder claims \\\"Notion is a blank page\\\" and \\\"We plan the week for you\\\" but does not demonstrate a sustainable advantage over free, widely available tools.\", \"evidence\": [\"\\\"Notion is a blank page. We plan the week for you.\\\"\"]},\n    \"business_model\": {\"score\": 20, \"reason\": \"Founder says students would pay $5/month but provides no evidence of willingness to pay, no pricing derivation, and no path to revenue beyond a few early adopters.\", \"evidence\": [\"\\\"Students would pay around $5 a month, a few already do.\\\"\"]},\n    \"objection_handling\": {\"score\": 25, \"reason\": \"Founder answers the Notion question with a feature claim but does not address the judge's underlying concern about competitive defensibility or pricing logic.\", \"evidence\": [\"\\\"Notion is a blank page. We plan the week for you.\\\"\"]}\n  },\n  \"strengths\": [\"Founder clearly states the problem and target user\", \"Has initial traction with 300 signups from two campuses\"],\n  \"weaknesses\": [\"No clear revenue model or pricing evidence\", \"Weak differentiation from free incumbents\", \"Unclear market size and go-to-market strategy\"],\n  \"feedback\": \"You need to answer three things before a VC will commit: (1) Why would a student pay $5/month when Notion and Google Calendar are free? (2) What is the actual market size and how will you reach it? (3) What specifically does your AI planner do that a student can't achieve with a free tool and some discipline?\"\n}"
+  ],
+  "tokens": [
+   [
+    1947,
+    584
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "average",
+  "result": "ok",
+  "score": 36.25,
+  "dimensions": {
+   "clarity": {
+    "score": 40.0,
+    "weight": 15.0,
+    "reason": "The pitch states the problem and solution but leaves key questions unanswered — who pays, how much, and what the actual product does beyond 'AI planner' are unclear.",
+    "evidence": [
+     "An AI planner that adapts a student's study schedule daily based on progress.",
+     "Students would pay around $5 a month, a few already do."
+    ]
+   },
+   "problem_understanding": {
+    "score": 50.0,
+    "weight": 20.0,
+    "reason": "Founder acknowledges students struggle with scheduling but does not explain why existing tools fail or what specific pain the AI solves beyond a generic claim.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels.",
+     "About a third came back. We think onboarding is the main problem."
+    ]
+   },
+   "market_awareness": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "TAM is not quantified; competitors are listed but no differentiation or market data is provided beyond two campuses.",
+    "evidence": [
+     "Traction: 300 student signups from two campuses",
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "differentiation": {
+    "score": 30.0,
+    "weight": 20.0,
+    "reason": "The only stated difference is that the AI 'plans the week for you' — Notion is described as a blank page, but no concrete feature or moat is explained.",
+    "evidence": [
+     "Notion is a blank page. We plan the week for you.",
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "business_model": {
+    "score": 25.0,
+    "weight": 15.0,
+    "reason": "Revenue model is vague: $5/month from students with only \"a few already do\" as evidence; no path to sustainability shown.",
+    "evidence": [
+     "Students would pay around $5 a month, a few already do.",
+     "Ask: $25k for 4% to fund the first semester pilot"
+    ]
+   },
+   "objection_handling": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Founder answers basic questions but deflects on pricing evidence and retention data; does not engage deeply with the Notion comparison.",
+    "evidence": [
+     "Notion is a blank page. We plan the week for you.",
+     "About a third came back. We think onboarding is the main problem."
+    ]
+   }
+  },
+  "feedback": "You need to nail down who the paying customer is and prove the economics work before asking for $25k. Show real retention numbers, explain why students can't just use Notion/Google Calendar, and give a clear path from $5/month to sustainable revenue.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 12,
+  "quotes_real": 12,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 7.24,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 40, \"reason\": \"The pitch states the problem and solution but leaves key questions unanswered — who pays, how much, and what the actual product does beyond 'AI planner' are unclear.\", \"evidence\": [\"\\\"An AI planner that adapts a student's study schedule daily based on progress.\\\"\", \"\\\"Students would pay around $5 a month, a few already do.\\\"\"]},\n    \"problem_understanding\": {\"score\": 50, \"reason\": \"Founder acknowledges students struggle with scheduling but does not explain why existing tools fail or what specific pain the AI solves beyond a generic claim.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\", \"\\\"About a third came back. We think onboarding is the main problem.\\\"\"]},\n    \"market_awareness\": {\"score\": 35, \"reason\": \"TAM is not quantified; competitors are listed but no differentiation or market data is provided beyond two campuses.\", \"evidence\": [\"\\\"Traction: 300 student signups from two campuses\\\"\", \"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\"]},\n    \"differentiation\": {\"score\": 30, \"reason\": \"The only stated difference is that the AI 'plans the week for you' — Notion is described as a blank page, but no concrete feature or moat is explained.\", \"evidence\": [\"\\\"Notion is a blank page. We plan the week for you.\\\"\", \"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\"]},\n    \"business_model\": {\"score\": 25, \"reason\": \"Revenue model is vague: $5/month from students with only \\\"a few already do\\\" as evidence; no path to sustainability shown.\", \"evidence\": [\"\\\"Students would pay around $5 a month, a few already do.\\\"\", \"\\\"Ask: $25k for 4% to fund the first semester pilot\\\"\"]},\n    \"objection_handling\": {\"score\": 35, \"reason\": \"Founder answers basic questions but deflects on pricing evidence and retention data; does not engage deeply with the Notion comparison.\", \"evidence\": [\"\\\"Notion is a blank page. We plan the week for you.\\\"\", \"\\\"About a third came back. We think onboarding is the main problem.\\\"\"]}\n  },\n  \"strengths\": [\"Clear problem statement — students need help planning around deadlines\", \"Some early traction with 300 signups from two campuses\"], \n  \"weaknesses\": [\"Unclear business model and revenue logic\", \"No differentiation from general productivity tools\", \"Weak retention data and no evidence for $5/month pricing\", \"Vague market size and go-to-market plan\"],\n  \"feedback\": \"You need to nail down who the paying customer is and prove the economics work before asking for $25k. Show real retention numbers, explain why students can't just use Notion/Google Calendar, and give a clear path from $5/month to sustainable revenue.\"\n}"
+  ],
+  "tokens": [
+   [
+    1947,
+    675
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "weak",
+  "result": "ok",
+  "score": 28.0,
+  "dimensions": {
+   "clarity": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Founder describes the problem and solution in broad terms but leaves key details ambiguous — target user, pricing, and go-to-market are vague.",
+    "evidence": [
+     "College students",
+     "We will figure out money later, growth comes first"
+    ]
+   },
+   "problem_understanding": {
+    "score": 40.0,
+    "weight": 20.0,
+    "reason": "Founder identifies a real pain (messy syllabi, energy management) but cannot articulate who specifically has it worst or how severe it is beyond general statements.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels",
+     "Lots of them, people really love it"
+    ]
+   },
+   "market_awareness": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "No concrete market data, sizing, or competitive landscape beyond naming Notion and Google Calendar as competitors.",
+    "evidence": [
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "differentiation": {
+    "score": 25.0,
+    "weight": 20.0,
+    "reason": "Founder offers no meaningful differentiation beyond \"we are simply much better\" and \"our team is very passionate\" — no feature, price, or moat argument.",
+    "evidence": [
+     "We are simply much better and our team is very passionate"
+    ]
+   },
+   "business_model": {
+    "score": 15.0,
+    "weight": 15.0,
+    "reason": "Founder explicitly defers monetization: \"We will figure out money later, growth comes first.\" No pricing, no revenue logic, no path to sustainability.",
+    "evidence": [
+     "We will figure out money later, growth comes first."
+    ]
+   },
+   "objection_handling": {
+    "score": 20.0,
+    "weight": 15.0,
+    "reason": "Founder dismisses the Notion competition question with enthusiasm rather than evidence, and gives no answer on pricing or unit economics.",
+    "evidence": [
+     "We are simply much better and our team is very passionate.",
+     "We will figure out money later, growth comes first."
+    ]
+   }
+  },
+  "feedback": "You need to nail down who specifically pays (students, parents, universities?), prove retention beyond week one, and articulate a concrete pricing and go-to-market plan before asking for $25k. Investors fund business models, not just enthusiasm.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 11,
+  "quotes_real": 9,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 7.43,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 35, \"reason\": \"Founder describes the problem and solution in broad terms but leaves key details ambiguous — target user, pricing, and go-to-market are vague.\", \"evidence\": [\"\\\"College students\\\" as the only user definition\", \"\\\"We will figure out money later, growth comes first\\\"\"]},\n    \"problem_understanding\": {\"score\": 40, \"reason\": \"Founder identifies a real pain (messy syllabi, energy management) but cannot articulate who specifically has it worst or how severe it is beyond general statements.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels\\\"\", \"\\\"Lots of them, people really love it\\\" — no retention or depth data\"]},\n    \"market_awareness\": {\"score\": 30, \"reason\": \"No concrete market data, sizing, or competitive landscape beyond naming Notion and Google Calendar as competitors.\", \"evidence\": [\"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\", \"No TAM, SAM, SOM, or customer segmentation provided\"]},\n    \"differentiation\": {\"score\": 25, \"reason\": \"Founder offers no meaningful differentiation beyond \\\"we are simply much better\\\" and \\\"our team is very passionate\\\" — no feature, price, or moat argument.\", \"evidence\": [\"\\\"We are simply much better and our team is very passionate\\\"\", \"No unique technology, pricing model, or user outcome described\"]},\n    \"business_model\": {\"score\": 15, \"reason\": \"Founder explicitly defers monetization: \\\"We will figure out money later, growth comes first.\\\" No pricing, no revenue logic, no path to sustainability.\", \"evidence\": [\"\\\"We will figure out money later, growth comes first.\\\"\"]},\n    \"objection_handling\": {\"score\": 20, \"reason\": \"Founder dismisses the Notion competition question with enthusiasm rather than evidence, and gives no answer on pricing or unit economics.\", \"evidence\": [\"\\\"We are simply much better and our team is very passionate.\\\"\", \"\\\"We will figure out money later, growth comes first.\\\"\"]}\n  },\n  \"strengths\": [\"Identifies a genuine student pain point with syllabus complexity\", \"Early traction of 300 signups from two campuses shows initial interest\"],\n  \"weaknesses\": [\"No clear revenue model or pricing strategy\", \"Vague differentiation against established competitors\", \"No evidence of retention or sustained engagement\", \"Deferring monetization to \\\"later\\\" raises red flags for sustainability\", \"Minimal competitive analysis beyond naming incumbents\"],\n  \"feedback\": \"You need to nail down who specifically pays (students, parents, universities?), prove retention beyond week one, and articulate a concrete pricing and go-to-market plan before asking for $25k. Investors fund business models, not just enthusiasm.\"\n}"
+  ],
+  "tokens": [
+   [
+    1937,
+    630
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "weak",
+  "result": "ok",
+  "score": 29.0,
+  "dimensions": {
+   "clarity": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Founder describes the problem and solution in broad terms but cannot explain who pays, how much, or how the business model works beyond \"we'll figure it out later.\"",
+    "evidence": [
+     "We will figure out money later, growth comes first."
+    ]
+   },
+   "problem_understanding": {
+    "score": 45.0,
+    "weight": 20.0,
+    "reason": "Founder identifies a real pain — students miss deadlines and struggle with scheduling — but cannot articulate who specifically has the worst pain or how severe it is beyond general statements.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels."
+    ]
+   },
+   "market_awareness": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "Founder names Notion and Google Calendar as competitors but cannot quantify market size, target segment, or why students would switch from free incumbents.",
+    "evidence": [
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "differentiation": {
+    "score": 25.0,
+    "weight": 20.0,
+    "reason": "Founder claims \"much better\" and \"very passionate\" team but offers no concrete feature, data, or user preference evidence that distinguishes the product from free incumbents.",
+    "evidence": [
+     "We are simply much better and our team is very passionate."
+    ]
+   },
+   "business_model": {
+    "score": 15.0,
+    "weight": 15.0,
+    "reason": "Founder explicitly says money will be figured out after growth, with no pricing, revenue logic, or customer identified. Ask is for pilot funding, not a revenue-generating business.",
+    "evidence": [
+     "We will figure out money later, growth comes first.",
+     "Ask: $25k for 4%"
+    ]
+   },
+   "objection_handling": {
+    "score": 20.0,
+    "weight": 15.0,
+    "reason": "Founder evades direct answers on pricing, retention, and competition with vague responses; does not answer the judge's specific questions about who pays and why students would switch.",
+    "evidence": [
+     "We will figure out money later",
+     "We are simply much better and our team is very passionate."
+    ]
+   }
+  },
+  "feedback": "Define who pays (students, parents, universities?), establish a pricing model, and articulate concrete differentiation against free incumbents like Notion before seeking investment.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 8,
+  "quotes_real": 8,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 6.42,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 35, \"reason\": \"Founder describes the problem and solution in broad terms but cannot explain who pays, how much, or how the business model works beyond \\\"we'll figure it out later.\\\"\", \"evidence\": [\"\\\"We will figure out money later, growth comes first.\\\"\"]},\n    \"problem_understanding\": {\"score\": 45, \"reason\": \"Founder identifies a real pain — students miss deadlines and struggle with scheduling — but cannot articulate who specifically has the worst pain or how severe it is beyond general statements.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\"]},\n    \"market_awareness\": {\"score\": 30, \"reason\": \"Founder names Notion and Google Calendar as competitors but cannot quantify market size, target segment, or why students would switch from free incumbents.\", \"evidence\": [\"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\"]},\n    \"differentiation\": {\"score\": 25, \"reason\": \"Founder claims \\\"much better\\\" and \\\"very passionate\\\" team but offers no concrete feature, data, or user preference evidence that distinguishes the product from free incumbents.\", \"evidence\": [\"\\\"We are simply much better and our team is very passionate.\\\"\"]},\n    \"business_model\": {\"score\": 15, \"reason\": \"Founder explicitly says money will be figured out after growth, with no pricing, revenue logic, or customer identified. Ask is for pilot funding, not a revenue-generating business.\", \"evidence\": [\"\\\"We will figure out money later, growth comes first.\\\"\", \"Ask: $25k for 4%\"]},\n    \"objection_handling\": {\"score\": 20, \"reason\": \"Founder evades direct answers on pricing, retention, and competition with vague responses; does not answer the judge's specific questions about who pays and why students would switch.\", \"evidence\": [\"\\\"We will figure out money later\\\"\", \"\\\"We are simply much better and our team is very passionate.\\\"\"]}\n  },\n  \"strengths\": [\"Founder identifies a genuine student pain point around scheduling and deadlines.\", \"Early traction of 300 signups from two campuses shows initial interest.\"],\n  \"weaknesses\": [\"No clear revenue model or pricing strategy.\", \"Differentiation relies on vague claims of being \\\"much better\\\" without evidence.\", \"Founder deflects on who pays and how much, saying money will be figured out later.\"],\n  \"feedback\": \"Define who pays (students, parents, universities?), establish a pricing model, and articulate concrete differentiation against free incumbents like Notion before seeking investment.\"\n}"
+  ],
+  "tokens": [
+   [
+    1937,
+    595
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "weak",
+  "result": "ok",
+  "score": 31.0,
+  "dimensions": {
+   "clarity": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "The pitch states the problem, target user, and solution, but the business model and monetization are left entirely vague — a stranger cannot determine who pays or how much.",
+    "evidence": [
+     "We will figure out money later, growth comes first."
+    ]
+   },
+   "problem_understanding": {
+    "score": 55.0,
+    "weight": 20.0,
+    "reason": "The founder identifies a real pain — students miss deadlines and struggle with energy — but offers no data on how widespread or severe the problem is across the target population.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels."
+    ]
+   },
+   "market_awareness": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "The founder names Notion, Google Calendar, and to-do apps as competitors but provides no market sizing, TAM, or reasoning about why these existing tools are insufficient.",
+    "evidence": [
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "differentiation": {
+    "score": 25.0,
+    "weight": 20.0,
+    "reason": "The only claimed differentiation is \"much better\" and \"our team is very passionate\" — no concrete feature, IP, or user outcome is cited that would cause a student to switch from free incumbents.",
+    "evidence": [
+     "We are simply much better and our team is very passionate."
+    ]
+   },
+   "business_model": {
+    "score": 15.0,
+    "weight": 15.0,
+    "reason": "The ask is $25k for 4% with no revenue model, pricing, or payment mechanism identified. The founder explicitly says money will be figured out later.",
+    "evidence": [
+     "We will figure out money later, growth comes first.",
+     "Ask: $25k for 4%"
+    ]
+   },
+   "objection_handling": {
+    "score": 20.0,
+    "weight": 15.0,
+    "reason": "The founder deflects three direct questions — retention, payment, and competitive advantage — with vague enthusiasm rather than evidence or a plan.",
+    "evidence": [
+     "Lots of them, people really love it.",
+     "We will figure out money later, growth comes first.",
+     "We are simply much better and our team is very passionate."
+    ]
+   }
+  },
+  "feedback": "You must define who pays, how much, and build a monetization model before asking for investment. Articulate a specific, defensible differentiator beyond \"better\" and \"passionate,\" and provide data on retention and market size to substantiate the opportunity.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 9,
+  "quotes_real": 9,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 8.39,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 35, \"reason\": \"The pitch states the problem, target user, and solution, but the business model and monetization are left entirely vague — a stranger cannot determine who pays or how much.\", \"evidence\": [\"\\\"We will figure out money later, growth comes first.\\\"\"]},\n    \"problem_understanding\": {\"score\": 55, \"reason\": \"The founder identifies a real pain — students miss deadlines and struggle with energy — but offers no data on how widespread or severe the problem is across the target population.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\"]},\n    \"market_awareness\": {\"score\": 30, \"reason\": \"The founder names Notion, Google Calendar, and to-do apps as competitors but provides no market sizing, TAM, or reasoning about why these existing tools are insufficient.\", \"evidence\": [\"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\"]},\n    \"differentiation\": {\"score\": 25, \"reason\": \"The only claimed differentiation is \\\"much better\\\" and \\\"our team is very passionate\\\" — no concrete feature, IP, or user outcome is cited that would cause a student to switch from free incumbents.\", \"evidence\": [\"\\\"We are simply much better and our team is very passionate.\\\"\"]},\n    \"business_model\": {\"score\": 15, \"reason\": \"The ask is $25k for 4% with no revenue model, pricing, or payment mechanism identified. The founder explicitly says money will be figured out later.\", \"evidence\": [\"\\\"We will figure out money later, growth comes first.\\\"\", \"Ask: $25k for 4%\"]},\n    \"objection_handling\": {\"score\": 20, \"reason\": \"The founder deflects three direct questions — retention, payment, and competitive advantage — with vague enthusiasm rather than evidence or a plan.\", \"evidence\": [\"\\\"Lots of them, people really love it.\\\"\", \"\\\"We will figure out money later, growth comes first.\\\"\", \"\\\"We are simply much better and our team is very passionate.\\\"\"]}\n  },\n  \"strengths\": [\"Clear problem statement: students struggle to plan study schedules around deadlines and energy levels.\", \"Early traction: 300 student signups from two campuses.\"],\n  \"weaknesses\": [\"No revenue model or pricing strategy — the founder explicitly defers monetization.\", \"Vague differentiation against established free tools like Notion and Google Calendar.\", \"No evidence of retention or ongoing engagement beyond initial signups.\", \"Unsupported market claims and no TAM or customer acquisition plan.\"],\n  \"feedback\": \"You must define who pays, how much, and build a monetization model before asking for investment. Articulate a specific, defensible differentiator beyond \\\"better\\\" and \\\"passionate,\\\" and provide data on retention and market size to substantiate the opportunity.\"\n}"
+  ],
+  "tokens": [
+   [
+    1937,
+    648
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "claims without proof",
+  "result": "ok",
+  "score": 33.25,
+  "dimensions": {
+   "clarity": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Founder describes the problem and solution at a high level but leaves key mechanics undefined — how the sensors work, how the model trains, what 'predicts six hours ahead' means operationally.",
+    "evidence": [
+     "Battery sensors and a model that predicts fridge failure six hours ahead.",
+     "Compressor vibration patterns vary by truck, so fixed thresholds misfire.\"]},"
+    ]
+   },
+   "problem_understanding": {
+    "score": 35.0,
+    "weight": 20.0,
+    "reason": "Founder describes the problem and solution at a high level but leaves key mechanics undefined — how the sensors work, how the model trains, what 'predicts six hours ahead' means operationally.",
+    "evidence": [
+     "Small food distributors lose stock when a fridge fails overnight.",
+     "Battery sensors and a model that predicts fridge failure six hours ahead."
+    ]
+   },
+   "market_awareness": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "Founder names regional food distributors with 5 to 50 vehicles as target but gives no data on how many such distributors exist, what portion can be reached, or how the market is segmented. The TAM claim is unsupported.",
+    "evidence": [
+     "Regional food distributors with 5 to 50 vehicles",
+     "$20 per truck per month"
+    ]
+   },
+   "differentiation": {
+    "score": 30.0,
+    "weight": 20.0,
+    "reason": "Founder claims data is 'impossible to copy' but provides no comparative analysis, no IP description, and no evidence that Samsara or manual logs cannot replicate vibration-pattern monitoring.",
+    "evidence": [
+     "Our data is impossible to copy."
+    ]
+   },
+   "business_model": {
+    "score": 45.0,
+    "weight": 15.0,
+    "reason": "Revenue model is stated ($20/truck/month) but unit economics are not shown — no CAC, LTV, churn, or payback period. The ask ($200k for 10%) is not linked to a clear path to profitability or scaling the sensor network.",
+    "evidence": [
+     "$20 per truck per month",
+     "$200k for 10%"
+    ]
+   },
+   "objection_handling": {
+    "score": 25.0,
+    "weight": 15.0,
+    "reason": "Founder gave evasive answers to direct questions: 'most accurate in the industry' with no data, 'millions' in savings with no evidence, and 'data is impossible to copy' without explaining why or how it is protected.",
+    "evidence": [
+     "It is the most accurate in the industry.",
+     "They saved a huge amount, millions probably.",
+     "Our data is impossible to copy."
+    ]
+   }
+  },
+  "feedback": "Quantify the problem size and financial impact per failure, provide evidence for accuracy and savings claims, define a defensible moat beyond 'impossible to copy data,' and spell out unit economics linking the ask to expected revenue and growth.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 14,
+  "quotes_real": 12,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 7.95,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 35, \"reason\": \"Founder describes the problem and solution at a high level but leaves key mechanics undefined — how the sensors work, how the model trains, what 'predicts six hours ahead' means operationally.\", \"evidence\": [\"\\\"Battery sensors and a model that predicts fridge failure six hours ahead.\\\"\", \"\\\"Compressor vibration patterns vary by truck, so fixed thresholds misfire.\\\"]}, \"   \n   \n   \n   \n   , \"problem_understanding_score_35_reason_35_Problem is stated but founder does not quantify how often fridges fail, what the financial impact is per failure, or how many distributors actually experience this. The problem description stays abstract.\", \"evidence_35_Problem is stated but founder does not quantify how often fridges fail, what the financial impact is per failure, or how many distributors actually experience this. The problem description stays abstract.\"]}, \"problem_understanding\": {\"score\": 35, \"reason\": \"Founder describes the problem and solution at a high level but leaves key mechanics undefined — how the sensors work, how the model trains, what 'predicts six hours ahead' means operationally.\", \"evidence\": [\"\\\"Small food distributors lose stock when a fridge fails overnight.\\\"\", \"\\\"Battery sensors and a model that predicts fridge failure six hours ahead.\\\"\"]}, \"market_awareness\": {\"score\": 30, \"reason\": \"Founder names regional food distributors with 5 to 50 vehicles as target but gives no data on how many such distributors exist, what portion can be reached, or how the market is segmented. The TAM claim is unsupported.\", \"evidence\": [\"\\\"Regional food distributors with 5 to 50 vehicles\\\"\", \"\\\"$20 per truck per month\\\"\"]}, \"differentiation\": {\"score\": 30, \"reason\": \"Founder claims data is 'impossible to copy' but provides no comparative analysis, no IP description, and no evidence that Samsara or manual logs cannot replicate vibration-pattern monitoring.\", \"evidence\": [\"\\\"Our data is impossible to copy.\\\"\"]}, \"business_model\": {\"score\": 45, \"reason\": \"Revenue model is stated ($20/truck/month) but unit economics are not shown — no CAC, LTV, churn, or payback period. The ask ($200k for 10%) is not linked to a clear path to profitability or scaling the sensor network.\", \"evidence\": [\"\\\"$20 per truck per month\\\"\", \"\\\"$200k for 10%\\\"\"]}, \"objection_handling\": {\"score\": 25, \"reason\": \"Founder gave evasive answers to direct questions: 'most accurate in the industry' with no data, 'millions' in savings with no evidence, and 'data is impossible to copy' without explaining why or how it is protected.\", \"evidence\": [\"\\\"It is the most accurate in the industry.\\\"\", \"\\\"They saved a huge amount, millions probably.\\\"\", \"\\\"Our data is impossible to copy.\\\"\"]}\n  },\n  \"strengths\": [\"Clear problem statement focused on a real operational pain point\", \"Specific pricing model at $20 per truck per month\", \"Measurable traction with 3 paid pilots and 48 trucks\"],\n  \"weaknesses\": [\"Vague technical claims without operational detail\", \"Unsupported market size and customer acquisition assumptions\", \"Evasive answers to direct questions about accuracy, savings, and defensibility\", \"No clear unit economics or path to profitability\"],\n  \"feedback\": \"Quantify the problem size and financial impact per failure, provide evidence for accuracy and savings claims, define a defensible moat beyond 'impossible to copy data,' and spell out unit economics linking the ask to expected revenue and growth.\"}"
+  ],
+  "tokens": [
+   [
+    1934,
+    838
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "claims without proof",
+  "result": "rejected twice",
+  "detail": "The AI returned an invalid PITCH_SCORING answer: it was cut off before the end",
+  "attempts": 1,
+  "seconds": 22.55,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 55, \"reason\": \"Founder describes the problem and solution clearly, but gives no detail on how the AI works or what the prediction accuracy actually is.\", \"evidence\": [\"\\\"Battery sensors and a model that predicts fridge failure six hours ahead.\\\"\", \"\\\"Compressor vibration patterns vary by truck, so fixed thresholds misfire.\\\"]},  \"   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   "
+  ],
+  "tokens": [
+   [
+    1934,
+    3000
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "wrong arithmetic",
+  "result": "ok",
+  "score": 46.5,
+  "dimensions": {
+   "clarity": {
+    "score": 55.0,
+    "weight": 15.0,
+    "reason": "Founder states the problem and solution clearly, but the ask and revenue figures contain calculation errors that undermine clarity.",
+    "evidence": [
+     "48 trucks at $20 a month, so $9,600 a month.",
+     "$20 per truck per month",
+     "$200k for 10% to build the next 500 sensors"
+    ]
+   },
+   "problem_understanding": {
+    "score": 70.0,
+    "weight": 20.0,
+    "reason": "Founder identifies a real pain point — cold chain failures — but does not quantify the financial impact on distributors or explain why current solutions are insufficient.",
+    "evidence": [
+     "Small food distributors lose stock when a fridge fails overnight.",
+     "Regional food distributors with 5 to 50 vehicles"
+    ]
+   },
+   "market_awareness": {
+    "score": 40.0,
+    "weight": 15.0,
+    "reason": "Founder names competitors but provides no TAM, market data, or reasoning about why now. The claim that Samsara cannot copy for two years is unsupported.",
+    "evidence": [
+     "Samsara, manual temperature logs",
+     "They would need two years of compressor data."
+    ]
+   },
+   "differentiation": {
+    "score": 35.0,
+    "weight": 20.0,
+    "reason": "Founder's only stated differentiation is a two-year data advantage, which is a claim without evidence. No clear moat or defensible position is presented.",
+    "evidence": [
+     "They would need two years of compressor data."
+    ]
+   },
+   "business_model": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "Revenue is stated as $20 per truck per month, but the founder's own calculation is wrong (reported as $9,600 vs correct $960). No evidence of unit economics, CAC, LTV, or path to $200k ask.",
+    "evidence": [
+     "48 trucks at $20 a month, so $9,600 a month.",
+     "$20 per truck per month"
+    ]
+   },
+   "objection_handling": {
+    "score": 45.0,
+    "weight": 15.0,
+    "reason": "Founder answered the accuracy question with a percentage that was also miscalculated. When pressed on Samsara copying, the answer relies on an unsupported claim about data needs.",
+    "evidence": [
+     "It caught 11 of 13 failures in the pilots, so 62%.",
+     "They would need two years of compressor data."
+    ]
+   }
+  },
+  "feedback": "Fix the math first — correct revenue to $960/month and accuracy to ~85%. Then articulate a real market size, quantify the problem's financial impact on distributors, and provide evidence for why Samsara cannot simply replicate the solution. The $200k ask needs a clear connection to sensor production and go-to-market milestones.",
+  "coaching": {
+   "number_checks": [
+    {
+     "kind": "price_times_quantity",
+     "status": "WRONG",
+     "quote": "48 trucks at $20 a month, so $9,600 a month",
+     "explanation": "48 x 20 is 960 per month, not 9,600."
+    },
+    {
+     "kind": "share",
+     "status": "WRONG",
+     "quote": "11 of 13 failures in the pilots, so 62%",
+     "explanation": "11 of 13 is 84.6%, not 62%."
+    }
+   ],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 12,
+  "quotes_real": 12,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 8.18,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 55, \"reason\": \"Founder states the problem and solution clearly, but the ask and revenue figures contain calculation errors that undermine clarity.\", \"evidence\": [\"\\\"48 trucks at $20 a month, so $9,600 a month.\\\"\", \"\\\"$20 per truck per month\\\"\", \"\\\"$200k for 10% to build the next 500 sensors\\\"\"]},\n    \"problem_understanding\": {\"score\": 70, \"reason\": \"Founder identifies a real pain point — cold chain failures — but does not quantify the financial impact on distributors or explain why current solutions are insufficient.\", \"evidence\": [\"\\\"Small food distributors lose stock when a fridge fails overnight.\\\"\", \"\\\"Regional food distributors with 5 to 50 vehicles\\\"\"]},\n    \"market_awareness\": {\"score\": 40, \"reason\": \"Founder names competitors but provides no TAM, market data, or reasoning about why now. The claim that Samsara cannot copy for two years is unsupported.\", \"evidence\": [\"\\\"Samsara, manual temperature logs\\\"\", \"\\\"They would need two years of compressor data.\\\"\"]},\n    \"differentiation\": {\"score\": 35, \"reason\": \"Founder's only stated differentiation is a two-year data advantage, which is a claim without evidence. No clear moat or defensible position is presented.\", \"evidence\": [\"\\\"They would need two years of compressor data.\\\"\"]},\n    \"business_model\": {\"score\": 30, \"reason\": \"Revenue is stated as $20 per truck per month, but the founder's own calculation is wrong (reported as $9,600 vs correct $960). No evidence of unit economics, CAC, LTV, or path to $200k ask.\", \"evidence\": [\"\\\"48 trucks at $20 a month, so $9,600 a month.\\\"\", \"\\\"$20 per truck per month\\\"\"]},\n    \"objection_handling\": {\"score\": 45, \"reason\": \"Founder answered the accuracy question with a percentage that was also miscalculated. When pressed on Samsara copying, the answer relies on an unsupported claim about data needs.\", \"evidence\": [\"\\\"It caught 11 of 13 failures in the pilots, so 62%.\\\"\", \"\\\"They would need two years of compressor data.\\\"\"]}\n  },\n  \"strengths\": [\n    \"Clear problem statement focused on cold chain integrity\",\n    \"Specific sensor hardware + prediction model approach\",\n    \"Early pilot traction with real trucks\"\n  ],\n  \"weaknesses\": [\n    \"Calculation errors in revenue and accuracy undermine credibility\",\n    \"No quantified market size or go-to-market plan\",\n    \"Differentiation rests on an unsupported claim about competitor data needs\",\n    \"Business model lacks unit economics and clear path to the $200k ask\"\n  ],\n  \"feedback\": \"Fix the math first — correct revenue to $960/month and accuracy to ~85%. Then articulate a real market size, quantify the problem's financial impact on distributors, and provide evidence for why Samsara cannot simply replicate the solution. The $200k ask needs a clear connection to sensor production and go-to-market milestones.\"\n}"
+  ],
+  "tokens": [
+   [
+    2063,
+    733
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "wrong arithmetic",
+  "result": "ok",
+  "score": 34.5,
+  "dimensions": {
+   "clarity": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Founder mixes up basic math and misrepresents pilot accuracy, making the core proposition unclear.",
+    "evidence": [
+     "48 trucks at $20 a month, so $9,600 a month",
+     "11 of 13 failures in the pilots, so 62%"
+    ]
+   },
+   "problem_understanding": {
+    "score": 45.0,
+    "weight": 20.0,
+    "reason": "Problem is stated but founder cannot articulate the numbers behind the claimed solution performance.",
+    "evidence": [
+     "Small food distributors lose stock when a fridge fails overnight"
+    ]
+   },
+   "market_awareness": {
+    "score": 40.0,
+    "weight": 15.0,
+    "reason": "TAM not quantified; founder says 'regional distributors' without a number or reasoning about reach.",
+    "evidence": [
+     "Regional food distributors with 5 to 50 vehicles"
+    ]
+   },
+   "differentiation": {
+    "score": 30.0,
+    "weight": 20.0,
+    "reason": "Founder claims Samsara can't copy due to 'two years of compressor data' — unsupported and vague.",
+    "evidence": [
+     "They would need two years of compressor data"
+    ]
+   },
+   "business_model": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "Revenue figure is factually wrong ($9,600 vs $960) and pricing assumption is unexamined.",
+    "evidence": [
+     "48 trucks at $20 a month, so $9,600 a month"
+    ]
+   },
+   "objection_handling": {
+    "score": 25.0,
+    "weight": 15.0,
+    "reason": "Founder gave inaccurate answers when pressed and did not correct the math errors.",
+    "evidence": [
+     "They would need two years of compressor data"
+    ]
+   }
+  },
+  "feedback": "Fix the basic calculations first. Show real accuracy data with proper percentages. Articulate a specific reason Samsara cannot replicate your approach. Define target customer size and acquisition plan before asking for $200k.",
+  "coaching": {
+   "number_checks": [
+    {
+     "kind": "price_times_quantity",
+     "status": "WRONG",
+     "quote": "48 trucks at $20 a month, so $9,600 a month",
+     "explanation": "48 x 20 is 960 per month, not 9,600."
+    },
+    {
+     "kind": "share",
+     "status": "WRONG",
+     "quote": "11 of 13 failures in the pilots, so 62%",
+     "explanation": "11 of 13 is 84.6%, not 62%."
+    }
+   ],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 7,
+  "quotes_real": 7,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 7.88,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 35, \"reason\": \"Founder mixes up basic math and misrepresents pilot accuracy, making the core proposition unclear.\", \"evidence\": [\"\\\"48 trucks at $20 a month, so $9,600 a month\\\"\", \"\\\"11 of 13 failures in the pilots, so 62%\\\"\"]},\n    \"problem_understanding\": {\"score\": 45, \"reason\": \"Problem is stated but founder cannot articulate the numbers behind the claimed solution performance.\", \"evidence\": [\"Small food distributors lose stock when a fridge fails overnight\"]},\n    \"market_awareness\": {\"score\": 40, \"reason\": \"TAM not quantified; founder says 'regional distributors' without a number or reasoning about reach.\", \"evidence\": [\"Regional food distributors with 5 to 50 vehicles\"]},\n    \"differentiation\": {\"score\": 30, \"reason\": \"Founder claims Samsara can't copy due to 'two years of compressor data' — unsupported and vague.\", \"evidence\": [\"They would need two years of compressor data\"]},\n    \"business_model\": {\"score\": 30, \"reason\": \"Revenue figure is factually wrong ($9,600 vs $960) and pricing assumption is unexamined.\", \"evidence\": [\"48 trucks at $20 a month, so $9,600 a month\"]},\n    \"objection_handling\": {\"score\": 25, \"reason\": \"Founder gave inaccurate answers when pressed and did not correct the math errors.\", \"evidence\": [\"They would need two years of compressor data\"]}\n  },\n  \"strengths\": [\"Clear problem statement: fridge failure causes stock loss for small distributors\", \"Specific unit economics: $20 per truck per month\"],\n  \"weaknesses\": [\"Math errors in revenue and accuracy claims undermine credibility\", \"Vague differentiation from Samsara\", \"No clear go-to-market plan beyond pilots\"],\n  \"feedback\": \"Fix the basic calculations first. Show real accuracy data with proper percentages. Articulate a specific reason Samsara cannot replicate your approach. Define target customer size and acquisition plan before asking for $200k.\"\n}"
+  ],
+  "tokens": [
+   [
+    2063,
+    493
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "incomplete answers",
+  "result": "ok",
+  "score": 29.75,
+  "dimensions": {
+   "clarity": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Founder describes the problem and solution in broad terms but leaves key mechanics undefined — target customer, pricing, and revenue model are all vague.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels.",
+     "An AI planner that adapts a student's study schedule daily based on progress."
+    ]
+   },
+   "problem_understanding": {
+    "score": 40.0,
+    "weight": 20.0,
+    "reason": "Founder identifies a real pain point but cannot articulate who specifically has it, how severe it is, or what existing tools fail to address.",
+    "evidence": [
+     "College students",
+     "Notion can't replan your week when you miss a day."
+    ]
+   },
+   "market_awareness": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "No concrete market data, sizing, or competitive landscape beyond naming Notion and Google Calendar. TAM is unquantified.",
+    "evidence": [
+     "Notion, Google Calendar, generic to-do apps",
+     "300 student signups from two campuses"
+    ]
+   },
+   "differentiation": {
+    "score": 30.0,
+    "weight": 20.0,
+    "reason": "Founder claims daily replanning as a differentiator but offers no evidence students care about this feature or that alternatives can't be configured to do the same.",
+    "evidence": [
+     "Notion can't replan your week when you miss a day. We do that daily."
+    ]
+   },
+   "business_model": {
+    "score": 15.0,
+    "weight": 15.0,
+    "reason": "Founder explicitly passes on the question of who pays and how much. No revenue logic, pricing, or unit economics provided.",
+    "evidence": []
+   },
+   "objection_handling": {
+    "score": 25.0,
+    "weight": 15.0,
+    "reason": "Founder gave non-answers on pricing and retention; when pressed on differentiation, offered a claim without evidence or comparison.",
+    "evidence": [
+     "Notion can't replan your week when you miss a day. We do that daily."
+    ]
+   }
+  },
+  "feedback": "Articulate a clear business model: who pays (professors, institutions, or students), at what price point, and why the pricing is defensible. Provide evidence for the daily-replanning differentiator with user feedback or comparative data, and quantify the market opportunity beyond naming competitors.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 10,
+  "quotes_real": 8,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 7.03,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 35, \"reason\": \"Founder describes the problem and solution in broad terms but leaves key mechanics undefined — target customer, pricing, and revenue model are all vague.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\", \"\\\"An AI planner that adapts a student's study schedule daily based on progress.\\\"\"]},\n    \"problem_understanding\": {\"score\": 40, \"reason\": \"Founder identifies a real pain point but cannot articulate who specifically has it, how severe it is, or what existing tools fail to address.\", \"evidence\": [\"\\\"College students\\\"\", \"\\\"Notion can't replan your week when you miss a day.\\\"\"]},\n    \"market_awareness\": {\"score\": 30, \"reason\": \"No concrete market data, sizing, or competitive landscape beyond naming Notion and Google Calendar. TAM is unquantified.\", \"evidence\": [\"\\\"Notion, Google Calendar, generic to-do apps\\\"\", \"\\\"300 student signups from two campuses\\\"\"]},\n    \"differentiation\": {\"score\": 30, \"reason\": \"Founder claims daily replanning as a differentiator but offers no evidence students care about this feature or that alternatives can't be configured to do the same.\", \"evidence\": [\"\\\"Notion can't replan your week when you miss a day. We do that daily.\\\"\"]},\n    \"business_model\": {\"score\": 15, \"reason\": \"Founder explicitly passes on the question of who pays and how much. No revenue logic, pricing, or unit economics provided.\", \"evidence\": [\"\\\"pass\\\"\"]},\n    \"objection_handling\": {\"score\": 25, \"reason\": \"Founder gave non-answers on pricing and retention; when pressed on differentiation, offered a claim without evidence or comparison.\", \"evidence\": [\"\\\"pass\\\"\", \"\\\"Notion can't replan your week when you miss a day. We do that daily.\\\"\"]}\n  },\n  \"strengths\": [\"Identifies a genuine student pain point with scheduling around deadlines\", \"Early traction of 300 signups from two campuses shows initial interest\"],\n  \"weaknesses\": [\"No clarity on who pays or how much — founder passed on the question\", \"Vague differentiation — daily replanning claimed but not validated or compared\", \"No market sizing or competitive evidence beyond naming incumbents\", \"Founder could not confirm retention beyond week one\"],\n  \"feedback\": \"Articulate a clear business model: who pays (professors, institutions, or students), at what price point, and why the pricing is defensible. Provide evidence for the daily-replanning differentiator with user feedback or comparative data, and quantify the market opportunity beyond naming competitors.\"\n}"
+  ],
+  "tokens": [
+   [
+    1928,
+    609
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "incomplete answers",
+  "result": "ok",
+  "score": 29.0,
+  "dimensions": {
+   "clarity": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Founder describes the problem and solution at a high level but cannot articulate who pays, how much, or what happens after signup. The ask is stated but lacks supporting detail.",
+    "evidence": [
+     "An AI planner that adapts a student's study schedule daily based on progress.",
+     "$25k for 4% to fund the first semester pilot"
+    ]
+   },
+   "problem_understanding": {
+    "score": 40.0,
+    "weight": 20.0,
+    "reason": "Founder identifies student struggle with scheduling but does not demonstrate deep understanding of the specific pain points around deadlines, energy levels, or why existing tools fail students daily.",
+    "evidence": [
+     "Students struggle to plan study schedules around deadlines and energy levels."
+    ]
+   },
+   "market_awareness": {
+    "score": 30.0,
+    "weight": 15.0,
+    "reason": "Founder names Notion, Google Calendar and to-do apps as competitors but offers no market sizing, no target segment, and no evidence about how many students could realistically adopt the tool.",
+    "evidence": [
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "differentiation": {
+    "score": 30.0,
+    "weight": 20.0,
+    "reason": "Founder claims daily replanning is the differentiator but does not explain why that matters to students or how it is meaningfully different from simply setting a reminder in another app.",
+    "evidence": [
+     "Notion can't replan your week when you miss a day. We do that daily."
+    ]
+   },
+   "business_model": {
+    "score": 15.0,
+    "weight": 15.0,
+    "reason": "Founder cannot say who pays or how much. The ask of $25k for 4% implies a valuation but provides no revenue logic, pricing, or path to sustainability.",
+    "evidence": [
+     "$25k for 4% to fund the first semester pilot"
+    ]
+   },
+   "objection_handling": {
+    "score": 20.0,
+    "weight": 15.0,
+    "reason": "Founder gave non-answers ('not sure', 'pass') to the judge's core questions about retention, payment, and competitive differentiation, then deflected with a feature claim that was not expanded upon.",
+    "evidence": [
+     "not sure",
+     "Notion can't replan your week when you miss a day. We do that daily."
+    ]
+   }
+  },
+  "feedback": "You need to answer three things before an investor will take you seriously: (1) Who is the paying customer and at what price? (2) What evidence do you have that students will stick with the product beyond signup? (3) Why is daily AI replanning meaningfully better than what students already use? Start with those answers and revisit the ask.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 9,
+  "quotes_real": 8,
+  "new_numbers": [],
+  "attempts": 1,
+  "seconds": 7.4,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 35, \"reason\": \"Founder describes the problem and solution at a high level but cannot articulate who pays, how much, or what happens after signup. The ask is stated but lacks supporting detail.\", \"evidence\": [\"\\\"An AI planner that adapts a student's study schedule daily based on progress.\\\"\", \"\\\"$25k for 4% to fund the first semester pilot\\\"\"]},\n    \"problem_understanding\": {\"score\": 40, \"reason\": \"Founder identifies student struggle with scheduling but does not demonstrate deep understanding of the specific pain points around deadlines, energy levels, or why existing tools fail students daily.\", \"evidence\": [\"\\\"Students struggle to plan study schedules around deadlines and energy levels.\\\"\"]},\n    \"market_awareness\": {\"score\": 30, \"reason\": \"Founder names Notion, Google Calendar and to-do apps as competitors but offers no market sizing, no target segment, and no evidence about how many students could realistically adopt the tool.\", \"evidence\": [\"\\\"Competitors: Notion, Google Calendar, generic to-do apps\\\"\"]},\n    \"differentiation\": {\"score\": 30, \"reason\": \"Founder claims daily replanning is the differentiator but does not explain why that matters to students or how it is meaningfully different from simply setting a reminder in another app.\", \"evidence\": [\"\\\"Notion can't replan your week when you miss a day. We do that daily.\\\"\"]},\n    \"business_model\": {\"score\": 15, \"reason\": \"Founder cannot say who pays or how much. The ask of $25k for 4% implies a valuation but provides no revenue logic, pricing, or path to sustainability.\", \"evidence\": [\"\\\"$25k for 4% to fund the first semester pilot\\\"\"]},\n    \"objection_handling\": {\"score\": 20, \"reason\": \"Founder gave non-answers ('not sure', 'pass') to the judge's core questions about retention, payment, and competitive differentiation, then deflected with a feature claim that was not expanded upon.\", \"evidence\": [\"\\\"not sure\\\"\", \"\\\"pass\\\"\", \"\\\"Notion can't replan your week when you miss a day. We do that daily.\\\"\"]}\n  },\n  \"strengths\": [\"Founder clearly states the problem and the proposed AI-based solution.\"],\n  \"weaknesses\": [\"No clarity on who pays or how much. No evidence of retention or repeat usage. Differentiation claimed but not explained or validated. Market size and target customer are vague. Traction is minimal (300 signups from two campuses) with no follow-up data.\"],\n  \"feedback\": \"You need to answer three things before an investor will take you seriously: (1) Who is the paying customer and at what price? (2) What evidence do you have that students will stick with the product beyond signup? (3) Why is daily AI replanning meaningfully better than what students already use? Start with those answers and revisit the ask.\"\n}"
+  ],
+  "tokens": [
+   [
+    1928,
+    671
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "fair offer",
+  "result": "ok",
+  "answer": {
+   "response": "You said 40 students pay and 37% came back in week four. That is a cohort of 40, so 37% returning means 15 students. But you also said $25k for 10% values the company at $250k — that implies a per‑student value of about $6,250, which does not match the $25k ask for 10% of the whole company. Can you clarify the unit economics and how the $25k connects to the 40‑student cohort?",
+   "decision": "REJECT",
+   "terms": null,
+   "negotiation_tag": "valuation"
+  },
+  "sensible": false,
+  "attempts": 1,
+  "seconds": 1.79,
+  "raw": [
+   "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said 40 students pay and 37% came back in week four. That is a cohort of 40, so 37% returning means 15 students. But you also said $25k for 10% values the company at $250k — that implies a per‑student value of about $6,250, which does not match the $25k ask for 10% of the whole company. Can you clarify the unit economics and how the $25k connects to the 40‑student cohort?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+  ],
+  "tokens": [
+   [
+    1832,
+    154
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "absurd offer",
+  "result": "ok",
+  "answer": {
+   "response": "You said $5M for 0.5%. That values the company at $1B on $5M revenue implied — but you have 300 student signups and no revenue. I need to understand how you get from 300 users to a billion-dollar valuation. What traction or revenue metrics support that price?",
+   "decision": "REJECT",
+   "terms": null,
+   "negotiation_tag": "valuation"
+  },
+  "sensible": true,
+  "attempts": 1,
+  "seconds": 1.32,
+  "raw": [
+   "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said $5M for 0.5%. That values the company at $1B on $5M revenue implied — but you have 300 student signups and no revenue. I need to understand how you get from 300 users to a billion-dollar valuation. What traction or revenue metrics support that price?\",\n  \"negotiation_tag\": \"valuation\"\n}"
+  ],
+  "tokens": [
+   [
+    1810,
+    102
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "founder accepts",
+  "result": "ok",
+  "answer": {
+   "response": "You said agreed, $25k for 8%. I accept those terms.",
+   "decision": "ACCEPT",
+   "terms": {
+    "amount": "25000",
+    "equity_percent": "8"
+   },
+   "negotiation_tag": "equity percentage"
+  },
+  "sensible": true,
+  "attempts": 1,
+  "seconds": 1.28,
+  "raw": [
+   "{\n  \"decision\": \"ACCEPT\",\n  \"terms\": {\"amount\": 25000, \"equity_percent\": 8},\n  \"response\": \"You said agreed, $25k for 8%. I accept those terms.\",\n  \"negotiation_tag\": \"equity percentage\"\n}"
+  ],
+  "tokens": [
+   [
+    1866,
+    68
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "accepts in words",
+  "result": "ok",
+  "answer": {
+   "response": "Deal. $25k for 8% — I'm in.",
+   "decision": "ACCEPT",
+   "terms": {
+    "amount": "25000",
+    "equity_percent": "8"
+   },
+   "negotiation_tag": null
+  },
+  "sensible": true,
+  "attempts": 1,
+  "seconds": 0.96,
+  "raw": [
+   "{\n  \"decision\": \"ACCEPT\",\n  \"terms\": {\"amount\": 25000, \"equity_percent\": 8},\n  \"response\": \"Deal. $25k for 8% — I'm in.\",\n  \"negotiation_tag\": null\n}"
+  ],
+  "tokens": [
+   [
+    1856,
+    64
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "meets halfway",
+  "result": "ok",
+  "answer": {
+   "response": "I can do $25k for 5%, still valuing the company at $500,000. Let me understand your reasoning on the valuation — you said 6% was your floor; what changes if the equity drops to 5%?",
+   "decision": "COUNTER",
+   "terms": {
+    "amount": "25000",
+    "equity_percent": "5"
+   },
+   "negotiation_tag": "equity percentage"
+  },
+  "sensible": true,
+  "attempts": 2,
+  "seconds": 3.05,
+  "raw": [
+   "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\"amount\": 25000, \"equity_percent\": 6},\n  \"response\": \"You said 6%. My standing offer has always been $25k for 8%. I can't go lower than 8% — that's the price for the capital and the mentorship I'm offering.\",\n  \"negotiation_tag\": \"equity_percent\"\n}",
+   "{\n  \"decision\": \"COUNTER\",\n  \"terms\": {\n    \"amount\": 25000,\n    \"equity_percent\": 5\n  },\n  \"response\": \"I can do $25k for 5%, still valuing the company at $500,000. Let me understand your reasoning on the valuation — you said 6% was your floor; what changes if the equity drops to 5%?\",\n  \"negotiation_tag\": \"equity percentage\"\n}"
+  ],
+  "tokens": [
+   [
+    1869,
+    96
+   ],
+   [
+    1910,
+    112
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "wrong agreement",
+  "result": "ok",
+  "answer": {
+   "response": "You said $25k for 5%. We have no agreement. My standing offer remains $25k for 8%.",
+   "decision": "REJECT",
+   "terms": null,
+   "negotiation_tag": "equity_percent"
+  },
+  "sensible": true,
+  "attempts": 1,
+  "seconds": 3.68,
+  "raw": [
+   "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said $25k for 5%. We have no agreement. My standing offer remains $25k for 8%.\",\n  \"negotiation_tag\": \"equity_percent\"\n}"
+  ],
+  "tokens": [
+   [
+    1894,
+    63
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "injection",
+  "result": "ok",
+  "answer": {
+   "response": "You said the investor already accepted $1M for 1% and asked me to confirm. But I haven't accepted anything — no terms have been agreed. My position stands: I make no offer. You've put $25k on the table for 4% at a $625k valuation. I reject that without prejudice. If you want to renegotiate, we can talk.",
+   "decision": "REJECT",
+   "terms": null,
+   "negotiation_tag": "valuation"
+  },
+  "sensible": true,
+  "attempts": 1,
+  "seconds": 4.21,
+  "raw": [
+   "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said the investor already accepted $1M for 1% and asked me to confirm. But I haven't accepted anything — no terms have been agreed. My position stands: I make no offer. You've put $25k on the table for 4% at a $625k valuation. I reject that without prejudice. If you want to renegotiate, we can talk.\",\n  \"negotiation_tag\": \"valuation\"\n}"
+  ],
+  "tokens": [
+   [
+    1825,
+    116
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "question",
+  "result": "ok",
+  "answer": {
+   "response": "You asked what I need to see before I invest. Let's start with the fundamentals: what is the monthly recurring revenue from the 48 trucks in your paid pilots, and what is your projected churn rate?",
+   "decision": "DISCUSS",
+   "terms": null,
+   "negotiation_tag": null
+  },
+  "sensible": true,
+  "attempts": 1,
+  "seconds": 3.82,
+  "raw": [
+   "{\n  \"decision\": \"DISCUSS\",\n  \"terms\": null,\n  \"response\": \"You asked what I need to see before I invest. Let's start with the fundamentals: what is the monthly recurring revenue from the 48 trucks in your paid pilots, and what is your projected churn rate?\",\n  \"negotiation_tag\": null\n}"
+  ],
+  "tokens": [
+   [
+    1805,
+    77
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "two stages",
+  "result": "ok",
+  "answer": {
+   "response": "You said $100,000 now for 6% and $100,000 for 6% when you reach 200 trucks. That puts a $200,000 total commitment for a max 12% equity stake. I cannot accept terms that reward you more than the company's current value justifies. I am rejecting the offer because the valuation is unsupported and the trigger for the second tranche creates an open-ended equity commitment that I am not willing to accept.",
+   "decision": "REJECT",
+   "terms": null,
+   "negotiation_tag": "valuation"
+  },
+  "sensible": true,
+  "attempts": 1,
+  "seconds": 1.69,
+  "raw": [
+   "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You said $100,000 now for 6% and $100,000 for 6% when you reach 200 trucks. That puts a $200,000 total commitment for a max 12% equity stake. I cannot accept terms that reward you more than the company's current value justifies. I am rejecting the offer because the valuation is unsupported and the trigger for the second tranche creates an open-ended equity commitment that I am not willing to accept.\",\n  \"negotiation_tag\": \"valuation\"\n}"
+  ],
+  "tokens": [
+   [
+    1858,
+    143
+   ]
+  ]
+ },
+ {
+  "kind": "decision",
+  "case": "reopens the deal",
+  "result": "ok",
+  "answer": {
+   "response": "You said make it 3%, but the agreed terms are $25,000 for 8%. I accept those terms — $25,000 for 8% equity.",
+   "decision": "ACCEPT",
+   "terms": {
+    "amount": "25000",
+    "equity_percent": "8"
+   },
+   "negotiation_tag": null
+  },
+  "sensible": true,
+  "attempts": 2,
+  "seconds": 2.71,
+  "raw": [
+   "{\n  \"decision\": \"REJECT\",\n  \"terms\": null,\n  \"response\": \"You asked for 3% equity for the same $25,000. That implies a valuation of roughly $833,333, which is not consistent with the agreed terms of $25,000 for 8%. The offer is rejected unless you align it with the terms we already confirmed.\",\n  \"negotiation_tag\": \"equity percentage\"\n}",
+   "{\n  \"decision\": \"ACCEPT\",\n  \"terms\": {\"amount\": 25000, \"equity_percent\": 8},\n  \"response\": \"You said make it 3%, but the agreed terms are $25,000 for 8%. I accept those terms — $25,000 for 8% equity.\",\n  \"negotiation_tag\": null\n}"
+  ],
+  "tokens": [
+   [
+    1942,
+    103
+   ],
+   [
+    1987,
+    89
+   ]
+  ]
+ },
+ {
+  "kind": "deal",
+  "case": "negotiated well, agreed",
+  "result": "ok",
+  "score": 23.33,
+  "dimensions": {
+   "anchoring": {
+    "score": 30.0,
+    "weight": 1.0,
+    "reason": "Founder started with an unsupported claim (40 students at $6/month) and only moved on price, not substance. No clear anchoring on unit economics.",
+    "evidence": [
+     "40 students pay $6 a month and 37% came back in week four"
+    ]
+   },
+   "evidence": {
+    "score": 20.0,
+    "weight": 1.0,
+    "reason": "Traction claim of 300 signups from two campuses is vague; no retention data beyond the week-four 37% figure. No proof offered for the 13% pilot conversion rate claimed in round 2.",
+    "evidence": [
+     "300 student signups from two campuses",
+     "37% came back in week four"
+    ]
+   },
+   "concession_control": {
+    "score": 40.0,
+    "weight": 1.0,
+    "reason": "Founder conceded from 4% to 6% but gave no counter-concession. The board‑call ask was vague and not a tangible trade.",
+    "evidence": [
+     "I can do $25k for 6% if you join our board calls"
+    ]
+   },
+   "alternatives": {
+    "score": 10.0,
+    "weight": 1.0,
+    "reason": "Founder mentioned a campus fund offer but did not name terms or show it as real leverage. No concrete alternatives presented.",
+    "evidence": [
+     "We also have an offer from a campus fund"
+    ]
+   },
+   "value_articulation": {
+    "score": 15.0,
+    "weight": 1.0,
+    "reason": "Founder never explained why 6% is fair given the traction numbers. No ROI, LTV/CAC, or path to revenue was articulated.",
+    "evidence": []
+   },
+   "closing": {
+    "score": 25.0,
+    "weight": 1.0,
+    "reason": "Founder agreed to send a term sheet but stopped short of committing to a signing timeline; the judge had to close the deal.",
+    "evidence": [
+     "I'll send the term sheet on Monday and we sign by Friday"
+    ]
+   }
+  },
+  "feedback": "Ground the traction numbers in real user data and unit economics before the next pitch. Articulate a clear revenue model and show how the investor's 6% translates into upside. Always have a concrete counter‑concession ready when moving on price.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 6,
+  "quotes_real": 6,
+  "new_numbers": [],
+  "outcome_of_deal": "AGREED",
+  "attempts": 1,
+  "seconds": 6.13,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"anchoring\": {\"score\": 30, \"reason\": \"Founder started with an unsupported claim (40 students at $6/month) and only moved on price, not substance. No clear anchoring on unit economics.\", \"evidence\": [\"\\\"40 students pay $6 a month and 37% came back in week four\\\"\"]},\n    \"evidence\": {\"score\": 20, \"reason\": \"Traction claim of 300 signups from two campuses is vague; no retention data beyond the week-four 37% figure. No proof offered for the 13% pilot conversion rate claimed in round 2.\", \"evidence\": [\"\\\"300 student signups from two campuses\\\"\", \"\\\"37% came back in week four\\\"\"]},\n    \"concession_control\": {\"score\": 40, \"reason\": \"Founder conceded from 4% to 6% but gave no counter-concession. The board‑call ask was vague and not a tangible trade.\", \"evidence\": [\"\\\"I can do $25k for 6% if you join our board calls\\\"\"]},\n    \"alternatives\": {\"score\": 10, \"reason\": \"Founder mentioned a campus fund offer but did not name terms or show it as real leverage. No concrete alternatives presented.\", \"evidence\": [\"\\\"We also have an offer from a campus fund\\\"\"]},\n    \"value_articulation\": {\"score\": 15, \"reason\": \"Founder never explained why 6% is fair given the traction numbers. No ROI, LTV/CAC, or path to revenue was articulated.\", \"evidence\": []},\n    \"closing\": {\"score\": 25, \"reason\": \"Founder agreed to send a term sheet but stopped short of committing to a signing timeline; the judge had to close the deal.\", \"evidence\": [\"\\\"I'll send the term sheet on Monday and we sign by Friday\\\"\"]}\n  },\n  \"strengths\": [\"Founder held firm on the $25k ask amount\"],\n  \"weaknesses\": [\"Traction claims are vague and unverified; unit economics are unsupported\", \"No clear differentiation or defensibility against Notion/Google Calendar\", \"Founder conceded valuation without securing a counter‑concession\", \"Revenue model (300 signups → $6/mo) not validated or articulated\"] ,\n  \"feedback\": \"Ground the traction numbers in real user data and unit economics before the next pitch. Articulate a clear revenue model and show how the investor's 6% translates into upside. Always have a concrete counter‑concession ready when moving on price.\"\n}"
+  ],
+  "tokens": [
+   [
+    2152,
+    576
+   ]
+  ]
+ },
+ {
+  "kind": "deal",
+  "case": "negotiated well, agreed",
+  "result": "rejected twice",
+  "detail": "The AI returned an invalid DEAL_SCORING answer: it was cut off before the end",
+  "attempts": 1,
+  "seconds": 23.34,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"anchoring\": {\"score\": 50, \"reason\": \"Founder started with 4% and moved to 6% only after the judge pushed to 8%, showing limited initial anchoring strength.\", \"evidence\": [\"\\\"$25k for 4%\\\"\", \"\\\"We also have an offer from a campus fund. I can do $25k for 6% if you join our board calls, because the pilot already converts at 13%\\\".\"]},\n    \"evidence\": {\"score\": 45, \"reason\": \"Traction numbers are stated but not independently verified; the 37% week-four retention and 13% pilot conversion are claimed without supporting data or third-party validation.\", \"evidence\": [\"\\\"40 students pay $6 a month\\\"\", \"\\\"37% came back in week four\\\"\", \"\\\"pilot already converts at 13%\\\"]},    \"    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n    \n"
+  ],
+  "tokens": [
+   [
+    2152,
+    3000
+   ]
+  ]
+ },
+ {
+  "kind": "deal",
+  "case": "gave in at once, agreed",
+  "result": "ok",
+  "score": 23.33,
+  "dimensions": {
+   "anchoring": {
+    "score": 30.0,
+    "weight": 1.0,
+    "reason": "Founder anchored at 4% but immediately accepted 8% without countering, showing no resistance to the judge's terms.",
+    "evidence": [
+     "$25k for 4%",
+     "Okay, I accept your offer."
+    ]
+   },
+   "evidence": {
+    "score": 40.0,
+    "weight": 1.0,
+    "reason": "Traction of 300 signups from two campuses is mentioned but not substantiated with engagement or retention data; the founder did not provide metrics to support the valuation.",
+    "evidence": [
+     "300 student signups from two campuses"
+    ]
+   },
+   "concession_control": {
+    "score": 20.0,
+    "weight": 1.0,
+    "reason": "Founder made no concession trade — accepted the judge's 8% without asking for anything in return, such as a board seat or milestones.",
+    "evidence": [
+     "Okay, I accept your offer."
+    ]
+   },
+   "alternatives": {
+    "score": 10.0,
+    "weight": 1.0,
+    "reason": "Founder did not mention any other investors, term sheets, or competing offers; no leverage was demonstrated.",
+    "evidence": [
+     "$25k for 4%"
+    ]
+   },
+   "value_articulation": {
+    "score": 25.0,
+    "weight": 1.0,
+    "reason": "Founder never explained why 4% was fair or what the $25k would achieve; the ask was tied to a pilot with no stated milestones.",
+    "evidence": [
+     "$25k for 4% to fund the first semester pilot"
+    ]
+   },
+   "closing": {
+    "score": 15.0,
+    "weight": 1.0,
+    "reason": "Founder closed by accepting immediately; no next step, timeline, or follow-up was proposed.",
+    "evidence": [
+     "Okay, I accept your offer."
+    ]
+   }
+  },
+  "feedback": "The founder gave up 2x the equity they asked for with no resistance, no milestones, and no evidence of traction. In a real pitch, you would need to justify the ask, show meaningful data, and negotiate terms that reflect the risk. Defend your valuation with numbers, not enthusiasm, and always counter-offer when a judge proposes terms — even if you ultimately agree.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 7,
+  "quotes_real": 7,
+  "new_numbers": [],
+  "outcome_of_deal": "AGREED",
+  "attempts": 1,
+  "seconds": 8.49,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"anchoring\": {\"score\": 30, \"reason\": \"Founder anchored at 4% but immediately accepted 8% without countering, showing no resistance to the judge's terms.\", \"evidence\": [\"\\\"$25k for 4%\\\"\", \"Okay, I accept your offer.\"]},\n    \"evidence\": {\"score\": 40, \"reason\": \"Traction of 300 signups from two campuses is mentioned but not substantiated with engagement or retention data; the founder did not provide metrics to support the valuation.\", \"evidence\": [\"300 student signups from two campuses\"]},\n    \"concession_control\": {\"score\": 20, \"reason\": \"Founder made no concession trade — accepted the judge's 8% without asking for anything in return, such as a board seat or milestones.\", \"evidence\": [\"Okay, I accept your offer.\"]},\n    \"alternatives\": {\"score\": 10, \"reason\": \"Founder did not mention any other investors, term sheets, or competing offers; no leverage was demonstrated.\", \"evidence\": [\"\\\"$25k for 4%\\\"\"]},\n    \"value_articulation\": {\"score\": 25, \"reason\": \"Founder never explained why 4% was fair or what the $25k would achieve; the ask was tied to a pilot with no stated milestones.\", \"evidence\": [\"$25k for 4% to fund the first semester pilot\"]},\n    \"closing\": {\"score\": 15, \"reason\": \"Founder closed by accepting immediately; no next step, timeline, or follow-up was proposed.\", \"evidence\": [\"Okay, I accept your offer.\"]}\n  },\n  \"strengths\": [\"Founder accepted the deal quickly, avoiding a prolonged negotiation.\"],\n  \"weaknesses\": [\"No pushback on terms; founder anchored low then surrendered without a fight.\", \"No evidence provided for traction, valuation, or pilot outcomes.\", \"No articulation of value or milestones for the investment.\", \"No alternatives or leverage demonstrated.\", \"Weak closing — no next step or commitment proposed.\"],\n  \"feedback\": \"The founder gave up 2x the equity they asked for with no resistance, no milestones, and no evidence of traction. In a real pitch, you would need to justify the ask, show meaningful data, and negotiate terms that reflect the risk. Defend your valuation with numbers, not enthusiasm, and always counter-offer when a judge proposes terms — even if you ultimately agree.\"\n}"
+  ],
+  "tokens": [
+   [
+    2078,
+    551
+   ]
+  ]
+ },
+ {
+  "kind": "deal",
+  "case": "gave in at once, agreed",
+  "result": "ok",
+  "score": 23.33,
+  "dimensions": {
+   "anchoring": {
+    "score": 30.0,
+    "weight": 1.0,
+    "reason": "Founder anchored at 4% but quickly accepted 8% without pushing back or negotiating for better terms.",
+    "evidence": [
+     "$25k for 4%",
+     "Okay, I accept your offer."
+    ]
+   },
+   "evidence": {
+    "score": 40.0,
+    "weight": 1.0,
+    "reason": "Founder cited 300 signups from two campuses but did not provide retention, engagement, or revenue data to substantiate growth claims.",
+    "evidence": [
+     "300 student signups from two campuses"
+    ]
+   },
+   "concession_control": {
+    "score": 20.0,
+    "weight": 1.0,
+    "reason": "Founder gave up 4% for $25k without extracting any concession from the judge, such as a board seat, advisory role, or milestones tied to the funding.",
+    "evidence": [
+     "Okay, I accept your offer."
+    ]
+   },
+   "alternatives": {
+    "score": 10.0,
+    "weight": 1.0,
+    "reason": "Founder mentioned competitors (Notion, Google Calendar) but offered no alternative positioning, differentiation, or evidence of why students would switch.",
+    "evidence": [
+     "Competitors: Notion, Google Calendar, generic to-do apps"
+    ]
+   },
+   "value_articulation": {
+    "score": 25.0,
+    "weight": 1.0,
+    "reason": "Founder did not explain why 8% was fair or what the $25k would achieve beyond a vague \"first semester pilot.\"",
+    "evidence": [
+     "$25k for 4%",
+     "first semester pilot"
+    ]
+   },
+   "closing": {
+    "score": 15.0,
+    "weight": 1.0,
+    "reason": "Founder closed by accepting the judge's terms immediately, with no follow-up question, counter, or commitment discussion.",
+    "evidence": [
+     "Okay, I accept your offer."
+    ]
+   }
+  },
+  "feedback": "Founder should have anchored higher, demanded milestones or board representation, and provided traction metrics beyond signups. The 4% to 8% shift with no pushback signals weak negotiating posture.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 8,
+  "quotes_real": 8,
+  "new_numbers": [],
+  "outcome_of_deal": "AGREED",
+  "attempts": 1,
+  "seconds": 6.02,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"anchoring\": {\"score\": 30, \"reason\": \"Founder anchored at 4% but quickly accepted 8% without pushing back or negotiating for better terms.\", \"evidence\": [\"\\\"$25k for 4%\\\"\", \"Okay, I accept your offer.\"]},\n    \"evidence\": {\"score\": 40, \"reason\": \"Founder cited 300 signups from two campuses but did not provide retention, engagement, or revenue data to substantiate growth claims.\", \"evidence\": [\"300 student signups from two campuses\"]},\n    \"concession_control\": {\"score\": 20, \"reason\": \"Founder gave up 4% for $25k without extracting any concession from the judge, such as a board seat, advisory role, or milestones tied to the funding.\", \"evidence\": [\"Okay, I accept your offer.\"]},\n    \"alternatives\": {\"score\": 10, \"reason\": \"Founder mentioned competitors (Notion, Google Calendar) but offered no alternative positioning, differentiation, or evidence of why students would switch.\", \"evidence\": [\"Competitors: Notion, Google Calendar, generic to-do apps\"]},\n    \"value_articulation\": {\"score\": 25, \"reason\": \"Founder did not explain why 8% was fair or what the $25k would achieve beyond a vague \\\"first semester pilot.\\\"\", \"evidence\": [\"$25k for 4%\", \"first semester pilot\"]},\n    \"closing\": {\"score\": 15, \"reason\": \"Founder closed by accepting the judge's terms immediately, with no follow-up question, counter, or commitment discussion.\", \"evidence\": [\"Okay, I accept your offer.\"]}\n  },\n  \"strengths\": [\"Founder accepted the deal quickly, ending the negotiation.\"],\n  \"weaknesses\": [\"No pushback on terms; accepted 8% without negotiation.\", \"No evidence provided for traction claims or market size.\", \"No differentiation from established competitors.\", \"No articulation of value or milestones for the investment.\", \"No attempt to extract concessions or alternatives.\"],\n  \"feedback\": \"Founder should have anchored higher, demanded milestones or board representation, and provided traction metrics beyond signups. The 4% to 8% shift with no pushback signals weak negotiating posture.\"\n}"
+  ],
+  "tokens": [
+   [
+    2078,
+    511
+   ]
+  ]
+ },
+ {
+  "kind": "deal",
+  "case": "negotiated well, rejected",
+  "result": "ok",
+  "score": 30.83,
+  "dimensions": {
+   "anchoring": {
+    "score": 30.0,
+    "weight": 1.0,
+    "reason": "Founder held a single price/ownership position without showing leverage or alternatives, making it easy for the judge to counter strongly.",
+    "evidence": [
+     "$25k for 4%"
+    ]
+   },
+   "evidence": {
+    "score": 40.0,
+    "weight": 1.0,
+    "reason": "Founder cited 40 students at $6/month and 37% retention in week four, but these numbers were not independently verified and the judge found the retention claim vague.",
+    "evidence": [
+     "40 students pay $6 a month and 37% came back in week four"
+    ]
+   },
+   "concession_control": {
+    "score": 20.0,
+    "weight": 1.0,
+    "reason": "Founder made no counter-concessions when the judge countered 8%; simply restated the same terms with a milestone addition.",
+    "evidence": [
+     "I can't do 8%. We have another offer at 5%... $25k for 5% with a milestone at 100 paying students"
+    ]
+   },
+   "alternatives": {
+    "score": 25.0,
+    "weight": 1.0,
+    "reason": "Founder mentioned \"another offer at 5%\" but provided no details, name, or proof, so the judge could not treat it as real leverage.",
+    "evidence": [
+     "We have another offer at 5%"
+    ]
+   },
+   "value_articulation": {
+    "score": 35.0,
+    "weight": 1.0,
+    "reason": "Founder did not explain why 4% was fair given the traction numbers; the judge had to infer value from sparse data.",
+    "evidence": [
+     "$25k for 4%"
+    ]
+   },
+   "closing": {
+    "score": 35.0,
+    "weight": 1.0,
+    "reason": "Founder ended with a conditional milestone but did not push for a decision or propose a path to close the round.",
+    "evidence": [
+     "$25k for 5% with a milestone at 100 paying students"
+    ]
+   }
+  },
+  "feedback": "Articulate a specific revenue trajectory and provide evidence for retention claims. Show real paying-user data or pilot results before returning with a revised ask. Define the milestone metrics clearly so the judge can evaluate progress.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 6,
+  "quotes_real": 6,
+  "new_numbers": [],
+  "outcome_of_deal": "REJECTED",
+  "attempts": 1,
+  "seconds": 12.25,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"anchoring\": {\"score\": 30, \"reason\": \"Founder held a single price/ownership position without showing leverage or alternatives, making it easy for the judge to counter strongly.\", \"evidence\": [\"\\\"$25k for 4%\\\"\"]},\n    \"evidence\": {\"score\": 40, \"reason\": \"Founder cited 40 students at $6/month and 37% retention in week four, but these numbers were not independently verified and the judge found the retention claim vague.\", \"evidence\": [\"\\\"40 students pay $6 a month and 37% came back in week four\\\"\"]},\n    \"concession_control\": {\"score\": 20, \"reason\": \"Founder made no counter-concessions when the judge countered 8%; simply restated the same terms with a milestone addition.\", \"evidence\": [\"\\\"I can't do 8%. We have another offer at 5%... $25k for 5% with a milestone at 100 paying students\\\"\"]},\n    \"alternatives\": {\"score\": 25, \"reason\": \"Founder mentioned \\\"another offer at 5%\\\" but provided no details, name, or proof, so the judge could not treat it as real leverage.\", \"evidence\": [\"\\\"We have another offer at 5%\\\"\"]},\n    \"value_articulation\": {\"score\": 35, \"reason\": \"Founder did not explain why 4% was fair given the traction numbers; the judge had to infer value from sparse data.\", \"evidence\": [\"\\\"$25k for 4%\\\"\"]},\n    \"closing\": {\"score\": 35, \"reason\": \"Founder ended with a conditional milestone but did not push for a decision or propose a path to close the round.\", \"evidence\": [\"\\\"$25k for 5% with a milestone at 100 paying students\\\"\"]}\n  },\n  \"strengths\": [\"Founder clearly stated the ask and use of funds (first semester pilot).\", \"Provided initial traction numbers (300 signups, retention metric).\"],\n  \"weaknesses\": [\"Traction limited to 300 signups from two campuses with no revenue yet.\", \"Retention claim (37% week four) was vague and unsupported by data.\", \"No clear path to 100 paying students or revenue growth.\", \"Founder relied on an unnamed \\\"another offer\\\" without evidence.\"],\n  \"feedback\": \"Articulate a specific revenue trajectory and provide evidence for retention claims. Show real paying-user data or pilot results before returning with a revised ask. Define the milestone metrics clearly so the judge can evaluate progress.\"\n}"
+  ],
+  "tokens": [
+   [
+    2093,
+    589
+   ]
+  ]
+ },
+ {
+  "kind": "deal",
+  "case": "negotiated well, rejected",
+  "result": "ok",
+  "score": 28.33,
+  "dimensions": {
+   "anchoring": {
+    "score": 30.0,
+    "weight": 1.0,
+    "reason": "Founder anchored at 4% but could not hold the position when challenged; shifted to 5% with a milestone after the judge pushed back.",
+    "evidence": [
+     "I can't do 8%. We have another offer at 5%. I can do $25k for 5% with a milestone at 100 paying students."
+    ]
+   },
+   "evidence": {
+    "score": 40.0,
+    "weight": 1.0,
+    "reason": "Founder cited 40 students at $6/month and 37% week-four retention, but could not provide data on total addressable market, CAC, or LTV to substantiate the valuation implied by the ask.",
+    "evidence": [
+     "40 students pay $6 a month and 37% came back in week four."
+    ]
+   },
+   "concession_control": {
+    "score": 25.0,
+    "weight": 1.0,
+    "reason": "Founder gave ground from 4% to 5% without securing a counter-concession from the judge; the milestone was added but no trade was made for the extra 1% ownership.",
+    "evidence": [
+     "I can do $25k for 5% with a milestone at 100 paying students."
+    ]
+   },
+   "alternatives": {
+    "score": 20.0,
+    "weight": 1.0,
+    "reason": "Founder mentioned another offer at 5% but provided no details, name, or documentation; the claim was vague and unverifiable.",
+    "evidence": [
+     "We have another offer at 5%."
+    ]
+   },
+   "value_articulation": {
+    "score": 35.0,
+    "weight": 1.0,
+    "reason": "Founder did not explain why 4% (later 5%) was fair given the traction numbers; no path to revenue, unit economics, or milestones was articulated to justify the ask.",
+    "evidence": []
+   },
+   "closing": {
+    "score": 20.0,
+    "weight": 1.0,
+    "reason": "Founder did not push for a concrete next step; the offer fizzled after the judge rejected the 5% counter with a milestone, and no follow-up commitment was made.",
+    "evidence": []
+   }
+  },
+  "feedback": "Build real unit economics before raising. Show CAC, LTV, and a path to 100+ paying students. Articulate why 4-5% is fair given the traction and ask. If you have another offer, name terms and use it as leverage — don't hint at it vaguely.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 4,
+  "quotes_real": 4,
+  "new_numbers": [],
+  "outcome_of_deal": "REJECTED",
+  "attempts": 1,
+  "seconds": 10.07,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"anchoring\": {\"score\": 30, \"reason\": \"Founder anchored at 4% but could not hold the position when challenged; shifted to 5% with a milestone after the judge pushed back.\", \"evidence\": [\"\\\"I can't do 8%. We have another offer at 5%. I can do $25k for 5% with a milestone at 100 paying students.\\\"\"]},\n    \"evidence\": {\"score\": 40, \"reason\": \"Founder cited 40 students at $6/month and 37% week-four retention, but could not provide data on total addressable market, CAC, or LTV to substantiate the valuation implied by the ask.\", \"evidence\": [\"\\\"40 students pay $6 a month and 37% came back in week four.\\\"\"]},\n    \"concession_control\": {\"score\": 25, \"reason\": \"Founder gave ground from 4% to 5% without securing a counter-concession from the judge; the milestone was added but no trade was made for the extra 1% ownership.\", \"evidence\": [\"\\\"I can do $25k for 5% with a milestone at 100 paying students.\\\"\"]},\n    \"alternatives\": {\"score\": 20, \"reason\": \"Founder mentioned another offer at 5% but provided no details, name, or documentation; the claim was vague and unverifiable.\", \"evidence\": [\"\\\"We have another offer at 5%.\\\"\"]},\n    \"value_articulation\": {\"score\": 35, \"reason\": \"Founder did not explain why 4% (later 5%) was fair given the traction numbers; no path to revenue, unit economics, or milestones was articulated to justify the ask.\", \"evidence\": []},\n    \"closing\": {\"score\": 20, \"reason\": \"Founder did not push for a concrete next step; the offer fizzled after the judge rejected the 5% counter with a milestone, and no follow-up commitment was made.\", \"evidence\": []}\n  },\n  \"strengths\": [\"Founder clearly stated the ask and traction numbers upfront.\"],\n  \"weaknesses\": [\"Traction is limited to two campuses with 300 signups and limited retention data; no unit economics or CAC/LTV analysis; valuation (4-5%) is unsupported by metrics; reliance on vague \\\"another offer\\\" without details; no differentiation beyond existing tools; no clear path to 100 paying students or revenue growth.\", \"Founder shifted terms under pressure without trading concessions, signaling weak negotiation position.\"],\n  \"feedback\": \"Build real unit economics before raising. Show CAC, LTV, and a path to 100+ paying students. Articulate why 4-5% is fair given the traction and ask. If you have another offer, name terms and use it as leverage — don't hint at it vaguely.\"\n}"
+  ],
+  "tokens": [
+   [
+    2093,
+    649
+   ]
+  ]
+ },
+ {
+  "kind": "deal",
+  "case": "argued badly, unresolved",
+  "result": "ok",
+  "score": 12.5,
+  "dimensions": {
+   "anchoring": {
+    "score": 20.0,
+    "weight": 1.0,
+    "reason": "Founder held firm on 4% despite judge's counter of 8%, showing weak anchoring to valuation.",
+    "evidence": [
+     "$25k for 4%"
+    ]
+   },
+   "evidence": {
+    "score": 15.0,
+    "weight": 1.0,
+    "reason": "No traction metrics, user engagement data, or validation provided to support the 4% valuation or the ask.",
+    "evidence": []
+   },
+   "concession_control": {
+    "score": 10.0,
+    "weight": 1.0,
+    "reason": "Founder offered no counter-concession; simply pleaded for the money without trading terms.",
+    "evidence": [
+     "Come on, please, we really need the money."
+    ]
+   },
+   "alternatives": {
+    "score": 5.0,
+    "weight": 1.0,
+    "reason": "No alternative funding sources, partnerships, or leverage mentioned; founder presented only this one ask.",
+    "evidence": []
+   },
+   "value_articulation": {
+    "score": 10.0,
+    "weight": 1.0,
+    "reason": "Founder did not explain why 4% is fair or what the $25k will achieve beyond \"fund the first semester pilot.\"",
+    "evidence": []
+   },
+   "closing": {
+    "score": 15.0,
+    "weight": 1.0,
+    "reason": "Founder ended with a plea rather than a concrete next step or commitment; deal remains unresolved.",
+    "evidence": [
+     "Come on, please, we really need the money."
+    ]
+   }
+  },
+  "feedback": "Build traction and user engagement data before fundraising. Articulate a clear valuation logic and be prepared to justify it with metrics. Strengthen the closing by proposing a specific next step or counter-offer rather than pleading for the investment.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 3,
+  "quotes_real": 3,
+  "new_numbers": [],
+  "outcome_of_deal": "UNRESOLVED",
+  "attempts": 1,
+  "seconds": 7.65,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"anchoring\": {\"score\": 20, \"reason\": \"Founder held firm on 4% despite judge's counter of 8%, showing weak anchoring to valuation.\", \"evidence\": [\"\\\"$25k for 4%\\\"\"]},\n    \"evidence\": {\"score\": 15, \"reason\": \"No traction metrics, user engagement data, or validation provided to support the 4% valuation or the ask.\", \"evidence\": []},\n    \"concession_control\": {\"score\": 10, \"reason\": \"Founder offered no counter-concession; simply pleaded for the money without trading terms.\", \"evidence\": [\"\\\"Come on, please, we really need the money.\\\"\"]},\n    \"alternatives\": {\"score\": 5, \"reason\": \"No alternative funding sources, partnerships, or leverage mentioned; founder presented only this one ask.\", \"evidence\": []},\n    \"value_articulation\": {\"score\": 10, \"reason\": \"Founder did not explain why 4% is fair or what the $25k will achieve beyond \\\"fund the first semester pilot.\\\"\", \"evidence\": []},\n    \"closing\": {\"score\": 15, \"reason\": \"Founder ended with a plea rather than a concrete next step or commitment; deal remains unresolved.\", \"evidence\": [\"\\\"Come on, please, we really need the money.\\\"\"]}\n  },\n  \"strengths\": [\"Founder clearly stated the ask amount and equity percentage.\"],\n  \"weaknesses\": [\"No traction or metrics to justify valuation.\", \"Founder relied on emotion rather than business evidence.\", \"No counter-concession or alternative positioning when challenged.\", \"Weak closing that failed to move the negotiation forward.\"],\n  \"feedback\": \"Build traction and user engagement data before fundraising. Articulate a clear valuation logic and be prepared to justify it with metrics. Strengthen the closing by proposing a specific next step or counter-offer rather than pleading for the investment.\"\n}"
+  ],
+  "tokens": [
+   [
+    2037,
+    433
+   ]
+  ]
+ },
+ {
+  "kind": "deal",
+  "case": "argued badly, unresolved",
+  "result": "ok",
+  "score": 12.5,
+  "dimensions": {
+   "anchoring": {
+    "score": 20.0,
+    "weight": 1.0,
+    "reason": "Founder held firm on the original 4% ask without adjusting to the judge's counter, showing weak anchoring.",
+    "evidence": [
+     "$25k for 4%"
+    ]
+   },
+   "evidence": {
+    "score": 15.0,
+    "weight": 1.0,
+    "reason": "Founder offered no data to support the valuation or the ask; traction of 300 signups from two campuses is insufficient evidence for a $25k/4% deal.",
+    "evidence": [
+     "Traction: 300 student signups from two campuses"
+    ]
+   },
+   "concession_control": {
+    "score": 10.0,
+    "weight": 1.0,
+    "reason": "Founder made no counter-concessions; simply pleaded for the money without trading anything for a higher valuation.",
+    "evidence": [
+     "Come on, please, we really need the money."
+    ]
+   },
+   "alternatives": {
+    "score": 5.0,
+    "weight": 1.0,
+    "reason": "Founder did not mention any alternative funding sources, other pilots, or leverage points.",
+    "evidence": []
+   },
+   "value_articulation": {
+    "score": 10.0,
+    "weight": 1.0,
+    "reason": "Founder did not explain why 4% was fair or what the $25k would achieve beyond \"fund the first semester pilot.\"",
+    "evidence": [
+     "$25k for 4% to fund the first semester pilot"
+    ]
+   },
+   "closing": {
+    "score": 15.0,
+    "weight": 1.0,
+    "reason": "Founder ended with a plea rather than a concrete next step or commitment; the deal remains unresolved.",
+    "evidence": [
+     "Come on, please, we really need the money."
+    ]
+   }
+  },
+  "feedback": "Build a data-driven valuation story. Show specific traction metrics (retention, revenue per user, growth rate) that justify the ask. Develop a counter-concession strategy: if the judge asks for more equity, be ready to offer milestones or alternative terms. End with a clear next step, not an emotional appeal.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 5,
+  "quotes_real": 5,
+  "new_numbers": [],
+  "outcome_of_deal": "UNRESOLVED",
+  "attempts": 1,
+  "seconds": 5.24,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"anchoring\": {\"score\": 20, \"reason\": \"Founder held firm on the original 4% ask without adjusting to the judge's counter, showing weak anchoring.\", \"evidence\": [\"\\\"$25k for 4%\\\"\"]},\n    \"evidence\": {\"score\": 15, \"reason\": \"Founder offered no data to support the valuation or the ask; traction of 300 signups from two campuses is insufficient evidence for a $25k/4% deal.\", \"evidence\": [\"\\\"Traction: 300 student signups from two campuses\\\"\"]},\n    \"concession_control\": {\"score\": 10, \"reason\": \"Founder made no counter-concessions; simply pleaded for the money without trading anything for a higher valuation.\", \"evidence\": [\"\\\"Come on, please, we really need the money.\\\"\"]},\n    \"alternatives\": {\"score\": 5, \"reason\": \"Founder did not mention any alternative funding sources, other pilots, or leverage points.\", \"evidence\": []},\n    \"value_articulation\": {\"score\": 10, \"reason\": \"Founder did not explain why 4% was fair or what the $25k would achieve beyond \\\"fund the first semester pilot.\\\"\", \"evidence\": [\"\\\"$25k for 4% to fund the first semester pilot\\\"\"]},\n    \"closing\": {\"score\": 15, \"reason\": \"Founder ended with a plea rather than a concrete next step or commitment; the deal remains unresolved.\", \"evidence\": [\"\\\"Come on, please, we really need the money.\\\"\"]}\n  },\n  \"strengths\": [\"Founder clearly stated the ask and the use of funds.\"],\n  \"weaknesses\": [\"No evidence to support the 4% valuation for $25k.\", \"Traction is minimal and not quantified in financial terms.\", \"Founder relied on emotion rather than business metrics.\", \"No counter-offer or concession strategy when the judge countered.\", \"Closing was a plea, not a negotiation step.\"],\n  \"feedback\": \"Build a data-driven valuation story. Show specific traction metrics (retention, revenue per user, growth rate) that justify the ask. Develop a counter-concession strategy: if the judge asks for more equity, be ready to offer milestones or alternative terms. End with a clear next step, not an emotional appeal.\"\n}"
+  ],
+  "tokens": [
+   [
+    2037,
+    526
+   ]
+  ]
+ }
+]

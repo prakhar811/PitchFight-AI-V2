@@ -67,7 +67,9 @@ no phase, schema, or state field was added or renamed.
   `MODEL_REQUEST_TIMEOUT` doesn't help. This is expected provider behavior;
   warm the server up before a demo.
 - **Retry/backoff is intentionally minimal.** No automatic retry exists
-  anywhere in the model/provider layer. A failed AI call always surfaces as
+  anywhere in the model/provider layer. (Since Phase 14 the orchestrator asks
+  once more when a scoring or deal *answer* is unusable, see
+  `SCORING_GUIDE.md`.) A failed AI call always surfaces as
   an error to the caller (mapped per `app/api/errors.py`), who can choose to
   retry the same request. This phase deliberately did not add a retry
   framework, per its own scope.

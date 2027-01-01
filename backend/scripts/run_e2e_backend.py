@@ -61,7 +61,7 @@ _BATTLE_JSON = (
     '{{"question": "{q}", "attack_tag": "Market Size", "is_follow_up": false, "expected_evidence": []}}'
 )
 _RETRY_JSON = '{"feedback": "Stronger, with a real number this time.", "improved": true, "remaining_gap": null}'
-_DEAL_NEGOTIATION_JSON = '{"response": "We can work with that if you show more traction.", "negotiation_tag": "equity"}'
+_DEAL_NEGOTIATION_JSON = '{"response": "We can work with that if you show more traction.", "decision": "REJECT", "negotiation_tag": "equity"}'
 
 _PITCH_DIMS = (
     '{"clarity": {"score": 78, "reason": "Clear framing.", "evidence": ["We solve X for Y"]}, '

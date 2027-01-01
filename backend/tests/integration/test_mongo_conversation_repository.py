@@ -283,3 +283,18 @@ async def test_concurrent_appends_produce_unique_monotonic_sequences(
         assert sorted(e["sequence"] for e in document["events"]) == list(range(1, 21))
     finally:
         await mongo_conversations_collection.delete_one({"simulation_id": str(sim_id)})
+
+
+@pytest.mark.parametrize("text", ["$25k for 4%", "$simulation_id", "$$ROOT", "{'$add': [1, 2]}"])
+async def test_text_that_looks_like_a_mongo_expression_is_saved_as_written(
+    mongo_conversations_collection, text
+) -> None:
+    repository = MongoConversationRepository(mongo_conversations_collection)
+    simulation_id = uuid.uuid4()
+    await repository.create_for_simulation(simulation_id)
+    event = {"event_type": "founder_deal_message", "content": text, "metadata": {"quote": text}}
+    await repository.append_event(simulation_id, event)
+    (saved,) = await repository.get_latest_events(simulation_id)
+    await repository.delete_by_simulation_id(simulation_id)
+    assert (saved["content"], saved["metadata"]) == (text, {"quote": text})
+    assert saved["sequence"] == 1

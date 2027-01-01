@@ -42,7 +42,7 @@ _BATTLE_JSON = (
     '"is_follow_up": false, "expected_evidence": []}'
 )
 _RETRY_JSON = '{"feedback": "Better, with a real number now.", "improved": true, "remaining_gap": null}'
-_DEAL_NEGOTIATION_JSON = '{"response": "That is too rich for this stage.", "negotiation_tag": "equity"}'
+_DEAL_NEGOTIATION_JSON = '{"response": "That is too rich for this stage.", "decision": "REJECT", "negotiation_tag": "equity"}'
 
 _STRONG_PITCH_DIMS = (
     '{{"clarity": {{"score": {s}, "reason": "x", "evidence": []}}, '

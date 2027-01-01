@@ -95,8 +95,8 @@ Question examples:
 | **Battle Question** | Generate the next primary question — one topic, grounded in the pitch and what hasn't been resolved yet. |
 | **Battle Follow-up** | Press on a specific vague/unsupported/contradictory/evasive answer, staying on the same topic. |
 | **Retry Feedback** | Compare a retry answer to the original and give short coaching. **No official score** — that's the scoring tasks' job. |
-| **Deal Negotiation** | Judge behavior for the Deal phase (valuation, equity, terms, concessions). The prompt never decides whether a deal opens or ends. |
-| **Pitch / Deal Scoring** | Score each rubric dimension. `app/scoring/` computes the totals, never the model. Baseline only, until Phase 14 is complete. |
+| **Deal Negotiation** | Judge behavior for the Deal phase (valuation, equity, terms, concessions). Each reply is a decision (accept, reject, counter or discuss), checked by the application. |
+| **Pitch / Deal Scoring** | Score each rubric dimension. `app/scoring/` computes the totals, never the model. See [SCORING_GUIDE.md](./SCORING_GUIDE.md). |
 
 ## 8. Prompt Composition
 
@@ -117,7 +117,7 @@ Shared Base + Safety Rules
 
 The split matters: the **system prompt** carries every instruction (who the judge is, how hard to push, what to do, what shape to answer in). The **user prompt** carries only simulation content — the pitch, current phase/round, and recent conversation — with founder text wrapped in clearly labeled `=== ... — UNTRUSTED CONTENT ===` sections. Founder text can never leak into the instruction layer because it's never concatenated into it.
 
-Inside the user prompt, every line of founder or conversation text after the first is indented, so it can't imitate a section header or a state line. Each piece of text is cut at 4,000 characters (marked `[truncated]`), and only the latest 20 events are included.
+Inside the user prompt, every line of founder or conversation text after the first is indented, so it can't imitate a section header or a state line. Each piece of text is cut at 4,000 characters (marked `[truncated]`), and only the latest 20 events are included. Scoring is the exception: it gets up to 200 events, which share the same total limit.
 
 A battle question prompt ends with a `NEXT QUESTION` section naming the topic the application chose and the topics already closed. It comes last because, without it, the hosted Nemotron often pressed on the founder's latest answer instead.
 

@@ -220,6 +220,11 @@ class SimulationService:
             raise SimulationNotFoundError(simulation_id)
         return session_row
 
+    async def reload_for_update(self, session_row: SimulationSession) -> None:
+        """Read the row again and lock it until the next commit. Use after slow
+        work, when another request may have moved the simulation on."""
+        await self.session.refresh(session_row, with_for_update=True)
+
     async def get_live_state(
         self, simulation_id: uuid.UUID, user_id: uuid.UUID
     ) -> dict[str, Any] | None:
@@ -382,8 +387,15 @@ class SimulationService:
             raise ValueError(f"{field_name} cannot decrease (from {current_value} to {new_value})")
 
     async def transition_phase(
-        self, simulation_id: uuid.UUID, user_id: uuid.UUID, target_phase: SimulationPhase
+        self,
+        simulation_id: uuid.UUID,
+        user_id: uuid.UUID,
+        target_phase: SimulationPhase,
+        *,
+        deal_status: DealStatus | Unset = UNSET,
     ) -> SimulationSession:
+        """`deal_status` is saved in the same commit, so a crash can't leave a
+        phase without the deal status that belongs to it."""
         session_row = await self.get_simulation(simulation_id, user_id)
         self._ensure_active(session_row)
         self._ensure_transition_allowed(session_row.current_phase, target_phase)
@@ -397,7 +409,9 @@ class SimulationService:
                 "deal_status is NOT_AVAILABLE"
             )
 
-        updated = await self.sessions.update_checkpoint(session_row, current_phase=target_phase)
+        updated = await self.sessions.update_checkpoint(
+            session_row, current_phase=target_phase, deal_status=deal_status
+        )
         await self.session.commit()
 
         await self._best_effort_redis_update(simulation_id, {"current_phase": target_phase})

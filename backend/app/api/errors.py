@@ -17,10 +17,12 @@ from app.ai.model_errors import (
     ModelUnavailableError,
 )
 from app.ai.orchestrator import AIOutputParseError
+from app.scoring.engine import ScoringValidationError
 from app.scoring.service import (
     DealScorecardRequiredError,
     DuplicateScorecardError,
     PitchScorecardRequiredError,
+    ScorecardPersistenceError,
 )
 from app.services.simulation_service import (
     InvalidSimulationTransitionError,
@@ -48,11 +50,15 @@ _ERROR_STATUS: tuple[tuple[type[Exception], int], ...] = (
     (PitchScorecardRequiredError, status.HTTP_409_CONFLICT),
     (DealScorecardRequiredError, status.HTTP_409_CONFLICT),
     (AIOutputParseError, status.HTTP_502_BAD_GATEWAY),
+    # The AI's evaluation doesn't fit the rubric. InvalidRubricError is our own
+    # bug, so it stays a 500.
+    (ScoringValidationError, status.HTTP_502_BAD_GATEWAY),
     (ModelRequestError, status.HTTP_502_BAD_GATEWAY),
     (ModelResponseError, status.HTTP_502_BAD_GATEWAY),
     (ModelTimeoutError, status.HTTP_504_GATEWAY_TIMEOUT),
     (ModelUnavailableError, status.HTTP_503_SERVICE_UNAVAILABLE),
     (ModelConfigurationError, status.HTTP_503_SERVICE_UNAVAILABLE),
+    (ScorecardPersistenceError, status.HTTP_503_SERVICE_UNAVAILABLE),
     (SimulationPersistenceError, status.HTTP_503_SERVICE_UNAVAILABLE),
     (ValueError, status.HTTP_422_UNPROCESSABLE_CONTENT),
 )

@@ -74,7 +74,7 @@ client = router.get_client()        # uses default_alias
 client = router.get_client("fake")  # explicit alias
 ```
 
-Registration is explicit — no scanning `app/ai/providers/` for classes. An unknown alias raises `ModelConfigurationError`. Registering the same alias twice raises unless you pass `replace=True` — that's a deliberate act, not an accident. The router only resolves aliases to clients; it doesn't build prompts, touch Mongo/Redis, retry failed calls, or fall back to another provider on failure. No layer retries or falls back today; see [PHASE_16_RELIABILITY.md](./PHASE_16_RELIABILITY.md).
+Registration is explicit — no scanning `app/ai/providers/` for classes. An unknown alias raises `ModelConfigurationError`. Registering the same alias twice raises unless you pass `replace=True` — that's a deliberate act, not an accident. The router only resolves aliases to clients; it doesn't build prompts, touch Mongo/Redis, retry failed calls, or fall back to another provider on failure. Nothing retries a provider error or falls back today; see [PHASE_16_RELIABILITY.md](./PHASE_16_RELIABILITY.md).
 
 ## ModelRequest
 
@@ -86,6 +86,7 @@ Provider-neutral — no OpenAI message IDs, no Anthropic blocks, no Nemotron cha
 | `temperature`, `max_tokens`, `top_p` | Generation options (all optional; validated — e.g. `max_tokens` must be `> 0`, `top_p` in `[0, 1]`) |
 | `timeout_seconds` | Overrides `MODEL_REQUEST_TIMEOUT` for this request. Requests are never retried automatically |
 | `response_format` | `TEXT` or `JSON` — "return structured JSON" is a request, not JSON-schema enforcement. The provider decides how best to satisfy it |
+| `json_schema` | The exact shape, for endpoints that can enforce one. Both clients send it. Tested on the hosted NVIDIA API, not on our own vLLM server. Answers are validated either way |
 | `metadata` | Passthrough (e.g. `judge_config_version`, `difficulty`, `task` from `BuiltPrompt.metadata`) |
 
 `build_model_request(built_prompt, **overrides)` (in `app/ai/model_client.py`) converts a Phase 10 `BuiltPrompt` into a `ModelRequest`. It lives outside `prompt_builder.py` on purpose — `PromptBuilder` stays completely unaware that providers or `ModelClient` exist.
@@ -104,7 +105,7 @@ Provider-neutral — no OpenAI message IDs, no Anthropic blocks, no Nemotron cha
 
 Why: tests and offline development need to exercise the whole prompt → request → response path without a GPU, network access, or provider credentials.
 
-By default it answers each `PromptTask` with fixed JSON that passes that task's output schema, using the attack tag the prompt asked for. That is enough to play a whole simulation locally with `MODEL_DEFAULT_ALIAS=fake`. When you add a task or a required output field, add it to the fake answers too; `test_fake_model_client.py` fails until you do.
+By default it answers each `PromptTask` with fixed JSON that passes that task's output schema, using the attack tag, offers and founder quote in the prompt. That is enough to play a whole simulation locally with `MODEL_DEFAULT_ALIAS=fake`. When you add a task or a required output field, add it to the fake answers too; `test_fake_model_client.py` fails until you do.
 
 Tests can fix the answer instead:
 

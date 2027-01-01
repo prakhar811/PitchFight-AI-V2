@@ -65,7 +65,14 @@ from app.models import (
 )
 from app.models.enums import SimulationStatus
 from app.repositories.conversation_repository import ConversationEvent
+from app.scoring.numbers import CheckStatus, check_numbers
 from app.scoring.service import DuplicateScorecardError, ScoringService
+from app.services.deal_record import (
+    FOUNDER_DEAL_EVENT,
+    JUDGE_DEAL_EVENT,
+    build_deal_record,
+    dump_terms,
+)
 from app.services.simulation_service import (
     JudgePersonaNotFoundError,
     SimulationPersistenceError,
@@ -308,6 +315,36 @@ def _to_recent_events(events: list[ConversationEvent]) -> list[RecentEvent]:
     ]
 
 
+_BATTLE_EVENTS = frozenset({"judge_question", "judge_followup", "founder_answer"})
+_DEAL_EVENTS = frozenset({FOUNDER_DEAL_EVENT, JUDGE_DEAL_EVENT})
+
+
+def _transcript(events: list[ConversationEvent], types: frozenset[str]) -> list[RecentEvent]:
+    """The events to score. A founder message sent again after a failed
+    request counts once."""
+    kept: list[ConversationEvent] = []
+    for event in events:
+        if event.get("event_type") not in types:
+            continue
+        repeated = (
+            kept
+            and event.get("role") == "user"
+            and all(kept[-1].get(k) == event.get(k) for k in ("event_type", "round", "content"))
+        )
+        if not repeated:
+            kept.append(event)
+    return _to_recent_events(kept)
+
+
+def _wrong_calculations(answer: str) -> list[str]:
+    """Mistakes the judge should not repeat. Models often miss them."""
+    return [
+        f'WRONG: "{check.quote}". {check.explanation}'
+        for check in check_numbers([answer])
+        if check.status is CheckStatus.WRONG
+    ]
+
+
 def _question_answered_by(answer: str, events: list[ConversationEvent]) -> str | None:
     """The judge question this battle answer replied to, or None if the
     answer isn't in `events` (the client supplies its text)."""
@@ -399,6 +436,13 @@ class SimulationWorkflowService:
                 f"Cannot submit a battle answer from phase {session_row.current_phase.value}"
             )
 
+        if session_row.battle_round_count >= MAX_BATTLE_ROUNDS and (
+            scored := await self._scorecard(simulation_id, ScorecardType.PITCH)
+        ):
+            # Scored before, but the phase change failed. Finish that now; an
+            # answer after scoring must not enter the record.
+            return await self._leave_battle(session_row, user_id, scored)
+
         live_state = await self.simulations.get_live_state(simulation_id, user_id) or {}
         active_tag = live_state.get("active_attack_tag") or _DEFAULT_ATTACK_TAGS[0]
         attack_attempts: dict[str, int] = dict(live_state.get("attack_attempts") or {})
@@ -442,6 +486,7 @@ class SimulationWorkflowService:
                 completed_attack_tags=updated_completed,
                 prior_answer=answer,
                 recent_events=recent_events,
+                number_checks=_wrong_calculations(answer),
             )
             ai_result = await self.orchestrator.generate_battle_followup(followup_request)
         else:
@@ -495,9 +540,7 @@ class SimulationWorkflowService:
         """
         simulation_id = session_row.id
 
-        recent_events = _to_recent_events(
-            await self.simulations.conversations.get_latest_events(simulation_id, limit=50)
-        )
+        recent_events = _transcript(await self._all_events(simulation_id), _BATTLE_EVENTS)
         scoring_request = PitchScoringRequest(
             judge_config_version=session_row.judge_config_version,
             difficulty=session_row.difficulty,
@@ -507,7 +550,23 @@ class SimulationWorkflowService:
             completed_attack_tags=completed_tags,
             recent_events=recent_events,
         )
-        pitch_scorecard = await self.scoring.score_pitch(simulation_id, scoring_request)
+        try:
+            pitch_scorecard = await self.scoring.score_pitch(simulation_id, scoring_request)
+        except DuplicateScorecardError:
+            # Another request scored the same battle first. Its result stands.
+            existing = await self._scorecard(simulation_id, ScorecardType.PITCH)
+            if existing is None:
+                raise
+            pitch_scorecard = existing
+        return await self._leave_battle(session_row, user_id, pitch_scorecard)
+
+    async def _leave_battle(
+        self, session_row: SimulationSession, user_id: uuid.UUID, pitch_scorecard: Scorecard
+    ) -> AnswerResult:
+        simulation_id = session_row.id
+        await self.simulations.reload_for_update(session_row)
+        if session_row.current_phase != SimulationPhase.PITCH_BATTLE:
+            return AnswerResult(session=session_row, pitch_scorecard=pitch_scorecard)
 
         deal_status = (
             DealStatus.AVAILABLE
@@ -515,10 +574,7 @@ class SimulationWorkflowService:
             else DealStatus.NOT_AVAILABLE
         )
         session_row = await self.simulations.transition_phase(
-            simulation_id, user_id, SimulationPhase.PITCH_SCORING
-        )
-        session_row = await self.simulations.update_runtime_checkpoint(
-            simulation_id, user_id, deal_status=deal_status
+            simulation_id, user_id, SimulationPhase.PITCH_SCORING, deal_status=deal_status
         )
         session_row = await self.simulations.transition_phase(simulation_id, user_id, SimulationPhase.RETRY)
 
@@ -547,6 +603,7 @@ class SimulationWorkflowService:
             question=_question_answered_by(original_answer, events),
             original_answer=original_answer,
             retry_answer=retry_answer,
+            number_checks=_wrong_calculations(retry_answer),
         )
         ai_result = await self.orchestrator.generate_retry_feedback(request)
 
@@ -580,6 +637,9 @@ class SimulationWorkflowService:
             session_row = await self.simulations.transition_phase(simulation_id, user_id, SimulationPhase.DEAL)
             deal_round = 1
         elif session_row.current_phase == SimulationPhase.DEAL:
+            if scored := await self._scorecard(simulation_id, ScorecardType.DEAL):
+                # Scored before, but finishing failed. The negotiation is over.
+                return await self._finish_deal(session_row, user_id, scored)
             deal_round = session_row.deal_round_count + 1
         else:
             raise InvalidWorkflowActionError(
@@ -589,15 +649,14 @@ class SimulationWorkflowService:
         await self.simulations.record_event(
             simulation_id,
             user_id,
-            event_type="founder_deal_message",
+            event_type=FOUNDER_DEAL_EVENT,
             role="user",
             content=founder_message,
             round=deal_round,
         )
 
-        recent_events = _to_recent_events(
-            await self.simulations.conversations.get_latest_events(simulation_id, limit=50)
-        )
+        events = await self._all_events(simulation_id)
+        record = build_deal_record(session_row.pitch_snapshot, events)
         request = DealNegotiationRequest(
             judge_config_version=session_row.judge_config_version,
             difficulty=session_row.difficulty,
@@ -605,18 +664,26 @@ class SimulationWorkflowService:
             current_phase=SimulationPhase.DEAL.value,
             deal_round=deal_round,
             founder_offer=founder_message,
-            recent_events=recent_events,
+            recent_events=_to_recent_events(events),
+            deal_record=record.render(),
+            number_checks=_wrong_calculations(founder_message),
         )
-        ai_result = await self.orchestrator.generate_deal_negotiation(request)
+        ai_result = await self.orchestrator.generate_deal_negotiation(
+            request, check=lambda output, _last: record.problem_with(output)
+        )
 
         await self.simulations.record_event(
             simulation_id,
             user_id,
-            event_type="judge_deal_response",
+            event_type=JUDGE_DEAL_EVENT,
             role="assistant",
             content=ai_result.response,
             round=deal_round,
-            metadata={"negotiation_tag": ai_result.negotiation_tag},
+            metadata={
+                "negotiation_tag": ai_result.negotiation_tag,
+                "decision": ai_result.decision.value,
+                "terms": dump_terms(ai_result.terms),
+            },
         )
         session_row = await self.simulations.update_runtime_checkpoint(
             simulation_id, user_id, deal_round_count=deal_round
@@ -631,31 +698,55 @@ class SimulationWorkflowService:
         # strand the simulation with no scorecard and no way back to DEAL.
         # Scoring first keeps current_phase at DEAL (fully negotiable/
         # retryable) until a DEAL scorecard actually exists.
-        recent_events = _to_recent_events(
-            await self.simulations.conversations.get_latest_events(simulation_id, limit=50)
-        )
+        events = await self._all_events(simulation_id)
+        record = build_deal_record(session_row.pitch_snapshot, events)
         deal_scoring_request = DealScoringRequest(
             judge_config_version=session_row.judge_config_version,
             difficulty=session_row.difficulty,
             pitch_snapshot=session_row.pitch_snapshot,
             current_phase=SimulationPhase.DEAL.value,
             deal_round=deal_round,
-            recent_events=recent_events,
+            recent_events=_transcript(events, _DEAL_EVENTS),
+            original_ask=session_row.pitch_snapshot.get("ask"),
+            final_terms=record.describe(record.agreed_terms),
+            outcome=record.outcome.value,
+            deal_record=record.render_for_scoring(),
         )
-        deal_scorecard = await self.scoring.score_deal(simulation_id, deal_scoring_request)
+        try:
+            deal_scorecard = await self.scoring.score_deal(
+                simulation_id, deal_scoring_request, deal_record=record.as_dict()
+            )
+        except DuplicateScorecardError:
+            existing = await self._scorecard(simulation_id, ScorecardType.DEAL)
+            if existing is None:
+                raise
+            deal_scorecard = existing
+        return await self._finish_deal(session_row, user_id, deal_scorecard, ai_result)
 
-        session_row = await self.simulations.transition_phase(
-            simulation_id, user_id, SimulationPhase.DEAL_SCORING
-        )
-        session_row = await self.simulations.update_runtime_checkpoint(
-            simulation_id, user_id, deal_status=DealStatus.COMPLETED
-        )
+    async def _finish_deal(
+        self,
+        session_row: SimulationSession,
+        user_id: uuid.UUID,
+        deal_scorecard: Scorecard,
+        judge_response: DealNegotiationOutput | None = None,
+    ) -> DealResult:
+        """DealStatus.COMPLETED means the deal phase is over. Whether there was
+        an agreement is in the DEAL scorecard (coaching.deal.outcome)."""
+        simulation_id = session_row.id
+        await self.simulations.reload_for_update(session_row)
+        if session_row.current_phase == SimulationPhase.DEAL:
+            await self.simulations.transition_phase(
+                simulation_id,
+                user_id,
+                SimulationPhase.DEAL_SCORING,
+                deal_status=DealStatus.COMPLETED,
+            )
 
         complete_result = await self.complete_simulation(simulation_id, user_id)
 
         return DealResult(
             session=complete_result.session,
-            judge_response=ai_result,
+            judge_response=judge_response,
             deal_scorecard=deal_scorecard,
             final_scorecard=complete_result.final_scorecard,
         )
@@ -714,7 +805,18 @@ class SimulationWorkflowService:
 
         return CompleteResult(session=session_row, final_scorecard=final, already_completed=False)
 
-    # -- shared guards -------------------------------------------------
+    # -- shared reads and guards ---------------------------------------
+
+    async def _all_events(self, simulation_id: uuid.UUID) -> list[ConversationEvent]:
+        """The whole conversation: a deal's first offer matters as much as its
+        last. PromptBuilder limits what is really sent."""
+        document = await self.simulations.conversations.get_by_simulation_id(simulation_id)
+        return document["events"] if document else []
+
+    async def _scorecard(
+        self, simulation_id: uuid.UUID, scorecard_type: ScorecardType
+    ) -> Scorecard | None:
+        return await self.scoring.scores.get_by_session_and_type(simulation_id, scorecard_type)
 
     @staticmethod
     def _ensure_active(session_row: SimulationSession) -> None:

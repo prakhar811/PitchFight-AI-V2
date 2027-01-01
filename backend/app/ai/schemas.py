@@ -12,14 +12,39 @@ are intent/contract types only.
 """
 
 import enum
-from typing import Annotated, Any
+from decimal import Decimal
+from typing import Annotated, Any, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 
 from app.models.enums import Difficulty
 
 # Text the player or the workflow depends on: a blank answer is not an answer.
 NonBlankStr = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+def _real_number(value: Any) -> Any:
+    """Pydantic would read true as 1 and "70" as 70. Neither is a score."""
+    if isinstance(value, bool | str):
+        raise ValueError("must be a number")
+    return value
+
+
+def _drop_blank(items: Any) -> Any:
+    if isinstance(items, list):
+        return [item for item in items if not (isinstance(item, str) and not item.strip())]
+    return items
+
+
+TextList = Annotated[list[str], BeforeValidator(_drop_blank)]
 
 
 class PromptTask(str, enum.Enum):
@@ -79,6 +104,10 @@ class PromptContext(BaseModel):
     # purpose — PromptBuilder renders it generically, it doesn't interpret it.
     task_context: dict[str, Any] | None = None
 
+    # Facts the application worked out itself, so not untrusted content.
+    deal_record: str | None = None
+    number_checks: list[str] = []
+
 
 class BuiltPrompt(BaseModel):
     """PromptBuilder's output, ready for the future ModelClient phase.
@@ -118,11 +147,42 @@ class RetryFeedbackOutput(BaseModel):
     remaining_gap: str | None = None
 
 
+class DealDecision(str, enum.Enum):
+    ACCEPT = "ACCEPT"
+    REJECT = "REJECT"  # this offer, not the whole negotiation
+    COUNTER = "COUNTER"
+    DISCUSS = "DISCUSS"  # no decision: a question, or nothing new on offer
+
+
+class DealTerms(BaseModel):
+    """Money for a share of the company, in the currency of the pitch."""
+
+    model_config = ConfigDict(frozen=True)
+
+    amount: Decimal = Field(gt=0, allow_inf_nan=False)
+    equity_percent: Decimal = Field(gt=0, lt=100, allow_inf_nan=False)
+
+
 class DealNegotiationOutput(BaseModel):
-    """Expected output shape for DEAL_NEGOTIATION."""
+    """Expected output shape for DEAL_NEGOTIATION.
+
+    The decision is a proposal. app/services/deal_record.py checks it against
+    the offers really made before the workflow saves it."""
 
     response: NonBlankStr
+    decision: DealDecision
+    # What is accepted or offered. Always None for REJECT and DISCUSS.
+    terms: DealTerms | None = None
     negotiation_tag: str | None = None
+
+    @model_validator(mode="after")
+    def _terms_fit_decision(self) -> Self:
+        if self.decision in (DealDecision.ACCEPT, DealDecision.COUNTER):
+            if self.terms is None:
+                raise ValueError("this decision needs terms")
+        else:
+            self.terms = None
+        return self
 
 
 # ---------------------------------------------------------------------------
@@ -144,9 +204,11 @@ class DimensionEvaluation(BaseModel):
     a given rubric (pitch vs deal) is a scoring-domain concern, checked by
     app/scoring/engine.py, not here."""
 
-    score: float = Field(ge=0, le=100)
-    reason: str
-    evidence: list[str] = []
+    score: Annotated[float, BeforeValidator(_real_number)] = Field(
+        ge=0, le=100, allow_inf_nan=False
+    )
+    reason: NonBlankStr
+    evidence: TextList = []
 
 
 class PitchScoringOutput(BaseModel):
@@ -154,8 +216,8 @@ class PitchScoringOutput(BaseModel):
     validated against the pitch rubric by ScoringEngine, not here."""
 
     dimensions: dict[str, DimensionEvaluation]
-    strengths: list[str] = []
-    weaknesses: list[str] = []
+    strengths: TextList = []
+    weaknesses: TextList = []
     feedback: str | None = None
 
 
@@ -164,8 +226,8 @@ class DealScoringOutput(BaseModel):
     validated against the deal rubric by ScoringEngine, not here."""
 
     dimensions: dict[str, DimensionEvaluation]
-    strengths: list[str] = []
-    weaknesses: list[str] = []
+    strengths: TextList = []
+    weaknesses: TextList = []
     feedback: str | None = None
 
 
@@ -202,6 +264,9 @@ class BaseGenerationRequest(BaseModel):
 
     recent_events: list[RecentEvent] = []
 
+    # Calculations the application checked (app/scoring/numbers.py).
+    number_checks: list[str] = []
+
 
 class BattleQuestionRequest(BaseGenerationRequest):
     """No task-specific fields — a fresh primary question needs only the
@@ -222,6 +287,8 @@ class RetryFeedbackRequest(BaseGenerationRequest):
 
 class DealNegotiationRequest(BaseGenerationRequest):
     founder_offer: str | None = None
+    # The offers really made, from app/services/deal_record.py.
+    deal_record: str | None = None
 
 
 class PitchScoringRequest(BaseGenerationRequest):
@@ -239,6 +306,7 @@ class DealScoringRequest(BaseGenerationRequest):
     original_ask: str | None = None
     final_terms: str | None = None
     outcome: str | None = None
+    deal_record: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -285,6 +353,9 @@ class ModelRequest(BaseModel):
     timeout_seconds: float | None = None
 
     response_format: ModelResponseFormat = ModelResponseFormat.TEXT
+    # The exact shape wanted, for providers that can enforce one. A help, not
+    # a guarantee: callers still validate the answer.
+    json_schema: dict[str, Any] | None = None
 
     metadata: dict[str, Any] = Field(default_factory=dict)
 

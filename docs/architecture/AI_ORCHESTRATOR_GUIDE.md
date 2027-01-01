@@ -8,7 +8,7 @@
 |---|---|
 | `SimulationWorkflowService` | Which task runs, which attack tag, rounds, phases, when a deal opens or ends |
 | `SimulationService` | Saves state and conversation, checks ownership |
-| **`AIOrchestrator`** | Builds the context, calls the model once, checks the answer |
+| **`AIOrchestrator`** | Builds the context, calls the model, checks the answer |
 | `PromptBuilder` | Turns the context into system and user prompts |
 | `ModelRouter` / `ModelClient` | Which provider answers, and how to talk to it |
 
@@ -36,6 +36,7 @@ typed request -> PromptContext -> build_prompt -> build_model_request
 - A question's attack tag is in the request's `allowed_attack_tags`, if given. The workflow passes the judge's list.
 - A follow-up keeps the active attack tag.
 - A fresh question may come back with a different allowed tag than the one asked for. It is accepted, and the workflow counts the attempt under the tag the judge used. The planned topic stays untried and gets its turn later. The tag is still the model's own label: nothing checks it against the wording of the question, and in the live check 2 of 10 fresh questions carried the requested tag but asked about something else.
+- Scoring and deal calls take a `check` function from the caller, for rules this layer doesn't know: the rubric, real quotes, and the offers on the table. See [SCORING_GUIDE.md](./SCORING_GUIDE.md).
 - `is_follow_up` is set from the task that ran. The model's own value is ignored: models got it wrong in 4 of 30 recorded answers.
 
 Extra fields are dropped, so a model that returns `"deal_status": "COMPLETED"` changes nothing.
@@ -49,7 +50,7 @@ Extra fields are dropped, so a model that returns `"deal_status": "COMPLETED"` c
 | Too slow | `ModelTimeoutError` | 504 |
 | Provider down, or not configured | `ModelUnavailableError`, `ModelConfigurationError` | 503 |
 
-Nothing is retried, and no replacement answer is made up. The workflow doesn't advance the round, so the player can send the answer again.
+An unusable scoring or deal answer gets one second attempt that says what was wrong, unless the first took over 15 seconds. Nothing else is retried, and no replacement answer is made up. The workflow doesn't advance the round, so the player can send the answer again.
 
 `AIOutputParseError` messages can reach the player, so they never quote the model. Use `exc.raw_output` when debugging.
 

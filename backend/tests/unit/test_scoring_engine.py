@@ -9,10 +9,15 @@ from pydantic import ValidationError
 
 from app.ai.schemas import DealScoringOutput, PitchScoringOutput
 from app.scoring.engine import (
+    DEAL_DIMENSION_WEIGHTS,
     DEAL_RUBRIC_VERSION,
     FINAL_BASIS_PITCH_AND_DEAL,
     FINAL_BASIS_PITCH_ONLY,
+    FINAL_DEAL_WEIGHT,
+    FINAL_PITCH_WEIGHT,
+    PITCH_DIMENSION_WEIGHTS,
     PITCH_RUBRIC_VERSION,
+    InvalidRubricError,
     MissingDimensionError,
     ScoringEngine,
     UnexpectedDimensionError,
@@ -199,3 +204,76 @@ def test_final_rounding_is_half_up_to_two_decimal_places() -> None:
 def test_final_label_bands_match_v1_deal_bands(score: int, label: str) -> None:
     result = ScoringEngine.score_final_pitch_only(Decimal(score))
     assert result.overall_label == label
+
+
+# ---------------------------------------------------------------------------
+# Determinism, precision and bad input
+# ---------------------------------------------------------------------------
+
+_MIXED = {
+    name: {"score": score, "reason": "r", "evidence": []}
+    for name, score in zip(PITCH_DIMENSIONS_ALL_60, (70.5, 33.3, 0, 100, 41.25, 66.67), strict=True)
+}
+
+
+def test_pitch_weights_total_100_and_final_split_totals_1() -> None:
+    assert sum(PITCH_DIMENSION_WEIGHTS.values()) == 100
+    assert len(set(DEAL_DIMENSION_WEIGHTS.values())) == 1
+    assert FINAL_PITCH_WEIGHT + FINAL_DEAL_WEIGHT == 1
+
+
+def test_decimal_scores_are_exact() -> None:
+    # (70.5*15 + 33.3*20 + 0*15 + 100*20 + 41.25*15 + 66.67*15) / 100 = 53.423
+    assert ScoringEngine.score_pitch(_pitch_output(_MIXED)).overall_score == Decimal("53.42")
+
+
+def test_order_and_repetition_do_not_change_the_result() -> None:
+    first = ScoringEngine.score_pitch(_pitch_output(_MIXED))
+    reordered = dict(reversed(_MIXED.items()))
+    for _ in range(50):
+        again = ScoringEngine.score_pitch(_pitch_output(reordered))
+        assert again == first
+        assert list(again.dimensions) == list(PITCH_DIMENSION_WEIGHTS)
+
+
+@pytest.mark.parametrize("score", [0, 100])
+def test_extreme_scores_stay_in_range(score) -> None:
+    dims = {k: {"score": score, "reason": "r"} for k in PITCH_DIMENSIONS_ALL_60}
+    assert ScoringEngine.score_pitch(_pitch_output(dims)).overall_score == score
+
+
+def test_strong_average_and_weak_are_ordered() -> None:
+    def total(score):
+        return ScoringEngine.score_deal(
+            _deal_output({k: {"score": score, "reason": "r"} for k in DEAL_DIMENSIONS_ALL_60})
+        ).overall_score
+
+    assert total(85) > total(55) > total(20)
+
+
+@pytest.mark.parametrize(
+    "bad", [float("nan"), float("inf"), -0.01, 100.01, True, "70", None, [70]]
+)
+def test_invalid_scores_are_rejected(bad) -> None:
+    with pytest.raises(ValidationError):
+        _pitch_output(PITCH_DIMENSIONS_ALL_60 | {"clarity": {"score": bad, "reason": "r"}})
+
+
+@pytest.mark.parametrize("reason", ["", "   ", None])
+def test_a_reason_is_required(reason) -> None:
+    with pytest.raises(ValidationError):
+        _pitch_output(PITCH_DIMENSIONS_ALL_60 | {"clarity": {"score": 50, "reason": reason}})
+
+
+def test_pitch_and_deal_rubrics_are_not_interchangeable() -> None:
+    with pytest.raises(MissingDimensionError):
+        ScoringEngine.score_deal(_deal_output(PITCH_DIMENSIONS_ALL_60))
+    with pytest.raises(MissingDimensionError):
+        ScoringEngine.score_pitch(_pitch_output(DEAL_DIMENSIONS_ALL_60))
+
+
+@pytest.mark.parametrize("weight", ["0", "-1", "NaN", "Infinity"])
+def test_unusable_weights_are_rejected(weight, monkeypatch) -> None:
+    monkeypatch.setitem(PITCH_DIMENSION_WEIGHTS, "clarity", Decimal(weight))
+    with pytest.raises(InvalidRubricError):
+        ScoringEngine.score_pitch(_pitch_output(PITCH_DIMENSIONS_ALL_60))

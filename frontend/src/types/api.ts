@@ -215,8 +215,18 @@ export interface DealActionRequest {
   finalize: boolean
 }
 
+export type DealDecision = 'ACCEPT' | 'REJECT' | 'COUNTER' | 'DISCUSS'
+
+export interface DealTerms {
+  amount: DecimalString
+  equity_percent: DecimalString
+}
+
 export interface DealResponseRead {
   response: string
+  decision: DealDecision
+  // Set for ACCEPT and COUNTER only.
+  terms: DealTerms | null
   negotiation_tag: string | null
 }
 

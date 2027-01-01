@@ -453,3 +453,23 @@ async def test_orchestrator_reports_each_providers_failures(stub, make_client, m
     with pytest.raises(error):
         await _ask_followup(make_client(stub, default_timeout_seconds=0.4))
     assert len(stub.requests) == 1  # never retried
+
+
+@pytest.mark.parametrize(
+    ("options", "sent_type"),
+    [({}, "json_schema"), ({"use_json_schema": False}, "json_object")],
+)
+async def test_nvidia_sends_a_schema_unless_switched_off(stub, options, sent_type) -> None:
+    stub.answer = "{}"
+    client = NvidiaModelClient(
+        api_key="k", model_name=MODEL, base_url=f"{stub.base_url}/v1", **options
+    )
+    await client.generate(
+        ModelRequest(
+            system_prompt="S",
+            user_prompt="U",
+            response_format=ModelResponseFormat.JSON,
+            json_schema={"type": "object"},
+        )
+    )
+    assert stub.requests[0]["response_format"]["type"] == sent_type

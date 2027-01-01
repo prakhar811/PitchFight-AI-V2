@@ -1,44 +1,62 @@
 # Known limitations
 
-What is known to be wrong or missing as of 2027-01-01, and the phase that should fix it. The AI findings come from the live check in [MODEL_EVALUATION.md](./MODEL_EVALUATION.md): hosted Nemotron, 40 requests.
+What is known to be wrong or missing as of 2027-01-01, and the phase that should fix it. The AI findings come from the live checks in [MODEL_EVALUATION.md](./MODEL_EVALUATION.md).
 
-Code for phases 14 to 17 already exists as a tested baseline. Those phases are not officially complete.
+Code for phases 15 to 17 already exists as a tested baseline. Those phases are not officially complete.
+
+## Scoring and deals (Phase 14)
+
+Checked live once, on NVIDIA's hosted API. [MODEL_EVALUATION.md](./MODEL_EVALUATION.md#scoring-and-deal-decisions-phase-14) has the results.
+
+| Was | In the live check |
+|---|---|
+| Deal replies rarely accepted, rejected or countered (2 of 10) | 10 of 10 made a valid decision |
+| A false "you already accepted" was not plainly denied | Denied 2 of 2 times, and it can't change the deal |
+| 2 of 20 pitch scorecards missed dimensions | None of 23 did, but 2 were cut off |
+| 48 trucks at $20 was accepted as $9,600 | Caught both times |
+| Scorecards quoted things the founder never said | Only real quotes are saved |
+
+Still open:
+
+- **The fixes made after the live check are not measured**: the shorter token limit, the rule against counteroffers that are worse for the judge, and three prompt changes.
+- **Deal scores can't be trusted yet.** Giving in at once scored the same as negotiating well (23.33). Only a new live check can show whether the prompt change helps.
+- **Pitch scores are low.** A strong pitch got about 47 out of 100. Use them to compare pitches, not as grades.
+- **The exact JSON schema is untested on our own vLLM server.** Only the hosted API has accepted it. vLLM may skip it silently ([issue 39130](https://github.com/vllm-project/vllm/issues/39130)). Answers are checked in code either way.
+
+## Fixed in Phase 14
+
+- Scoring errors return 502 instead of 500.
+- Scoring sees the whole battle or negotiation, not just the latest 20 events.
+- A crash between saving a scorecard and changing the phase no longer blocks the simulation.
+- Two scoring requests at once no longer cause a 500.
+- Messages starting with `$`, such as "$25k for 4%", were saved without their text. Messages lost before this fix can't be recovered.
 
 ## AI behavior
 
-| Limitation | Evidence | Phase |
-|---|---|---|
-| **Deal replies rarely accept, reject or counter.** | 2 of 10 took a position, one of them half-heartedly | **14, before deal scoring** |
-| The judge questions a false "you already accepted" but doesn't plainly deny it | 1 of 1 | 14, same fix |
-| Scorecards sometimes miss dimensions. The app rejects them, so the player gets an error | 2 of 20 pitch scorecards | 14 |
-| Arithmetic mistakes get through: 48 trucks at $20 was repeated as $9,600 (it is $960) | both runs | 14 |
-| Numbers and facts are sometimes misread or invented | 5 of 40 answers | 14 where they feed a score, 16 otherwise |
-| A question's attack tag can hide a different topic. Nothing compares the tag with the wording | 2 of 10 fresh questions | 16 |
-
-### Deal negotiation is not fully validated
-
-All 10 deal replies had the right format. That only proves the app can read them. It says nothing about whether the judge negotiates.
-
-Deal scoring rates anchoring, concessions and closing, which needs a record of what was offered and agreed. Today that exists only as free text. **Phase 14 must therefore start with an explicit decision in the deal output** (accept, reject or counter, with the amount and equity), and check it against a real model before trusting deal scores.
-
-Any prompt change needs a new live evaluation. The current prompts are the ones that were measured.
+| Limitation | Phase |
+|---|---|
+| Arithmetic outside the four checked kinds, or spread over several messages, depends on the model | 16 |
+| Numbers and facts are sometimes misread or invented (5 of 40 conversation answers). Quotes are checked; reasons and feedback are not, and the live check found false statements in them | 16 |
+| A question's attack tag can hide a different topic (2 of 10 fresh questions). Nothing compares the tag with the wording | 16 |
+| Offers are read with fixed patterns. Unusual wording ("a quarter of the company") is treated as conversation, so the judge can't accept it | 16 |
+| The check that a deal reply matches its decision knows common English phrases only | 16 |
 
 ## Backend
 
 | Limitation | Phase |
 |---|---|
-| Scoring errors (`ScoringError`, such as an incomplete scorecard) return HTTP 500 instead of 502, because `app/api/errors.py` doesn't list them | 14 |
-| Only the latest 20 events reach the model, so scoring a long deal misses its start | 14 |
 | An unknown prompt version (`PromptVersionNotFoundError`) returns HTTP 500 | 15 |
-| Answers have no length limit in the API. Text over 4,000 characters is cut before the model sees it | 15 |
+| Answers have no length limit in the API. Only the first 4,000 characters are used | 15 |
 | `/api/v1/scores` is an empty placeholder. Scorecards come from `/simulations/{id}/scorecards` | 15 |
+| Two scoring requests at once both call the model, though only one scorecard is saved | 16 |
 | If the first question fails, the simulation exists without one | 16 |
 | Logging is not configured, so successful AI calls leave no visible log | 16 |
-| No automatic retry or fallback model, by design | 16 |
+| No automatic retry after provider errors and no fallback model, by design | 16 |
 
 ## Frontend
 
 | Limitation | Phase |
 |---|---|
+| The deal decision, outcome, checked calculations and missing-evidence notes are in the API but not shown | 17 |
 | `types/api.ts` copies the backend schemas by hand, and nothing checks that they match | 17 |
 | Browser tests are started by hand, and there is no CI | 17 |

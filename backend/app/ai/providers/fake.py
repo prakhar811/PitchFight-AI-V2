@@ -23,11 +23,53 @@ DEFAULT_MODEL = "fake-model-v1"
 _ACTIVE_TAG_LINE = re.compile(r"^Active attack tag: (?!\(none\))(.+)$", re.MULTILINE)
 
 
-def _dimensions(**scores: int) -> dict[str, Any]:
+_PITCH_LINE = re.compile(r"^(?:Problem|Solution|Traction|Ask): (?!\(not provided\))(.+)$", re.MULTILINE)
+_FOUNDER_LINE = re.compile(r"^\[.*\| user\] (.+)$", re.MULTILINE)
+# Lines of app/services/deal_record.py's DealRecord.render().
+_TERMS = r": \D{1,2}([\d,.]+) for ([\d.]+)%"
+
+
+def _dimensions(prompt: str, **scores: int) -> dict[str, Any]:
+    # A real quote, because the app drops any other.
+    said = _FOUNDER_LINE.findall(prompt) or _PITCH_LINE.findall(prompt)
+    evidence = [said[0].strip()] if said else []
     return {
-        name: {"score": score, "reason": "Fake score for local development.", "evidence": []}
+        name: {"score": score, "reason": "Fake score for local development.", "evidence": evidence}
         for name, score in scores.items()
     }
+
+
+def _negotiate(prompt: str) -> dict[str, Any]:
+    """Accept what is settled, hold an earlier offer, else ask for two points
+    more than the founder offers."""
+
+    def terms(label: str) -> dict[str, float] | None:
+        match = re.search(rf"^{label}{_TERMS}", prompt, re.MULTILINE)
+        if match is None:
+            return None
+        return {"amount": float(match[1].replace(",", "")), "equity_percent": float(match[2])}
+
+    offer, standing, agreed = (
+        terms(label) for label in ("Founder's current offer", "Your standing offer", "Agreed terms")
+    )
+    if agreed is None and "accepts your standing offer" in prompt:
+        agreed = standing
+    answer: dict[str, Any]
+    if agreed:
+        answer = {"decision": "ACCEPT", "terms": agreed, "response": "Agreed on those terms."}
+    elif offer and "ACCEPT, REJECT or COUNTER" in prompt or "several offers" in prompt:
+        counter = standing or offer or {"amount": 25000.0, "equity_percent": 10.0}
+        if counter == offer:
+            counter = offer | {"equity_percent": min(offer["equity_percent"] + 2, 99.0)}
+        answer = {
+            "decision": "COUNTER",
+            "terms": counter,
+            "response": f"That's too low for the risk. ${counter['amount']:,.0f} "
+            f"for {counter['equity_percent']:g}%.",
+        }
+    else:
+        answer = {"decision": "DISCUSS", "terms": None, "response": "What terms do you propose?"}
+    return answer | {"negotiation_tag": "equity"}
 
 
 def _answer_task(request: ModelRequest) -> dict[str, Any]:
@@ -55,13 +97,11 @@ def _answer_task(request: ModelRequest) -> dict[str, Any]:
                 "remaining_gap": "No supporting number yet.",
             }
         case PromptTask.DEAL_NEGOTIATION:
-            return {
-                "response": "I'm interested, but I'd need better terms. What can you offer?",
-                "negotiation_tag": "equity",
-            }
+            return _negotiate(request.user_prompt)
         case PromptTask.PITCH_SCORING:
             # Above DEAL_AVAILABILITY_MIN_PITCH_SCORE, so the deal phase opens.
             dimensions = _dimensions(
+                request.user_prompt,
                 clarity=75,
                 problem_understanding=70,
                 market_awareness=65,
@@ -71,6 +111,7 @@ def _answer_task(request: ModelRequest) -> dict[str, Any]:
             )
         case PromptTask.DEAL_SCORING:
             dimensions = _dimensions(
+                request.user_prompt,
                 anchoring=65,
                 evidence=60,
                 concession_control=60,

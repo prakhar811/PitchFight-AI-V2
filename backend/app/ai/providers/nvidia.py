@@ -29,6 +29,9 @@ class NvidiaModelClient(OpenAICompatibleModelClient):
         model_name: str,
         base_url: str,
         default_timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+        # Nemotron accepted schemas here in the Phase 14 live check. Turn this
+        # off for a hosted model that rejects them.
+        use_json_schema: bool = True,
     ) -> None:
         if not api_key:
             raise ModelConfigurationError("NvidiaModelClient requires an api_key")
@@ -45,4 +48,5 @@ class NvidiaModelClient(OpenAICompatibleModelClient):
             client=client,
             model_name=model_name,
             default_timeout_seconds=default_timeout_seconds,
+            use_json_schema=use_json_schema,
         )

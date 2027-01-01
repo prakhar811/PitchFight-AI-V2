@@ -18,6 +18,7 @@ calls are network-bound.
 
 from abc import ABC, abstractmethod
 from collections.abc import AsyncGenerator
+from typing import Any
 
 from app.ai.schemas import (
     BuiltPrompt,
@@ -69,6 +70,7 @@ def build_model_request(
     max_tokens: int | None = None,
     top_p: float | None = None,
     timeout_seconds: float | None = None,
+    json_schema: dict[str, Any] | None = None,
 ) -> ModelRequest:
     """Convert a Phase 10 BuiltPrompt into a provider-neutral ModelRequest.
 
@@ -85,5 +87,6 @@ def build_model_request(
         top_p=top_p,
         timeout_seconds=timeout_seconds,
         response_format=response_format,
+        json_schema=json_schema,
         metadata=dict(built_prompt.metadata),
     )

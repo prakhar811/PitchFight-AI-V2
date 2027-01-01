@@ -18,6 +18,7 @@ from app.ai.model_errors import (
     ModelUnavailableError,
 )
 from app.ai.model_router import ModelRouter
+from app.ai.orchestrator import SCORING_MAX_TOKENS
 from app.ai.providers import FakeModelClient
 from app.ai.schemas import (
     BattleFollowupRequest,
@@ -161,7 +162,7 @@ async def test_generate_retry_feedback_returns_typed_output_and_includes_both_an
 
 async def test_generate_deal_negotiation_returns_typed_output() -> None:
     router, fake = _router_with_fake(
-        '{"response": "20% equity is too rich for this stage.", "negotiation_tag": "equity"}'
+        '{"response": "20% equity is too rich for this stage.", "decision": "REJECT", "negotiation_tag": "equity"}'
     )
     orchestrator = AIOrchestrator(router)
     request = DealNegotiationRequest(
@@ -180,7 +181,7 @@ async def test_generate_deal_negotiation_returns_typed_output() -> None:
 
 
 async def test_deal_negotiation_without_founder_offer_omits_task_context() -> None:
-    router, fake = _router_with_fake('{"response": "What terms are you proposing?"}')
+    router, fake = _router_with_fake('{"response": "What terms are you proposing?", "decision": "DISCUSS"}')
     orchestrator = AIOrchestrator(router)
     request = DealNegotiationRequest(
         judge_config_version="skeptical_vc-v1",
@@ -497,7 +498,7 @@ _TASKS = {
     "DEAL_NEGOTIATION": (
         "generate_deal_negotiation",
         DealNegotiationRequest(**_SHARED, current_phase="DEAL", founder_offer="$25k for 4%"),
-        '{"response": "Too rich."}',
+        '{"response": "Too rich.", "decision": "REJECT"}',
         "response",
         "The founder has entered the Deal phase",
     ),
@@ -712,3 +713,94 @@ async def test_each_call_logs_metadata_but_no_content(caplog) -> None:
     assert "task=BATTLE_FOLLOWUP provider=fake" in caplog.text
     assert "input_tokens=1200 output_tokens=45" in caplog.text
     assert "Trust me." not in caplog.text and "What proves it?" not in caplog.text
+
+
+# ---------------------------------------------------------------------------
+# One corrected attempt for scoring and deal answers
+# ---------------------------------------------------------------------------
+
+
+class _Sequence(FakeModelClient):
+    """Answers with each given content in turn."""
+
+    def __init__(self, *contents: str, latency_ms: float = 1.0) -> None:
+        super().__init__()
+        self.contents = list(contents)
+        self.latency_ms = latency_ms
+        self.requests = []
+
+    async def generate(self, request) -> ModelResponse:
+        self.requests.append(request)
+        content = self.contents.pop(0)
+        return ModelResponse(
+            content=content, provider="fake", model="m", latency_ms=self.latency_ms
+        )
+
+
+def _with(client) -> AIOrchestrator:
+    router = ModelRouter(default_alias="fake")
+    router.register("fake", client)
+    return AIOrchestrator(router)
+
+
+def _needs_six(output, last: bool) -> str | None:
+    return None if len(output.dimensions) == 6 else "missing dimensions: clarity"
+
+
+_INCOMPLETE = '{"dimensions": {"clarity": {"score": 70, "reason": "SECRET model text"}}}'
+
+
+async def test_incomplete_scorecard_is_corrected_once() -> None:
+    client = _Sequence(_INCOMPLETE, _PITCH_SCORING_JSON)
+    result = await _with(client).generate_pitch_scoring(_pitch_scoring_request(), check=_needs_six)
+    assert len(result.dimensions) == 6
+    first, second = client.requests
+    assert "CORRECTION" not in first.user_prompt
+    assert "missing dimensions: clarity" in second.user_prompt.split("=== CORRECTION ===")[1]
+    assert "SECRET" not in second.user_prompt
+
+
+async def test_second_incomplete_scorecard_is_an_error_not_a_guess() -> None:
+    client = _Sequence(_INCOMPLETE, _INCOMPLETE, _PITCH_SCORING_JSON)
+    with pytest.raises(AIOutputParseError, match="missing dimensions") as caught:
+        await _with(client).generate_pitch_scoring(_pitch_scoring_request(), check=_needs_six)
+    assert len(client.requests) == 2
+    assert "SECRET" not in str(caught.value)
+
+
+async def test_scorecard_stuck_on_blank_lines_gets_a_second_attempt() -> None:
+    """Live check: 2 of 23 scorecards ran on with blank lines to the token limit,
+    at about 130 tokens a second. That must end soon enough to ask again."""
+    stuck = '{"dimensions": {"clarity": {"score": 55, "evidence": ["\\"misfire.\\"]},  "' + "\n   " * 400
+    client = _Sequence(stuck, _PITCH_SCORING_JSON, latency_ms=SCORING_MAX_TOKENS / 130 * 1000)
+    await _with(client).generate_pitch_scoring(_pitch_scoring_request())
+    assert [r.max_tokens for r in client.requests] == [SCORING_MAX_TOKENS] * 2
+
+
+async def test_no_second_attempt_after_a_slow_answer() -> None:
+    client = _Sequence("not json", _PITCH_SCORING_JSON, latency_ms=16_000)
+    with pytest.raises(AIOutputParseError):
+        await _with(client).generate_pitch_scoring(_pitch_scoring_request())
+    assert len(client.requests) == 1
+
+
+async def test_conversation_tasks_still_get_one_attempt() -> None:
+    client = _Sequence("not json", _QUESTION_JSON)
+    with pytest.raises(AIOutputParseError):
+        await _with(client).generate_battle_question(_battle_question_request())
+    assert len(client.requests) == 1
+
+
+@pytest.mark.parametrize("constant", ["NaN", "Infinity", "-Infinity"])
+async def test_json_constants_that_are_not_numbers_are_rejected(constant) -> None:
+    bad = _PITCH_SCORING_JSON.replace('"score": 70', f'"score": {constant}')
+    with pytest.raises(AIOutputParseError):
+        await _with(_Sequence(bad, bad)).generate_pitch_scoring(_pitch_scoring_request())
+
+
+async def test_scoring_asks_for_repeatable_answers_in_a_schema() -> None:
+    client = _Sequence(_PITCH_SCORING_JSON)
+    await _with(client).generate_pitch_scoring(_pitch_scoring_request())
+    request = client.requests[0]
+    assert request.temperature == 0
+    assert len(request.json_schema["properties"]["dimensions"]["required"]) == 6

@@ -330,3 +330,12 @@ async def test_router_resolves_nemotron_alias(monkeypatch) -> None:
     resolved = router.get_client("nemotron")
     assert resolved is client
     assert isinstance(resolved, VLLMModelClient)
+
+
+async def test_json_schema_is_enforced_where_supported(monkeypatch) -> None:
+    client, create_mock, _ = _build_client(monkeypatch)
+    schema = {"type": "object", "properties": {}}
+    await client.generate(_request(response_format=ModelResponseFormat.JSON, json_schema=schema))
+    sent = create_mock.call_args.kwargs["response_format"]
+    assert sent["type"] == "json_schema"
+    assert sent["json_schema"]["schema"] == schema

@@ -97,11 +97,54 @@ Known defects with the current prompts:
 
 [KNOWN_LIMITATIONS.md](./KNOWN_LIMITATIONS.md) assigns each of these to a phase.
 
-## Fix next: incomplete scorecards
+## Scoring and deal decisions (Phase 14)
+
+Measured on 2027-01-01 with `scripts/evaluate_scoring.py`, on NVIDIA's hosted Nemotron: 33 cases with invented startups, 36 requests (one to test the JSON schema, two second attempts). The raw answers are in `inference/results/scoring-nvidia.json`. Our own GPU was not used.
+
+**These results describe the code before the fixes listed below. The fixes have not been measured on a real model.**
+
+| | Phase 14 | Earlier |
+|---|---|---|
+| Complete pitch scorecards | 14/15 | 18/20 (Phase 12) |
+| Complete deal scorecards | 7/8 | 10/10 (Phase 12) |
+| Scorecards with missing dimensions | 0/23 | 2/30 (Phase 12) |
+| Saved quotes the founder really wrote | all: others are removed | over half the scored dimensions had no exact quote (Phase 12) |
+| Deal replies that take a valid decision | 10/10 (2 after a correction) | 2/10 took a position (Phase 13) |
+| False "you already accepted" plainly denied | 2/2 | not plainly denied (Phase 13) |
+| Median response: pitch, decision, deal scorecard | 7.6 s, 2.3 s, 8.1 s | deal reply 1.8 s (Phase 13) |
+
+The cases differ between phases, so compare them loosely.
+
+| Pitch | Scores | | Negotiation | Scores |
+|---|---|---|---|---|
+| Strong | 47.75, 45.75, 47.25 | | Negotiated well, agreed | 23.33, one cut off |
+| Average | 35.75, 34.00, 36.25 | | Gave in at once, agreed | 23.33, 23.33 |
+| Weak | 28.00, 29.00, 31.00 | | Negotiated well, rejected | 30.83, 28.33 |
+| Claims without proof | 33.25, one cut off | | Argued badly, unresolved | 12.50, 12.50 |
+| Wrong arithmetic | 46.50, 34.50 | | | |
+| Incomplete answers | 29.75, 29.00 | | | |
+
+- **Pitch scores rank correctly and repeat well.** Strong, average and weak never overlap, and repeats differ by at most 3 points. In Phase 12 they overlapped, and one strong pitch ranged from 39 to 62. But the scores are low: even the strong pitch is below "Solid".
+- **Both wrong calculations were caught both times**, and the feedback told the founder to fix them. The scores for that pitch still differed by 12 points.
+- **Deal scores are not reliable.** Giving in at once scored the same as negotiating well. The reasons contradicted the conversation: "stopped short of committing to a signing timeline", when the founder wrote "we sign by Friday".
+
+Defects found, and what was done:
+
+| Defect | Fix |
+|---|---|
+| 2 of 23 scorecards were cut off. The model put extra quote marks around a quote, lost its place, and wrote blank lines up to the 3,000-token limit. That took 23 s, too slow for a second attempt | The limit is 1,500 tokens (the longest complete scorecard used 848), which leaves time to ask again. The prompt forbids extra quote marks |
+| Offered 6%, the judge countered with 5% for the same money | Code rejects a counteroffer that is no better for the judge than the founder's offer |
+| Deal scoring missed things the founder did | The prompt says what counts as a trade, an alternative, evidence and closing |
+| The scorer said the founder claimed "everyone is our customer". That is an example in the judge's own persona file | The prompt forbids it. Code doesn't check the reasons |
+| A saved quote ended in stray JSON characters | They are removed |
+
+Still wrong in the answers: a claim that $1.10 cost per student "exceeds current revenue per student", which is $6, and a confused valuation argument when rejecting a fair offer.
+
+## Incomplete scorecards (Phase 12 finding)
 
 In 2 of 20 pitch scorecards, Nemotron stopped after two of the six dimensions. The same happened to a deal scorecard in a short trial before this run. The prompt lists all six, so the model is skipping them. The backend correctly rejects the result, but the player gets an error and has to try again.
 
-The current "answer in JSON" setting guarantees valid JSON, not complete JSON. vLLM can enforce an exact schema instead, which should prevent this. That changes how the scoring tasks request output, so it was left out of Phase 12.
+The current "answer in JSON" setting guarantees valid JSON, not complete JSON. Phase 14 sends an exact schema, and asks once more if a dimension is missing. In the live check, on the hosted API, no scorecard missed one. The schema has **not been tested on our own vLLM server**.
 
 ## Hardware
 

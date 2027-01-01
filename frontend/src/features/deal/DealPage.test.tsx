@@ -94,7 +94,12 @@ describe('DealPage', () => {
       )
       return Promise.resolve({
         simulation: state({ deal_round_count: 1 }),
-        judge_response: { response: 'Show me more traction first.', negotiation_tag: 'equity' },
+        judge_response: {
+          response: 'Show me more traction first.',
+          decision: 'REJECT',
+          terms: null,
+          negotiation_tag: 'equity',
+        },
         deal_scorecard: null,
         final_scorecard: null,
       }) as never
@@ -121,7 +126,12 @@ describe('DealPage', () => {
     })
     vi.spyOn(apiClient, 'post').mockResolvedValue({
       simulation: state({ current_phase: 'COMPLETED', status: 'COMPLETED' }),
-      judge_response: { response: 'Deal.', negotiation_tag: null },
+      judge_response: {
+        response: 'Deal.',
+        decision: 'ACCEPT',
+        terms: { amount: '25000', equity_percent: '6' },
+        negotiation_tag: null,
+      },
       deal_scorecard: { overall_score: '60.00' },
       final_scorecard: { overall_score: '68.00' },
     } as never)

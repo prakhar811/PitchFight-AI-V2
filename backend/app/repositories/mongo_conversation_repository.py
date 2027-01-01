@@ -127,7 +127,10 @@ class MongoConversationRepository(ConversationRepository):
                                 [
                                     {
                                         "$mergeObjects": [
-                                            stored_event,
+                                            # Literal, or MongoDB reads text such
+                                            # as "$25k for 4%" as a field path and
+                                            # saves the event without it.
+                                            {"$literal": stored_event},
                                             {"sequence": {"$add": [{"$size": "$events"}, 1]}},
                                         ]
                                     }

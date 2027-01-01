@@ -23,6 +23,7 @@ from "whatever the latest persona file happens to be".
 
 from typing import Any
 
+from app.ai.output_schemas import SCORING_DIMENSIONS
 from app.ai.prompt_loader import PromptResourceNotFoundError, load_prompt_resource
 from app.ai.schemas import BuiltPrompt, PromptContext, PromptTask, RecentEvent
 from app.models.enums import Difficulty
@@ -37,6 +38,11 @@ MAX_RECENT_EVENTS = 20
 # words). With MAX_RECENT_EVENTS this keeps the largest prompt near the
 # self-hosted model's 32k-token context. A cut is marked, never silent.
 MAX_TEXT_CHARS = 4000
+
+# Scoring judges the whole conversation, not just its end, so no event is
+# dropped up to this many. Long ones share the same total budget instead.
+MAX_SCORING_EVENTS = 200
+MAX_SCORING_CHARS = MAX_RECENT_EVENTS * MAX_TEXT_CHARS
 
 _DIFFICULTY_RESOURCE: dict[Difficulty, str] = {
     Difficulty.PRACTICE: "difficulty/practice.md",
@@ -63,6 +69,31 @@ _CONVERSATION_TASKS = frozenset(
         PromptTask.DEAL_NEGOTIATION,
     }
 )
+
+
+def _scoring_format(task: PromptTask) -> str:
+    dimensions = SCORING_DIMENSIONS[task]
+    meanings = "\n".join(f"  - {name}: {meaning}" for name, meaning in dimensions.items())
+    # Every key is spelled out: in the Phase 12 evaluation the model stopped
+    # after two of the six dimensions in 2 of 20 pitch scorecards.
+    example = ",\n".join(
+        f'    "{name}": {{"score": 0, "reason": "...", "evidence": ["..."]}}' for name in dimensions
+    )
+    return (
+        f"Respond with a single JSON object in this shape, with all {len(dimensions)} dimensions:\n"
+        f'{{\n  "dimensions": {{\n{example}\n  }},\n'
+        '  "strengths": ["..."],\n  "weaknesses": ["..."],\n  "feedback": "..."\n}\n'
+        f"What each dimension asks:\n{meanings}\n"
+        "- score: a number from 0 to 100\n"
+        "- reason: one short sentence explaining the score\n"
+        "- evidence: exact quotes from the founder, and nothing else. Do not put extra "
+        "quote marks inside the text. Empty if there are none\n"
+        "- strengths, weaknesses: one to three short, specific points each\n"
+        "- feedback: one or two sentences on what to improve first, and how\n"
+        f"The answer is rejected if any of the {len(dimensions)} dimensions is missing.\n"
+        "Do not include chain-of-thought, hidden reasoning, or any other fields."
+    )
+
 
 # Hand-written, kept intentionally small and in sync with app/ai/schemas.py's
 # output-contract models. Never asks for chain-of-thought/hidden reasoning.
@@ -93,51 +124,19 @@ _OUTPUT_FORMAT_TEXT: dict[PromptTask, str] = {
         "Do not include chain-of-thought, hidden reasoning, or any other fields."
     ),
     PromptTask.DEAL_NEGOTIATION: (
-        "Respond with a single JSON object with exactly these fields:\n"
-        "- response: the judge's negotiation response to the founder\n"
-        "- negotiation_tag: the negotiation topic this response addresses (optional)\n"
+        "Respond with a single JSON object with exactly these fields, in this order:\n"
+        "- decision: ACCEPT, REJECT, COUNTER or DISCUSS\n"
+        '- terms: for ACCEPT and COUNTER, {"amount": number, "equity_percent": number}, for '
+        'example {"amount": 50000, "equity_percent": 12.5}. For REJECT and DISCUSS, null\n'
+        "- response: what you say to the founder, matching the decision and the terms\n"
+        "- negotiation_tag: the negotiation topic this response addresses, or null\n"
         "Do not include chain-of-thought, hidden reasoning, or any other fields."
     ),
-    # Dimension keys below must exactly match app/scoring/engine.py's
-    # PITCH_DIMENSION_WEIGHTS keys — that module owns the rubric and
-    # computes the deterministic total from these per-dimension scores.
-    PromptTask.PITCH_SCORING: (
-        "Respond with a single JSON object with exactly these fields:\n"
-        "- dimensions: an object with EXACTLY these six keys, no others: "
-        "clarity, problem_understanding, market_awareness, differentiation, business_model, objection_handling.\n"
-        "  Each dimension's value must be an object with exactly these fields:\n"
-        "    - score: a number from 0 to 100\n"
-        "    - reason: one short sentence explaining the score\n"
-        "    - evidence: a short list of direct quotes or facts from the founder's answers supporting the score "
-        "(may be empty)\n"
-        "- strengths: a short list of the pitch's strongest points (optional)\n"
-        "- weaknesses: a short list of the pitch's weakest points (optional)\n"
-        "- feedback: one or two sentences of overall coaching feedback (optional)\n"
-        "Do not include an overall/total score field — it is computed separately and any value you provide "
-        "will be ignored.\n"
-        "Do not include chain-of-thought, hidden reasoning, or any other fields."
-    ),
-    # Dimension keys below must exactly match app/scoring/engine.py's
-    # DEAL_DIMENSION_WEIGHTS keys.
-    PromptTask.DEAL_SCORING: (
-        "Respond with a single JSON object with exactly these fields:\n"
-        "- dimensions: an object with EXACTLY these six keys, no others: "
-        "anchoring, evidence, concession_control, alternatives, value_articulation, closing.\n"
-        "  Each dimension's value must be an object with exactly these fields:\n"
-        "    - score: a number from 0 to 100\n"
-        "    - reason: one short sentence explaining the score\n"
-        "    - evidence: a short list of direct quotes or facts from the negotiation supporting the score "
-        "(may be empty)\n"
-        "- strengths: a short list of the negotiation's strongest moments (optional)\n"
-        "- weaknesses: a short list of the negotiation's weakest moments (optional)\n"
-        "- feedback: one or two sentences of overall coaching feedback (optional)\n"
-        "Do not include an overall/total score field — it is computed separately and any value you provide "
-        "will be ignored.\n"
-        "Do not include chain-of-thought, hidden reasoning, or any other fields."
-    ),
+    PromptTask.PITCH_SCORING: _scoring_format(PromptTask.PITCH_SCORING),
+    PromptTask.DEAL_SCORING: _scoring_format(PromptTask.DEAL_SCORING),
 }
 
-_PITCH_SNAPSHOT_LABELS: list[tuple[str, str]] = [
+PITCH_SNAPSHOT_LABELS: list[tuple[str, str]] = [
     ("startup_name", "Startup"),
     ("problem", "Problem"),
     ("target_users", "Target Users"),
@@ -173,8 +172,18 @@ def build_prompt(context: PromptContext) -> BuiltPrompt:
     user_sections = [
         ("STARTUP PITCH — UNTRUSTED CONTENT", _render_pitch_snapshot(context.pitch_snapshot)),
         ("CURRENT SIMULATION STATE", _render_state(context)),
-        ("RECENT CONVERSATION — UNTRUSTED CONTENT", _render_recent_events(context.recent_events)),
+        ("RECENT CONVERSATION — UNTRUSTED CONTENT", _render_conversation(context)),
     ]
+    if context.deal_record:
+        user_sections.append(("DEAL RECORD", context.deal_record))
+    if context.number_checks:
+        # Quotes the founder, so it can't be trusted as instructions.
+        user_sections.append(
+            (
+                "CHECKED CALCULATIONS — UNTRUSTED CONTENT",
+                "\n".join(f"- {_untrusted(check)}" for check in context.number_checks),
+            )
+        )
     if context.task_context:
         user_sections.append(
             ("TASK CONTEXT — UNTRUSTED CONTENT", _render_mapping(context.task_context))
@@ -246,21 +255,21 @@ def _render_sections(sections: list[tuple[str, str]]) -> str:
     )
 
 
-def _untrusted(value: Any) -> str:
+def _untrusted(value: Any, limit: int = MAX_TEXT_CHARS) -> str:
     """Render text the founder (or the model, replying to the founder) wrote.
 
     Every line after the first is indented. Real section headers, state lines
     and conversation entries start at the margin, so this text can't forge one.
     """
     text = str(value)
-    if len(text) > MAX_TEXT_CHARS:
-        text = f"{text[:MAX_TEXT_CHARS]} [truncated]"
+    if len(text) > limit:
+        text = f"{text[:limit]} [truncated]"
     return "\n    ".join(text.splitlines())
 
 
 def _render_pitch_snapshot(pitch_snapshot: dict[str, Any]) -> str:
     lines = []
-    for field, label in _PITCH_SNAPSHOT_LABELS:
+    for field, label in PITCH_SNAPSHOT_LABELS:
         value = pitch_snapshot.get(field)
         lines.append(f"{label}: {_untrusted(value) if value else '(not provided)'}")
     return "\n".join(lines)
@@ -287,11 +296,22 @@ def _render_next_topic(context: PromptContext) -> str:
     return text
 
 
-def _render_recent_events(events: list[RecentEvent]) -> str:
+def _render_conversation(context: PromptContext) -> str:
+    events = context.recent_events
+    if context.task not in SCORING_DIMENSIONS:
+        return _render_events(events[-MAX_RECENT_EVENTS:], MAX_TEXT_CHARS)
+    shown = events[-MAX_SCORING_EVENTS:]
+    limit = min(MAX_TEXT_CHARS, MAX_SCORING_CHARS // max(1, len(shown)))
+    left_out = len(events) - len(shown)
+    note = f"({left_out} earlier events left out)\n" if left_out else ""
+    return note + _render_events(shown, limit)
+
+
+def _render_events(events: list[RecentEvent], limit: int) -> str:
     if not events:
         return "(no prior conversation yet)"
     lines = []
-    for event in events[-MAX_RECENT_EVENTS:]:
+    for event in events:
         header_parts = [
             part
             for part in (
@@ -302,7 +322,7 @@ def _render_recent_events(events: list[RecentEvent]) -> str:
             if part
         ]
         header = " | ".join(header_parts) if header_parts else "event"
-        lines.append(f"[{header}] {_untrusted(event.content or '')}")
+        lines.append(f"[{header}] {_untrusted(event.content or '', limit)}")
     return "\n".join(lines)
 
 

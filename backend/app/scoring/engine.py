@@ -87,6 +87,10 @@ class ScoringValidationError(ScoringError):
     it was scored against."""
 
 
+class InvalidRubricError(ScoringError):
+    """The rubric's own weights are unusable: none, or not all above zero."""
+
+
 class MissingDimensionError(ScoringValidationError):
     """One or more rubric-required dimensions are absent from the AI output."""
 
@@ -148,7 +152,8 @@ def _validate_dimension_set(
         raise MissingDimensionError(f"Missing required dimensions: {sorted(missing)}")
     extra = given - expected
     if extra:
-        raise UnexpectedDimensionError(f"Unexpected dimensions: {sorted(extra)}")
+        # Not named: the names are the model's, and this can reach an API client.
+        raise UnexpectedDimensionError(f"{len(extra)} dimensions are not in the rubric")
 
 
 def _weighted_total(
@@ -159,6 +164,8 @@ def _weighted_total(
     result always lands in 0-100 regardless of how the weights are scaled
     — this is what lets pitch's point-weights (summing to 100) and deal's
     equal weights (summing to 6) share one formula."""
+    if not weights or not all(w.is_finite() and w > 0 for w in weights.values()):
+        raise InvalidRubricError("Every rubric weight must be a number above zero")
     total_weight = sum(weights.values())
     weighted_sum = sum(
         (Decimal(str(dimensions[key].score)) * weight for key, weight in weights.items()),
@@ -202,12 +209,12 @@ def _dimensions_to_jsonb(
     cast to float (JSONB/json.dumps can't serialize Decimal)."""
     return {
         key: {
-            "score": dim.score,
-            "weight": float(weights[key]),
-            "reason": dim.reason,
-            "evidence": list(dim.evidence),
+            "score": dimensions[key].score,
+            "weight": float(weight),
+            "reason": dimensions[key].reason,
+            "evidence": list(dimensions[key].evidence),
         }
-        for key, dim in dimensions.items()
+        for key, weight in weights.items()  # rubric order, whatever the model's was
     }
 
 

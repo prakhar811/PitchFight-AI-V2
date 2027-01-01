@@ -19,6 +19,7 @@ from app.scoring.engine import (
     PITCH_RUBRIC_VERSION,
     DealScoreResult,
     FinalScoreResult,
+    InvalidRubricError,
     MissingDimensionError,
     PitchScoreResult,
     ScoringEngine,
@@ -30,6 +31,7 @@ from app.scoring.service import (
     DealScorecardRequiredError,
     DuplicateScorecardError,
     PitchScorecardRequiredError,
+    ScorecardPersistenceError,
     ScoringService,
 )
 
@@ -47,9 +49,11 @@ __all__ = [
     "DealScorecardRequiredError",
     "DuplicateScorecardError",
     "FinalScoreResult",
+    "InvalidRubricError",
     "MissingDimensionError",
     "PitchScoreResult",
     "PitchScorecardRequiredError",
+    "ScorecardPersistenceError",
     "ScoringEngine",
     "ScoringError",
     "ScoringService",

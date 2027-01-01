@@ -66,11 +66,18 @@ class OpenAICompatibleModelClient(ModelClient):
     credentials_label: ClassVar[str]
 
     def __init__(
-        self, *, client: AsyncOpenAI, model_name: str, default_timeout_seconds: float
+        self,
+        *,
+        client: AsyncOpenAI,
+        model_name: str,
+        default_timeout_seconds: float,
+        use_json_schema: bool,
     ) -> None:
         self._client = client
         self._model_name = model_name
         self._default_timeout_seconds = default_timeout_seconds
+        # Whether the endpoint accepts response_format "json_schema".
+        self._use_json_schema = use_json_schema
 
     async def generate(self, request: ModelRequest) -> ModelResponse:
         start = time.perf_counter()
@@ -216,6 +223,11 @@ class OpenAICompatibleModelClient(ModelClient):
             kwargs["top_p"] = request.top_p
         if request.response_format == ModelResponseFormat.JSON:
             kwargs["response_format"] = {"type": "json_object"}
+            if request.json_schema and self._use_json_schema:
+                kwargs["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {"name": "answer", "schema": request.json_schema, "strict": True},
+                }
         return kwargs
 
     def _timeout_error(self) -> ModelTimeoutError:
@@ -240,14 +252,15 @@ class OpenAICompatibleModelClient(ModelClient):
         if isinstance(exc, RateLimitError):
             return ModelUnavailableError(f"{label} endpoint is rate-limiting requests")
         if isinstance(exc, BadRequestError):
-            return ModelRequestError(f"{label} endpoint rejected the request: {exc}")
+            # The provider's message may quote the prompt; it stays in __cause__.
+            return ModelRequestError(f"{label} endpoint rejected the request")
         if isinstance(exc, APIStatusError):
             return ModelUnavailableError(
                 f"{label} endpoint returned an error status ({exc.status_code})"
             )
         if isinstance(exc, APIConnectionError):
             return ModelUnavailableError(f"Could not reach the {label} endpoint")
-        return ModelUnavailableError(f"Unexpected error calling {label}: {exc}")
+        return ModelUnavailableError(f"Unexpected error calling {label}")
 
 
 def _map_usage(usage: Any) -> TokenUsage:
