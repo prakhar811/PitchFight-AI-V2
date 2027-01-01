@@ -309,7 +309,7 @@ What caused the failures:
 
 What this comparison can't say:
 
-- **Whether Qwen4 needs the new pipeline.** It was not tried with the old one, so its lead may come from the model alone.
+- **Whether Qwen4 needs the new pipeline.** It was not tried with the old one here. The [final comparison](./research/FINAL_EVALUATION_RESULTS.md) did that later: the new pipeline is steadier, faster and fairer about who may negotiate, but makes more false statements (30 of 54 scorecards against 14).
 - **Whether people agree.** The labels and all readings are by one author, who also built the pipeline. No independent person has reviewed them. Only the deal replies were read blind.
 - **Much about rare errors.** There are 10 conversations and 8 deal situations.
 

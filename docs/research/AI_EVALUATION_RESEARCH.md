@@ -2,7 +2,7 @@
 
 Why scores and deals were unreliable, what published research suggests, what we built from it, and how we will find out whether it works.
 
-**Status: compared live on 2027-01-01. The new pipeline with Qwen4 did best but missed two targets, so it stays off by default (`GROUNDED_AI=false`).** [Results](../MODEL_EVALUATION.md#old-and-new-pipeline-compared-phase-162). Whenever this document says something works, it says who showed it: a paper, or our own test.
+**Status: compared live on 2027-01-01. The new pipeline with Qwen4 did best but missed two targets, so it stays off by default (`GROUNDED_AI=false`).** [Results](../MODEL_EVALUATION.md#old-and-new-pipeline-compared-phase-162). A [second comparison](./FINAL_EVALUATION_RESULTS.md) on 2027-01-02 ended the same way. Whenever this document says something works, it says who showed it: a paper, or our own test.
 
 The design itself is in [AI evaluation architecture](../architecture/AI_EVALUATION_ARCHITECTURE.md) and [Negotiation engine](../architecture/NEGOTIATION_ENGINE_GUIDE.md).
 
@@ -140,7 +140,9 @@ The hand-picked scores show that the conversion can separate good from bad **if 
 
 ## Next experiment
 
-The cases in `heldout_cases.py` have been read and can't show improvement any more. Phase 16.3 found out [why statements were false](./FALSE_STATEMENTS.md) and [who should be allowed to negotiate](./DEAL_ELIGIBILITY.md), and prepared a [final comparison](./FINAL_EVALUATION_PLAN.md) of Qwen4 with the old and the new pipeline on new cases. It needs its own approval.
+Phase 16.3 found out [why statements were false](./FALSE_STATEMENTS.md) and [who should be allowed to negotiate](./DEAL_ELIGIBILITY.md). The [final comparison](./FINAL_EVALUATION_RESULTS.md) of Qwen4 with the old and the new pipeline then missed two of 12 targets, so the new one stays off.
+
+Next would be to check every citation against its check, and to fix two rules in our own code. That needs new cases again: those in `heldout_cases.py` and `heldout_cases_163.py` have been read and can't show improvement any more.
 
 ## Calibration and fine-tuning later
 

@@ -1,5 +1,7 @@
 # Why Qwen4's scorecards contained false statements
 
+**Later result:** on new cases, 30 of 54 scorecards still held a false statement after these fixes. See the [final comparison](./FINAL_EVALUATION_RESULTS.md#false-statements).
+
 Phase 16.3. Based on the 30 scorecards in `inference/results/scoring-c-heldout.json` (live run of 2027-01-01). One author read them and wrote both the cases and the code. Nobody independent has checked this.
 
 ## The old count was too low
@@ -65,7 +67,7 @@ Advice stays the model's own work. It can be poor advice, but it can't claim wha
 
 The three left say "Not found: proof that the difference works" although the founder gave a trial result with a wrong percentage. The correction below it quotes that result.
 
-**This is no proof of improvement.** The code was changed while reading these answers, and the model answered an older prompt. The [final comparison](./FINAL_EVALUATION_PLAN.md) uses new cases.
+**This is no proof of improvement.** The code was changed while reading these answers, and the model answered an older prompt. The [final comparison](./FINAL_EVALUATION_RESULTS.md) on new cases showed that it wasn't one.
 
 ## What can still go wrong
 

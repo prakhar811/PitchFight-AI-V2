@@ -33,6 +33,15 @@ python -m scripts.review_sheet compare ../inference/review/phase-16-3/answers.cs
 
 The reviewer should finish **before** the live run. Where they disagree with the author, their answer counts, and disagreements are reported. Without a reviewer, results can only be called "agreement with the author's labels".
 
+### Freeze, written before the first request
+
+The owner approved the run on 2027-01-02 and had the cases labelled by **ChatGPT, not by a person**. By the owner's account it didn't see the author's labels. So this is a second opinion from an AI model, and no human has reviewed the labels. That changes how they are used. The targets below stay as they are.
+
+- ChatGPT agrees with the author on 18 of 18 levels, 9 of 9 deal-phase answers and 107 of 112 checks.
+- The rule that the reviewer's answer wins was meant for a person. Instead, target 9 is reported against both sets separately and has to hold for **both**.
+- The five disputed answers: four times whether naming target users in the form says which customers come first, and once whether a form says what the problem causes. For targets 1 and 2 the author's stricter reading counts.
+- The checksums of labels, cases, targets and code are in `inference/review/phase-16-3/frozen.json`.
+
 ## Requests
 
 | | Cases | Repeats | Per side | Both sides |

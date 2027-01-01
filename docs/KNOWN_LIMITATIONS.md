@@ -6,15 +6,19 @@ What is known to be wrong or missing as of 2027-01-02, and the phase that should
 
 ## New scoring and negotiation (Phases 16.2 and 16.3)
 
-Tried live once and **off by default** (`GROUNDED_AI=false`), because [no configuration met all targets](./MODEL_EVALUATION.md#old-and-new-pipeline-compared-phase-162). The problems in the next section therefore stay open in the default pipeline. Phase 16.3 fixed the causes in code. **The fixes have only been tested on saved answers.** The [final comparison](./research/FINAL_EVALUATION_PLAN.md) on new cases is prepared and waits for approval.
+Tried live twice and **off by default** (`GROUNDED_AI=false`), because [no configuration met all targets](./MODEL_EVALUATION.md#old-and-new-pipeline-compared-phase-162). The problems in the next section therefore stay open in the default pipeline. Phase 16.3 fixed the causes in code. **They weren't enough.** In the [final comparison](./research/FINAL_EVALUATION_RESULTS.md) on new cases, Qwen4 with the new scoring missed two of 12 targets:
 
-Known already:
+- **30 of 54 scorecards held a false statement**, against 14 with the old scoring. Mostly a real quote is given for the wrong thing. None invented or denied an offer or figure, which the old scoring did twice.
+- **One negotiation in nine varied by 10 points** between repeats (limit 8). With the old scoring it was up to 20 points for deals and 13 for pitches.
+- **Nobody but an AI model (ChatGPT) has reviewed the labels** of these cases.
 
-- **Weak founders with a complete pitch form got 41 to 48 points,** enough to open the deal phase. A [new rule](./research/DEAL_ELIGIBILITY.md) also looks at their answers. Without `GROUNDED_AI`, 40 points are still enough.
-- **Scorecards contained false statements**: 18 of 30 with Qwen4 in a strict second reading. The 7 reported first were too few. The application now [states the facts itself](./research/FALSE_STATEMENTS.md), and a few errors remain possible.
+From the earlier run:
+
+- **Weak founders with a complete pitch form got 41 to 48 points,** enough to open the deal phase. A [new rule](./research/DEAL_ELIGIBILITY.md) also looks at their answers. It decided all 27 new pitch scorecards correctly. Without `GROUNDED_AI`, 40 points are still enough, and with Qwen4 that shut out 4 of 9 average founders.
+- **Scorecards contained false statements**: 18 of 30 with Qwen4 in a strict second reading. The 7 reported first were too few. The application now [states the facts itself](./research/FALSE_STATEMENTS.md), which changed the kind of error more than the number.
 - **Pitch scores still differ by up to 12 points with Nemotron.** With Qwen4 it was 7.
-- Qwen4 took 16 seconds per scorecard, and one in six took over 20. Its answers should be shorter now, which is not measured yet.
-- Average and weak negotiations were close together (0 to 10 points). On the saved answers it is now 10 to 17.
+- Qwen4 took 16 seconds per scorecard, and one in six took over 20. Now it takes 9 seconds for a pitch and 7 for a deal.
+- Average and weak negotiations were close together (0 to 10 points). On new cases it is now 14.
 - Scores aren't calibrated against human ratings, because there are none. One author labelled and read all test cases.
 - Scores from the old and new pipeline can't be compared.
 

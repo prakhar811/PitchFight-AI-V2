@@ -53,6 +53,6 @@ What this shows:
 
 ## Limits
 
-- The author wrote the founders, their labels and the rule, and chose the rule after seeing these tables. New cases have to confirm it.
+- The author wrote the founders, their labels and the rule, and chose the rule after seeing these tables. New cases had to confirm it, and [did](./FINAL_EVALUATION_RESULTS.md#who-may-negotiate): all 27 scorecards of 9 new pitches were decided as labelled.
 - Three strong Nemotron scorecards pass with exactly a third of their answers recognised. One more overlooked answer would shut them out.
 - If the model takes empty words for direct answers to half of the questions, a weak founder still gets in.

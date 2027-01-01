@@ -2,7 +2,7 @@
 
 How scorecards are made with `GROUNDED_AI=true`. The model finds evidence, and the application turns it into scores. Without the setting, [the Phase 16 pipeline](./SCORING_GUIDE.md) runs unchanged.
 
-**Off by default, because it missed two of its targets in the [live comparison](../MODEL_EVALUATION.md#old-and-new-pipeline-compared-phase-162).** It was improved since (Phase 16.3), which has only been tested on saved answers; the [final comparison](../research/FINAL_EVALUATION_PLAN.md) is prepared. Reasons and research are in [AI evaluation research](../research/AI_EVALUATION_RESEARCH.md). Deals are played by the [negotiation engine](./NEGOTIATION_ENGINE_GUIDE.md).
+**Off by default, because it missed two of its targets in the [live comparison](../MODEL_EVALUATION.md#old-and-new-pipeline-compared-phase-162).** It was improved since (Phase 16.3) and compared again on new cases, where it [missed two of 12 targets](../research/FINAL_EVALUATION_RESULTS.md): a quote often stands beside the wrong check. Reasons and research are in [AI evaluation research](../research/AI_EVALUATION_RESEARCH.md). Deals are played by the [negotiation engine](./NEGOTIATION_ENGINE_GUIDE.md).
 
 ## Old and new
 
