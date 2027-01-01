@@ -1,0 +1,103 @@
+[
+ {
+  "kind": "pitch",
+  "case": "claims without proof",
+  "result": "ok",
+  "score": 37.5,
+  "dimensions": {
+   "clarity": {
+    "score": 40.0,
+    "weight": 15.0,
+    "reason": "Founder describes the problem and solution at a high level but leaves key details — target customer scope, exact prediction accuracy, and how the AI works — vague. A stranger would struggle to summarize what the company actually does.",
+    "evidence": [
+     "Small food distributors lose stock when a fridge fails overnight.",
+     "Battery sensors and a model that predicts fridge failure six hours ahead.",
+     "Regional food distributors with 5 to 50 vehicles."
+    ]
+   },
+   "problem_understanding": {
+    "score": 45.0,
+    "weight": 20.0,
+    "reason": "Founder acknowledges the problem of fridge failure but does not quantify how often it happens, how much stock is lost, or what the real cost is to the distributor. The problem statement is generic and lacks the specificity needed to judge severity.",
+    "evidence": [
+     "Small food distributors lose stock when a fridge fails overnight."
+    ]
+   },
+   "market_awareness": {
+    "score": 35.0,
+    "weight": 15.0,
+    "reason": "Founder names two competitors (Samsara, manual logs) but offers no TAM, no segment sizing, and no evidence of how big the addressable market is for this specific niche. \"Regional food distributors\" is mentioned but not quantified or segmented.",
+    "evidence": [
+     "Regional food distributors with 5 to 50 vehicles.",
+     "Samsara, manual temperature logs"
+    ]
+   },
+   "differentiation": {
+    "score": 30.0,
+    "weight": 20.0,
+    "reason": "Founder claims \"Our data is impossible to copy\" without explaining what makes the data unique or why competitors can't replicate the sensor/AI combo. The only stated differentiator is AI-driven prediction, which competitors could potentially copy if the underlying data were accessible.",
+    "evidence": [
+     "Our data is impossible to copy."
+    ]
+   },
+   "business_model": {
+    "score": 50.0,
+    "weight": 15.0,
+    "reason": "Founder states $20 per truck per month from 3 paid pilots with 48 trucks totaling $960/month in revenue. The ask of $200k for 10% implies a $2M valuation based on current traction, which is a stretch. Revenue logic is present but unproven at scale.",
+    "evidence": [
+     "$20 per truck per month",
+     "3 paid pilots, 48 trucks",
+     "$200k for 10%"
+    ]
+   },
+   "objection_handling": {
+    "score": 25.0,
+    "weight": 15.0,
+    "reason": "Founder gave evasive answers to direct questions: accuracy described as \"most accurate in the industry\" without data; savings called \"millions probably\" with no basis; and data claimed \"impossible to copy\" without evidence. Each answer avoided the judge's request for specifics.",
+    "evidence": [
+     "It is the most accurate in the industry.",
+     "They saved a huge amount, millions probably.",
+     "Our data is impossible to copy."
+    ]
+   }
+  },
+  "feedback": "Founder needs to replace vague superlatives with hard numbers: actual prediction accuracy rates, quantified savings per customer, and a clear differentiation story beyond \"impossible to copy.\" Also, articulate a realistic go-to-market plan and market size to justify the ask.",
+  "coaching": {
+   "number_checks": [],
+   "scored_without_evidence": []
+  },
+  "quotes_given": 13,
+  "quotes_real": 13,
+  "new_numbers": [
+   "960"
+  ],
+  "attempts": 1,
+  "seconds": 11.3,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 40, \"reason\": \"Founder describes the problem and solution at a high level but leaves key details — target customer scope, exact prediction accuracy, and how the AI works — vague. A stranger would struggle to summarize what the company actually does.\", \"evidence\": [\"\\\"Small food distributors lose stock when a fridge fails overnight.\\\"\", \"\\\"Battery sensors and a model that predicts fridge failure six hours ahead.\\\"\", \"\\\"Regional food distributors with 5 to 50 vehicles.\\\"\"]},\n    \"problem_understanding\": {\"score\": 45, \"reason\": \"Founder acknowledges the problem of fridge failure but does not quantify how often it happens, how much stock is lost, or what the real cost is to the distributor. The problem statement is generic and lacks the specificity needed to judge severity.\", \"evidence\": [\"\\\"Small food distributors lose stock when a fridge fails overnight.\\\"\"]},\n    \"market_awareness\": {\"score\": 35, \"reason\": \"Founder names two competitors (Samsara, manual logs) but offers no TAM, no segment sizing, and no evidence of how big the addressable market is for this specific niche. \\\"Regional food distributors\\\" is mentioned but not quantified or segmented.\", \"evidence\": [\"\\\"Regional food distributors with 5 to 50 vehicles.\\\"\", \"\\\"Samsara, manual temperature logs\\\"\"]},\n    \"differentiation\": {\"score\": 30, \"reason\": \"Founder claims \\\"Our data is impossible to copy\\\" without explaining what makes the data unique or why competitors can't replicate the sensor/AI combo. The only stated differentiator is AI-driven prediction, which competitors could potentially copy if the underlying data were accessible.\", \"evidence\": [\"\\\"Our data is impossible to copy.\\\"\"]},\n    \"business_model\": {\"score\": 50, \"reason\": \"Founder states $20 per truck per month from 3 paid pilots with 48 trucks totaling $960/month in revenue. The ask of $200k for 10% implies a $2M valuation based on current traction, which is a stretch. Revenue logic is present but unproven at scale.\", \"evidence\": [\"\\\"$20 per truck per month\\\"\", \"\\\"3 paid pilots, 48 trucks\\\"\", \"\\\"$200k for 10%\\\"\"]},\n    \"objection_handling\": {\"score\": 25, \"reason\": \"Founder gave evasive answers to direct questions: accuracy described as \\\"most accurate in the industry\\\" without data; savings called \\\"millions probably\\\" with no basis; and data claimed \\\"impossible to copy\\\" without evidence. Each answer avoided the judge's request for specifics.\", \"evidence\": [\"\\\"It is the most accurate in the industry.\\\"\", \"\\\"They saved a huge amount, millions probably.\\\"\", \"\\\"Our data is impossible to copy.\\\"\"]}\n  },\n  \"strengths\": [\"Clear problem statement focused on a real logistics pain point\", \"Traction with 3 paid pilots and recurring revenue model shown\", \"Specific pricing $20/truck/month demonstrates basic business model thinking\"],\n  \"weaknesses\": [\"Vague and unsupported claims about prediction accuracy and savings\", \"No defensible moat or explanation of why data can't be copied\", \"Weak market sizing and unclear path to 500 sensors\", \"Evasive objection handling — answers without substance\"],\n  \"feedback\": \"Founder needs to replace vague superlatives with hard numbers: actual prediction accuracy rates, quantified savings per customer, and a clear differentiation story beyond \\\"impossible to copy.\\\" Also, articulate a realistic go-to-market plan and market size to justify the ask.\"\n}"
+  ],
+  "tokens": [
+   [
+    1972,
+    812
+   ]
+  ]
+ },
+ {
+  "kind": "pitch",
+  "case": "claims without proof",
+  "result": "no response",
+  "detail": "ModelConfigurationError: not sent: 2-request limit",
+  "attempts": 1,
+  "seconds": 1.49,
+  "raw": [
+   "{\n  \"dimensions\": {\n    \"clarity\": {\"score\": 35, \"reason\": \"Founder describes the problem and solution at a high level but leaves key mechanics undefined — no detail on how sensors work, how the model trains, or what the user interface actually looks like.\", \"evidence\": [\"\\\"Battery sensors and a model that predicts fridge failure six hours ahead.\\\"\", \"\\\"Compressor vibration patterns vary by truck, so fixed thresholds misfire.\\\"]}, \"   "
+  ],
+  "tokens": [
+   [
+    1972,
+    106
+   ]
+  ]
+ }
+]

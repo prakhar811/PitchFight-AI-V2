@@ -56,6 +56,12 @@ MAX_RETRIES = 0
 # never leaks above the provider adapters.
 DISABLE_THINKING_EXTRA_BODY = {"chat_template_kwargs": {"enable_thinking": False}}
 
+# With a schema, Nemotron sometimes loses its place in the JSON and writes blank
+# lines up to the token limit. Normal answers have none, so stop there: the
+# caller sees broken JSON within seconds and can ask again. Four is the API's
+# limit, and these cover the indents seen.
+BLANK_LINES = ["\n\n", "\n  \n", "\n   \n", "\n    \n"]
+
 
 class OpenAICompatibleModelClient(ModelClient):
     """One model behind one OpenAI-compatible endpoint."""
@@ -228,6 +234,7 @@ class OpenAICompatibleModelClient(ModelClient):
                     "type": "json_schema",
                     "json_schema": {"name": "answer", "schema": request.json_schema, "strict": True},
                 }
+                kwargs["stop"] = BLANK_LINES
         return kwargs
 
     def _timeout_error(self) -> ModelTimeoutError:

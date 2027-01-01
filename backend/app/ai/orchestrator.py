@@ -86,9 +86,8 @@ MAX_SECONDS_BEFORE_SECOND_ATTEMPT = 15.0
 
 # Scores should repeat for the same conversation.
 SCORING_TEMPERATURE = 0.0
-# A complete scorecard used at most 848 tokens in the Phase 14 live check. When
-# the model got stuck on blank lines, it ran to the limit. At 3,000 that took
-# 23 seconds, too slow for a second attempt.
+# A complete scorecard used at most 848 tokens in the Phase 14 live checks. The
+# limit bounds the wait when the model gets stuck.
 SCORING_MAX_TOKENS = 1500
 
 logger = logging.getLogger(__name__)

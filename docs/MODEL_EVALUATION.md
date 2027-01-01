@@ -101,7 +101,7 @@ Known defects with the current prompts:
 
 Measured on 2027-01-01 with `scripts/evaluate_scoring.py`, on NVIDIA's hosted Nemotron: 33 cases with invented startups, 36 requests (one to test the JSON schema, two second attempts). The raw answers are in `inference/results/scoring-nvidia.json`. Our own GPU was not used.
 
-**These results describe the code before the fixes listed below. The fixes have not been measured on a real model.**
+**These results describe the code before the fixes listed below.** The [recheck](#recheck-after-the-fixes) covers the fixes.
 
 | | Phase 14 | Earlier |
 |---|---|---|
@@ -132,13 +132,33 @@ Defects found, and what was done:
 
 | Defect | Fix |
 |---|---|
-| 2 of 23 scorecards were cut off. The model put extra quote marks around a quote, lost its place, and wrote blank lines up to the 3,000-token limit. That took 23 s, too slow for a second attempt | The limit is 1,500 tokens (the longest complete scorecard used 848), which leaves time to ask again. The prompt forbids extra quote marks |
+| 2 of 23 scorecards were cut off. The model put extra quote marks around a quote, lost its place, and wrote blank lines up to the 3,000-token limit. That took 23 s, too slow for a second attempt | The limit is 1,500 tokens (the longest complete scorecard used 848), and the prompt forbids extra quote marks. This was not enough: see the recheck |
 | Offered 6%, the judge countered with 5% for the same money | Code rejects a counteroffer that is no better for the judge than the founder's offer |
 | Deal scoring missed things the founder did | The prompt says what counts as a trade, an alternative, evidence and closing |
 | The scorer said the founder claimed "everyone is our customer". That is an example in the judge's own persona file | The prompt forbids it. Code doesn't check the reasons |
 | A saved quote ended in stray JSON characters | They are removed |
 
 Still wrong in the answers: a claim that $1.10 cost per student "exceeds current revenue per student", which is $6, and a confused valuation argument when rejecting a fair offer.
+
+### Recheck after the fixes
+
+Same day, same hosted model: the 12 affected cases, 12 requests (`scoring-nvidia-after-fixes.json`).
+
+| Case | Before | After |
+|---|---|---|
+| Negotiated well, agreed | 23.33, one cut off | 28.33, 40.00 |
+| Gave in at once, agreed | 23.33, 23.33 | 26.67, 18.33 |
+| Negotiated well, rejected | 30.83, 28.33 | 30.83, 28.33 |
+| Argued badly, unresolved | 12.50, 12.50 | 10.83, 10.83 |
+| Claims without proof | 33.25, one cut off | 32.50, one cut off |
+| Founder offers 6% | judge countered with 5% | judge countered with 7% |
+| Fair offer | rejected | still rejected, while asking for more numbers |
+
+- **Deal scores now point the right way, but only just.** Good negotiation beat giving in every time, by as little as 1.7 points. The same conversation scored 28 and 40.
+- **Some reasons are still false.** One said there was no timeline "beyond" the term sheet, next to the quote "we sign by Friday".
+- **The cut-off came back.** The service was slower, so 1,500 tokens took 20 s, again too slow for a second attempt. In all saved scoring answers, blank lines appear only when the model has lost its place, so requests with a schema now stop at a blank line.
+
+Two last requests tested that stop (`scoring-nvidia-blank-line-stop.json`). One answer was complete. The other got stuck and ended after 1.5 s. The request limit then blocked the second attempt, so **a successful second attempt after a stuck scorecard has not been seen live**.
 
 ## Incomplete scorecards (Phase 12 finding)
 

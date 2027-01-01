@@ -472,4 +472,7 @@ async def test_nvidia_sends_a_schema_unless_switched_off(stub, options, sent_typ
             json_schema={"type": "object"},
         )
     )
-    assert stub.requests[0]["response_format"]["type"] == sent_type
+    sent = stub.requests[0]
+    assert sent["response_format"]["type"] == sent_type
+    # Live check: with a schema, a stuck model writes blank lines to the limit.
+    assert ("\n   \n" in sent.get("stop", [])) == (sent_type == "json_schema")

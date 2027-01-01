@@ -70,7 +70,7 @@ Offers are read with fixed patterns: an amount with a share ("$25k for 4%"), or 
 
 Quotes are compared with this simulation's pitch and founder messages only. Case and punctuation are ignored; words and numbers must match.
 
-**The second attempt** applies to scoring and deal replies only. There is never more than one, none after a provider error, and none if the first answer took over 15 seconds. Scorecards are limited to 1,500 tokens, so an answer that gets stuck normally ends in time to ask again.
+**The second attempt** applies to scoring and deal replies only. There is never more than one, none after a provider error, and none if the first answer took over 15 seconds. When the model gets stuck it writes blank lines, so requests with a schema stop at the first one (`BLANK_LINES` in `openai_compatible.py`). That leaves time to ask again. Scorecards are also limited to 1,500 tokens.
 
 **JSON schema.** `app/ai/output_schemas.py` describes the exact shape. Both clients send it as `response_format: json_schema`. The hosted NVIDIA API accepted it in the live check; for a hosted model that doesn't, set `use_json_schema=False` in `NvidiaModelClient`. **On our own vLLM server it has never been tested.** A schema never replaces the checks above: a [vLLM issue](https://github.com/vllm-project/vllm/issues/39130) reports it being skipped when a reasoning parser is on and thinking is off, which resembles our setup.
 
@@ -119,7 +119,7 @@ Messages never include model output, prompts or database details. After any of t
 | Second attempt, schemas | `test_ai_orchestrator.py`, `test_output_schemas.py` in `tests/unit/` |
 | Whole workflow, crashes, two requests at once | `tests/integration/test_scoring_workflow.py` |
 
-These use scripted answers, so they show that the rules work. They say nothing about how well a real model scores. That needs the live check. It ran once, and [MODEL_EVALUATION.md](../MODEL_EVALUATION.md#scoring-and-deal-decisions-phase-14) has the results. The fixes made afterwards have not been measured.
+These use scripted answers, so they show that the rules work. They say nothing about how well a real model scores. That needs the live check. [MODEL_EVALUATION.md](../MODEL_EVALUATION.md#scoring-and-deal-decisions-phase-14) has the results so far.
 
 ```bash
 cd backend

@@ -6,7 +6,7 @@ Code for phases 15 to 17 already exists as a tested baseline. Those phases are n
 
 ## Scoring and deals (Phase 14)
 
-Checked live once, on NVIDIA's hosted API. [MODEL_EVALUATION.md](./MODEL_EVALUATION.md#scoring-and-deal-decisions-phase-14) has the results.
+Checked live on NVIDIA's hosted API. [MODEL_EVALUATION.md](./MODEL_EVALUATION.md#scoring-and-deal-decisions-phase-14) has the results.
 
 | Was | In the live check |
 |---|---|
@@ -18,8 +18,9 @@ Checked live once, on NVIDIA's hosted API. [MODEL_EVALUATION.md](./MODEL_EVALUAT
 
 Still open:
 
-- **The fixes made after the live check are not measured**: the shorter token limit, the rule against counteroffers that are worse for the judge, and three prompt changes.
-- **Deal scores can't be trusted yet.** Giving in at once scored the same as negotiating well (23.33). Only a new live check can show whether the prompt change helps.
+- **Deal scores are weak.** After a prompt change, negotiating well beats giving in, but by as little as 1.7 points, and the same conversation scored 28 and 40.
+- **Scorecards sometimes get stuck** (4 of 35 live). They now stop within seconds and are asked for again. The stop worked live once; a successful second attempt has only been tested with scripted answers.
+- **The judge rejected a fair offer both times** instead of making a counteroffer.
 - **Pitch scores are low.** A strong pitch got about 47 out of 100. Use them to compare pitches, not as grades.
 - **The exact JSON schema is untested on our own vLLM server.** Only the hosted API has accepted it. vLLM may skip it silently ([issue 39130](https://github.com/vllm-project/vllm/issues/39130)). Answers are checked in code either way.
 

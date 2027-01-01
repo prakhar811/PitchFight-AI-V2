@@ -6,7 +6,7 @@ PitchFight AI is an AI founder pressure arena: student builders practice startup
 
 ## Status
 
-Phases 0 to 13 are complete: database, authentication, simulation engine, prompts, model serving and the AI orchestrator. Phase 14 (scoring and deals) is built and tested, and was checked once on a real model. Deal scores are not reliable yet: see [known limitations](docs/KNOWN_LIMITATIONS.md).
+Phases 0 to 13 are complete: database, authentication, simulation engine, prompts, model serving and the AI orchestrator. Phase 14 (scoring and deals) is built and tested, and was checked on a real model. Deal scores are still weak: see [known limitations](docs/KNOWN_LIMITATIONS.md).
 
 The repository also holds a working **implementation baseline** for later phases: the simulation API, reliability work and the React frontend. It is tested, but those phases are not officially finished. Known gaps and the phase that owns each one are in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
