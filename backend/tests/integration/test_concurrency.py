@@ -209,9 +209,9 @@ async def test_waiting_start_takes_over_when_the_first_one_fails(client, model) 
     model.fail_with = ModelTimeoutError
 
     async def recover():
-        await asyncio.sleep(0.15)  # the first call is running
-        model.queue["BATTLE_QUESTION"] = []
-        await asyncio.sleep(0.2)
+        while not model.requests:  # however long the database takes
+            await asyncio.sleep(0.01)
+        await asyncio.sleep(0.4)  # the first call has failed, the second can't have ended
         model.fail_with = None
 
     *responses, _ = await asyncio.gather(
