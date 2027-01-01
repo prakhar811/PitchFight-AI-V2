@@ -25,5 +25,5 @@ def to_json(value: Any) -> str:
     return json.dumps(value, default=_json_default)
 
 
-def from_json(raw: str) -> Any:
+def from_json(raw: str | bytes) -> Any:
     return json.loads(raw)

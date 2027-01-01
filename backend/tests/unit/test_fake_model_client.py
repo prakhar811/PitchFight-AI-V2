@@ -8,7 +8,17 @@ import pytest
 from app.ai.model_client import ModelClient
 from app.ai.model_errors import ModelTimeoutError, ModelUnavailableError
 from app.ai.providers import FakeModelClient
-from app.ai.schemas import ModelRequest, TokenUsage
+from app.ai.schemas import (
+    BattleQuestionOutput,
+    DealNegotiationOutput,
+    DealScoringOutput,
+    ModelRequest,
+    PitchScoringOutput,
+    PromptTask,
+    RetryFeedbackOutput,
+    TokenUsage,
+)
+from app.scoring.engine import ScoringEngine
 
 
 def _request(**overrides) -> ModelRequest:
@@ -97,3 +107,46 @@ async def test_simulated_failure_still_records_the_request() -> None:
         await client.generate(request)
     assert client.last_request is request
     assert client.call_count == 1
+
+
+# ---------------------------------------------------------------------------
+# Default answers — what MODEL_DEFAULT_ALIAS=fake serves in local development
+# ---------------------------------------------------------------------------
+
+_OUTPUT_SCHEMAS = {
+    PromptTask.BATTLE_QUESTION: BattleQuestionOutput,
+    PromptTask.BATTLE_FOLLOWUP: BattleQuestionOutput,
+    PromptTask.RETRY_FEEDBACK: RetryFeedbackOutput,
+    PromptTask.DEAL_NEGOTIATION: DealNegotiationOutput,
+    PromptTask.PITCH_SCORING: PitchScoringOutput,
+    PromptTask.DEAL_SCORING: DealScoringOutput,
+}
+
+
+async def _default_answer(task: PromptTask, user_prompt: str = "usr"):
+    request = _request(user_prompt=user_prompt, metadata={"task": task.value})
+    response = await FakeModelClient().generate(request)
+    return _OUTPUT_SCHEMAS[task].model_validate_json(response.content, strict=True)
+
+
+@pytest.mark.parametrize("task", PromptTask)
+async def test_default_answer_matches_the_schema_of_every_task(task) -> None:
+    await _default_answer(task)
+
+
+async def test_default_scores_satisfy_the_scoring_rubrics() -> None:
+    ScoringEngine.score_pitch(await _default_answer(PromptTask.PITCH_SCORING))
+    ScoringEngine.score_deal(await _default_answer(PromptTask.DEAL_SCORING))
+
+
+async def test_battle_answers_use_the_requested_attack_tag() -> None:
+    prompt = "Battle round: 2\nActive attack tag: Revenue Logic\nCompleted attack tags: (none)"
+    question = await _default_answer(PromptTask.BATTLE_QUESTION, prompt)
+    followup = await _default_answer(PromptTask.BATTLE_FOLLOWUP, prompt)
+    assert (question.attack_tag, question.is_follow_up) == ("Revenue Logic", False)
+    assert (followup.attack_tag, followup.is_follow_up) == ("Revenue Logic", True)
+
+
+async def test_battle_answer_without_an_active_tag_still_has_one() -> None:
+    answer = await _default_answer(PromptTask.BATTLE_QUESTION, "Active attack tag: (none)")
+    assert answer.attack_tag == "General Pressure"

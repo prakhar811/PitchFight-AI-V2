@@ -17,7 +17,7 @@ as individual hash field values.
 """
 
 import uuid
-from typing import Any
+from typing import Any, cast
 
 import redis.asyncio as redis
 
@@ -38,12 +38,13 @@ class RedisSessionStateRepository:
         raw = await self._client.hgetall(session_state_key(simulation_id))
         if not raw:
             return None
-        return {field: from_json(value) for field, value in raw.items()}
+        # The client is created with decode_responses=True, so names are str.
+        return {cast(str, field): from_json(value) for field, value in raw.items()}
 
     async def set_state(self, simulation_id: uuid.UUID, state: dict[str, Any]) -> None:
         """Replace the entire state (any previously stored fields are cleared)."""
         key = session_state_key(simulation_id)
-        mapping = {field: to_json(value) for field, value in state.items()}
+        mapping: dict[Any, Any] = {field: to_json(value) for field, value in state.items()}
         async with self._client.pipeline(transaction=True) as pipe:
             pipe.delete(key)
             if mapping:
@@ -58,7 +59,7 @@ class RedisSessionStateRepository:
             await self.refresh_ttl(simulation_id)
             return
         key = session_state_key(simulation_id)
-        mapping = {field: to_json(value) for field, value in updates.items()}
+        mapping: dict[Any, Any] = {field: to_json(value) for field, value in updates.items()}
         async with self._client.pipeline(transaction=True) as pipe:
             pipe.hset(key, mapping=mapping)
             pipe.expire(key, self._ttl_seconds)

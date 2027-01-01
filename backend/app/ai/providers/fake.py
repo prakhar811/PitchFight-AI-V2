@@ -1,23 +1,101 @@
 """FakeModelClient — deterministic in-process ModelClient.
 
-No GPU, no network, no external credentials. Used for tests, offline
-development, and future Simulation/AI integration work before a real
-provider (Phase 12) exists.
+No GPU, no network, no external credentials. By default it answers each
+PitchFight AI task with fixed, schema-valid content, so the whole simulation
+(battle, retry, deal, scoring) can be played locally with
+MODEL_DEFAULT_ALIAS=fake. Tests can set one exact response instead.
 """
 
 import asyncio
+import json
+import re
 import time
 import uuid
+from typing import Any
 
 from app.ai.model_client import ModelClient
-from app.ai.schemas import ModelRequest, ModelResponse, TokenUsage
+from app.ai.schemas import ModelRequest, ModelResponse, PromptTask, TokenUsage
 
 DEFAULT_PROVIDER = "fake"
 DEFAULT_MODEL = "fake-model-v1"
 
+# PromptBuilder renders the focus area to ask about as this line.
+_ACTIVE_TAG_LINE = re.compile(r"^Active attack tag: (?!\(none\))(.+)$", re.MULTILINE)
+
+
+def _dimensions(**scores: int) -> dict[str, Any]:
+    return {
+        name: {"score": score, "reason": "Fake score for local development.", "evidence": []}
+        for name, score in scores.items()
+    }
+
+
+def _answer_task(request: ModelRequest) -> dict[str, Any]:
+    """A valid answer for the task named in the request's metadata.
+
+    The shapes are app/ai/schemas.py's output models, and the dimension names
+    app/scoring/engine.py's rubrics. test_fake_model_client.py checks both
+    for every PromptTask, so a new task can't be forgotten here.
+    """
+    tag_line = _ACTIVE_TAG_LINE.search(request.user_prompt)
+    tag = tag_line.group(1).strip() if tag_line else "General Pressure"
+
+    match request.metadata.get("task"):
+        case PromptTask.BATTLE_FOLLOWUP:
+            return {
+                "question": f"That didn't settle it. What number backs up your answer on {tag}?",
+                "attack_tag": tag,
+                "is_follow_up": True,
+                "expected_evidence": ["A specific number"],
+            }
+        case PromptTask.RETRY_FEEDBACK:
+            return {
+                "feedback": "Clearer than the first answer. Add one number to support it.",
+                "improved": True,
+                "remaining_gap": "No supporting number yet.",
+            }
+        case PromptTask.DEAL_NEGOTIATION:
+            return {
+                "response": "I'm interested, but I'd need better terms. What can you offer?",
+                "negotiation_tag": "equity",
+            }
+        case PromptTask.PITCH_SCORING:
+            # Above DEAL_AVAILABILITY_MIN_PITCH_SCORE, so the deal phase opens.
+            dimensions = _dimensions(
+                clarity=75,
+                problem_understanding=70,
+                market_awareness=65,
+                differentiation=70,
+                business_model=60,
+                objection_handling=65,
+            )
+        case PromptTask.DEAL_SCORING:
+            dimensions = _dimensions(
+                anchoring=65,
+                evidence=60,
+                concession_control=60,
+                alternatives=55,
+                value_articulation=65,
+                closing=60,
+            )
+        case _:  # BATTLE_QUESTION, and requests that name no task
+            return {
+                "question": f"What evidence do you have on {tag}?",
+                "attack_tag": tag,
+                "is_follow_up": False,
+                "expected_evidence": ["A specific number"],
+            }
+    return {
+        "dimensions": dimensions,
+        "strengths": ["Fake strength for local development."],
+        "weaknesses": ["Fake weakness for local development."],
+        "feedback": "Fake feedback: no model judged this.",
+    }
+
 
 class FakeModelClient(ModelClient):
-    """Returns a configured, deterministic response.
+    """Returns a deterministic response: a valid answer for the request's
+    task, or exactly `response_content` when that is given.
 
     Records the last request and a call count for test assertions. Can
     optionally simulate latency or a failure (timeout/unavailable/malformed
@@ -27,7 +105,7 @@ class FakeModelClient(ModelClient):
     def __init__(
         self,
         *,
-        response_content: str = '{"question": "What evidence supports that claim?"}',
+        response_content: str | None = None,
         provider: str = DEFAULT_PROVIDER,
         model: str = DEFAULT_MODEL,
         usage: TokenUsage | None = None,
@@ -55,10 +133,14 @@ class FakeModelClient(ModelClient):
         if self.fail_with is not None:
             raise self.fail_with("Simulated failure from FakeModelClient")
 
+        content = self.response_content
+        if content is None:
+            content = json.dumps(_answer_task(request))
+
         latency_ms = (time.perf_counter() - start) * 1000
 
         return ModelResponse(
-            content=self.response_content,
+            content=content,
             provider=self.provider,
             model=self.model,
             finish_reason="stop",
