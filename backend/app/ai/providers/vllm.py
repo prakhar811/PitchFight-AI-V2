@@ -30,6 +30,7 @@ class VLLMModelClient(OpenAICompatibleModelClient):
     provider_name = "vllm"
     endpoint_label = "vLLM"
     credentials_label = "Modal proxy credentials"
+    starts_on_demand = True  # scales to zero; a cold start took 4 min 51 s
 
     def __init__(
         self,

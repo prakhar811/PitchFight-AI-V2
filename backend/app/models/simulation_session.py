@@ -21,6 +21,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
     func,
     text,
 )
@@ -43,6 +44,9 @@ class SimulationSession(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __table_args__ = (
         CheckConstraint("battle_round_count >= 0", name="ck_simulation_sessions_battle_round_count_nonneg"),
         CheckConstraint("deal_round_count >= 0", name="ck_simulation_sessions_deal_round_count_nonneg"),
+        UniqueConstraint(
+            "user_id", "idempotency_key", name="uq_simulation_sessions_user_id_idempotency_key"
+        ),
         Index("ix_simulation_sessions_user_id_created_at", "user_id", "created_at"),
         Index("ix_simulation_sessions_user_id_status", "user_id", "status"),
     )
@@ -108,6 +112,17 @@ class SimulationSession(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     failure_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    # Who is working on this simulation right now, and until when. Written only
+    # by app/services/operation_claims.py.
+    operation_token: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
+    operation_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    operation_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    # The client's own key for its start request, and a hash of that request.
+    idempotency_key: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    request_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
     user: Mapped["User"] = relationship(back_populates="simulation_sessions")
     pitch: Mapped["Pitch | None"] = relationship(back_populates="simulation_sessions")

@@ -40,15 +40,18 @@ Each call logs its task, provider, model, latency and token counts, never
 prompt or answer text.
 """
 
+import hashlib
 import json
 import logging
+import time
 from collections.abc import Callable
 from typing import Any, NoReturn, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
+from app.ai.checklists import CHECKLISTS
 from app.ai.model_client import ModelClient, build_model_request
-from app.ai.model_errors import ModelError
+from app.ai.model_errors import ModelEmptyResponseError, ModelError
 from app.ai.model_router import ModelRouter
 from app.ai.output_schemas import SCORING_DIMENSIONS, output_json_schema
 from app.ai.prompt_builder import build_prompt
@@ -57,8 +60,10 @@ from app.ai.schemas import (
     BattleFollowupRequest,
     BattleQuestionOutput,
     BattleQuestionRequest,
+    ChecklistOutput,
     DealNegotiationOutput,
     DealNegotiationRequest,
+    DealReplyOutput,
     DealScoringOutput,
     DealScoringRequest,
     ModelRequest,
@@ -70,6 +75,8 @@ from app.ai.schemas import (
     RetryFeedbackOutput,
     RetryFeedbackRequest,
 )
+from app.core.logging import log_event
+from app.core.metrics import metrics
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -84,11 +91,20 @@ OutputCheck = Callable[[T, bool], str | None]
 MAX_ATTEMPTS = 2
 MAX_SECONDS_BEFORE_SECOND_ATTEMPT = 15.0
 
-# Scores should repeat for the same conversation.
+# Makes scores for the same conversation closer, but hosted models still give
+# different answers to the same request, so nothing may rely on equal scores.
 SCORING_TEMPERATURE = 0.0
 # A complete scorecard used at most 848 tokens in the Phase 14 live checks. The
 # limit bounds the wait when the model gets stuck.
 SCORING_MAX_TOKENS = 1500
+# Questions, retry feedback and deal replies used at most 222 in the live checks.
+CONVERSATION_MAX_TOKENS = 700
+# 24 lists of sentence numbers and a few short texts. With a longer format, a
+# complete answer used at most 1,014 tokens in the Phase 16.2 live run.
+CHECKLIST_MAX_TOKENS = 1500
+# The options are sound whichever one is chosen, so this only varies the wording
+# and close calls. Set explicitly: providers' own defaults differ.
+DEAL_REPLY_TEMPERATURE = 0.6
 
 logger = logging.getLogger(__name__)
 
@@ -204,6 +220,7 @@ class AIOrchestrator:
                 "original_ask": request.original_ask,
                 "final_terms": request.final_terms,
                 "outcome": request.outcome,
+                **request.founder_cues,
             }.items()
             if value is not None
         } or None
@@ -215,6 +232,43 @@ class AIOrchestrator:
         )
         return await self._generate_and_parse(
             context, DealScoringOutput, model_alias, attempts=MAX_ATTEMPTS, check=check
+        )
+
+    async def generate_deal_reply(
+        self,
+        request: DealNegotiationRequest,
+        *,
+        model_alias: str | None = None,
+        check: OutputCheck[DealReplyOutput] | None = None,
+    ) -> DealReplyOutput:
+        """Chooses one of `request.options` and puts it into words."""
+        context = _build_context(
+            request, PromptTask.DEAL_REPLY, deal_record=request.deal_record
+        ).model_copy(update={"deal_options": request.options})
+        return await self._generate_and_parse(
+            context, DealReplyOutput, model_alias, attempts=MAX_ATTEMPTS, check=check
+        )
+
+    async def generate_checklist(
+        self,
+        request: PitchScoringRequest | DealScoringRequest,
+        *,
+        model_alias: str | None = None,
+        check: OutputCheck[ChecklistOutput] | None = None,
+    ) -> ChecklistOutput:
+        """Which founder sentences show which check. app/scoring/checklist.py
+        turns that into points. `request.ledger` must be set."""
+        if isinstance(request, DealScoringRequest):
+            context = _build_context(
+                request,
+                PromptTask.DEAL_CHECKLIST,
+                task_context=dict(request.founder_cues) or None,
+                deal_record=request.deal_record,
+            )
+        else:
+            context = _build_context(request, PromptTask.PITCH_CHECKLIST)
+        return await self._generate_and_parse(
+            context, ChecklistOutput, model_alias, attempts=MAX_ATTEMPTS, check=check
         )
 
     # -- shared plumbing ----------------------------------------------------
@@ -232,7 +286,7 @@ class AIOrchestrator:
         if allowed_tags:
             by_lowercase = {allowed.lower(): allowed for allowed in allowed_tags}
             if tag.lower() not in by_lowercase:
-                logger.warning("AI answer rejected task=%s reason=attack tag", context.task.value)
+                self._rejected(context.task, 1, "attack tag")
                 raise AIOutputParseError(
                     f"The AI returned an invalid {context.task.value} answer: "
                     "its attack tag is not one of the allowed tags",
@@ -252,18 +306,33 @@ class AIOrchestrator:
         attempts: int = 1,
         check: OutputCheck[T] | None = None,
     ) -> T:
-        scoring = context.task in SCORING_DIMENSIONS
+        temperature: float | None = None
+        max_tokens = CONVERSATION_MAX_TOKENS
+        if context.task in SCORING_DIMENSIONS:
+            temperature, max_tokens = SCORING_TEMPERATURE, SCORING_MAX_TOKENS
+        elif context.task in CHECKLISTS:
+            temperature, max_tokens = SCORING_TEMPERATURE, CHECKLIST_MAX_TOKENS
+        elif context.task is PromptTask.DEAL_REPLY:
+            temperature = DEAL_REPLY_TEMPERATURE
         model_request = build_model_request(
             build_prompt(context),
-            json_schema=output_json_schema(context.task),
-            temperature=SCORING_TEMPERATURE if scoring else None,
-            max_tokens=SCORING_MAX_TOKENS if scoring else None,
+            json_schema=output_json_schema(context.task, context.deal_options),
+            temperature=temperature,
+            max_tokens=max_tokens,
         )
-        client = self._router.get_client(model_alias)
+        client = self._router.get_client(model_alias, task=context.task.value)
 
         attempt_request = model_request
         for attempt in range(1, attempts + 1):
-            response = await self._call(client, attempt_request, context.task)
+            started = time.perf_counter()
+            try:
+                response = await self._call(client, attempt_request, context.task, attempt)
+            except ModelEmptyResponseError:
+                # The blank-line stop can end an answer before its first word.
+                waited = time.perf_counter() - started
+                if attempt == attempts or waited > MAX_SECONDS_BEFORE_SECOND_ATTEMPT:
+                    raise
+                continue
             slow = (response.latency_ms or 0) > MAX_SECONDS_BEFORE_SECOND_ATTEMPT * 1000
             last = attempt == attempts or slow
             try:
@@ -275,12 +344,7 @@ class AIOrchestrator:
                     )
                 return output
             except AIOutputParseError as exc:
-                logger.warning(
-                    "AI answer rejected task=%s attempt=%s reason=%s",
-                    context.task.value,
-                    attempt,
-                    exc,
-                )
+                self._rejected(context.task, attempt, str(exc))
                 if last:
                     raise
                 attempt_request = model_request.model_copy(
@@ -291,25 +355,66 @@ class AIOrchestrator:
                 )
         raise AssertionError("unreachable: the last attempt returns or raises")
 
+    @staticmethod
+    def _rejected(task: PromptTask, attempt: int, reason: str) -> None:
+        """`reason` is our own wording and never quotes the model."""
+        metrics.count("ai_rejected_answers_total", task=task.value)
+        log_event(
+            logger,
+            logging.WARNING,
+            "AI answer rejected",
+            task=task.value,
+            attempt=attempt,
+            reason=reason,
+        )
+
     async def _call(
-        self, client: ModelClient, request: ModelRequest, task: PromptTask
+        self, client: ModelClient, request: ModelRequest, task: PromptTask, attempt: int
     ) -> ModelResponse:
+        prompt = hashlib.sha256(request.system_prompt.encode()).hexdigest()[:12]
+        start = time.perf_counter()
         try:
-            response = await client.generate(request)
+            async with self._router.slot():
+                response = await client.generate(request)
         except ModelError as exc:
-            logger.warning("AI call failed task=%s error=%s", task.value, type(exc).__name__)
+            metrics.count("ai_calls_total", task=task.value, outcome=type(exc).__name__)
+            log_event(
+                logger,
+                logging.WARNING,
+                "AI call failed",
+                task=task.value,
+                error=type(exc).__name__,
+                attempt=attempt,
+                latency_ms=round((time.perf_counter() - start) * 1000),
+                prompt=prompt,
+            )
             raise
-        logger.info(
-            "AI call task=%s provider=%s model=%s latency_ms=%s input_tokens=%s "
-            "output_tokens=%s finish_reason=%s request_id=%s",
-            task.value,
-            response.provider,
-            response.model,
-            None if response.latency_ms is None else round(response.latency_ms),
-            response.usage.input_tokens,
-            response.usage.output_tokens,
-            response.finish_reason,
-            response.request_id,
+        metrics.count("ai_calls_total", task=task.value, outcome="ok")
+        seconds = time.perf_counter() - start
+        metrics.observe("ai_call_seconds", seconds, task=task.value, provider=response.provider)
+        for kind, tokens in (
+            ("input", response.usage.input_tokens),
+            ("output", response.usage.output_tokens),
+        ):
+            if tokens:
+                metrics.count(
+                    "ai_tokens_total", tokens, task=task.value, provider=response.provider, kind=kind
+                )
+        log_event(
+            logger,
+            logging.INFO,
+            "AI call",
+            task=task.value,
+            provider=response.provider,
+            model=response.model,
+            attempt=attempt,
+            latency_ms=None if response.latency_ms is None else round(response.latency_ms),
+            input_tokens=response.usage.input_tokens,
+            output_tokens=response.usage.output_tokens,
+            finish_reason=response.finish_reason,
+            provider_request_id=response.request_id,
+            # Identifies the instructions used, without logging them.
+            prompt=prompt,
         )
         return response
 
@@ -336,6 +441,8 @@ def _build_context(
         task_context=task_context,
         deal_record=deal_record,
         number_checks=request.number_checks,
+        claim_checks=request.claim_checks,
+        ledger=request.ledger,
     )
 
 

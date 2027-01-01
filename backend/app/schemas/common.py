@@ -48,6 +48,8 @@ class ErrorResponse(BaseModel):
     """Every error except 422, whose `detail` is a list of field problems."""
 
     detail: str
+    # Why it failed, for programs. Only on AI, storage, limit and retry errors.
+    code: str | None = None
 
 
 class CriterionResult(BaseModel):
@@ -62,3 +64,8 @@ class CriterionResult(BaseModel):
     weight: float
     reason: str
     evidence: list[str] = []
+    # Only on scorecards made with GROUNDED_AI: how many of the four checks were
+    # met, the sentences that show each one, and what was missing.
+    level: int | None = None
+    refs: dict[str, list[str]] | None = None
+    missing: list[str] | None = None

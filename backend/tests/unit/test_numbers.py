@@ -78,6 +78,41 @@ def test_missing_period_is_unclear_not_wrong() -> None:
     assert "period" in check.explanation
 
 
+def test_yearly_total_without_any_period_is_unclear_not_wrong() -> None:
+    assert _only("200 users at $10, so $24,000.").status is CheckStatus.UNCLEAR
+    assert _only("200 users at $10, so $5,000.").status is CheckStatus.WRONG
+    assert _only("200 users at $10, so $2,000.").status is CheckStatus.CORRECT
+
+
+# Written after the checks, without looking at the patterns (Phase 16).
+@pytest.mark.parametrize(
+    ("text", "status"),
+    [
+        ("60 clinics at $150 a month, so $9,000 a month.", "CORRECT"),
+        ("60 clinics at $150 a month, so $12,000 a month.", "WRONG"),
+        ("25 schools pay $1,200 a year, that's $30,000 a year.", "CORRECT"),
+        ("25 schools at $1,200 a year, which is $2,500 a month.", "CORRECT"),
+        ("25 schools at $1,200 a year, which is $30,000 a month.", "WRONG"),
+        ("18 of 24 pilots renewed, so 75%.", "CORRECT"),
+        ("18 of 24 pilots renewed, so 85%.", "WRONG"),
+        ("9 out of 12 doctors, or 75%, still use it.", "CORRECT"),
+        ("We want $500k for 10% at a $5M post-money valuation.", "CORRECT"),
+        ("We want $500k for 10% at a $8M valuation.", "WRONG"),
+        ("$3,000 a month, $36,000 annualized.", "CORRECT"),
+        ("$3,000 a month, $30,000 annualized.", "WRONG"),
+        ("Rs 2 lakh for 4% at a Rs 50 lakh valuation", "CORRECT"),
+        ("1,200 riders at ₹99 a month, so about ₹1.2 lakh a month.", "CORRECT"),
+        ("5 x $40 = $250", "WRONG"),
+        ("We grew 20% a month and have 300 users.", None),
+        ("Churn fell from 8% to 5% in 3 months.", None),
+        ("We expect $3,000 a month to become $90,000 a year.", None),
+        ("3 of our 5 founders are engineers, and 40% of sales are online.", None),
+    ],
+)
+def test_held_out_claims(text, status) -> None:
+    assert [c.status.value for c in check_numbers([text])] == ([status] if status else [])
+
+
 def test_ambiguous_price_is_unclear_not_wrong() -> None:
     assert _only("40 students pay $6 a month, so $900 a month").status is CheckStatus.UNCLEAR
 

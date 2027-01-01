@@ -4,8 +4,11 @@ The database remains the source of truth for identity — a valid JWT proves
 who the client claims to be, not that the account still exists.
 """
 
+import asyncio
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from functools import cache
 
 import jwt
 from pwdlib import PasswordHash
@@ -13,6 +16,10 @@ from pwdlib import PasswordHash
 from app.core.config import settings
 
 _password_hash = PasswordHash.recommended()  # Argon2id
+
+# One hash takes tens of milliseconds and 64 MB on purpose. In threads of their
+# own, logins neither stop the event loop nor use memory without a limit.
+_hashing = ThreadPoolExecutor(max_workers=4, thread_name_prefix="password")
 
 _ACCESS_TOKEN_TYPE = "access"
 
@@ -23,6 +30,26 @@ def hash_password(password: str) -> str:
 
 def verify_password(plain_password: str, password_hash: str) -> bool:
     return _password_hash.verify(plain_password, password_hash)
+
+
+async def hash_password_async(password: str) -> str:
+    return await asyncio.get_running_loop().run_in_executor(_hashing, hash_password, password)
+
+
+@cache
+def _hash_of_nothing() -> str:
+    return hash_password(uuid.uuid4().hex)
+
+
+async def verify_login(plain_password: str, password_hash: str | None) -> bool:
+    """Takes as long for an unknown account (None) as for a wrong password, so
+    that the time doesn't show which emails are registered."""
+
+    def check() -> bool:
+        matches = verify_password(plain_password, password_hash or _hash_of_nothing())
+        return matches and password_hash is not None
+
+    return await asyncio.get_running_loop().run_in_executor(_hashing, check)
 
 
 class InvalidTokenError(Exception):

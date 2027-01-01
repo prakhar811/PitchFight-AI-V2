@@ -63,10 +63,10 @@ def _scores(names=PITCH_DIMENSIONS, score=70, evidence=("112 of 300 students",))
     return {"dimensions": {name: dimension for name in names}}
 
 
-async def _last_round(client) -> str:  # noqa: F811
+async def _last_round(client, answer=STRONG_ANSWER) -> str:  # noqa: F811
     simulation_id = (await _start(client, "skeptical_vc"))["simulation"]["id"]
     for _ in range(MAX_BATTLE_ROUNDS - 1):
-        await _post(client, simulation_id, "answer", answer=STRONG_ANSWER)
+        await _post(client, simulation_id, "answer", answer=answer)
     return simulation_id
 
 
@@ -249,9 +249,8 @@ async def test_two_requests_at_once_make_one_scorecard(client, model, deal) -> N
     url = f"/simulations/{simulation_id}/{'deal' if deal else 'answer'}"
     body = {"message": "$25k for 5%", "finalize": True} if deal else {"answer": STRONG_ANSWER}
     responses = await asyncio.gather(*(client.post(url, json=body) for _ in range(2)))
-    assert {r.status_code for r in responses} <= {200, 409}
-    assert 200 in {r.status_code for r in responses}
-    assert len(model.sent("DEAL_SCORING" if deal else "PITCH_SCORING")) == 2
+    assert [r.status_code for r in responses] == [200, 200]
+    assert len(model.sent("DEAL_SCORING" if deal else "PITCH_SCORING")) == 1
 
     key = "deal_scorecard" if deal else "pitch_scorecard"
     ids = {r.json()[key]["id"] for r in responses if r.status_code == 200}
@@ -334,7 +333,8 @@ async def test_invalid_decision_never_reaches_the_deal(client, model, message, b
     await _post(client, simulation_id, "deal", message=message)
 
 
-async def test_long_deal_keeps_its_first_offer(client, model) -> None:  # noqa: F811
+async def test_long_deal_keeps_its_first_offer(client, model, monkeypatch) -> None:  # noqa: F811
+    monkeypatch.setattr(deps.settings, "MAX_DEAL_ROUNDS", 13)
     simulation_id = await _deal_phase(client)
     await _post(client, simulation_id, "deal", message="$25k for 4%, our opening number")
     for i in range(12):

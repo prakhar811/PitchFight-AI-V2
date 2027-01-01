@@ -35,24 +35,35 @@ row in hand from its own SimulationService.get_simulation() call.
 """
 
 import uuid
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable, Collection, Mapping
+from dataclasses import replace
 from typing import Any, TypeVar
 
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.ai.checklists import CHECKLIST_PROMPT_VERSION, CHECKLISTS
 from app.ai.orchestrator import AIOrchestrator
+from app.ai.prompt_builder import SCORING_PROMPT_VERSION
 from app.ai.schemas import (
+    ChecklistOutput,
     DealScoringOutput,
     DealScoringRequest,
+    DimensionEvaluation,
     PitchScoringOutput,
     PitchScoringRequest,
+    PromptTask,
 )
+from app.core.config import settings
 from app.models import Scorecard, ScorecardType
 from app.models.enums import DealStatus
 from app.repositories.score_repository import ScoreRepository
+from app.scoring.checklist import Graded, grade
+from app.scoring.eligibility import deal_eligibility
 from app.scoring.engine import (
+    DEAL_CHECKLIST_VERSION,
     FINAL_RUBRIC_VERSION,
+    PITCH_CHECKLIST_VERSION,
     DealScoreResult,
     PitchScoreResult,
     ScoringEngine,
@@ -63,7 +74,10 @@ from app.scoring.evidence import (
     evidence_sources,
     founder_texts,
     keep_verified_evidence,
+    shown_texts,
+    unsupported_claims,
 )
+from app.scoring.ledger import EvidenceLedger, build_ledger
 from app.scoring.numbers import CheckStatus, NumberCheck, check_numbers
 
 ScoringOutput = TypeVar("ScoringOutput", PitchScoringOutput, DealScoringOutput)
@@ -93,44 +107,116 @@ class ScorecardPersistenceError(Exception):
     """The evaluation worked, but the scorecard could not be saved."""
 
 
+# Compares a scorecard with what the application knows happened.
+RecordCheck = Callable[[Mapping[str, DimensionEvaluation]], list[str]]
+
+# The same for a checklist. Gets the checks that were met.
+CueCheck = Callable[[Collection[str]], list[str]]
+
+# Called after the model has answered and before the scorecard is saved, in the
+# same transaction. Raises if this request may no longer save it.
+Confirm = Callable[[], Awaitable[None]]
+
+
 def _output_check(
-    score: Callable[[ScoringOutput], Any], sources: list[str]
+    score: Callable[[ScoringOutput], Any],
+    sources: list[str],
+    shown: list[str],
+    record_check: RecordCheck | None = None,
 ) -> Callable[[ScoringOutput, bool], str | None]:
     """What the orchestrator asks before accepting a scorecard.
 
-    An incomplete one is never accepted. A good score without a real quote is
-    worth a second attempt, but not worth blocking the player: if it happens
-    again, the scorecard says so (see _coaching)."""
+    An incomplete one is never accepted. A good score without a real quote, or
+    a reason that contradicts the facts, is worth a second attempt but not worth
+    blocking the player: if it happens again, the scorecard says so (see
+    _coaching)."""
 
     def check(output: ScoringOutput, last_attempt: bool) -> str | None:
         try:
             score(output)
         except ScoringValidationError as exc:
             return str(exc)
+        if last_attempt:
+            return None
+        problems = record_check(output.dimensions) if record_check else []
         unproven = dimensions_without_evidence(keep_verified_evidence(output.dimensions, sources))
-        if unproven and not last_attempt:
-            return (
+        if unproven:
+            problems.append(
                 "these dimensions score above 50 without an exact quote from the founder: "
                 + ", ".join(unproven)
             )
-        return None
+        if unsupported_claims(output, shown):
+            # Not repeated: the invented text is the model's.
+            problems.append(
+                "a reason, strength or weakness states a number or quote that is not in "
+                "the material"
+            )
+        return "; ".join(problems) or None
 
     return check
+
+
+def _graded_fields(graded: Graded) -> dict[str, Any]:
+    return {
+        "dimensions": graded.dimensions,
+        "strengths": graded.strengths,
+        "weaknesses": graded.weaknesses,
+        "feedback": graded.feedback,
+    }
 
 
 def _prompt_lines(checks: list[NumberCheck]) -> list[str]:
     return [f'{c.status.value}: "{c.quote}". {c.explanation}' for c in checks]
 
 
-def _coaching(output: PitchScoringOutput | DealScoringOutput, checks: list[NumberCheck]) -> dict:
+def _coaching(
+    output: PitchScoringOutput | DealScoringOutput,
+    checks: list[NumberCheck],
+    shown: list[str],
+    record_check: RecordCheck | None = None,
+) -> dict[str, Any]:
     return {
+        "scoring_prompt_version": SCORING_PROMPT_VERSION,
+        "unsupported_claims": unsupported_claims(output, shown),
+        "contradicts_record": record_check(output.dimensions) if record_check else [],
         "number_checks": [c.as_dict() for c in checks if c.status is not CheckStatus.CORRECT],
         "scored_without_evidence": dimensions_without_evidence(output.dimensions),
     }
 
 
+def _missing_parts(task: PromptTask, output: ChecklistOutput) -> str | None:
+    missing = [
+        name if name not in output.dimensions else f"{name}.{check.key}"
+        for name, checks in CHECKLISTS[task].items()
+        for check in checks
+        if not check.decided
+        and (name not in output.dimensions or check.key not in output.dimensions[name].checks)
+    ]
+    return f"missing: {', '.join(dict.fromkeys(missing))}" if missing else None
+
+
+def _checklist_coaching(
+    graded: Graded, ledger: EvidenceLedger, missed: list[str]
+) -> dict[str, Any]:
+    refs = {r for d in graded.dimensions.values() for cited in d.refs.values() for r in cited}
+    return {
+        "scoring_prompt_version": CHECKLIST_PROMPT_VERSION,
+        # Each cited sentence, and the saved event it comes from.
+        "sources": {
+            r: {"text": s.text} | s.source() for r, s in ledger.statements.items() if r in refs
+        },
+        "claims": ledger.claims(),
+        "dropped_texts": graded.dropped_texts,
+        "citations_refused": graded.lost,
+        "missed_cues": missed,
+    }
+
+
 class ScoringService:
-    def __init__(self, session: AsyncSession, orchestrator: AIOrchestrator) -> None:
+    def __init__(
+        self, session: AsyncSession, orchestrator: AIOrchestrator, *, grounded: bool | None = None
+    ) -> None:
+        self.grounded = settings.GROUNDED_AI if grounded is None else grounded
         self.session = session
         self.orchestrator = orchestrator
         self.scores = ScoreRepository(session)
@@ -142,11 +228,15 @@ class ScoringService:
         simulation_session_id: uuid.UUID,
         request: PitchScoringRequest,
         *,
+        confirm: Confirm | None = None,
         model_alias: str | None = None,
     ) -> Scorecard:
         await self._ensure_no_existing(simulation_session_id, ScorecardType.PITCH)
+        await self.session.commit()  # no transaction stays open during the model call
 
         result, coaching = await self.evaluate_pitch(request, model_alias=model_alias)
+        if confirm:
+            await confirm()
         return await self._save_evaluation(
             simulation_session_id, ScorecardType.PITCH, result, coaching=coaching
         )
@@ -155,17 +245,28 @@ class ScoringService:
         self, request: PitchScoringRequest, *, model_alias: str | None = None
     ) -> tuple[PitchScoreResult, dict[str, Any]]:
         """The score and the coaching facts, without saving anything."""
+        if self.grounded:
+            graded, coaching = await self._grade_checklist(
+                PromptTask.PITCH_CHECKLIST, request, model_alias
+            )
+            pitch = ScoringEngine.score_pitch(PitchScoringOutput(**_graded_fields(graded)))
+            coaching["deal_eligibility"] = deal_eligibility(
+                pitch.overall_score, graded.answered, graded.questions, graded.live_facts
+            ).as_dict()
+            return replace(pitch, rubric_version=PITCH_CHECKLIST_VERSION), coaching
         checks = check_numbers(founder_texts(request))
         sources = evidence_sources(request)
+        request = request.model_copy(update={"number_checks": _prompt_lines(checks)})
+        shown = shown_texts(request)
         output = await self.orchestrator.generate_pitch_scoring(
-            request.model_copy(update={"number_checks": _prompt_lines(checks)}),
+            request,
             model_alias=model_alias,
-            check=_output_check(ScoringEngine.score_pitch, sources),
+            check=_output_check(ScoringEngine.score_pitch, sources, shown),
         )
         output = output.model_copy(
             update={"dimensions": keep_verified_evidence(output.dimensions, sources)}
         )
-        return ScoringEngine.score_pitch(output), _coaching(output, checks)
+        return ScoringEngine.score_pitch(output), _coaching(output, checks, shown)
 
     # -- DEAL ----------------------------------------------------------------
 
@@ -175,13 +276,22 @@ class ScoringService:
         request: DealScoringRequest,
         *,
         deal_record: dict[str, Any] | None = None,
+        record_check: RecordCheck | None = None,
+        cue_check: CueCheck | None = None,
+        confirm: Confirm | None = None,
         model_alias: str | None = None,
     ) -> Scorecard:
         """`deal_record` is the application's own account of the negotiation
-        (DealRecord.as_dict), saved with the scorecard."""
+        (DealRecord.as_dict), saved with the scorecard. `record_check` holds the
+        scorecard against it (DealRecord.score_problems)."""
         await self._ensure_no_existing(simulation_session_id, ScorecardType.DEAL)
+        await self.session.commit()  # no transaction stays open during the model call
 
-        result, coaching = await self.evaluate_deal(request, model_alias=model_alias)
+        result, coaching = await self.evaluate_deal(
+            request, record_check=record_check, cue_check=cue_check, model_alias=model_alias
+        )
+        if confirm:
+            await confirm()
         if deal_record is not None:
             coaching["deal"] = deal_record
         return await self._save_evaluation(
@@ -189,20 +299,75 @@ class ScoringService:
         )
 
     async def evaluate_deal(
-        self, request: DealScoringRequest, *, model_alias: str | None = None
+        self,
+        request: DealScoringRequest,
+        *,
+        record_check: RecordCheck | None = None,
+        cue_check: CueCheck | None = None,
+        model_alias: str | None = None,
     ) -> tuple[DealScoreResult, dict[str, Any]]:
-        """The score and the coaching facts, without saving anything."""
+        """The score and the coaching facts, without saving anything.
+        `cue_check` is DealRecord.missed_cues and used for checklists only."""
+        if self.grounded:
+            graded, coaching = await self._grade_checklist(
+                PromptTask.DEAL_CHECKLIST, request, model_alias, cue_check
+            )
+            deal = ScoringEngine.score_deal(DealScoringOutput(**_graded_fields(graded)))
+            return replace(deal, rubric_version=DEAL_CHECKLIST_VERSION), coaching
         checks = check_numbers(founder_texts(request))
         sources = evidence_sources(request)
+        request = request.model_copy(update={"number_checks": _prompt_lines(checks)})
+        shown = shown_texts(request)
         output = await self.orchestrator.generate_deal_scoring(
-            request.model_copy(update={"number_checks": _prompt_lines(checks)}),
+            request,
             model_alias=model_alias,
-            check=_output_check(ScoringEngine.score_deal, sources),
+            check=_output_check(ScoringEngine.score_deal, sources, shown, record_check),
         )
         output = output.model_copy(
             update={"dimensions": keep_verified_evidence(output.dimensions, sources)}
         )
-        return ScoringEngine.score_deal(output), _coaching(output, checks)
+        return ScoringEngine.score_deal(output), _coaching(output, checks, shown, record_check)
+
+    # -- checklists (GROUNDED_AI) ----------------------------------------
+
+    async def _grade_checklist(
+        self,
+        task: PromptTask,
+        request: PitchScoringRequest | DealScoringRequest,
+        model_alias: str | None,
+        cue_check: CueCheck | None = None,
+    ) -> tuple[Graded, dict[str, Any]]:
+        ledger = build_ledger(request)
+        shown = shown_texts(request) + ledger.render_notes()
+        decided = request.decided_checks if isinstance(request, DealScoringRequest) else {}
+        request = request.model_copy(
+            update={"ledger": ledger.render(), "claim_checks": ledger.render_notes()}
+        )
+
+        def check(output: ChecklistOutput, last_attempt: bool) -> str | None:
+            """Incomplete answers are never accepted. Impossible citations and
+            overlooked cues get one second look. A citation that merely doesn't
+            fit is refused without one: that is already the right result."""
+            if problem := _missing_parts(task, output):
+                return problem
+            if last_attempt:
+                return None
+            graded = grade(task, output, ledger, shown, decided)
+            problems = cue_check(graded.met) if cue_check else []
+            if graded.impossible:
+                problems.append(
+                    "these checks cite only numbers that are no founder sentence (cite others, or "
+                    "use []): " + ", ".join(graded.impossible)
+                )
+            return "; ".join(problems) or None
+
+        output = await self.orchestrator.generate_checklist(
+            request, model_alias=model_alias, check=check
+        )
+        graded = grade(task, output, ledger, shown, decided)
+        missed = cue_check(graded.met) if cue_check else []
+        coaching = _checklist_coaching(graded, ledger, missed)
+        return graded, coaching
 
     # -- FINAL -----------------------------------------------------------
 

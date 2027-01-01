@@ -184,7 +184,9 @@ async def test_each_stage_sends_the_right_context(client, model) -> None:
     assert f"founder_offer: {offer}" in deal.user_prompt
 
     for request in model.requests:
-        assert "senior technical evaluator" in request.system_prompt
+        # The scorer is neutral. Everything the founder reads comes from the judge.
+        scoring = request.metadata["task"].endswith("SCORING")
+        assert ("senior technical evaluator" in request.system_prompt) is not scoring
         assert PITCH["traction"] in request.user_prompt
         assert STRONG_ANSWER not in request.system_prompt
 

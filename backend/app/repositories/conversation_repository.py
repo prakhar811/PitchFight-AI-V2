@@ -63,7 +63,8 @@ class ConversationNotFoundError(Exception):
 
 
 class EventAlreadyRecordedError(Exception):
-    """append_event(unless=...) found a matching event and saved nothing."""
+    """Nothing was saved: an `unless` event exists, or the event this one
+    depends on has been replaced."""
 
 
 class ConversationRepository(ABC):
@@ -90,6 +91,7 @@ class ConversationRepository(ABC):
         event: ConversationEvent,
         *,
         unless: Sequence[Mapping[str, Any]] = (),
+        given: Mapping[str, Any] | None = None,
     ) -> ConversationEvent:
         """Append one event and return it as persisted (with its assigned
         event_id, sequence, and created_at).
@@ -101,7 +103,25 @@ class ConversationRepository(ABC):
         given values of any entry, nothing is saved and
         EventAlreadyRecordedError is raised. Check and write are one atomic
         step, so simultaneous requests can't both pass.
+
+        `given` is the opposite, for a reply: it is saved only while an event
+        with these values, such as the message it answers, still exists.
         """
+
+    @abstractmethod
+    async def replace_event(
+        self,
+        simulation_id: uuid.UUID,
+        old: ConversationEvent,
+        event: ConversationEvent,
+        *,
+        unless: Sequence[Mapping[str, Any]] = (),
+    ) -> ConversationEvent:
+        """Put `event` in the place of `old`, with a new event_id and the same
+        sequence. For a message that nobody has answered yet.
+
+        Raises EventAlreadyRecordedError, like append_event, if an `unless`
+        entry matches or `old` is no longer there. Also one atomic step."""
 
     @abstractmethod
     async def get_events(

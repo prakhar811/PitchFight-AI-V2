@@ -10,7 +10,9 @@ from app.ai.model_errors import ModelTimeoutError, ModelUnavailableError
 from app.ai.providers import FakeModelClient
 from app.ai.schemas import (
     BattleQuestionOutput,
+    ChecklistOutput,
     DealNegotiationOutput,
+    DealReplyOutput,
     DealScoringOutput,
     ModelRequest,
     PitchScoringOutput,
@@ -120,6 +122,9 @@ _OUTPUT_SCHEMAS = {
     PromptTask.DEAL_NEGOTIATION: DealNegotiationOutput,
     PromptTask.PITCH_SCORING: PitchScoringOutput,
     PromptTask.DEAL_SCORING: DealScoringOutput,
+    PromptTask.DEAL_REPLY: DealReplyOutput,
+    PromptTask.PITCH_CHECKLIST: ChecklistOutput,
+    PromptTask.DEAL_CHECKLIST: ChecklistOutput,
 }
 
 

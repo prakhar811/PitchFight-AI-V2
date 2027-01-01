@@ -57,6 +57,10 @@ class PromptTask(str, enum.Enum):
     DEAL_NEGOTIATION = "DEAL_NEGOTIATION"
     PITCH_SCORING = "PITCH_SCORING"
     DEAL_SCORING = "DEAL_SCORING"
+    # Used instead of the three above when GROUNDED_AI is on.
+    DEAL_REPLY = "DEAL_REPLY"
+    PITCH_CHECKLIST = "PITCH_CHECKLIST"
+    DEAL_CHECKLIST = "DEAL_CHECKLIST"
 
 
 class RecentEvent(BaseModel):
@@ -70,6 +74,20 @@ class RecentEvent(BaseModel):
     content: str | None = None
     round: int | None = None
     event_type: str | None = None
+    # Links a scored sentence to the saved event. Never rendered.
+    event_id: str | None = None
+
+
+class DealOption(BaseModel):
+    """One thing the judge may do now, worked out by app/services/deal_policy.py."""
+
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    decision: "DealDecision"
+    terms: "DealTerms | None" = None
+    offer: str = ""  # the terms in words, such as "$25,000 for 7%"
+    when: str  # when it fits, for the model
 
 
 class PromptContext(BaseModel):
@@ -107,6 +125,11 @@ class PromptContext(BaseModel):
     # Facts the application worked out itself, so not untrusted content.
     deal_record: str | None = None
     number_checks: list[str] = []
+    claim_checks: list[str] = []
+    deal_options: list[DealOption] = []
+    # The founder's sentences with their numbers. Replaces the pitch and the
+    # conversation in the prompt.
+    ledger: str | None = None
 
 
 class BuiltPrompt(BaseModel):
@@ -154,6 +177,14 @@ class DealDecision(str, enum.Enum):
     DISCUSS = "DISCUSS"  # no decision: a question, or nothing new on offer
 
 
+class DealReplyOutput(BaseModel):
+    """Expected output shape for DEAL_REPLY."""
+
+    option: NonBlankStr
+    response: NonBlankStr
+    negotiation_tag: str | None = None
+
+
 class DealTerms(BaseModel):
     """Money for a share of the company, in the currency of the pitch."""
 
@@ -161,6 +192,10 @@ class DealTerms(BaseModel):
 
     amount: Decimal = Field(gt=0, allow_inf_nan=False)
     equity_percent: Decimal = Field(gt=0, lt=100, allow_inf_nan=False)
+
+
+DealOption.model_rebuild()
+PromptContext.model_rebuild()
 
 
 class DealNegotiationOutput(BaseModel):
@@ -209,6 +244,35 @@ class DimensionEvaluation(BaseModel):
     )
     reason: NonBlankStr
     evidence: TextList = []
+
+
+class GradedDimension(DimensionEvaluation):
+    """Made by app/scoring/checklist.py. Never parsed from a model."""
+
+    level: int
+    refs: dict[str, list[str]]
+    missing: list[str]
+
+
+class ChecklistDimension(BaseModel):
+    """Which founder sentences show each check. An empty list: not shown."""
+
+    checks: dict[str, TextList]
+
+
+class AssessedPoint(BaseModel):
+    about: NonBlankStr  # "dimension.check"
+    text: str = ""  # a comment. What the founder did is stated by the application
+
+
+class ChecklistOutput(BaseModel):
+    """Expected output shape for PITCH_CHECKLIST and DEAL_CHECKLIST. No number
+    in it is a score: app/scoring/checklist.py works those out."""
+
+    dimensions: dict[str, ChecklistDimension]
+    strengths: list[AssessedPoint] = []
+    weaknesses: list[AssessedPoint] = []
+    feedback: str | None = None
 
 
 class PitchScoringOutput(BaseModel):
@@ -266,6 +330,9 @@ class BaseGenerationRequest(BaseModel):
 
     # Calculations the application checked (app/scoring/numbers.py).
     number_checks: list[str] = []
+    # Used by the checklists only, see app/scoring/ledger.py.
+    claim_checks: list[str] = []
+    ledger: str | None = None
 
 
 class BattleQuestionRequest(BaseGenerationRequest):
@@ -289,6 +356,8 @@ class DealNegotiationRequest(BaseGenerationRequest):
     founder_offer: str | None = None
     # The offers really made, from app/services/deal_record.py.
     deal_record: str | None = None
+    # What the judge may do now. Needed for generate_deal_reply only.
+    options: list[DealOption] = []
 
 
 class PitchScoringRequest(BaseGenerationRequest):
@@ -307,6 +376,10 @@ class DealScoringRequest(BaseGenerationRequest):
     final_terms: str | None = None
     outcome: str | None = None
     deal_record: str | None = None
+    # Founder sentences found by keyword, by label. Untrusted, like any quote.
+    founder_cues: dict[str, str] = {}
+    # Checks the deal record settles, "dimension.check" (checklists only).
+    decided_checks: dict[str, bool] = {}
 
 
 # ---------------------------------------------------------------------------

@@ -26,7 +26,15 @@ def get_mongo_client() -> AsyncMongoClient:
     """
     global _client
     if _client is None:
-        _client = AsyncMongoClient(settings.MONGO_URL, tz_aware=True)
+        connect_ms = int(settings.DATABASE_CONNECT_TIMEOUT_SECONDS * 1000)
+        _client = AsyncMongoClient(
+            settings.MONGO_URL,
+            tz_aware=True,
+            serverSelectionTimeoutMS=connect_ms,
+            connectTimeoutMS=connect_ms,
+            socketTimeoutMS=int(settings.DATABASE_COMMAND_TIMEOUT_SECONDS * 1000),
+            waitQueueTimeoutMS=connect_ms,
+        )
     return _client
 
 

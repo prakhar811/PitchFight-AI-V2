@@ -3,7 +3,9 @@
     saved deal events -> build_deal_record() -> DealRecord
         render()        what the model is told
         problem_with()  why a model decision can't be accepted
-        outcome         what the deal scorer is told
+        facts()         what the deal scorer is told happened, worked out in code
+        cues()          founder sentences the scorer must not overlook
+        score_problems() where a scorecard contradicts those facts
 
 Nothing here is stored or taken from the model on trust. The founder's offers
 are parsed from their messages. The judge's come from decisions that already
@@ -16,13 +18,19 @@ when the other is already on the table. Anything else stays conversation.
 
 import enum
 import re
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
-from app.ai.schemas import DealDecision, DealNegotiationOutput, DealTerms
+from app.ai.schemas import (
+    DealDecision,
+    DealNegotiationOutput,
+    DealTerms,
+    DimensionEvaluation,
+)
 from app.repositories.conversation_repository import ConversationEvent
+from app.scoring.ledger import ONLY_REPEATED
 from app.scoring.numbers import (
     MAX_CHECKED_CHARS,
     find_equity_percents,
@@ -84,12 +92,50 @@ _JUDGE_DEAL = _re(
 _JUDGE_REFUSES = _re(
     r"\bi\s+(?:can't|cannot|can not|won't|will not|don't|do not)\s+(?:accept|agree)\b|"
     r"\bi\s+(?:reject|decline|refuse)\b|\bi'm (?:out|passing)\b|\bno deal\b|"
-    r"\bi(?:'ll| will| have to|'ll have to)\s+pass\b|\bnot (?:accepting|committing)\b"
+    r"\bi(?:'ll| will| have to|'ll have to)\s+pass\b|\bnot (?:accepting|committing)\b|"
+    r"\bnot (?:yet )?(?:ready|prepared|willing|able|going) to (?:accept|agree|commit|invest|close|sign)\b|"
+    r"\bbefore i (?:can |could |would )?(?:accept|agree|commit|invest)\b"
 )
 _JUDGE_OFFERS = _re(
     r"\b(?:i(?:'d| would|'ll| will| can| could)\s+(?:\w+\s+){0,2}?"
-    r"(?:do|offer|go|propose|counter|need|want|take|put|invest)|my (?:counter\w*|offer) is)\b"
+    r"(?:do|offer|go|propose|counter|need|want|take|put|invest)|my (?:counter\w*|offer) is)\b|"
+    r"\bcounter-?\s?offer\s*:"
 )
+_JUDGE_POSITION = _re(r"\bmy\s+(?:\w+\s+)?(?:position|offer)\s+(?:still\s+)?(?:stands|remains|is)\b")
+
+# Founder sentences worth a second look by the scorer. A keyword proves nothing
+# by itself, so these never change a score; see cues() and score_problems().
+_SENTENCE = re.compile(r"(?<=[.!?;])\s+|\n+")
+_ASKS_IN_RETURN = _re(
+    r"\b(?:if|as long as|provided|on condition|in return|subject to|milestones?|board|"
+    r"tranches?|pro[- ]rata|vesting)\b"
+)
+_ALTERNATIVE = _re(
+    r"\b(?:another|other|competing|second)\s+(?:\w+\s+){0,2}?"
+    r"(?:offers?|investors?|term sheets?|bids?|funds?)\b|"
+    r"\b(?:an|one|two|three|\d+)\s+(?:\w+\s+)?(?:offers?|term sheets?)\s+(?:from|at|of)\b|"
+    r"\b(?:we can|we could|we'll|i'll|i can)\s+(?:bootstrap|walk away|wait|raise elsewhere)\b"
+)
+_NEXT_STEP = _re(
+    r"\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\btomorrow\b|\bnext week\b|"
+    r"\b(?:we|i|you)(?:'ll| will| can| could)?\s+(?:\w+\s+)?(?:sign|send|schedule)\b|"
+    r"\blet's (?:sign|schedule)\b"
+)
+_SAYS_NO_NEXT_STEP = _re(
+    r"\b(?:no|not|never|without|stopp?ed short|failed)\b[^.]{0,60}\b"
+    r"(?:timeline|next steps?|dates?|deadline|follow-up)\b"
+)
+_SAYS_NO_TRADE = _re(
+    r"\b(?:no|without|never)\b[^.]{0,30}\b(?:trades?|trading|conditions?|in return|"
+    r"counter-concessions?|ask(?:ing|ed)?)\b"
+)
+CUE_LABELS = {
+    "conditions": "may ask for something in return",
+    "alternatives": "may show another option",
+    "next_steps": "may propose a next step",
+}
+MAX_CUES = 3
+MAX_CUE_CHARS = 240
 
 
 def _plain(text: str) -> str:
@@ -110,6 +156,9 @@ class DealRecord:
     last_decision: DealDecision | None = None
     moves: list[dict[str, Any]] = field(default_factory=list)
     currency: str = "$"
+    opening_ask: DealTerms | None = None
+    founder_said: list[str] = field(default_factory=list)
+    pitch_texts: list[str] = field(default_factory=list)
 
     # About the founder's latest message only.
     has_new_offer: bool = False
@@ -155,6 +204,8 @@ class DealRecord:
     # -- replay --------------------------------------------------------
 
     def add_founder_message(self, text: str, round_: int | None = None) -> None:
+        if not self.founder_said or self.founder_said[-1] != text or self._judge_spoke_last:
+            self.founder_said.append(text)
         text = _plain(text[:MAX_CHECKED_CHARS])
         self.has_new_offer = self.has_several_offers = False
         self.accepts_judge_offer = self.claims_false_agreement = False
@@ -216,6 +267,10 @@ class DealRecord:
         )  # fmt: skip
         self._add_move("founder", action, self.founder_offer if self.needs_decision else None, round_)
 
+    @property
+    def _judge_spoke_last(self) -> bool:
+        return bool(self.moves) and self.moves[-1]["by"] == "judge"
+
     def _changed_terms(self, clause: str) -> DealTerms | None:
         """One new amount or share, the other kept from the table."""
         base = self.judge_offer or self.founder_offer
@@ -251,7 +306,7 @@ class DealRecord:
 
     # -- what the model is told ----------------------------------------
 
-    def render(self) -> str:
+    def render(self, *, situation: bool = True) -> str:
         def line(label: str, terms: DealTerms | None) -> str:
             value = ""
             if terms:
@@ -264,7 +319,7 @@ class DealRecord:
                 line("Founder's current offer", self.founder_offer),
                 line("Your standing offer", self.judge_offer),
                 line("Agreed terms", self.agreed_terms),
-                f"Now: {self._situation()}",
+                *([f"Now: {self._situation()}"] if situation else []),
             ]
         )
 
@@ -302,7 +357,191 @@ class DealRecord:
             terms = DealTerms.model_validate(move["terms"]) if move["terms"] else None
             said = f" {self.describe(terms)}" if terms else ""
             lines.append(f"- round {move['round']}, {move['by']}: {move['action']}{said}")
+        if facts := self.facts():
+            lines += ["What that means:", *(f"- {fact}" for fact in facts)]
         return "\n".join(lines)
+
+    # -- negotiation facts ---------------------------------------------
+
+    def facts(self) -> list[str]:
+        """What happened, worked out from the offers. No opinions, and no
+        founder text, because the prompt presents the record as trusted."""
+        facts = []
+        position, judge_position = self.opening_ask, None
+        for move in self.moves:
+            if not move["terms"]:
+                continue
+            terms = DealTerms.model_validate(move["terms"])
+            where = f"Round {move['round']}"
+            if move["action"] == "ACCEPTED_JUDGE_OFFER":
+                facts.append(f"{where}: the founder accepted the judge's offer of {self.describe(terms)}.")
+            elif move["by"] == "founder":
+                if position is None:
+                    facts.append(f"{where}: the founder opened with {self.describe(terms)}.")
+                else:
+                    facts.append(f"{where}: the founder {self._movement(position, terms)}.")
+            elif move["action"] == DealDecision.COUNTER.value:
+                if judge_position is None:
+                    facts.append(f"{where}: the judge's first counter was {self.describe(terms)}.")
+                else:
+                    facts.append(f"{where}: the judge {self._movement(judge_position, terms)}.")
+                judge_position = terms
+            if move["by"] == "founder":
+                position = terms
+        if self.accepted_first_counter:
+            facts.append(
+                "The founder accepted the judge's first counter in the next message, "
+                "without asking for anything."
+            )
+        if self.agreed_terms and self.opening_ask:
+            facts.append(
+                f"From the opening ask to the agreed terms, the founder "
+                f"{self._movement(self.opening_ask, self.agreed_terms)}."
+            )
+        if self.agreed_terms and judge_position and judge_position != self.agreed_terms:
+            facts.append(
+                f"Compared with the judge's last counter, the agreed terms mean the judge "
+                f"{self._movement(judge_position, self.agreed_terms)}."
+            )
+        return facts
+
+    def _movement(self, old: DealTerms, new: DealTerms) -> str:
+        """Exact differences, because models got both size and direction wrong."""
+        if old == new:
+            return f"held at {self.describe(new)}"
+        points = new.equity_percent - old.equity_percent
+        money = new.amount - old.amount
+        changes = []
+        if points:
+            changes.append(
+                f"equity {'up' if points > 0 else 'down'} "
+                f"{format_number(abs(points))} percentage points"
+            )
+        if money:
+            changes.append(
+                f"amount {'up' if money > 0 else 'down'} {self.currency}{format_number(abs(money))}"
+            )
+        else:
+            changes.append("same amount")
+        return f"moved from {self.describe(old)} to {self.describe(new)} ({', '.join(changes)})"
+
+    @property
+    def accepted_first_counter(self) -> bool:
+        """Took the judge's first counter at once and asked for nothing."""
+        decided = [m for m in self.moves if m["by"] == "judge" and m["action"] != "DISCUSS"]
+        if not decided or decided[0]["action"] != DealDecision.COUNTER.value:
+            return False
+        after = self.moves[self.moves.index(decided[0]) + 1 :]
+        if not after or after[0]["action"] != "ACCEPTED_JUDGE_OFFER":
+            return False
+        said = self.founder_said[sum(m["by"] == "founder" for m in self.moves[: self.moves.index(after[0])])]
+        return not _CONDITION.search(_plain(said)) and not _ASKS_IN_RETURN.search(_plain(said))
+
+    def cues(self) -> dict[str, list[str]]:
+        """Founder sentences the scorer should read, found by keyword."""
+        found: dict[str, list[str]] = {key: [] for key in CUE_LABELS}
+        for message in self.founder_said:
+            for sentence in _SENTENCE.split(message[:MAX_CHECKED_CHARS]):
+                sentence = sentence.strip()
+                text = _plain(sentence)
+                if _ASKS_IN_RETURN.search(text) and (
+                    find_offers(text) or find_equity_percents(text) or find_money(text)
+                ):
+                    found["conditions"].append(sentence)
+                for key, pattern in (("alternatives", _ALTERNATIVE), ("next_steps", _NEXT_STEP)):
+                    match = pattern.search(text)
+                    if match and not _NEGATION.search(text[: match.start()]):
+                        found[key].append(sentence)
+        return {key: [s[:MAX_CUE_CHARS] for s in texts[:MAX_CUES]] for key, texts in found.items() if texts}
+
+    def describe_cues(self) -> dict[str, str]:
+        """For the prompt's untrusted section: these are the founder's words."""
+        return {
+            f"founder sentences that {CUE_LABELS[key]}": " / ".join(f'"{s}"' for s in texts)
+            for key, texts in self.cues().items()
+        }
+
+    def score_problems(self, dimensions: Mapping[str, DimensionEvaluation]) -> list[str]:
+        """Where a scorecard contradicts the record. Asks for a second look and
+        never changes a score: what the founder's words are worth stays the
+        model's judgment."""
+        problems = []
+
+        def read(name: str) -> tuple[float, str]:
+            return (dimensions[name].score, dimensions[name].reason) if name in dimensions else (50, "")
+
+        cues = self.cues()
+        control, control_reason = read("concession_control")
+        closing, closing_reason = read("closing")
+        if self.accepted_first_counter and control >= 40:
+            problems.append(
+                "concession_control is 40 or more, but the founder accepted the first counter "
+                "without asking for anything"
+            )
+        if "conditions" in cues and (control < 20 or _SAYS_NO_TRADE.search(control_reason)):
+            problems.append("concession_control overlooks a condition the founder attached")
+        if "alternatives" in cues and read("alternatives")[0] < 20:
+            problems.append("alternatives is scored as if the founder named no other option")
+        if "next_steps" in cues and (closing < 20 or _SAYS_NO_NEXT_STEP.search(closing_reason)):
+            problems.append("closing overlooks a next step the founder proposed")
+        return problems
+
+    def decided_checks(self) -> dict[str, bool]:
+        """The checklist items (app/ai/checklists.py) that follow from the offers."""
+
+        def made(who: str, *actions: str) -> list[int]:
+            return [i for i, m in enumerate(self.moves) if m["by"] == who and m["action"] in actions]
+
+        offers = made("founder", "OFFER", "SEVERAL_OFFERS")
+        counters = made("judge", DealDecision.COUNTER.value)
+        accepted = bool(made("founder", "ACCEPTED_JUDGE_OFFER")) and not self.accepted_first_counter
+        gave_in = self.accepted_first_counter
+        # The founder's own terms after the judge's first counter, if there was one.
+        kept = bool([i for i in offers if i > counters[0]] if counters else offers)
+        protected = kept
+        if self.agreed_terms and counters:
+            first = DealTerms.model_validate(self.moves[counters[0]]["terms"])
+            protected = self._better_for_founder(self.agreed_terms, first)
+        decided = {
+            "anchoring.terms": bool(offers),
+            "anchoring.kept": kept,
+            "concession_control.protected": protected and not gave_in,
+            "closing.offer": kept or accepted,
+        }
+        if gave_in:
+            decided["concession_control.trade"] = False
+            decided["concession_control.not_at_once"] = False
+        elif kept:
+            decided["concession_control.not_at_once"] = True
+        # Otherwise only a reason can show it: pleading is no negotiating. The
+        # checklist knows whether there was one.
+        if counters and kept and not self.agreed_terms and not accepted:
+            before = [i for i in offers if i < counters[0]]
+            position = self.moves[before[-1]]["terms"] if before else dump_terms(self.opening_ask)
+            decided[ONLY_REPEATED] = all(
+                self.moves[i]["terms"] == position for i in offers if i > counters[0]
+            )
+        return decided
+
+    @staticmethod
+    def _better_for_founder(new: DealTerms, old: DealTerms) -> bool:
+        return implied_valuation(new.amount, new.equity_percent) > implied_valuation(
+            old.amount, old.equity_percent
+        )
+
+    def missed_cues(self, met: Collection[str]) -> list[str]:
+        """Like score_problems(), for a checklist: a keyword found something and
+        the model cited nothing. Asks for a second look."""
+        checks = {
+            "conditions": "concession_control.trade",
+            "alternatives": "alternatives.option",
+            "next_steps": "closing.next_step",
+        }
+        return [
+            f"{checks[cue]} is empty, but TASK CONTEXT lists founder sentences that {CUE_LABELS[cue]}"
+            for cue in self.cues()
+            if checks[cue] not in met and not (cue == "conditions" and self.accepted_first_counter)
+        ]
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -311,13 +550,28 @@ class DealRecord:
             "founder_last_offer": dump_terms(self.founder_offer),
             "judge_last_offer": dump_terms(self.judge_offer),
             "moves": self.moves,
+            "facts": self.facts(),
         }
 
     # -- what the model may decide -------------------------------------
 
-    def problem_with(self, output: DealNegotiationOutput) -> str | None:
+    def problem_with(self, output: DealNegotiationOutput, *, last_attempt: bool = True) -> str | None:
         """Why this answer can't stand, in words that never quote the model."""
         decision, terms = output.decision, output.terms
+        if problem := self.rule_problem(decision, terms, last_attempt=last_attempt):
+            return problem
+        response = _plain(output.response[:MAX_CHECKED_CHARS])
+        return self._contradiction(decision, terms, response) or self._unknown_terms(
+            decision, response, last_attempt
+        )
+
+    def rule_problem(
+        self, decision: DealDecision, terms: DealTerms | None, *, last_attempt: bool = True
+    ) -> str | None:
+        """Why this decision can't stand, whatever the text says.
+
+        Hardening its own standing offer is a fault, not an impossible deal, so
+        that only costs the model its first attempt."""
         if self.agreed_terms and decision in (DealDecision.REJECT, DealDecision.COUNTER):
             return f"the terms are already agreed ({self.describe(self.agreed_terms)})"
         if decision is DealDecision.ACCEPT and terms not in self.acceptable_terms:
@@ -335,21 +589,63 @@ class DealRecord:
         if decision is DealDecision.DISCUSS and self.needs_decision:
             return "the founder made an offer, so the decision must be ACCEPT, REJECT or COUNTER"
         if decision is DealDecision.COUNTER and self._founder_offers_as_much(terms):
+            accept = "" if self.claims_false_agreement else ". To take the founder's offer, use ACCEPT"
             return (
                 "a COUNTER must ask for more than the founder already offers "
-                f"({self.describe(self.founder_offer)}): a larger share, or less money. "
-                "To take the founder's offer, use ACCEPT"
+                f"({self.describe(self.founder_offer)}): a larger share, or less money{accept}"
             )
-        return self._contradiction(
-            decision, terms, _plain(output.response[:MAX_CHECKED_CHARS])
-        )
+        standing = self.judge_offer
+        if (
+            not last_attempt
+            and decision is DealDecision.COUNTER
+            and terms
+            and standing
+            and terms.equity_percent >= standing.equity_percent
+            and terms.amount <= standing.amount
+            and terms != standing
+        ):
+            return (
+                "the judge can't ask for more than its own standing offer "
+                f"({self.describe(standing)})"
+            )
+        return None
 
     def _founder_offers_as_much(self, terms: DealTerms | None) -> bool:
-        """An investor never asks for the same as, or less than, what is on offer."""
+        """An investor never asks for the same as, or less than, what is on offer.
+        An offer stays on the table while the founder only argues for it."""
         offer = self.founder_offer
-        if not (terms and offer and self.has_new_offer):
+        if not (terms and offer) or self.has_several_offers:
             return False
         return terms.equity_percent <= offer.equity_percent and terms.amount >= offer.amount
+
+    def _unknown_terms(
+        self, decision: DealDecision, response: str, last_attempt: bool
+    ) -> str | None:
+        """Without a COUNTER, the text can't put terms on the table, because the
+        application would not know them. Naming unknown ones may also be an
+        example, so that alone only costs the model its first attempt."""
+        if decision not in (DealDecision.REJECT, DealDecision.DISCUSS):
+            return None
+        for clause in _CLAUSE.split(response):
+            stated = [_terms(p.amount, p.equity_percent) for p in find_offers(clause)]
+            if stated and _JUDGE_POSITION.search(clause) and self.judge_offer not in stated:
+                return (
+                    "the response text states an offer as the judge's own, but the judge's "
+                    f"standing offer is: {self.describe(self.judge_offer)}"
+                )
+        if last_attempt:
+            return None
+        known = {(t.amount, t.equity_percent) for t in (self.opening_ask, self.judge_offer) if t}
+        known |= {
+            (Decimal(m["terms"]["amount"]), Decimal(m["terms"]["equity_percent"]))
+            for m in self.moves
+            if m["terms"]
+        }
+        for said in self.founder_said:
+            known |= {(p.amount, p.equity_percent) for p in find_offers(said[:MAX_CHECKED_CHARS])}
+        if any((p.amount, p.equity_percent) not in known for p in find_offers(response)):
+            return f"the response text names terms nobody offered, but the decision is {decision.value}"
+        return None
 
     @staticmethod
     def _contradiction(
@@ -391,13 +687,14 @@ def dump_terms(terms: DealTerms | None) -> dict[str, str] | None:
 def build_deal_record(
     pitch_snapshot: dict[str, Any], events: Iterable[ConversationEvent]
 ) -> DealRecord:
-    record = DealRecord()
+    record = DealRecord(pitch_texts=[str(v) for v in pitch_snapshot.values() if v])
     ask = str(pitch_snapshot.get("ask") or "")
     if symbol := re.search(r"[$€£₹]", ask):
         record.currency = symbol.group()
     asked = find_offers(ask)
     if len(asked) == 1:
         record.founder_offer = _terms(asked[0].amount, asked[0].equity_percent)
+        record.opening_ask = record.founder_offer
 
     for event in events:
         if event.get("event_type") == FOUNDER_DEAL_EVENT:

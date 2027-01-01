@@ -10,7 +10,7 @@ router instead of calling this factory at all.
 """
 
 import redis.asyncio as redis
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pymongo.asynchronous.collection import AsyncCollection
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -19,6 +19,7 @@ from app.ai.model_router import ModelRouter
 from app.ai.orchestrator import AIOrchestrator
 from app.ai.providers import FakeModelClient, NvidiaModelClient, VLLMModelClient
 from app.core.config import settings
+from app.core.rate_limit import Limit, RateLimiter, client_address
 from app.core.security import InvalidTokenError, decode_access_token
 from app.database.mongo import get_conversations_collection
 from app.database.postgres import get_db
@@ -33,6 +34,24 @@ from app.services.simulation_service import SimulationService
 from app.services.simulation_workflow_service import SimulationWorkflowService
 
 _bearer_scheme = HTTPBearer(auto_error=False)
+
+
+# ---------------------------------------------------------------------------
+# Request limits
+# ---------------------------------------------------------------------------
+
+
+def get_rate_limiter(client: redis.Redis = Depends(get_redis_client)) -> RateLimiter:
+    return RateLimiter(client, enabled=settings.RATE_LIMIT_ENABLED)
+
+
+def get_client_address(request: Request) -> str:
+    return client_address(
+        request.client.host if request.client else None,
+        # Several headers mean the same as one joined with commas.
+        ",".join(request.headers.getlist("x-forwarded-for")),
+        settings.trusted_proxies,
+    )
 
 
 def _unauthorized() -> HTTPException:
@@ -65,6 +84,25 @@ async def get_current_user(
         raise _unauthorized()
 
     return user
+
+
+async def limit_ai_use(
+    current_user: User = Depends(get_current_user),
+    limiter: RateLimiter = Depends(get_rate_limiter),
+) -> None:
+    """For every route that can ask the model."""
+    user = str(current_user.id)
+    await limiter.check(Limit("ai_minute", settings.AI_LIMIT_PER_USER_MINUTE, 60), user)
+    await limiter.check(Limit("ai_day", settings.AI_LIMIT_PER_USER_DAY, 86400), user)
+
+
+async def limit_starts(
+    current_user: User = Depends(get_current_user),
+    limiter: RateLimiter = Depends(get_rate_limiter),
+) -> None:
+    await limiter.check(
+        Limit("start", settings.START_LIMIT_PER_USER, 3600), str(current_user.id)
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -106,7 +144,12 @@ def get_model_router() -> ModelRouter:
     function."""
     global _model_router
     if _model_router is None:
-        router = ModelRouter(default_alias=settings.MODEL_DEFAULT_ALIAS)
+        router = ModelRouter(
+            default_alias=settings.MODEL_DEFAULT_ALIAS,
+            max_concurrent=settings.MODEL_MAX_CONCURRENT,
+            queue_seconds=settings.MODEL_QUEUE_SECONDS,
+            task_aliases=settings.MODEL_TASK_ALIASES,
+        )
         router.register("fake", FakeModelClient())
         if settings.MODEL_NEMOTRON_BASE_URL and settings.MODAL_KEY and settings.MODAL_SECRET:
             router.register(
@@ -120,15 +163,18 @@ def get_model_router() -> ModelRouter:
                 ),
             )
         if settings.NVIDIA_API_KEY:
-            router.register(
-                "nvidia",
-                NvidiaModelClient(
-                    api_key=settings.NVIDIA_API_KEY,
-                    model_name=settings.MODEL_NVIDIA_NAME,
-                    base_url=settings.NVIDIA_BASE_URL,
-                    default_timeout_seconds=settings.MODEL_REQUEST_TIMEOUT,
-                ),
-            )
+            hosted = {"nvidia": settings.MODEL_NVIDIA_NAME, "evaluator": settings.MODEL_EVALUATOR_NAME}
+            for alias, model_name in hosted.items():
+                if model_name:
+                    router.register(
+                        alias,
+                        NvidiaModelClient(
+                            api_key=settings.NVIDIA_API_KEY,
+                            model_name=model_name,
+                            base_url=settings.NVIDIA_BASE_URL,
+                            default_timeout_seconds=settings.MODEL_REQUEST_TIMEOUT,
+                        ),
+                    )
         _model_router = router
     return _model_router
 

@@ -2,12 +2,19 @@
 
 import pytest
 
-from app.ai.schemas import DimensionEvaluation, PitchScoringRequest, RecentEvent
+from app.ai.schemas import (
+    DimensionEvaluation,
+    PitchScoringOutput,
+    PitchScoringRequest,
+    RecentEvent,
+)
 from app.models.enums import Difficulty
 from app.scoring.evidence import (
     dimensions_without_evidence,
     evidence_sources,
     founder_texts,
+    shown_texts,
+    unsupported_claims,
     verified_quotes,
 )
 
@@ -70,3 +77,31 @@ def test_only_good_scores_need_evidence() -> None:
     assert dimensions_without_evidence(
         {"a": dimension(50, []), "b": dimension(51, []), "c": dimension(90, ["500 users"])}
     ) == ["b"]
+
+
+def _claims(reason: str, **overrides) -> list[str]:
+    output = PitchScoringOutput(dimensions={"clarity": DimensionEvaluation(score=40, reason=reason)})
+    return unsupported_claims(output, shown_texts(_request(**overrides)))
+
+
+@pytest.mark.parametrize(
+    ("reason", "found"),
+    [
+        ("The founder cites 500 paying users and 300 signups.", []),
+        ("The judge's 9 million was never answered.", []),
+        ("They gave 2 of 3 facts.", []),  # a count
+        ('The founder said "500 paying users".', []),
+        ('They "have the 500 paying users" already.', []),  # bent to fit the sentence
+        ("Only 120 of them pay.", ["120"]),
+        ("Retention of 37% is unexplained.", ["37"]),
+        ('The founder claims "everyone is a customer".', ['"everyone is a customer"']),
+        ("No support, so the score is 35 out of 100.", []),
+    ],
+)
+def test_numbers_and_quotes_in_a_reason_must_come_from_the_material(reason, found) -> None:
+    assert _claims(reason) == found
+
+
+def test_checked_results_and_other_spellings_are_not_new_numbers() -> None:
+    assert _claims("It is $960, not $9,600.", number_checks=["48 x $20 is 960, not 9,600."]) == []
+    assert _claims("They ask for $25,000.", number_checks=["$25k"]) == []

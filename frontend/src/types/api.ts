@@ -98,6 +98,15 @@ export interface CriterionResult {
   weight: number
   reason: string
   evidence: string[]
+  // Only on scorecards graded from cited evidence.
+  level?: number | null
+  refs?: Record<string, string[]> | null
+  missing?: string[] | null
+}
+
+// What the application itself worked out. It holds more than is listed here.
+export type ScorecardCoaching = Record<string, unknown> & {
+  deal_eligibility?: { eligible: boolean; needed: string[] }
 }
 
 export interface ScorecardRead {
@@ -112,7 +121,7 @@ export interface ScorecardRead {
   strengths: unknown[]
   weaknesses: unknown[]
   feedback: string | null
-  coaching: Record<string, unknown> | null
+  coaching: ScorecardCoaching | null
   created_at: string
   updated_at: string
 }

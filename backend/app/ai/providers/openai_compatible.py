@@ -26,9 +26,12 @@ from openai import (
 from app.ai.model_client import ModelClient
 from app.ai.model_errors import (
     ModelConfigurationError,
+    ModelEmptyResponseError,
     ModelError,
+    ModelRateLimitedError,
     ModelRequestError,
     ModelResponseError,
+    ModelStartingError,
     ModelTimeoutError,
     ModelUnavailableError,
 )
@@ -70,6 +73,8 @@ class OpenAICompatibleModelClient(ModelClient):
     # Used in error messages, which can reach API responses.
     endpoint_label: ClassVar[str]
     credentials_label: ClassVar[str]
+    # Whether the endpoint can be asleep: it then answers 503 until it has loaded.
+    starts_on_demand: ClassVar[bool] = False
 
     def __init__(
         self,
@@ -88,7 +93,13 @@ class OpenAICompatibleModelClient(ModelClient):
     async def generate(self, request: ModelRequest) -> ModelResponse:
         start = time.perf_counter()
         try:
-            response = await self._client.chat.completions.create(**self._build_kwargs(request))
+            # The SDK's own timeout restarts with every chunk of bytes received,
+            # so a slow trickle could outlast it. This one covers the whole call.
+            kwargs = self._build_kwargs(request)
+            async with asyncio.timeout(kwargs["timeout"]):
+                response = await self._client.chat.completions.create(**kwargs)
+        except TimeoutError as exc:
+            raise self._timeout_error() from exc
         except OpenAIError as exc:
             raise self._translate_error(exc) from exc
         latency_ms = (time.perf_counter() - start) * 1000
@@ -241,7 +252,7 @@ class OpenAICompatibleModelClient(ModelClient):
         return ModelTimeoutError(f"{self.endpoint_label} request timed out")
 
     def _empty_content_error(self, finish_reason: str | None) -> ModelResponseError:
-        return ModelResponseError(
+        return ModelEmptyResponseError(
             f"{self.endpoint_label} returned empty content (finish_reason={finish_reason!r}); "
             "this usually means enable_thinking wasn't honored or max_tokens was too small"
         )
@@ -257,11 +268,19 @@ class OpenAICompatibleModelClient(ModelClient):
                 f"{label} endpoint rejected the {self.credentials_label} (401)"
             )
         if isinstance(exc, RateLimitError):
-            return ModelUnavailableError(f"{label} endpoint is rate-limiting requests")
+            return ModelRateLimitedError(f"{label} endpoint is rate-limiting requests")
         if isinstance(exc, BadRequestError):
             # The provider's message may quote the prompt; it stays in __cause__.
             return ModelRequestError(f"{label} endpoint rejected the request")
         if isinstance(exc, APIStatusError):
+            if exc.status_code in (402, 403, 404):
+                # No credit, no permission, no such model: waiting doesn't help.
+                return ModelConfigurationError(
+                    f"{label} endpoint refused the configured account or model "
+                    f"({exc.status_code})"
+                )
+            if exc.status_code == 503 and self.starts_on_demand:
+                return ModelStartingError(f"The {label} endpoint is starting. Try again shortly")
             return ModelUnavailableError(
                 f"{label} endpoint returned an error status ({exc.status_code})"
             )

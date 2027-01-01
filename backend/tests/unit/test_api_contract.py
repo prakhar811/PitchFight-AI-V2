@@ -15,7 +15,7 @@ OPERATIONS = {
     for path, methods in SCHEMA["paths"].items()
     for method, operation in methods.items()
 }
-PUBLIC = {"GET /health", "POST /auth/register", "POST /auth/login", "GET /judge-personas"}
+PUBLIC = {"GET /health", "GET /health/ready", "POST /auth/register", "POST /auth/login", "GET /judge-personas"}
 
 TYPES = (Path(__file__).parents[3] / "frontend/src/types/api.ts").read_text(encoding="utf-8")
 INTERFACES: dict[str, str] = dict(re.findall(r"^export interface (\w+) \{\n(.*?)^\}", TYPES, re.M | re.S))

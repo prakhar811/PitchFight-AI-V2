@@ -166,6 +166,8 @@ class SimulationService:
         pitch_id: uuid.UUID,
         judge_persona_id: uuid.UUID,
         difficulty: Difficulty,
+        idempotency_key: str | None = None,
+        request_fingerprint: str | None = None,
     ) -> SimulationSession:
         pitch = await self.pitches.get_by_id_for_user(pitch_id, user_id)
         if pitch is None:
@@ -189,13 +191,19 @@ class SimulationService:
                 pitch_snapshot=pitch_snapshot,
                 judge_config_version=judge_config_version,
                 difficulty=difficulty,
+                idempotency_key=idempotency_key,
+                request_fingerprint=request_fingerprint,
             )
             simulation_id = session_row.id
 
             await self.conversations.create_for_simulation(simulation_id)
             mongo_created = True
 
-            await self.redis_state.set_state(simulation_id, _initial_live_state(session_row))
+            try:
+                await self.redis_state.set_state(simulation_id, _initial_live_state(session_row))
+            except RedisError:
+                # Only a cache: get_live_state() builds it from the databases.
+                logger.warning("Could not cache the live state of %s", simulation_id)
             redis_created = True
 
             await self.session.commit()
@@ -318,8 +326,11 @@ class SimulationService:
         metadata: dict[str, Any] | None = None,
         state_patch: dict[str, Any] | None = None,
         unless: Sequence[Mapping[str, Any]] = (),
+        given: Mapping[str, Any] | None = None,
+        replaces: ConversationEvent | None = None,
     ) -> ConversationEvent:
-        """`unless`: see ConversationRepository.append_event."""
+        """`unless` and `given`: see ConversationRepository.append_event.
+        `replaces` puts the event in the place of an unanswered one."""
         session_row = await self.get_simulation(simulation_id, user_id)
         self._ensure_active(session_row)
 
@@ -353,13 +364,23 @@ class SimulationService:
 
         # Mongo first: it's the permanent record. If the later Redis sync
         # fails, the event is still safe and Redis can be reconstructed.
-        persisted = await self.conversations.append_event(simulation_id, event, unless=unless)
+        if replaces is not None:
+            persisted = await self.conversations.replace_event(
+                simulation_id, replaces, event, unless=unless
+            )
+        else:
+            persisted = await self.conversations.append_event(
+                simulation_id, event, unless=unless, given=given
+            )
 
-        redis_updates: dict[str, Any] = {"last_event_sequence": persisted["sequence"]}
+        redis_updates: dict[str, Any] = (
+            {} if replaces is not None else {"last_event_sequence": persisted["sequence"]}
+        )
         if state_patch:
             redis_updates.update(state_patch)
         try:
-            await self.redis_state.update_state(simulation_id, redis_updates)
+            if redis_updates:
+                await self.redis_state.update_state(simulation_id, redis_updates)
         except Exception:
             logger.warning(
                 "Failed to sync Redis after recording event for simulation_id=%s "

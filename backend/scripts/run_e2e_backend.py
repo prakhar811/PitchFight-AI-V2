@@ -27,6 +27,8 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 os.environ["CORS_ALLOWED_ORIGINS"] = "http://localhost:5173"
+# Every browser test registers from the same address.
+os.environ["RATE_LIMIT_ENABLED"] = "false"
 
 from app.core.config import settings
 
@@ -53,6 +55,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from app.ai.model_client import ModelClient
 from app.ai.model_router import ModelRouter
 from app.ai.orchestrator import AIOrchestrator
+from app.ai.providers import FakeModelClient
 from app.ai.schemas import ModelRequest, ModelResponse
 from app.api.deps import get_ai_orchestrator
 from app.main import app
@@ -107,6 +110,9 @@ class _E2EScriptedClient(ModelClient):
             content = _PITCH_SCORING_JSON
         elif task == "DEAL_SCORING":
             content = _DEAL_SCORING_JSON
+        elif task in ("DEAL_REPLY", "PITCH_CHECKLIST", "DEAL_CHECKLIST"):
+            # GROUNDED_AI=true: these answers depend on the prompt.
+            return await FakeModelClient().generate(request)
         else:
             raise AssertionError(f"No scripted E2E response configured for task {task!r}")
         return ModelResponse(content=content, provider="scripted-e2e", model="scripted-e2e-v1")

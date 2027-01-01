@@ -20,8 +20,14 @@ NOT_FOUND: Responses = {404: _error("It doesn't exist or belongs to someone else
 CONFLICT: Responses = {
     409: _error("Not possible in the current phase or round. Load the latest state.")
 }
-AI_ERRORS: Responses = {
+RATE_LIMITED: Responses = {
+    429: _error("Too many requests. Wait for the seconds in `Retry-After`.")
+}
+AI_ERRORS: Responses = RATE_LIMITED | {
     502: _error("The AI judge gave an unusable reply. Try again."),
-    503: _error("The AI judge or a database is unavailable. Try again later."),
+    503: _error(
+        "The AI judge or a database is unavailable. `code` says which, for example "
+        "`judge_starting` while the model loads. Try again after `Retry-After` seconds."
+    ),
     504: _error("The AI judge took too long. Try again."),
 }

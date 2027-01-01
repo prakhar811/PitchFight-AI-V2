@@ -7,10 +7,10 @@ SimulationService decides they should change.
 """
 
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, or_, select, update
 
 from app.models import DealStatus, Difficulty, SimulationPhase, SimulationSession, SimulationStatus
 from app.repositories.base import UNSET, BaseRepository, DEFAULT_LIMIT, Unset, clamp_limit
@@ -26,6 +26,8 @@ class SimulationSessionRepository(BaseRepository):
         judge_config_version: str,
         difficulty: Difficulty,
         pitch_id: uuid.UUID | None = None,
+        idempotency_key: str | None = None,
+        request_fingerprint: str | None = None,
     ) -> SimulationSession:
         """Create a session. `pitch_snapshot` is accepted as-is — building it
         from a Pitch is SimulationService's job, not this repository's."""
@@ -36,6 +38,8 @@ class SimulationSessionRepository(BaseRepository):
             pitch_snapshot=pitch_snapshot,
             judge_config_version=judge_config_version,
             difficulty=difficulty,
+            idempotency_key=idempotency_key,
+            request_fingerprint=request_fingerprint,
         )
         self.session.add(session_row)
         await self.session.flush()
@@ -53,6 +57,37 @@ class SimulationSessionRepository(BaseRepository):
             )
         )
         return result.scalar_one_or_none()
+
+    async def get_by_idempotency_key(
+        self, user_id: uuid.UUID, idempotency_key: str
+    ) -> SimulationSession | None:
+        result = await self.session.execute(
+            select(SimulationSession).where(
+                SimulationSession.user_id == user_id,
+                SimulationSession.idempotency_key == idempotency_key,
+            )
+        )
+        return result.scalar_one_or_none()
+
+    async def abandon_unstarted(self, user_id: uuid.UUID, older_than: timedelta) -> None:
+        """Close simulations whose first question was never saved, because the
+        server stopped in between. Nobody can play them."""
+        now = func.clock_timestamp()
+        await self.session.execute(
+            update(SimulationSession)
+            .where(
+                SimulationSession.user_id == user_id,
+                SimulationSession.status == SimulationStatus.ACTIVE,
+                SimulationSession.battle_round_count == 0,
+                SimulationSession.created_at < now - older_than,
+                or_(
+                    SimulationSession.operation_token.is_(None),
+                    SimulationSession.operation_expires_at < now,
+                ),
+            )
+            .values(status=SimulationStatus.ABANDONED)
+            .execution_options(synchronize_session=False)
+        )
 
     async def list_by_user(
         self, user_id: uuid.UUID, *, limit: int = DEFAULT_LIMIT, offset: int = 0

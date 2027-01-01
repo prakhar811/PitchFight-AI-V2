@@ -32,26 +32,37 @@ Deal availability has no Phase 9 rule to reuse (V1 gated it on a
 "judge_verdict.can_continue_to_deal" concept this codebase never built).
 This module's minimal, explicit, deterministic replacement: Deal becomes
 AVAILABLE once the just-computed PITCH overall_score is >= the same
-"Weak" cutoff (40) the deal/final label bands already use — see
-DEAL_AVAILABILITY_MIN_PITCH_SCORE.
+"Weak" cutoff (40) the deal/final label bands already use. With GROUNDED_AI the
+conversation must also hold something to negotiate about — see
+app/scoring/eligibility.py.
 
 Repeated requests: a client that got no reply sends its message again, and two
 tabs can send at the same moment. Each round therefore gets one judge question
-(or deal reply), and the same founder message counts once per round. Both are
-decided by the atomic append to the conversation (`unless`), so no lock is held
-while the model is working. A request that finds its round already finished
-gets the saved reply if it sent the same message, and an error otherwise.
+(or deal reply) and one founder message. Two layers make sure of it, and neither
+holds a database lock or transaction while the model is working:
+
+- a claim in PostgreSQL (operation_claims.py) lets one request work on a
+  simulation at a time, so the same request sent twice asks the model once
+- the atomic writes to the conversation (`unless`, `given`) decide what is saved,
+  even if a claim expired and two workers are running
+
+A request that finds its round already finished gets the saved reply if it sent
+the same message, and an error otherwise.
 """
 
 from __future__ import annotations
 
 import logging
 import uuid
-from collections.abc import Collection
+from collections.abc import AsyncGenerator, Collection
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from decimal import Decimal
+from datetime import timedelta
+from typing import Any
 
-from app.ai.orchestrator import AIOrchestrator
+from sqlalchemy.exc import IntegrityError
+
+from app.ai.orchestrator import AIOrchestrator, AIOutputParseError
 from app.ai.schemas import (
     BattleFollowupRequest,
     BattleQuestionOutput,
@@ -64,6 +75,9 @@ from app.ai.schemas import (
     RetryFeedbackOutput,
     RetryFeedbackRequest,
 )
+from app.core.config import settings
+from app.core.logging import log_event, simulation_context
+from app.core.metrics import metrics
 from app.models import (
     DealStatus,
     Difficulty,
@@ -77,16 +91,32 @@ from app.repositories.conversation_repository import (
     ConversationEvent,
     EventAlreadyRecordedError,
 )
+from app.scoring.eligibility import is_eligible
 from app.scoring.numbers import CheckStatus, check_numbers
 from app.scoring.service import DuplicateScorecardError, ScoringService
+from app.services.deal_policy import (
+    POLICY_VERSION,
+    decision_for,
+    fallback_reply,
+    plan_reply,
+    reply_problem,
+)
 from app.services.deal_record import (
     FOUNDER_DEAL_EVENT,
     JUDGE_DEAL_EVENT,
+    DealRecord,
     build_deal_record,
     dump_terms,
 )
+from app.services.operation_claims import (
+    Claim,
+    OperationClaims,
+    OperationInProgressError,
+    fingerprint,
+)
 from app.services.simulation_service import (
     JudgePersonaNotFoundError,
+    SimulationNotFoundError,
     SimulationPersistenceError,
     SimulationService,
     SimulationTerminalError,
@@ -108,9 +138,12 @@ MAX_BATTLE_ROUNDS = 6
 # of answer quality.
 MAX_ATTEMPTS_PER_ATTACK_TAG = 2
 
-# See module docstring — the deterministic PITCH score (0-100) needed to
-# unlock the Deal phase.
-DEAL_AVAILABILITY_MIN_PITCH_SCORE = Decimal(40)
+# How often a start with an Idempotency-Key begins again because a simultaneous
+# request with the same key failed.
+MAX_START_ATTEMPTS = 3
+
+# A simulation that still has no first question after this long never gets one.
+UNSTARTED_AFTER = timedelta(minutes=10)
 
 # Per-persona attack tag pools — legacy/config/attack_tags.json, ported as
 # a plain constant (V2 app code doesn't read legacy/ config at runtime).
@@ -177,6 +210,10 @@ class InvalidWorkflowActionError(Exception):
     """The requested action isn't allowed given the simulation's current
     phase or state (e.g. answering outside PITCH_BATTLE, negotiating a
     deal that was never made available)."""
+
+
+class IdempotencyKeyReusedError(Exception):
+    """The same key came with a different start request."""
 
 
 # ---------------------------------------------------------------------------
@@ -324,6 +361,7 @@ def _to_recent_events(events: list[ConversationEvent]) -> list[RecentEvent]:
             content=event.get("content"),
             round=event.get("round"),
             event_type=event.get("event_type"),
+            event_id=event.get("event_id"),
         )
         for event in events
     ]
@@ -416,10 +454,39 @@ class SimulationWorkflowService:
         simulations: SimulationService,
         orchestrator: AIOrchestrator,
         scoring: ScoringService,
+        *,
+        claim_lease_seconds: float | None = None,
     ) -> None:
         self.simulations = simulations
         self.orchestrator = orchestrator
         self.scoring = scoring
+        self.claims = OperationClaims(
+            simulations.session,
+            lease_seconds=claim_lease_seconds or settings.operation_lease_seconds,
+        )
+
+    @asynccontextmanager
+    async def _claimed(
+        self, session_row: SimulationSession, request: str
+    ) -> AsyncGenerator[Claim, None]:
+        """Only this request works on the simulation inside the block. Starts
+        with a fresh row, since another request may just have changed it."""
+        with simulation_context(session_row.id):
+            claim = await self.claims.acquire(session_row.id, request)
+            if claim.waited:
+                metrics.count("workflow_events_total", event="waited_for_same_request")
+            try:
+                await self.simulations.session.refresh(session_row)
+                yield claim
+            except BaseException:
+                await self.claims.release(claim, failed=True)
+                raise
+            await self.claims.release(claim)
+
+    async def _before_model_call(self) -> None:
+        """Ends the read transaction, so that a slow model doesn't hold one of
+        the few database connections."""
+        await self.simulations.release()
 
     # -- start ---------------------------------------------------------
 
@@ -430,33 +497,96 @@ class SimulationWorkflowService:
         pitch_id: uuid.UUID,
         persona_type: str,
         difficulty: Difficulty,
+        idempotency_key: str | None = None,
     ) -> StartResult:
+        """The same `idempotency_key` always means the same simulation: sending
+        a start again after a timeout returns it instead of making another."""
+        request = fingerprint("start", pitch_id, persona_type, difficulty.value)
+        for _ in range(MAX_START_ATTEMPTS):
+            session_row = (
+                await self.simulations.sessions.get_by_idempotency_key(user_id, idempotency_key)
+                if idempotency_key
+                else None
+            )
+            if session_row is None:
+                session_row = await self._create_simulation(
+                    user_id, pitch_id, persona_type, difficulty, idempotency_key, request
+                )
+            elif session_row.request_fingerprint != request:
+                raise IdempotencyKeyReusedError(
+                    "This Idempotency-Key was already used for a different start request"
+                )
+            if session_row is None:
+                continue  # created by a simultaneous request with this key
+            try:
+                async with self._claimed(session_row, request) as claim:
+                    return await self._first_question(session_row, user_id, persona_type, claim)
+            except SimulationNotFoundError:
+                # The request that created it failed and removed it again.
+                if not idempotency_key:
+                    raise
+        raise OperationInProgressError("This simulation could not be started. Try again.")
+
+    async def _create_simulation(
+        self,
+        user_id: uuid.UUID,
+        pitch_id: uuid.UUID,
+        persona_type: str,
+        difficulty: Difficulty,
+        idempotency_key: str | None,
+        request: str,
+    ) -> SimulationSession | None:
+        """None if a simultaneous request with the same key was first."""
         judge_persona = await self.simulations.judge_personas.get_active_by_persona_type(persona_type)
         if judge_persona is None:
             raise JudgePersonaNotFoundError(persona_type)
 
-        session_row = await self.simulations.start_simulation(
-            user_id=user_id,
-            pitch_id=pitch_id,
-            judge_persona_id=judge_persona.id,
-            difficulty=difficulty,
-        )
+        await self.simulations.sessions.abandon_unstarted(user_id, UNSTARTED_AFTER)
+        try:
+            return await self.simulations.start_simulation(
+                user_id=user_id,
+                pitch_id=pitch_id,
+                judge_persona_id=judge_persona.id,
+                difficulty=difficulty,
+                idempotency_key=idempotency_key,
+                request_fingerprint=request if idempotency_key else None,
+            )
+        except SimulationPersistenceError as exc:
+            if isinstance(exc.__cause__, IntegrityError) and "idempotency_key" in str(
+                exc.__cause__.orig
+            ):
+                return None
+            raise
+
+    async def _first_question(
+        self, session_row: SimulationSession, user_id: uuid.UUID, persona_type: str, claim: Claim
+    ) -> StartResult:
         simulation_id = session_row.id
+        asked = _find(await self._all_events(simulation_id), _JUDGE_BATTLE_EVENTS, round=1)
+        if asked is not None:
+            session_row = await self._reach_round(session_row, user_id, battle=1)
+            return StartResult(session=session_row, judge_question=_saved_question(asked))
+        self._ensure_active(session_row)
         try:
             return await self._ask_first_question(session_row, user_id, persona_type)
         except Exception:
             # The client never learns this simulation's ID, so it would stay in
             # the history as an active battle nobody can play.
-            await self._discard(simulation_id, user_id)
+            await self._discard(claim, user_id)
             raise
 
-    async def _discard(self, simulation_id: uuid.UUID, user_id: uuid.UUID) -> None:
+    async def _discard(self, claim: Claim, user_id: uuid.UUID) -> None:
         try:
             await self.simulations.session.rollback()
-            await self.simulations.delete_simulation(simulation_id, user_id)
-        except Exception:
+            await self.claims.confirm(claim)
+            await self.simulations.delete_simulation(claim.simulation_id, user_id)
+        except Exception as exc:
             # The original error is the one to report.
-            logger.exception("Could not remove the unstarted simulation %s", simulation_id)
+            logger.error(
+                "Could not remove the unstarted simulation %s: %s",
+                claim.simulation_id,
+                type(exc).__name__,
+            )
 
     async def _ask_first_question(
         self, session_row: SimulationSession, user_id: uuid.UUID, persona_type: str
@@ -471,6 +601,7 @@ class SimulationWorkflowService:
             active_attack_tag=first_tag,
             allowed_attack_tags=_allowed_attack_tags(persona_type),
         )
+        await self._before_model_call()
         ai_result = await self.orchestrator.generate_battle_question(request)
         resolved_tag = ai_result.attack_tag or first_tag
 
@@ -483,12 +614,20 @@ class SimulationWorkflowService:
             round=1,
             metadata={"attack_tag": resolved_tag, "is_follow_up": False},
             state_patch={"active_attack_tag": resolved_tag, "attack_attempts": {resolved_tag: 1}},
+            unless=[{"event_type": t, "round": 1} for t in _JUDGE_BATTLE_EVENTS],
         )
         session_row = await self.simulations.update_runtime_checkpoint(
             session_row.id, user_id, battle_round_count=1
         )
 
+        self._event("simulation_started", session_row.id)
         return StartResult(session=session_row, judge_question=ai_result)
+
+    @staticmethod
+    def _event(event: str, simulation_id: uuid.UUID, **fields: object) -> None:
+        metrics.count("workflow_events_total", event=event)
+        with simulation_context(simulation_id):
+            log_event(logger, logging.INFO, event, **fields)
 
     # -- answer / battle progression ----------------------------------
 
@@ -503,8 +642,38 @@ class SimulationWorkflowService:
     ) -> AnswerResult:
         """`round` is the round the client believes it is answering."""
         session_row = await self.simulations.get_simulation(simulation_id, user_id)
+        seen_round = round or session_row.battle_round_count
+        async with self._claimed(session_row, fingerprint("answer", seen_round, answer)) as claim:
+            return await self._play_answer(
+                session_row,
+                user_id,
+                claim,
+                answer=answer,
+                input_mode=input_mode,
+                # While waiting, the same request moved the battle on. This one
+                # still answers the question it was written for.
+                round=seen_round if claim.waited else round,
+            )
+
+    async def _play_answer(
+        self,
+        session_row: SimulationSession,
+        user_id: uuid.UUID,
+        claim: Claim,
+        *,
+        answer: str,
+        input_mode: str | None,
+        round: int | None,
+    ) -> AnswerResult:
+        simulation_id = session_row.id
         self._ensure_active(session_row)
         if session_row.current_phase != SimulationPhase.PITCH_BATTLE:
+            if round == MAX_BATTLE_ROUNDS and (
+                scored := await self._scorecard(simulation_id, ScorecardType.PITCH)
+            ):
+                events = await self._all_events(simulation_id)
+                if _find(events, ("founder_answer",), round=round, content=answer):
+                    return AnswerResult(session=session_row, pitch_scorecard=scored)
             raise InvalidWorkflowActionError(
                 f"Cannot submit a battle answer from phase {session_row.current_phase.value}"
             )
@@ -536,33 +705,26 @@ class SimulationWorkflowService:
         completed_tags: list[str] = list(live_state.get("completed_attack_tags") or [])
 
         quality = classify_answer_quality(answer)
-        try:
-            await self.simulations.record_event(
-                simulation_id,
-                user_id,
-                event_type="founder_answer",
-                role="user",
-                content=answer,
-                round=current_round,
-                input_mode=input_mode,
-                metadata={"quality": quality},
-                state_patch={"last_answer_quality": quality},
-                unless=[
-                    {"event_type": "founder_answer", "round": current_round, "content": answer},
-                    *({"event_type": t, "round": current_round + 1} for t in _JUDGE_BATTLE_EVENTS),
-                ],
+        saved_answer = await self._save_founder_message(
+            session_row,
+            user_id,
+            event_type="founder_answer",
+            content=answer,
+            round=current_round,
+            unless_replied=[
+                {"event_type": t, "round": current_round + 1} for t in _JUDGE_BATTLE_EVENTS
+            ],
+            input_mode=input_mode,
+            metadata={"quality": quality},
+            state_patch={"last_answer_quality": quality},
+        )
+        if saved_answer is None:
+            return await self._question_already_asked(
+                session_row, user_id, await self._all_events(simulation_id), answer, current_round
             )
-        except EventAlreadyRecordedError:
-            events = await self._all_events(simulation_id)
-            if _find(events, _JUDGE_BATTLE_EVENTS, round=current_round + 1):
-                return await self._question_already_asked(
-                    session_row, user_id, events, answer, current_round
-                )
-            # Otherwise it was saved by a request that failed or is still
-            # running, and this one carries on from there.
 
         if current_round >= MAX_BATTLE_ROUNDS:
-            return await self._finish_battle(session_row, user_id, completed_tags)
+            return await self._finish_battle(session_row, user_id, completed_tags, claim)
 
         persona_type = _persona_type_from_judge_config_version(session_row.judge_config_version)
         action, next_tag, updated_attempts, updated_completed = _decide_next_battle_action(
@@ -574,6 +736,7 @@ class SimulationWorkflowService:
         )
         next_round = current_round + 1
 
+        await self._before_model_call()
         if action == "follow_up":
             followup_request = BattleFollowupRequest(
                 judge_config_version=session_row.judge_config_version,
@@ -618,6 +781,7 @@ class SimulationWorkflowService:
                     "completed_attack_tags": updated_completed,
                 },
                 unless=[{"event_type": t, "round": next_round} for t in _JUDGE_BATTLE_EVENTS],
+                given={"event_id": saved_answer["event_id"]},
             )
         except EventAlreadyRecordedError:
             events = await self._all_events(simulation_id)
@@ -627,6 +791,57 @@ class SimulationWorkflowService:
         session_row = await self._reach_round(session_row, user_id, battle=next_round)
 
         return AnswerResult(session=session_row, judge_question=ai_result)
+
+    async def _save_founder_message(
+        self,
+        session_row: SimulationSession,
+        user_id: uuid.UUID,
+        *,
+        event_type: str,
+        content: str,
+        round: int,
+        unless_replied: list[dict[str, Any]],
+        **details: Any,
+    ) -> ConversationEvent | None:
+        """Makes this the founder's one message of the round. Returns None if
+        the judge has already replied.
+
+        A message that got no reply, because the model failed, can be sent again
+        or changed. The new text then takes its place, so that the judge and the
+        scorer never see two messages for one round."""
+        simulation_id = session_row.id
+        fields: dict[str, Any] = {
+            "event_type": event_type,
+            "role": "user",
+            "content": content,
+            "round": round,
+            **details,
+        }
+        try:
+            return await self.simulations.record_event(
+                simulation_id,
+                user_id,
+                **fields,
+                unless=[{"event_type": event_type, "round": round}, *unless_replied],
+            )
+        except EventAlreadyRecordedError:
+            events = await self._all_events(simulation_id)
+        saved = [e for e in events if e["event_type"] == event_type and e.get("round") == round]
+        if not saved:
+            return None
+        if saved[-1].get("content") == content:
+            replied = any(
+                all(e.get(key) == value for key, value in match.items())
+                for e in events
+                for match in unless_replied
+            )
+            return None if replied else saved[-1]
+        try:
+            return await self.simulations.record_event(
+                simulation_id, user_id, **fields, unless=unless_replied, replaces=saved[-1]
+            )
+        except EventAlreadyRecordedError:
+            return None
 
     async def _question_already_asked(
         self,
@@ -668,7 +883,11 @@ class SimulationWorkflowService:
         return session_row
 
     async def _finish_battle(
-        self, session_row: SimulationSession, user_id: uuid.UUID, completed_tags: list[str]
+        self,
+        session_row: SimulationSession,
+        user_id: uuid.UUID,
+        completed_tags: list[str],
+        claim: Claim,
     ) -> AnswerResult:
         """Scores the pitch BEFORE transitioning out of PITCH_BATTLE.
 
@@ -694,7 +913,9 @@ class SimulationWorkflowService:
             recent_events=recent_events,
         )
         try:
-            pitch_scorecard = await self.scoring.score_pitch(simulation_id, scoring_request)
+            pitch_scorecard = await self.scoring.score_pitch(
+                simulation_id, scoring_request, confirm=lambda: self.claims.confirm(claim)
+            )
         except DuplicateScorecardError:
             # Another request scored the same battle first. Its result stands.
             existing = await self._scorecard(simulation_id, ScorecardType.PITCH)
@@ -714,7 +935,7 @@ class SimulationWorkflowService:
 
         deal_status = (
             DealStatus.AVAILABLE
-            if pitch_scorecard.overall_score >= DEAL_AVAILABILITY_MIN_PITCH_SCORE
+            if is_eligible(pitch_scorecard.overall_score, pitch_scorecard.coaching)
             else DealStatus.NOT_AVAILABLE
         )
         session_row = await self.simulations.transition_phase(
@@ -722,6 +943,7 @@ class SimulationWorkflowService:
         )
         session_row = await self.simulations.transition_phase(simulation_id, user_id, SimulationPhase.RETRY)
 
+        self._event("pitch_scored", simulation_id, deal_status=deal_status.value)
         return AnswerResult(session=session_row, judge_question=None, pitch_scorecard=pitch_scorecard)
 
     # -- retry -----------------------------------------------------------
@@ -730,6 +952,21 @@ class SimulationWorkflowService:
         self, simulation_id: uuid.UUID, user_id: uuid.UUID, *, original_answer: str, retry_answer: str
     ) -> RetryResult:
         session_row = await self.simulations.get_simulation(simulation_id, user_id)
+        request = fingerprint("retry", original_answer, retry_answer)
+        async with self._claimed(session_row, request):
+            return await self._coach_retry(
+                session_row, user_id, original_answer=original_answer, retry_answer=retry_answer
+            )
+
+    async def _coach_retry(
+        self,
+        session_row: SimulationSession,
+        user_id: uuid.UUID,
+        *,
+        original_answer: str,
+        retry_answer: str,
+    ) -> RetryResult:
+        simulation_id = session_row.id
         self._ensure_active(session_row)
         if session_row.current_phase != SimulationPhase.RETRY:
             raise InvalidWorkflowActionError(f"Retry isn't available from phase {session_row.current_phase.value}")
@@ -747,27 +984,44 @@ class SimulationWorkflowService:
         if original is None:
             raise InvalidWorkflowActionError("original_answer isn't an answer from this battle")
 
-        # The same new answer to the same question is one attempt, so sending it
-        # again after an error doesn't add a second one.
+        # The same new answer to the same question is one attempt. Sending it
+        # again returns its feedback, or asks for it if that failed.
         answered_round = original.get("round")
-        try:
-            await self.simulations.record_event(
+        attempt = _find(
+            events, ("founder_retry_answer",), round=answered_round, content=retry_answer
+        )
+        if attempt is None:
+            used = sum(e["event_type"] == "founder_retry_answer" for e in events)
+            if used >= settings.MAX_RETRY_ATTEMPTS:
+                raise InvalidWorkflowActionError(
+                    f"All {settings.MAX_RETRY_ATTEMPTS} retries of this simulation are used"
+                )
+            attempt = await self.simulations.record_event(
                 simulation_id,
                 user_id,
                 event_type="founder_retry_answer",
                 role="user",
                 content=retry_answer,
                 round=answered_round,
-                unless=[
-                    {
-                        "event_type": "founder_retry_answer",
-                        "round": answered_round,
-                        "content": retry_answer,
-                    }
-                ],
             )
-        except EventAlreadyRecordedError:
-            pass
+        elif saved := next(
+            (
+                e
+                for e in events
+                if e["event_type"] == "judge_retry_feedback"
+                and (e.get("metadata") or {}).get("answer_event_id") == attempt["event_id"]
+            ),
+            None,
+        ):
+            details = saved["metadata"]
+            return RetryResult(
+                session=session_row,
+                feedback=RetryFeedbackOutput(
+                    feedback=saved["content"],
+                    improved=details["improved"],
+                    remaining_gap=details.get("remaining_gap"),
+                ),
+            )
 
         request = RetryFeedbackRequest(
             judge_config_version=session_row.judge_config_version,
@@ -779,6 +1033,7 @@ class SimulationWorkflowService:
             retry_answer=retry_answer,
             number_checks=_wrong_calculations(retry_answer),
         )
+        await self._before_model_call()
         ai_result = await self.orchestrator.generate_retry_feedback(request)
 
         await self.simulations.record_event(
@@ -788,7 +1043,11 @@ class SimulationWorkflowService:
             role="assistant",
             content=ai_result.feedback,
             round=answered_round,
-            metadata={"improved": ai_result.improved, "remaining_gap": ai_result.remaining_gap},
+            metadata={
+                "improved": ai_result.improved,
+                "remaining_gap": ai_result.remaining_gap,
+                "answer_event_id": attempt["event_id"],
+            },
         )
 
         return RetryResult(session=session_row, feedback=ai_result)
@@ -806,6 +1065,33 @@ class SimulationWorkflowService:
     ) -> DealResult:
         """`round` is the round the client believes this message opens."""
         session_row = await self.simulations.get_simulation(simulation_id, user_id)
+        seen_round = round or session_row.deal_round_count + 1
+        request = fingerprint("deal", seen_round, founder_message, finalize)
+        async with self._claimed(session_row, request) as claim:
+            return await self._play_deal(
+                session_row,
+                user_id,
+                claim,
+                founder_message=founder_message,
+                finalize=finalize,
+                round=seen_round if claim.waited else round,
+            )
+
+    async def _play_deal(
+        self,
+        session_row: SimulationSession,
+        user_id: uuid.UUID,
+        claim: Claim,
+        *,
+        founder_message: str,
+        finalize: bool,
+        round: int | None,
+    ) -> DealResult:
+        simulation_id = session_row.id
+        if session_row.status == SimulationStatus.COMPLETED and finalize:
+            finished = await self._finished_deal(session_row, founder_message)
+            if finished:
+                return finished
         self._ensure_active(session_row)
 
         if session_row.current_phase == SimulationPhase.RETRY:
@@ -840,7 +1126,22 @@ class SimulationWorkflowService:
         session_row = await self._reach_round(session_row, user_id, deal=deal_round)
         if not finalize:
             return DealResult(session=session_row, judge_response=reply)
-        return await self._score_deal(session_row, user_id, deal_round, reply)
+        await self.claims.renew(claim)
+        return await self._score_deal(session_row, user_id, deal_round, reply, claim)
+
+    async def _finished_deal(
+        self, session_row: SimulationSession, founder_message: str
+    ) -> DealResult | None:
+        """The saved results, if this message is the one that ended the deal."""
+        events = await self._all_events(session_row.id)
+        reply = self._deal_reply_to(events, founder_message, session_row.deal_round_count)
+        deal = await self._scorecard(session_row.id, ScorecardType.DEAL)
+        final = await self._scorecard(session_row.id, ScorecardType.FINAL)
+        if not (reply and deal and final):
+            return None
+        return DealResult(
+            session=session_row, judge_response=reply, deal_scorecard=deal, final_scorecard=final
+        )
 
     @staticmethod
     def _deal_reply_to(
@@ -888,29 +1189,23 @@ class SimulationWorkflowService:
                 raise InvalidWorkflowActionError(_ROUND_OVER)
             return round, reply
 
-        try:
-            await self.simulations.record_event(
-                simulation_id,
-                user_id,
-                event_type=FOUNDER_DEAL_EVENT,
-                role="user",
-                content=founder_message,
-                round=deal_round,
-                unless=[
-                    {
-                        "event_type": FOUNDER_DEAL_EVENT,
-                        "round": deal_round,
-                        "content": founder_message,
-                    },
-                    {"event_type": JUDGE_DEAL_EVENT, "round": deal_round},
-                ],
+        if deal_round > settings.MAX_DEAL_ROUNDS and not finalize:
+            raise InvalidWorkflowActionError(
+                f"All {settings.MAX_DEAL_ROUNDS} deal rounds are used. Send your last message "
+                "with finalize to end the deal."
             )
-        except EventAlreadyRecordedError:
-            events = await self._all_events(simulation_id)
-            if _find(events, (JUDGE_DEAL_EVENT,), round=deal_round):
-                return deal_round, self._saved_or_conflict(events, founder_message, deal_round)
-
+        saved_message = await self._save_founder_message(
+            session_row,
+            user_id,
+            event_type=FOUNDER_DEAL_EVENT,
+            content=founder_message,
+            round=deal_round,
+            unless_replied=[{"event_type": JUDGE_DEAL_EVENT, "round": deal_round}],
+        )
         events = await self._all_events(simulation_id)
+        if saved_message is None:
+            return deal_round, self._saved_or_conflict(events, founder_message, deal_round)
+
         record = build_deal_record(session_row.pitch_snapshot, events)
         request = DealNegotiationRequest(
             judge_config_version=session_row.judge_config_version,
@@ -923,9 +1218,14 @@ class SimulationWorkflowService:
             deal_record=record.render(),
             number_checks=_wrong_calculations(founder_message),
         )
-        ai_result = await self.orchestrator.generate_deal_negotiation(
-            request, check=lambda output, _last: record.problem_with(output)
-        )
+        notes: dict[str, Any] = {}
+        if settings.GROUNDED_AI:
+            ai_result, notes = await self._reply_from_policy(session_row, record, request)
+        else:
+            await self._before_model_call()
+            ai_result = await self.orchestrator.generate_deal_negotiation(
+                request, check=lambda output, last: record.problem_with(output, last_attempt=last)
+            )
 
         try:
             await self.simulations.record_event(
@@ -939,13 +1239,43 @@ class SimulationWorkflowService:
                     "negotiation_tag": ai_result.negotiation_tag,
                     "decision": ai_result.decision.value,
                     "terms": dump_terms(ai_result.terms),
+                    **notes,
                 },
                 unless=[{"event_type": JUDGE_DEAL_EVENT, "round": deal_round}],
+                given={"event_id": saved_message["event_id"]},
             )
         except EventAlreadyRecordedError:
             events = await self._all_events(simulation_id)
             return deal_round, self._saved_or_conflict(events, founder_message, deal_round)
         return deal_round, ai_result
+
+    async def _reply_from_policy(
+        self, session_row: SimulationSession, record: DealRecord, request: DealNegotiationRequest
+    ) -> tuple[DealNegotiationOutput, dict[str, Any]]:
+        """The policy works out the options, the model picks one and words it.
+        Returns the reply and how it came about, for the saved event."""
+        pitch = await self._scorecard(session_row.id, ScorecardType.PITCH)
+        options = plan_reply(
+            record,
+            session_row.judge_config_version.rpartition("-v")[0],
+            session_row.difficulty,
+            pitch.overall_score if pitch else None,
+        )
+        request = request.model_copy(
+            update={"options": options, "deal_record": record.render(situation=False)}
+        )
+        notes: dict[str, Any] = {"policy": POLICY_VERSION}
+        await self._before_model_call()
+        try:
+            reply = await self.orchestrator.generate_deal_reply(
+                request, check=lambda output, _last: reply_problem(record, options, output)
+            )
+        except AIOutputParseError:
+            # Only bad wording ends here. Provider failures still reach the client.
+            metrics.count("deal_fallback_replies_total")
+            return fallback_reply(record, options), notes | {"option": options[0].id, "fallback": True}
+        option = next(o for o in options if o.id == reply.option)
+        return decision_for(option, reply), notes | {"option": option.id}
 
     def _saved_or_conflict(
         self, events: list[ConversationEvent], founder_message: str, round: int
@@ -961,6 +1291,7 @@ class SimulationWorkflowService:
         user_id: uuid.UUID,
         deal_round: int,
         reply: DealNegotiationOutput,
+        claim: Claim,
     ) -> DealResult:
         simulation_id = session_row.id
         # Score BEFORE transitioning to DEAL_SCORING — same reasoning as
@@ -982,10 +1313,17 @@ class SimulationWorkflowService:
             final_terms=record.describe(record.agreed_terms),
             outcome=record.outcome.value,
             deal_record=record.render_for_scoring(),
+            founder_cues=record.describe_cues(),
+            decided_checks=record.decided_checks(),
         )
         try:
             deal_scorecard = await self.scoring.score_deal(
-                simulation_id, deal_scoring_request, deal_record=record.as_dict()
+                simulation_id,
+                deal_scoring_request,
+                deal_record=record.as_dict(),
+                record_check=record.score_problems,
+                cue_check=record.missed_cues,
+                confirm=lambda: self.claims.confirm(claim),
             )
         except DuplicateScorecardError:
             existing = await self._scorecard(simulation_id, ScorecardType.DEAL)
@@ -1080,6 +1418,7 @@ class SimulationWorkflowService:
             await self.simulations.release()
             return CompleteResult(session=session_row, final_scorecard=final, already_completed=True)
         session_row = await self.simulations.mark_completed(simulation_id, user_id)
+        self._event("simulation_completed", simulation_id, deal_status=deal_status.value)
 
         return CompleteResult(session=session_row, final_scorecard=final, already_completed=False)
 

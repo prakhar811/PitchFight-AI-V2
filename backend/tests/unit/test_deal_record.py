@@ -5,8 +5,14 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from app.ai.schemas import DealDecision, DealNegotiationOutput, DealTerms
+from app.ai.schemas import (
+    DealDecision,
+    DealNegotiationOutput,
+    DealTerms,
+    DimensionEvaluation,
+)
 from app.services.deal_record import DealOutcome, build_deal_record
+from scripts.evaluate_scoring import _deal_events
 
 ACCEPT, REJECT, COUNTER, DISCUSS = DealDecision
 
@@ -233,3 +239,210 @@ def test_scoring_summary_names_the_real_outcome() -> None:
     assert "Outcome: REJECTED" in text
     assert "Agreed terms: none" in text
     assert "- round 1, judge: COUNTER $25,000 for 8%" in text
+
+
+# --- facts for the scorer ----------------------------------------------------
+
+
+def dimensions(**changed) -> dict[str, DimensionEvaluation]:
+    """Scores and reasons that fit any negotiation, except for what is given."""
+    names = ("anchoring", "evidence", "concession_control", "alternatives", "closing")
+    return {
+        name: DimensionEvaluation(
+            score=changed.get(name, (30, ""))[0], reason=changed.get(name, (30, ""))[1] or "Fine."
+        )
+        for name in names
+    }
+
+
+TRADED = (
+    *COUNTERED,
+    founder(
+        "We also have an offer from a campus fund. I can do $25k for 6% if you join our board "
+        "calls."
+    ),
+    judge(ACCEPT, 25000, 6),
+    founder("Great. I'll send the term sheet on Monday."),
+)
+
+
+def test_facts_give_exact_movement_on_both_sides() -> None:
+    facts = "\n".join(record(*TRADED).facts())
+    assert "the founder held at $25,000 for 4%" in facts
+    assert "first counter was $25,000 for 8%" in facts
+    assert (
+        "the founder moved from $25,000 for 4% to $25,000 for 6% "
+        "(equity up 2 percentage points, same amount)"
+    ) in facts
+    assert "the judge moved from $25,000 for 8% to $25,000 for 6% (equity down 2 percentage" in facts
+    assert "without asking" not in facts
+
+
+def test_facts_cover_a_changed_amount() -> None:
+    deal = record(founder("$25k for 4%"), founder("$20k for 5%"))
+    assert "(equity up 1 percentage points, amount down $5,000)" in deal.facts()[-1]
+
+
+@pytest.mark.parametrize(
+    ("reply", "at_once"),
+    [
+        ("Okay, I accept your offer.", True),
+        ("Agreed, $25k for 8%.", True),
+        ("Agreed, $25k for 8% if you join our board.", False),
+        ("Agreed, $25k for 8%. When can we sign?", False),
+    ],
+)
+def test_accepting_the_first_counter_at_once(reply, at_once) -> None:
+    assert record(*COUNTERED, founder(reply)).accepted_first_counter is at_once
+
+
+def test_acceptance_after_bargaining_is_not_at_once() -> None:
+    events = (*COUNTERED, founder("Can we meet at 6%?"), judge(COUNTER, 25000, 7), founder("Agreed."))
+    deal = record(*events)
+    assert deal.accepts_judge_offer
+    assert not deal.accepted_first_counter
+
+
+def test_cues_quote_the_founder_and_stay_out_of_the_trusted_record() -> None:
+    deal = record(*TRADED)
+    assert deal.cues() == {
+        "alternatives": ["We also have an offer from a campus fund."],
+        "conditions": ["I can do $25k for 6% if you join our board calls."],
+        "next_steps": ["I'll send the term sheet on Monday."],
+    }
+    assert "campus fund" not in deal.render_for_scoring()
+    assert any("campus fund" in text for text in deal.describe_cues().values())
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "We don't have another offer.",
+        "We have 300 signups and students love it.",
+        "If students miss a day, we rebuild the plan.",
+        "We never said we would sign anything.",
+    ],
+)
+def test_ordinary_sentences_are_not_cues(text) -> None:
+    assert record(founder(text)).cues() == {}
+
+
+def test_scorecard_that_contradicts_the_record() -> None:
+    """Reasons taken from the Phase 14 live scorecards."""
+    problems = record(*TRADED).score_problems(
+        dimensions(
+            concession_control=(40, "The founder moved to 6% without any trade."),
+            alternatives=(10, "No alternatives presented."),
+            closing=(25, "Stopped short of committing to a signing timeline."),
+        )
+    )
+    assert len(problems) == 3
+    gave_in = record(*COUNTERED, founder("Agreed."))
+    assert gave_in.score_problems(dimensions(concession_control=(60, "Traded well.")))
+
+
+def test_scorecard_that_fits_the_record_has_no_problems() -> None:
+    fair = dimensions(
+        concession_control=(65, "Asked for board calls in return."),
+        alternatives=(60, "Used the campus fund offer."),
+        closing=(85, "Named a date for the term sheet."),
+    )
+    assert record(*TRADED).score_problems(fair) == []
+    # Few points for a real reason are the model's call, not a contradiction.
+    low = dimensions(alternatives=(25, "Mentioned another offer but did not use it."))
+    assert record(*TRADED).score_problems(low) == []
+    assert record(*COUNTERED, founder("Agreed.")).score_problems(dimensions()) == []
+
+
+def test_a_judge_hardening_its_own_offer_is_asked_once_more() -> None:
+    deal = record(*COUNTERED, founder("Can we meet at 6%?"))
+    harder = answer(COUNTER, "I want $25k for 10%.", 25000, 10)
+    assert "its own standing offer ($25,000 for 8%)" in deal.problem_with(harder, last_attempt=False)
+    assert deal.problem_with(harder) is None
+    for share in (8, 7):
+        fair = answer(COUNTER, f"I want $25k for {share}%.", 25000, share)
+        assert deal.problem_with(fair, last_attempt=False) is None
+
+
+def test_facts_are_saved_with_the_scorecard() -> None:
+    assert record(*TRADED).as_dict()["facts"] == record(*TRADED).facts()
+
+
+# --- terms the application would not know about -----------------------------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I'm not touching that. Counteroffer: $250,000 for 15%.",
+        "I have accepted nothing. My position stands: $25,000 for 4%.",
+        "My offer remains $30k for 8%.",
+    ],
+)
+@pytest.mark.parametrize("decision", [REJECT, DISCUSS])
+def test_text_without_a_counter_cannot_make_an_offer(text, decision) -> None:
+    deal = record(*COUNTERED, founder("Our retention is good."))
+    assert deal.problem_with(answer(decision, text))
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "My standing offer remains $25k for 8%.",
+        "You opened with $25k for 4%. That is too little.",
+        "You said $25k for 5%. We have not agreed on anything.",
+    ],
+)
+def test_text_may_repeat_terms_that_were_offered(text) -> None:
+    deal = record(*COUNTERED, founder("$25k for 5%"))
+    assert deal.problem_with(answer(REJECT, text), last_attempt=False) is None
+
+
+def test_unknown_terms_cost_only_the_first_attempt() -> None:
+    deal = record(*COUNTERED, founder("Why?"))
+    example = answer(DISCUSS, "At $100k for 10% you would be worth $1M. Are you?")
+    assert "nobody offered" in (deal.problem_with(example, last_attempt=False) or "")
+    assert deal.problem_with(example) is None
+
+
+def test_counter_below_an_offer_that_still_stands() -> None:
+    """The founder only argues, but still offers 6%."""
+    deal = record(founder("$25k for 6%"), judge(COUNTER, 25000, 10), founder("Look at our growth."))
+    low = answer(COUNTER, "I can do $25k for 5%.", 25000, 5)
+    assert "more than the founder already offers" in (deal.problem_with(low) or "")
+    assert deal.problem_with(answer(COUNTER, "I can do $25k for 8%.", 25000, 8)) is None
+    # More money for more equity is a trade, not a worse offer.
+    assert deal.problem_with(answer(COUNTER, "I can do $50k for 9%.", 50000, 9)) is None
+
+
+# --- checks the offers decide (GROUNDED_AI) ------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("turns", "expected"),
+    [
+        # Took the first counter: nothing was bargained for.
+        ([("f", "$25k for 4%"), ("j", 8), ("f", "Agreed.")],
+         {"closing.offer": False, "concession_control.not_at_once": False}),
+        # Pleading decides nothing. Only a reason can, and the checklist finds those.
+        ([("f", "$25k for 4%"), ("j", 8), ("f", "Please, we need it.")],
+         {"closing.offer": False, "concession_control.not_at_once": None, "only_repeated": None}),
+        ([("f", "$25k for 4%"), ("j", 8), ("f", "$25k for 4%, final.")],
+         {"closing.offer": True, "only_repeated": True}),
+        # The pitch form already named these terms.
+        ([("f", "Hello."), ("j", 8), ("f", "$25k for 4%.")], {"only_repeated": True}),
+        ([("f", "$25k for 4%"), ("j", 8), ("f", "$25k for 6%.")],
+         {"closing.offer": True, "only_repeated": False, "concession_control.not_at_once": True}),
+        # A later counter, after bargaining.
+        ([("f", "$25k for 4%"), ("j", 8), ("f", "$25k for 5%."), ("j", 7), ("f", "Agreed.")],
+         {"closing.offer": True, "concession_control.not_at_once": True, "only_repeated": None}),
+    ],
+)  # fmt: skip
+def test_checks_decided_by_the_offers(turns, expected) -> None:
+    events = _deal_events([
+        ("founder", said) if who == "f"
+        else ("judge", f"$25k for {said}%.", ("COUNTER", 25000, said))
+        for who, said in turns
+    ])  # fmt: skip
+    decided = build_deal_record({"ask": "$25k for 4%"}, events).decided_checks()
+    assert {name: decided.get(name) for name in expected} == expected

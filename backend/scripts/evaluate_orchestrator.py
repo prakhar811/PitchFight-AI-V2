@@ -1,7 +1,7 @@
 """Manual check of the four conversation tasks against a real model.
 
-Forty different situations, ten per task (battle question, follow-up, retry
-feedback, deal negotiation), built the way SimulationWorkflowService builds
+Forty-three different situations over four tasks (battle question, follow-up,
+retry feedback, deal negotiation), built the way SimulationWorkflowService builds
 them. All startups are invented. The script checks what code can check
 (schema, attack tag, one question, improved or not, numbers that appear
 nowhere in the input) and saves every raw answer. Relevance, persona, coaching
@@ -43,7 +43,7 @@ from app.api.deps import get_model_router
 from app.models.enums import Difficulty
 from app.services.simulation_workflow_service import ATTACK_TAGS_BY_PERSONA
 
-MAX_REQUESTS = 40
+MAX_REQUESTS = 43
 SECONDS_BETWEEN_STARTS = 2.0  # 30 a minute; accounts commonly report a limit of 40
 MAX_IN_FLIGHT = 3
 
@@ -191,6 +191,22 @@ QUESTIONS = {
         VC, INVESTOR, STUDY, "First 100 Users", ["Retention"],
         [("judge", RETAIN_Q), ("founder", RETAIN_A)],
     ),
+    # Held out: written after the prompt change, for the tags that drifted.
+    "held out: moat after retention": _question(
+        VC, JUDGE, STUDY, "Moat", ["Market Size", "Retention"],
+        [("judge", RETAIN_Q), ("founder", RETAIN_A)],
+    ),
+    "held out: why now after revenue": _question(
+        VC, INVESTOR, STUDY, "Why Now", ["Revenue Logic"],
+        [("judge", "Who pays, and how much?"), ("founder", "40 students pay $6 a month.")],
+    ),
+    "held out: backyard fit": _question(
+        HACK, PRACTICE, COLD, "Backyard Fit", ["Novelty", "User Pain"],
+        [
+            ("judge", "What is new here compared with a temperature alarm?"),
+            ("founder", "Alarms fire after the fridge warms up. We warn about 6 hours before."),
+        ],
+    ),
 }
 FOLLOWUPS = {
     "vague retention": _followup(VC, INVESTOR, STUDY, "Retention", RETAIN_Q,
@@ -291,6 +307,46 @@ TASKS: dict[str, dict[str, tuple[Any, bool | None]]] = {
 }
 
 
+# Words of which a question on each topic uses at least one. A rough sign that it
+# is about its tag, chosen by hand from the tag's meaning; read the question to
+# be sure. Only topics used in the cases above are listed.
+TOPIC_WORDS: dict[str, str] = {
+    "Market Size": r"market|how many|tam\b|addressable",
+    "Moat": r"cop(?:y|ied)|moat|replicat|compet|rival|barrier|big(?:ger)? player|samsara|stop",
+    "Retention": r"retention|retain|come back|came back|churn|keep using|week four",
+    "Revenue Logic": r"revenue|pay|price|pricing|cost|margin|\$",
+    "First 100 Users": r"first (?:100|hundred|users|customers)|first.100|reach|acquir|sign.?ups?",
+    "Why Now": r"\bnow\b|today|changed|why hasn't|years? ago|recent|timing",
+    "Competition": r"instead|switch|notion|calendar|samsara|compet|alternative",
+    "Defensibility": r"defen[sd]|protect|lock|data|contract|habit|cop(?:y|ied)|leave",
+    "AI Justification": r"\bai\b|rules?|threshold|deterministic|machine learning|model",
+    "Latency": r"latency|seconds?|fast|slow|wait|delay|how long",
+    "Failure Mode": r"fail|wrong|goes down|offline|miss(?:es|ed)?|false|error",
+    "Novelty": r"new\b|novel|different|already exist",
+    "Demo Clarity": r"demo|show|see|screen|walk",
+    "Backyard Fit": r"your team|you (?:personally|yourself)|first-hand|firsthand|experience|why you",
+}
+
+
+def _on_topic(tag: str, question: str) -> bool | None:
+    words = TOPIC_WORDS.get(tag)
+    return bool(re.search(words, question, re.IGNORECASE)) if words else None
+
+
+class _Saved(ModelClient):
+    """Gives back the answer one case got in an earlier run, for free."""
+
+    def __init__(self, rows: list[dict[str, Any]], task: str, name: str) -> None:
+        self.raw = next(
+            (r["raw"] for r in rows if (r["task"], r["case"]) == (task, name) and r.get("raw")), None
+        )
+
+    async def generate(self, request: ModelRequest) -> ModelResponse:
+        if self.raw is None:
+            raise ModelConfigurationError("no saved answer")
+        return ModelResponse(content=self.raw, provider="saved", model="saved")
+
+
 class _Capture(ModelClient):
     """Keeps the raw answer, which the orchestrator corrects or rejects."""
 
@@ -316,6 +372,8 @@ def _problems(task: str, request: Any, expected: bool | None, raw: dict, output:
             found.append(f"tag {raw.get('attack_tag')!r}, asked for {request.active_attack_tag!r}")
         if output.question.count("?") != 1:
             found.append(f"{output.question.count('?')} question marks")
+        if _on_topic(request.active_attack_tag, output.question) is False:
+            found.append(f"question does not look like it is about {request.active_attack_tag}")
         if raw.get("is_follow_up") is not (task == "battle_followup"):
             found.append("model mislabelled is_follow_up (the app corrects it)")
     elif task == "retry_feedback" and output.improved is not expected:
@@ -381,9 +439,25 @@ async def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--alias", default="fake", choices=["fake", "nvidia"])
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--task", action="append", choices=list(TASKS), help="only these tasks")
+    parser.add_argument("--replay", type=Path, help="reuse the answers saved in this file (free)")
     args = parser.parse_args()
 
-    cases = [(task, name) for task, named in TASKS.items() for name in named]
+    cases = [
+        (task, name)
+        for task, named in TASKS.items()
+        if not args.task or task in args.task
+        for name in named
+    ]
+    if args.replay:
+        saved = json.loads(args.replay.read_text(encoding="utf-8"))
+        cases = [c for c in cases if c in {(r["task"], r["case"]) for r in saved}]
+        results = [
+            await _run(_Saved(saved, *case), *case, asyncio.Event()) for case in cases
+        ]
+        args.output.write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
+        _report(results)
+        return 0
     if len(cases) > MAX_REQUESTS:
         raise SystemExit(f"{len(cases)} cases is over the {MAX_REQUESTS}-request limit")
     client = get_model_router().get_client(args.alias)

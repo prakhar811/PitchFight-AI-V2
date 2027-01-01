@@ -3,27 +3,42 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import get_current_user
-from app.api.openapi import UNAUTHORIZED
+from app.api.deps import get_client_address, get_current_user, get_rate_limiter
+from app.api.openapi import RATE_LIMITED, UNAUTHORIZED
 from app.core.config import settings
+from app.core.rate_limit import Limit, RateLimiter
 from app.core.security import create_access_token
 from app.database.postgres import get_db
 from app.models import User
 from app.schemas.auth import LoginRequest, TokenResponse
 from app.schemas.common import ErrorResponse
 from app.schemas.user import UserCreate, UserRead
-from app.services.auth_service import AuthService, EmailAlreadyRegisteredError, InvalidCredentialsError
+from app.services.auth_service import (
+    AuthService,
+    EmailAlreadyRegisteredError,
+    InvalidCredentialsError,
+    normalize_email,
+)
 
 router = APIRouter()
+
+LOGIN_WINDOW = 15 * 60
 
 
 @router.post(
     "/register",
     response_model=UserRead,
     status_code=status.HTTP_201_CREATED,
-    responses={409: {"model": ErrorResponse, "description": "The email is already registered."}},
+    responses=RATE_LIMITED
+    | {409: {"model": ErrorResponse, "description": "The email is already registered."}},
 )
-async def register(payload: UserCreate, session: AsyncSession = Depends(get_db)) -> User:
+async def register(
+    payload: UserCreate,
+    session: AsyncSession = Depends(get_db),
+    limiter: RateLimiter = Depends(get_rate_limiter),
+    source: str = Depends(get_client_address),
+) -> User:
+    await limiter.check(Limit("register", settings.REGISTER_LIMIT_PER_SOURCE, 3600), source)
     try:
         return await AuthService(session).register_user(
             email=payload.email, password=payload.password
@@ -37,10 +52,26 @@ async def register(payload: UserCreate, session: AsyncSession = Depends(get_db))
 @router.post(
     "/login",
     response_model=TokenResponse,
-    responses={401: {"model": ErrorResponse, "description": "Wrong email or password."}},
+    responses=RATE_LIMITED
+    | {401: {"model": ErrorResponse, "description": "Wrong email or password."}},
 )
-async def login(payload: LoginRequest, session: AsyncSession = Depends(get_db)) -> TokenResponse:
+async def login(
+    payload: LoginRequest,
+    session: AsyncSession = Depends(get_db),
+    limiter: RateLimiter = Depends(get_rate_limiter),
+    source: str = Depends(get_client_address),
+) -> TokenResponse:
     """Returns the access token to send as `Authorization: Bearer <token>`."""
+    account = normalize_email(payload.email)
+    # Three limits: guessing one password from one place, trying many accounts
+    # from one place, and guessing one password from many places. The last is
+    # high, because anybody can use it up and lock the owner out.
+    guesses = Limit("login", settings.LOGIN_LIMIT_PER_ACCOUNT_AND_SOURCE, LOGIN_WINDOW)
+    await limiter.check(Limit("login_source", settings.LOGIN_LIMIT_PER_SOURCE, LOGIN_WINDOW), source)
+    await limiter.check(guesses, f"{account}|{source}")
+    await limiter.check(
+        Limit("login_account", settings.LOGIN_LIMIT_PER_ACCOUNT, LOGIN_WINDOW), account
+    )
     try:
         user = await AuthService(session).authenticate_user(
             email=payload.email, password=payload.password
@@ -52,6 +83,7 @@ async def login(payload: LoginRequest, session: AsyncSession = Depends(get_db)) 
             headers={"WWW-Authenticate": "Bearer"},
         ) from None
 
+    await limiter.forget(guesses, f"{account}|{source}")
     return TokenResponse(
         access_token=create_access_token(user.id),
         expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,

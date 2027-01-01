@@ -34,6 +34,9 @@ from app.ai.schemas import DealScoringOutput, DimensionEvaluation, PitchScoringO
 
 PITCH_RUBRIC_VERSION = "pitch_rubric-v1"
 DEAL_RUBRIC_VERSION = "deal_rubric-v1"
+# Same dimensions and weights, but each score is a level from observable checks.
+PITCH_CHECKLIST_VERSION = "pitch_rubric-v3"
+DEAL_CHECKLIST_VERSION = "deal_rubric-v3"
 FINAL_RUBRIC_VERSION = "final_rubric-v1"
 
 # ---------------------------------------------------------------------------
@@ -214,6 +217,7 @@ def _dimensions_to_jsonb(
             "reason": dimensions[key].reason,
             "evidence": list(dimensions[key].evidence),
         }
+        | dimensions[key].model_dump(include={"level", "refs", "missing"})
         for key, weight in weights.items()  # rubric order, whatever the model's was
     }
 

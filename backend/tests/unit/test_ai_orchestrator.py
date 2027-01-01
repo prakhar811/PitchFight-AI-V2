@@ -12,13 +12,14 @@ from app.ai import AIOrchestrator, AIOutputParseError
 from app.ai.model_client import ModelClient
 from app.ai.model_errors import (
     ModelConfigurationError,
+    ModelEmptyResponseError,
     ModelRequestError,
     ModelResponseError,
     ModelTimeoutError,
     ModelUnavailableError,
 )
 from app.ai.model_router import ModelRouter
-from app.ai.orchestrator import SCORING_MAX_TOKENS
+from app.ai.orchestrator import CONVERSATION_MAX_TOKENS, SCORING_MAX_TOKENS
 from app.ai.providers import FakeModelClient
 from app.ai.schemas import (
     BattleFollowupRequest,
@@ -732,6 +733,8 @@ class _Sequence(FakeModelClient):
     async def generate(self, request) -> ModelResponse:
         self.requests.append(request)
         content = self.contents.pop(0)
+        if not content:
+            raise ModelEmptyResponseError("empty content")
         return ModelResponse(
             content=content, provider="fake", model="m", latency_ms=self.latency_ms
         )
@@ -782,6 +785,27 @@ async def test_no_second_attempt_after_a_slow_answer() -> None:
     with pytest.raises(AIOutputParseError):
         await _with(client).generate_pitch_scoring(_pitch_scoring_request())
     assert len(client.requests) == 1
+
+
+async def test_empty_scorecard_gets_a_second_attempt() -> None:
+    """The blank-line stop can end an answer before its first word."""
+    client = _Sequence("", _PITCH_SCORING_JSON)
+    result = await _with(client).generate_pitch_scoring(_pitch_scoring_request())
+    assert len(result.dimensions) == 6
+    client = _Sequence("", "", _PITCH_SCORING_JSON)
+    with pytest.raises(ModelEmptyResponseError):
+        await _with(client).generate_pitch_scoring(_pitch_scoring_request())
+    assert len(client.requests) == 2
+    client = _Sequence("", _QUESTION_JSON)
+    with pytest.raises(ModelEmptyResponseError):
+        await _with(client).generate_battle_question(_battle_question_request())
+    assert len(client.requests) == 1
+
+
+async def test_every_task_has_a_token_limit() -> None:
+    client = _Sequence(_QUESTION_JSON)
+    await _with(client).generate_battle_question(_battle_question_request())
+    assert client.requests[0].max_tokens == CONVERSATION_MAX_TOKENS
 
 
 async def test_conversation_tasks_still_get_one_attempt() -> None:

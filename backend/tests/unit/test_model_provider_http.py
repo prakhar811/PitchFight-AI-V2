@@ -21,13 +21,16 @@ from app.ai import AIOrchestrator, AIOutputParseError
 from app.ai.model_client import ModelClient
 from app.ai.model_errors import (
     ModelConfigurationError,
+    ModelRateLimitedError,
     ModelRequestError,
     ModelResponseError,
+    ModelStartingError,
     ModelTimeoutError,
     ModelUnavailableError,
 )
 from app.ai.model_router import ModelRouter
 from app.ai.providers import FakeModelClient, NvidiaModelClient, VLLMModelClient
+from app.ai.providers.openai_compatible import BLANK_LINES
 from app.ai.schemas import (
     BattleFollowupRequest,
     ModelRequest,
@@ -72,12 +75,15 @@ class StubServer:
         body = await request.json()
         self.requests.append(body)
         statuses = {"unauthorized": 401, "bad-request": 400, "rate-limit": 429, "oom": 500}
+        statuses |= {"no-credit": 402, "forbidden": 403, "no-model": 404, "loading": 503}
         if self.mode in statuses:
             return JSONResponse(
                 {"error": {"message": f"simulated {self.mode}"}}, status_code=statuses[self.mode]
             )
         if self.mode == "slow":
             await asyncio.sleep(1)
+        if self.mode == "trickle":
+            return StreamingResponse(self._trickle(), media_type="application/json")
         if body.get("stream"):
             return StreamingResponse(self._events(), media_type="text/event-stream")
         return JSONResponse(
@@ -96,6 +102,11 @@ class StubServer:
                 "usage": {"prompt_tokens": 9, "completion_tokens": 4, "total_tokens": 13},
             }
         )
+
+    async def _trickle(self) -> AsyncGenerator[str, None]:
+        for _ in range(50):
+            yield " "
+            await asyncio.sleep(0.05)
 
     async def _events(self) -> AsyncGenerator[str, None]:
         def event(delta: dict, finish_reason: str | None = None, **extra: object) -> str:
@@ -256,8 +267,11 @@ async def test_stream_request_serialization(client, stub) -> None:
     [
         ("unauthorized", ModelConfigurationError),
         ("bad-request", ModelRequestError),
-        ("rate-limit", ModelUnavailableError),
+        ("rate-limit", ModelRateLimitedError),
         ("oom", ModelUnavailableError),
+        ("no-credit", ModelConfigurationError),
+        ("forbidden", ModelConfigurationError),
+        ("no-model", ModelConfigurationError),
     ],
 )
 async def test_http_errors_are_translated_without_retrying(
@@ -278,6 +292,23 @@ async def test_timeout_is_enforced_once(client, stub, streaming) -> None:
         await (_collect(client, request) if streaming else client.generate(request))
     assert time.perf_counter() - start < 0.9
     assert len(stub.requests) == 1
+
+
+async def test_timeout_covers_a_body_that_trickles_in(client, stub) -> None:
+    """Every byte restarts the HTTP library's own timeout."""
+    stub.mode = "trickle"
+    start = time.perf_counter()
+    with pytest.raises(ModelTimeoutError):
+        await client.generate(REQUEST.model_copy(update={"timeout_seconds": 0.3}))
+    assert time.perf_counter() - start < 0.9
+
+
+def test_the_blank_line_stop_never_cuts_valid_json() -> None:
+    """Line breaks inside JSON text are escaped, so only layout can match."""
+    answer = {"feedback": "one\n\ntwo\n  \nthree", "dimensions": {"a": {"evidence": ["x\n\ny"]}}}
+    for indent in (None, 1, 2, 4):
+        text = json.dumps(answer, indent=indent)
+        assert not any(blank in text for blank in BLANK_LINES)
 
 
 async def test_stream_timeout_covers_the_whole_stream(client, stub) -> None:
@@ -409,6 +440,17 @@ def test_providers_without_credentials_are_not_registered(configure) -> None:
 
 
 # --- The orchestrator on the real clients -----------------------------------
+
+
+@pytest.mark.parametrize(
+    ("make_client", "expected"), [(_vllm, ModelStartingError), (_nvidia, ModelUnavailableError)]
+)
+async def test_only_the_model_that_sleeps_is_starting(stub, make_client, expected) -> None:
+    stub.mode = "loading"
+    with pytest.raises(ModelUnavailableError) as error:
+        await make_client(stub).generate(REQUEST)
+    assert type(error.value) is expected
+    assert len(stub.requests) == 1
 
 
 async def _ask_followup(client: ModelClient):

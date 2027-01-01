@@ -15,7 +15,7 @@ Errors become responses in app/api/errors.py.
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Header, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import (
@@ -23,6 +23,8 @@ from app.api.deps import (
     get_db,
     get_simulation_service,
     get_simulation_workflow_service,
+    limit_ai_use,
+    limit_starts,
 )
 from app.api.openapi import AI_ERRORS, CONFLICT, NOT_FOUND, UNAUTHORIZED, Offset
 from app.models import ScorecardType, SimulationStatus, User
@@ -55,6 +57,18 @@ from app.services.simulation_workflow_service import SimulationWorkflowService
 
 router = APIRouter(responses=UNAUTHORIZED)
 
+IdempotencyKey = Annotated[
+    str | None,
+    Header(
+        alias="Idempotency-Key",
+        min_length=8,
+        max_length=64,
+        pattern=r"^[A-Za-z0-9_-]+$",
+        description="A new random value for each simulation you want to start. Sending the same "
+        "request again with the same key returns the same simulation.",
+    ),
+]
+
 
 async def _state_response(
     simulations: SimulationService, simulation_id: uuid.UUID, user_id: uuid.UUID
@@ -68,10 +82,12 @@ async def _state_response(
     "",
     response_model=StartSimulationResponse,
     status_code=status.HTTP_201_CREATED,
-    responses=NOT_FOUND | AI_ERRORS,
+    responses=NOT_FOUND | CONFLICT | AI_ERRORS,
+    dependencies=[Depends(limit_ai_use), Depends(limit_starts)],
 )
 async def start_simulation(
     payload: StartSimulationRequest,
+    idempotency_key: IdempotencyKey = None,
     current_user: User = Depends(get_current_user),
     simulations: SimulationService = Depends(get_simulation_service),
     workflow: SimulationWorkflowService = Depends(get_simulation_workflow_service),
@@ -79,15 +95,21 @@ async def start_simulation(
     """Starts a battle on one of your pitches and returns the first question.
 
     The pitch is copied, so later edits don't change the simulation. If the
-    first question fails, nothing is kept and the request can be sent again."""
+    first question fails, nothing is kept and the request can be sent again.
+
+    Without an `Idempotency-Key`, every request starts another simulation."""
+    # Read once: a start that collides with another rolls back the session, and
+    # that unloads current_user.
+    user_id = current_user.id
     result = await workflow.start_simulation(
-        user_id=current_user.id,
+        user_id=user_id,
         pitch_id=payload.pitch_id,
         persona_type=payload.persona_type,
         difficulty=payload.difficulty,
+        idempotency_key=idempotency_key,
     )
 
-    state = await _state_response(simulations, result.session.id, current_user.id)
+    state = await _state_response(simulations, result.session.id, user_id)
     return StartSimulationResponse(
         simulation=state, judge_question=JudgeQuestionRead.model_validate(result.judge_question)
     )
@@ -169,6 +191,7 @@ async def get_conversation(
     "/{simulation_id}/answer",
     response_model=AnswerActionResponse,
     responses=NOT_FOUND | CONFLICT | AI_ERRORS,
+    dependencies=[Depends(limit_ai_use)],
 )
 async def submit_answer(
     simulation_id: uuid.UUID,
@@ -201,6 +224,7 @@ async def submit_answer(
     "/{simulation_id}/retry",
     response_model=RetryActionResponse,
     responses=NOT_FOUND | CONFLICT | AI_ERRORS,
+    dependencies=[Depends(limit_ai_use)],
 )
 async def submit_retry(
     simulation_id: uuid.UUID,
@@ -227,6 +251,7 @@ async def submit_retry(
     "/{simulation_id}/deal",
     response_model=DealActionResponse,
     responses=NOT_FOUND | CONFLICT | AI_ERRORS,
+    dependencies=[Depends(limit_ai_use)],
 )
 async def submit_deal(
     simulation_id: uuid.UUID,

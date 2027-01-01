@@ -259,12 +259,16 @@ def _check_price_times_quantity(match: re.Match[str]) -> NumberCheck:
 
     # "40 students pay $240 a month" may mean $240 in all, so that reading and
     # every period are tried before anything is called wrong.
+    # With no period at all, a yearly total may be meant too.
+    unstated = price_period is None and total_period is None
+    if unstated and any(_close(product * f, total) for f in (4, 12, 52)):
+        factor = None
     factors = [factor] if factor is not None else [Decimal(1), Decimal(4), Decimal(12)]
     readings = [product * f for f in factors]
     each = not match["verb"].lower().startswith("pay")
     if not each:
         readings += [price * f for f in factors]
-    if any(_close(reading, total) for reading in readings):
+    if any(_close(reading, total) for reading in readings) and not (unstated and factor is None):
         return _result("price_times_quantity", match.group(), True, "")
     if factor is None or not each:
         missing = "the period" if factor is None else "whether the price is per customer"

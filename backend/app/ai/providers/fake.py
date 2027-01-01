@@ -13,6 +13,7 @@ import time
 import uuid
 from typing import Any
 
+from app.ai.checklists import CHECKLISTS
 from app.ai.model_client import ModelClient
 from app.ai.schemas import ModelRequest, ModelResponse, PromptTask, TokenUsage
 
@@ -72,6 +73,33 @@ def _negotiate(prompt: str) -> dict[str, Any]:
     return answer | {"negotiation_tag": "equity"}
 
 
+_OPTION_LINE = re.compile(r"^- (\w+): [A-Z]+(?: (\D{1,2}[\d,.]+ for [\d.]+%))?\. ", re.MULTILINE)
+_SENTENCE = re.compile(r"^([AP]\d+\.\d+) \(.*?\) (.*)$", re.MULTILINE)
+
+
+def _reply(prompt: str) -> dict[str, Any]:
+    """The first option, which is the judge's best one."""
+    option = _OPTION_LINE.search(prompt)
+    name, offer = option.groups() if option else ("talk", None)
+    text = f"My answer is {offer}." if offer else "Tell me more about your numbers."
+    return {"option": name, "response": text, "negotiation_tag": "equity"}
+
+
+def _checklist(task: PromptTask, prompt: str) -> dict[str, Any]:
+    """Cites every founder sentence for every check. The application keeps the
+    ones that fit, so the score still depends on what the founder wrote."""
+    ids = [id_ for id_, _ in _SENTENCE.findall(prompt)]
+    return {
+        "dimensions": {
+            name: {"checks": {c.key: ids for c in checks if not c.decided}}
+            for name, checks in CHECKLISTS[task].items()
+        },
+        "strengths": [],
+        "weaknesses": [],
+        "feedback": "Fake feedback: no model judged this.",
+    }
+
+
 def _answer_task(request: ModelRequest) -> dict[str, Any]:
     """A valid answer for the task named in the request's metadata.
 
@@ -98,8 +126,12 @@ def _answer_task(request: ModelRequest) -> dict[str, Any]:
             }
         case PromptTask.DEAL_NEGOTIATION:
             return _negotiate(request.user_prompt)
+        case PromptTask.DEAL_REPLY:
+            return _reply(request.user_prompt)
+        case PromptTask.PITCH_CHECKLIST | PromptTask.DEAL_CHECKLIST as task:
+            return _checklist(PromptTask(task), request.user_prompt)
         case PromptTask.PITCH_SCORING:
-            # Above DEAL_AVAILABILITY_MIN_PITCH_SCORE, so the deal phase opens.
+            # Above eligibility.MIN_PITCH_SCORE, so the deal phase opens.
             dimensions = _dimensions(
                 request.user_prompt,
                 clarity=75,
@@ -114,7 +146,10 @@ def _answer_task(request: ModelRequest) -> dict[str, Any]:
                 request.user_prompt,
                 anchoring=65,
                 evidence=60,
-                concession_control=60,
+                # The app questions a good score here if the founder just gave in.
+                concession_control=(
+                    20 if "accepted the judge's first counter" in request.user_prompt else 60
+                ),
                 alternatives=55,
                 value_articulation=65,
                 closing=60,

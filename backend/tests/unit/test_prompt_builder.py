@@ -297,7 +297,8 @@ def test_question_prompt_ends_with_the_chosen_topic() -> None:
     )
     section = built.user_prompt.split("=== NEXT QUESTION ===\n")[1]
     assert section == (
-        "Ask about this focus area: Latency.\n"
+        "Ask about this focus area: Latency "
+        "(how long a user waits for a result, and what takes the time).\n"
         "These are closed, do not ask about them again: Architecture."
     )
 
@@ -311,5 +312,10 @@ def test_next_topic_only_appears_for_a_question_with_a_topic() -> None:
 @pytest.mark.parametrize("task", PromptTask)
 def test_fact_rules_go_to_conversation_tasks_but_not_scoring(task) -> None:
     system_prompt = build_prompt(_context(task=task)).system_prompt
-    scoring = task in (PromptTask.PITCH_SCORING, PromptTask.DEAL_SCORING)
+    scoring = task in (
+        PromptTask.PITCH_SCORING,
+        PromptTask.DEAL_SCORING,
+        PromptTask.PITCH_CHECKLIST,
+        PromptTask.DEAL_CHECKLIST,
+    )
     assert ("=== FACTS AND NUMBERS ===" in system_prompt) is not scoring

@@ -29,6 +29,25 @@ class ModelUnavailableError(ModelError):
     """The provider/model is currently unreachable or unavailable."""
 
 
+class ModelStartingError(ModelUnavailableError):
+    """The self-hosted model answers 503, as it does while it loads. A cold
+    start takes minutes, so the caller should wait longer before trying again."""
+
+
+class ModelRateLimitedError(ModelUnavailableError):
+    """The provider refuses more requests for now."""
+
+
+class ModelBusyError(ModelUnavailableError):
+    """This server already runs as many model calls as it allows. Nothing was
+    sent to the provider."""
+
+
 class ModelResponseError(ModelError):
     """The provider returned something that couldn't be turned into a
     valid ModelResponse (e.g. a malformed payload)."""
+
+
+class ModelEmptyResponseError(ModelResponseError):
+    """The provider answered, but without any text. Unlike other failures this
+    is an unusable answer, so tasks with a second attempt may ask again."""
